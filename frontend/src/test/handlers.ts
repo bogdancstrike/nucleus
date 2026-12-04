@@ -107,7 +107,7 @@ export const currentUser = {
   // read `can_delete` off the dataset declaration, which is the server's own
   // answer for this caller.
   permissions: [
-    "admin.access", "records.view", "records.update",
+    "admin.access", "records.view", "records.update", "records.bulk",
     "users.view", "health.view", "tags.manage",
   ],
   // Every flag this product reads, and whether it is on — a *map*, so an

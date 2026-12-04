@@ -31,7 +31,8 @@ export function useGridSave(model: GridModel, resourceType: string, onSaved?: ()
         current.map((row) => {
           const outcome = byId.get(row.id);
           const sent = batch.find((b) => b.id === row.id);
-          if (!outcome || !sent || outcome.status === "failed") return row;
+          // A held row did not change: the stored value stays until approved.
+          if (!outcome || !sent || outcome.status === "failed" || outcome.status === "held") return row;
           return { ...row, ...sent.changes, ...(outcome.updated_at ? { updated_at: outcome.updated_at } : {}) };
         }),
       );
@@ -46,9 +47,11 @@ export function useGridSave(model: GridModel, resourceType: string, onSaved?: ()
             if (reason) fields[field] = { ...fields[field]!, error: reason };
           }
         } else {
+          // Held or saved, the edit has left this sheet — a held one is
+          // pending approval, and keeping it would request it a second time.
           for (const field of Object.keys(sent.changes)) {
             delete fields[field];
-            flashed.add(`${sent.id}:${field}`);
+            if (outcome.status !== "held") flashed.add(`${sent.id}:${field}`);
           }
         }
         if (Object.keys(fields).length) next[sent.id] = fields;
@@ -58,8 +61,10 @@ export function useGridSave(model: GridModel, resourceType: string, onSaved?: ()
       setHistory(emptyHistory);
       setSaved(flashed);
       window.setTimeout(() => setSaved(new Set()), 1400);
+      const held = result.held ?? result.results.filter((r) => r.status === "held").length;
       if (result.failed.length) void message.warning(result.message);
       else void message.success(result.message);
+      if (held) void message.info(`${held} ${held === 1 ? "row is" : "rows are"} pending approval`);
       onSaved?.();
     } catch (error) {
       void message.error(errorText(error, { action: "edit these records" }));

@@ -1,5 +1,8 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { HttpResponse, http } from "msw";
+
+import { server } from "@/test/server";
 
 import type { GridColumn } from "@/lib/gridSheet";
 import { ra, resetRecordsAnalytics } from "@/test/handlers/recordsAnalytics";
@@ -86,6 +89,26 @@ describe("RecordGrid", () => {
     await waitFor(() => expect(cell(0, 0)).toHaveAttribute("title", "That name is taken."));
     expect(cell(0, 0)).toHaveClass("is-invalid");
     expect(cell(1, 0)).not.toHaveClass("is-pending");
+  });
+
+  it("keeps the stored value of a row an approval rule held, and says it is pending approval", async () => {
+    server.use(
+      http.post("/platform/api/records/:resourceType/bulk", () =>
+        HttpResponse.json({
+          resource_type: "customer", requested: 1, applied: 0, unchanged: 0, held: 1, failed: [],
+          results: [{ id: "c-0", title: "Customer 0", status: "held", problems: [], message: "Held for approval." }],
+          message: "Updated 0 customers.",
+        }),
+      ),
+    );
+    const grid = setup();
+    fireEvent.mouseDown(cell(0, 0));
+    paste(grid, "Renamed");
+    fireEvent.click(screen.getByTestId("grid-save"));
+    expect(await screen.findByText("1 row is pending approval")).toBeInTheDocument();
+    // Not applied: the sheet shows what is stored, and the edit is not resent.
+    await waitFor(() => expect(cell(0, 0)).toHaveTextContent("Customer 0"));
+    expect(screen.queryByTestId("grid-pending")).not.toBeInTheDocument();
   });
 
   it("edits with the keyboard: type, Enter moves down, Escape cancels, Tab moves right", () => {

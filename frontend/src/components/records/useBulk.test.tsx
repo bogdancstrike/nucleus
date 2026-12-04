@@ -10,6 +10,7 @@ import { confirmLabel, settableFields } from "@/components/records/BulkDialog";
 import { explorerCatalogue } from "@/test/handlers";
 import { server } from "@/test/server";
 import { renderWithProviders } from "@/test/render";
+import { currentUser } from "@/test/handlers";
 
 /**
  * Bulk selection, through the page that carries it (§43, §75).
@@ -277,6 +278,61 @@ describe("applying it (§43)", () => {
     // Leaving rows ticked after they were deleted invites the same gesture
     // twice.
     await waitFor(() => expect(screen.queryByTestId("bulk-bar")).not.toBeInTheDocument());
+  });
+});
+
+describe("an approval rule on the change", () => {
+  it("reports held rows as pending approval, not as applied", async () => {
+    server.use(
+      http.post("/platform/api/records/:resourceType/bulk", () =>
+        HttpResponse.json({
+          resource_type: "order",
+          action: "update",
+          requested: 2,
+          applied: 0,
+          unchanged: 0,
+          failed: [],
+          held: [
+            { id: "o1", title: "ORD-1" },
+            { id: "o2", title: "ORD-2" },
+          ],
+          records: [],
+          message: "Updated 0 orders.",
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    render();
+    await tick(user, 2);
+
+    await user.click(screen.getByTestId("bulk-delete"));
+    await screen.findByTestId("bulk-preview");
+    await user.click(screen.getByTestId("bulk-confirm"));
+
+    const held = await screen.findByTestId("bulk-held");
+    expect(held).toHaveTextContent("2 records are pending approval");
+    expect(held).toHaveTextContent("ORD-1, ORD-2");
+  });
+});
+
+describe("a role without records.bulk", () => {
+  it("is refused both gestures on the control", async () => {
+    server.use(
+      http.get("/platform/api/me", () =>
+        HttpResponse.json({
+          ...currentUser,
+          permissions: currentUser.permissions.filter((p) => p !== "records.bulk"),
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    render();
+    await tick(user, 1);
+
+    // The dataset allows single edits and deletes; acting on a selection is
+    // its own permission, and the server would answer 403.
+    expect(await screen.findByTestId("bulk-update")).toBeDisabled();
+    expect(screen.getByTestId("bulk-delete")).toBeDisabled();
   });
 });
 

@@ -85,13 +85,28 @@ export function Outcome({
     { title: "Why not", dataIndex: "message" },
   ];
 
+  const held = result.held ?? [];
   return (
     <div className="nu-bulk-body" data-testid="bulk-result">
       <Alert
-        type={result.failed.length > 0 ? "warning" : "success"}
+        type={result.failed.length > 0 ? "warning" : held.length > 0 ? "info" : "success"}
         showIcon
         message={result.message}
       />
+      {held.length > 0 && (
+        <Alert
+          type="info"
+          data-testid="bulk-held"
+          message={`${held.length} ${held.length === 1 ? "record is" : "records are"} pending approval`}
+          description={
+            <>
+              An approval rule holds {held.length === 1 ? "this change" : "these changes"} until someone
+              signs off: {held.slice(0, 5).map((row) => row.title).join(", ")}
+              {held.length > 5 ? ` and ${held.length - 5} more` : ""}.
+            </>
+          }
+        />
+      )}
       {result.failed.length > 0 && (
         <>
           <Text type="secondary">

@@ -5,7 +5,7 @@ import { api } from "../client";
 export interface GridRowResult {
   id: string;
   title: string;
-  status: "applied" | "unchanged" | "failed";
+  status: "applied" | "unchanged" | "failed" | "held";
   changed?: string[];
   problems: { field: string; message: string }[];
   error?: string;
@@ -18,6 +18,8 @@ export interface GridSaveResult {
   requested: number;
   applied: number;
   unchanged: number;
+  /** Rows an approval rule held back (a count, in this mode). */
+  held?: number;
   failed: GridRowResult[];
   results: GridRowResult[];
   message: string;

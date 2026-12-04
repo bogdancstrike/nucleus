@@ -10,6 +10,7 @@ import { BulkDialog, settableFields } from "@/components/records/BulkDialog";
 import { formatNumber } from "@/lib/formats";
 import { refreshRecordViews } from "@/lib/refresh";
 import { FEATURES, useFeature } from "@/settings/features";
+import { useAuth } from "@/auth/AuthProvider";
 
 /**
  * The most records a comparison may hold — `compare.MAX_RECORDS` on the server.
@@ -89,8 +90,12 @@ export function useBulk(
   // what this caller may do with this dataset, and a second opinion computed
   // in the browser is how a page comes to offer a single delete while
   // refusing a bulk one.
-  const canDelete = resource?.can_delete ?? false;
-  const canUpdate = (resource?.can_edit ?? false) && settableFields(resource).length > 0;
+  // Acting on a selection is its own permission on top of those: an operator
+  // may edit a record and still not rewrite fifty at once.
+  const { can } = useAuth();
+  const canBulk = can("records.bulk");
+  const canDelete = canBulk && (resource?.can_delete ?? false);
+  const canUpdate = canBulk && (resource?.can_edit ?? false) && settableFields(resource).length > 0;
 
   const clear = () => {
     setTicked([]);
@@ -187,7 +192,7 @@ export function useBulk(
         </Space>
 
         <Space size={8} wrap>
-          <Tooltip title={canUpdate ? "" : updateRefusal(resource)}>
+          <Tooltip title={canUpdate ? "" : canBulk ? updateRefusal(resource) : BULK_REFUSAL}>
             <Button
               size="small"
               icon={<EditOutlined />}
@@ -198,7 +203,7 @@ export function useBulk(
               Change a field
             </Button>
           </Tooltip>
-          <Tooltip title={canDelete ? "" : "Your role does not include records.delete"}>
+          <Tooltip title={canDelete ? "" : canBulk ? "Your role does not include records.delete" : BULK_REFUSAL}>
             <Button
               size="small"
               danger
@@ -299,6 +304,8 @@ function nameOf(row: Record<string, unknown>, resource: ExplorerResource | undef
   }
   return "this row";
 }
+
+const BULK_REFUSAL = "Your role does not include records.bulk";
 
 /** Why the change button is off — the permission, or the dataset (§76). */
 function updateRefusal(resource: ExplorerResource | undefined): string {

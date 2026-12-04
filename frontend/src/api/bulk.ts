@@ -81,6 +81,8 @@ export interface BulkResult {
   /** Already had the value: not work done, and not a problem. */
   unchanged: number;
   failed: BulkFailure[];
+  /** Rows an approval rule held back: requested, not applied, waiting on someone. */
+  held?: Array<{ id: string; title: string }>;
   records: Array<{ id: string; title: string }>;
   message: string;
 }
