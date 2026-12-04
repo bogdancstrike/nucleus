@@ -1013,7 +1013,7 @@ export const TOURS: Record<string, TourStop[]> = {
         "Primary, secondary, quiet and destructive. Described in a document, four roles become five; shown side by side, the missing one is visible. A test asserts no page uses a type outside these.",
     },
     {
-      target: "missing-table",
+      target: "coverage-gap",
       title: "It admits what is not here",
       description:
         "A gallery claiming complete coverage and quietly omitting three components is worse than one that lists the gaps. The list is generated from the declaration rather than maintained by hand.",

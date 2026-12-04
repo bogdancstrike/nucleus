@@ -62,7 +62,7 @@ const STOPS: { route: string; persona: string; proof: string }[] = [
   { route: "/admin/audit", persona: "admin", proof: "[data-testid='audit-total']" },
   { route: "/admin/jobs", persona: "admin", proof: "[data-testid='jobs-table']" },
   { route: "/admin/quality", persona: "admin", proof: "[data-testid='quality-datasets']" },
-  { route: "/showcase/components", persona: "admin", proof: "[data-testid='missing-table']" },
+  { route: "/showcase/components", persona: "admin", proof: "[data-testid='coverage-gap']" },
   { route: "/tickets", persona: "manager", proof: "[data-testid='ticket-queue']" },
 ];
 
