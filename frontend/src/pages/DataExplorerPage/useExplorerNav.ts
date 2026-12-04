@@ -34,10 +34,21 @@ export function useExplorerNav() {
     if (pushed) navigate(-1);
     else set(changes);
   };
-  const chooseResource = (key: string) => {
+  /**
+   * A new dataset is a new question. Chosen inside the rules drawer ("Find
+   * [Devices] where") the drawer stays open on it: the choice replaces the
+   * drawer's own entry, so Cancel still steps back to the page as it was and
+   * Search runs the rules against the new dataset.
+   */
+  const chooseResource = (key: string, inRules = false) => {
     const next = new URLSearchParams();
     next.set("resource", key);
-    setParams(next);
+    if (inRules) {
+      next.set("panel", "rules");
+      setParams(next, { replace: true, state: location.state });
+    } else {
+      setParams(next);
+    }
   };
 
   const openSaved = (saved: SavedSearch) => {

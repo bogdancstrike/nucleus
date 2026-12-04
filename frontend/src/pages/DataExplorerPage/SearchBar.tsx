@@ -45,7 +45,7 @@ export function SearchBar({ m }: { m: ExplorerPage }) {
             data-testid="dataset-select"
             value={resource?.key}
             loading={catalogue.isLoading}
-            onChange={chooseResource}
+            onChange={(key: string) => chooseResource(key)}
             options={resources.map((item) => ({ value: item.key, label: item.label }))}
             popupMatchSelectWidth={false}
           />

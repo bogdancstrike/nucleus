@@ -178,6 +178,32 @@ describe("Data Explorer", () => {
     await waitFor(() => expect(screen.queryByTestId("run-advanced-search")).not.toBeInTheDocument());
   });
 
+  it("keeps the rules drawer open on a dataset chosen inside it, and Cancel goes back to the page as it was", async () => {
+    const user = userEvent.setup();
+    const sent: string[] = [];
+    server.use(http.post("/platform/api/explorer/query", async ({ request }) => {
+      const body = await request.json() as Record<string, unknown>;
+      sent.push(String(body.resource_type));
+      return HttpResponse.json({
+        items: [], total: 0, page: 1, page_size: 25, pages: 0, sort: "updated_at", order: "desc",
+        resource_type: body.resource_type, columns: [], fields: [], facets: {},
+        condition_text: "", rule_count: 0, query_text: "", searchable: [],
+      });
+    }));
+    renderWithProviders(<DataExplorerPage />, { route: "/explore?resource=task" });
+
+    await user.click(await screen.findByTestId("open-rules"));
+    const drawer = await screen.findByRole("dialog");
+    await user.click(within(drawer).getByTestId("dataset-select").querySelector(".ant-select-selector")!);
+    await user.click(await screen.findByRole("option", { name: /^Devices/ }));
+
+    await waitFor(() => expect(sent.at(-1)).toBe("device"));
+    expect(within(await screen.findByRole("dialog")).getByRole("button", { name: "Add a condition" })).toBeInTheDocument();
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByTestId("run-advanced-search")).not.toBeInTheDocument());
+    await waitFor(() => expect(sent.at(-1)).toBe("task"));
+  });
+
   it("starts with recent searches as chips, and a chip asks a filter", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem("nucleus.search.recent.task", JSON.stringify(["migration"]));

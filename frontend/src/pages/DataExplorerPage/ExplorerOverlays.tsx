@@ -20,7 +20,7 @@ export function ExplorerOverlays({ m }: { m: ExplorerPage }) {
           datasetLabel={resource.label}
           recordCount={resource.record_count}
           resources={resources}
-          onChooseResource={chooseResource}
+          onChooseResource={(key) => chooseResource(key, true)}
           {...(savedOn ? { onOpenSaved: () => openPanel({ panel: "saved", from: "rules" }) } : {})}
           onClose={closeRules}
           onSearch={searchRules}
