@@ -36,6 +36,20 @@ export interface MetricWatch {
   sparkline?: number[];
 }
 
+/**
+ * Whether the reader may evaluate a watch or mark its alerts as seen: its
+ * owner, one of its recipients, or somebody holding `alerts.manage`. The
+ * server answers anyone else 403, so the controls are not offered to them.
+ */
+export function mayActOnWatch(
+  watch: Pick<MetricWatch, "owner" | "recipient_ids" | "can_edit">,
+  userId: string | undefined,
+  manages: boolean,
+): boolean {
+  if (manages || watch.can_edit) return true;
+  return Boolean(userId) && (watch.owner.id === userId || watch.recipient_ids.includes(userId!));
+}
+
 export interface WatchPoint {
   at: string;
   value: number;

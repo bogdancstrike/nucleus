@@ -12,6 +12,7 @@ import { renderWithProviders } from "@/test/render";
 import { server } from "@/test/server";
 
 import { describeWatch } from "@/components/recordsAnalytics/watchParts";
+import { mayActOnWatch } from "@/api/recordsAnalytics";
 
 import AlertsPage from "./AlertsPage";
 import RecordGridPage, { gridColumns } from "./RecordGridPage";
@@ -78,6 +79,25 @@ describe("WatchDetailPage", () => {
     fireEvent.click(screen.getByTestId("watch-evaluate"));
     expect(await screen.findByText(/Anomaly detected — 1 new alert/)).toBeInTheDocument();
     fireEvent.click((await screen.findAllByTestId("anomaly-row"))[1]!);
+  });
+
+  it("offers neither Evaluate nor Mark as seen to a reader who is not owner, recipient or manager", async () => {
+    server.use(http.get("/platform/api/me", () => HttpResponse.json(currentUser)));
+    ra.watches = ra.watches.map((w) => (w.id === "w-1" ? { ...w, owner: { id: "someone-else", name: "Sam" }, recipient_ids: [], can_edit: false } : w));
+    alerts("/alerts/w-1?anomaly=an-1");
+    expect(await screen.findByText(/People were notified/)).toBeInTheDocument();
+    expect(screen.queryByTestId("watch-evaluate")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Mark as seen" })).not.toBeInTheDocument();
+  });
+
+  it("knows who may evaluate a watch and acknowledge its alerts", () => {
+    const watch = { owner: { id: "u-1", name: "Ada" }, recipient_ids: ["u-2"], can_edit: false };
+    expect(mayActOnWatch(watch, "u-1", false)).toBe(true);
+    expect(mayActOnWatch(watch, "u-2", false)).toBe(true);
+    expect(mayActOnWatch(watch, "u-3", true)).toBe(true);
+    expect(mayActOnWatch(watch, "u-3", false)).toBe(false);
+    expect(mayActOnWatch(watch, undefined, false)).toBe(false);
+    expect(mayActOnWatch({ ...watch, can_edit: true }, "u-3", false)).toBe(true);
   });
 
   it("snoozes, mutes and clears", async () => {

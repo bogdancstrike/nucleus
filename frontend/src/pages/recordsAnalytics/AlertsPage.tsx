@@ -12,7 +12,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlOverlay } from "@/hooks/useUrlOverlay";
 import { usePageCommands } from "@/commands/CommandContext";
 import { useAuth } from "@/auth/AuthProvider";
-import { alertsApi, type Anomaly } from "@/api/recordsAnalytics";
+import { alertsApi, mayActOnWatch, type Anomaly } from "@/api/recordsAnalytics";
 import { Kpi, Sparkline } from "@/components/recordsAnalytics/parts";
 import { WatchForm } from "@/components/recordsAnalytics/WatchForm";
 import { AnomalyRow, describeWatch, WatchStatus } from "@/components/recordsAnalytics/watchParts";
@@ -30,7 +30,7 @@ export default function AlertsPage() {
   const tab = params.get("tab") === "history" ? "history" : "watches";
   const q = params.get("q") ?? "";
   const editor = useUrlOverlay("watch");
-  const { can } = useAuth();
+  const { can, profile } = useAuth();
   const canManage = can("alerts.manage");
   const client = useQueryClient();
   const { message } = App.useApp();
@@ -48,10 +48,12 @@ export default function AlertsPage() {
     queryFn: ({ signal }) => alertsApi.watches({ q: q || undefined }, signal), 
     placeholderData: keepPreviousData,
   });
+  // Only the watches this reader may evaluate: the server refuses the rest.
+  const evaluable = (watches.data?.items ?? []).filter((w) => mayActOnWatch(w, profile?.user.id, canManage));
   const runAll = useMutation({
     mutationFn: () =>
       // No dedicated client call for the job: evaluating each is what it does.
-      Promise.all((watches.data?.items ?? []).map((w) => alertsApi.evaluate(w.id))),
+      Promise.all(evaluable.map((w) => alertsApi.evaluate(w.id))),
     onSuccess: (results) => {
       const fired = results.reduce((sum, r) => sum + r.new, 0);
       void message.success(fired ? `${fired} new anomal${fired === 1 ? "y" : "ies"}.` : "Every watch evaluated — nothing new.");
@@ -76,7 +78,7 @@ export default function AlertsPage() {
         subtitle="Watch a metric and hear about it when it spikes or drops against its own history."
         actions={
           <>
-            <Button onClick={() => runAll.mutate()} loading={runAll.isPending} disabled={!items.length}>Evaluate all</Button>
+            <Button onClick={() => runAll.mutate()} loading={runAll.isPending} disabled={!evaluable.length}>Evaluate all</Button>
             {canManage && (
               <Button type="primary" icon={<NxIcon name="plus" />} onClick={() => editor.open("new")} data-testid="watch-new">
                 Watch a metric

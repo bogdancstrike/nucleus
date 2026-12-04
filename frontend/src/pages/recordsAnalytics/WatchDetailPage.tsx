@@ -14,7 +14,8 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useSmartBack } from "@/app/history";
 import { useUrlOverlay } from "@/hooks/useUrlOverlay";
 import { usePageCommands } from "@/commands/CommandContext";
-import { alertsApi } from "@/api/recordsAnalytics";
+import { alertsApi, mayActOnWatch } from "@/api/recordsAnalytics";
+import { useAuth } from "@/auth/AuthProvider";
 import { TrendChart } from "@/components/recordsAnalytics/TrendChart";
 import { WatchForm } from "@/components/recordsAnalytics/WatchForm";
 import { FailureAlert } from "@/components/FailureAlert";
@@ -37,6 +38,7 @@ export default function WatchDetailPage() {
   const editor = useUrlOverlay("edit");
   const client = useQueryClient();
   const { message } = App.useApp();
+  const { can, profile } = useAuth();
 
   const chart = useQuery({ queryKey: queryKeys.alerts("chart", id), queryFn: ({ signal }) => alertsApi.chart(id, 45, signal), enabled: Boolean(id) });
   const history = useQuery({
@@ -79,7 +81,7 @@ export default function WatchDetailPage() {
   });
 
   usePageCommands("watch-detail", [
-    { id: "watch.evaluate", label: "Evaluate this watch now", keywords: "check anomaly run", run: () => evaluate.mutate() },
+    ...(chart.data && mayActOnWatch(chart.data.watch, profile?.user.id, can("alerts.manage")) ? [{ id: "watch.evaluate", label: "Evaluate this watch now", keywords: "check anomaly run", run: () => evaluate.mutate() }] : []),
     ...(chart.data?.watch.can_edit ? [{ id: "watch.edit", label: "Edit this watch", keywords: "threshold sensitivity", run: () => editor.open("1") }] : []),
   ]);
 
@@ -93,6 +95,7 @@ export default function WatchDetailPage() {
     );
   }
   const { watch, points } = chart.data!;
+  const mayAct = mayActOnWatch(watch, profile?.user.id, can("alerts.manage"));
   const marked = new Set(chart.data!.anomalies.map((a) => a.bucket_at));
   const fmt = watch.granularity === "hour" ? "DD MMM HH:00" : "DD MMM";
   const items = history.data?.items ?? [];
@@ -113,7 +116,7 @@ export default function WatchDetailPage() {
         tag={<WatchStatus watch={watch} />}
         actions={
           <>
-            <Button onClick={() => evaluate.mutate()} loading={evaluate.isPending} data-testid="watch-evaluate">Evaluate now</Button>
+            {mayAct && <Button onClick={() => evaluate.mutate()} loading={evaluate.isPending} data-testid="watch-evaluate">Evaluate now</Button>}
             {watch.can_edit && (
               <>
                 <Dropdown
@@ -172,7 +175,7 @@ export default function WatchDetailPage() {
         <section className="nx-ra-panel" aria-label="Selected alert">
           {focus ? (
             <>
-              <PanelHeader title={<>{focus.direction === "up" ? "Spike" : "Drop"} on {absoluteTime(focus.bucket_at)}</>} extra={focus.status === "OPEN" && (
+              <PanelHeader title={<>{focus.direction === "up" ? "Spike" : "Drop"} on {absoluteTime(focus.bucket_at)}</>} extra={focus.status === "OPEN" && mayAct && (
                   <Button onClick={() => acknowledge.mutate(focus.id)} loading={acknowledge.isPending}>Mark as seen</Button>
                 )} />
               <p className="nx-ra-sub" style={{ margin: "0 0 8px" }}>
