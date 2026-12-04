@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import ApiClientsPage, { credentialStory, stateTone } from "@/pages/admin/ApiClientsPage";
 import type { Credential } from "@/api/apiClients";
@@ -204,6 +204,38 @@ describe("the secret, shown once", () => {
     expect((await screen.findAllByText("Closing this is final")).length).toBeGreaterThan(0);
     // And there is a way back.
     expect(screen.getByRole("button", { name: "Wait, let me copy it" })).toBeInTheDocument();
+  });
+
+  it("opens the new client only once the key has been copied, so nothing covers the key", async () => {
+    // The drawer used to open at once: portalled after the modal, it sat on
+    // top of the one-time key, and a click on its mask shut the drawer and
+    // dropped `?client=` from the address.
+    withPermissions();
+    const user = userEvent.setup();
+    function Address() {
+      const location = useLocation();
+      return <span data-testid="address">{location.search}</span>;
+    }
+    renderWithProviders(
+      <CommandProvider>
+        <Address />
+        <Routes>
+          <Route path="/admin/api" element={<ApiClientsPage />} />
+        </Routes>
+      </CommandProvider>,
+      { route: "/admin/api" },
+    );
+
+    await screen.findByTestId("clients-table");
+    await user.click(screen.getByTestId("new-client"));
+    await user.type(await screen.findByLabelText("Client name"), "Opened after");
+    await user.click(screen.getByTestId("create-client"));
+    await screen.findByTestId("secret-modal");
+    expect(screen.getByTestId("address")).not.toHaveTextContent("client=");
+
+    await user.click(screen.getByRole("button", { name: "I have copied it" }));
+    await user.click(await screen.findByRole("button", { name: "I have it" }));
+    await waitFor(() => expect(screen.getByTestId("address")).toHaveTextContent(/client=./));
   });
 
   it("mints a different secret every time", async () => {

@@ -113,17 +113,24 @@ export default function ApiClientsPage() {
         onClose={() => page.setCreating(false)}
         onCreated={async (made) => {
           // Straight into the modal, before anything else can take the focus.
-          page.setMinted({ ...made, about: made.name });
-          // And open the client *before* awaiting the refetch. After the await
-          // the navigation was being lost, so the page stayed on the list —
-          // which meant somebody who had just minted a key landed nowhere useful.
-          overlay.open(made.id);
+          // The client opens when the modal closes, not now: a drawer opened
+          // after the modal is portalled above it, so it covered the one-time
+          // key and a click on its mask shut the drawer and lost the address.
+          page.setMinted({ ...made, about: made.name, openAfter: made.id });
           await page.refresh();
         }}
         onError={page.failed}
       />
 
-      <SecretModal minted={page.minted} onClose={() => page.setMinted(null)} grace={grace} />
+      <SecretModal
+        minted={page.minted}
+        onClose={() => {
+          const next = page.minted?.openAfter;
+          page.setMinted(null);
+          if (next) overlay.open(next);
+        }}
+        grace={grace}
+      />
     </div>
   );
 }

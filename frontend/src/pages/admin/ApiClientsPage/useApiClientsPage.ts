@@ -20,7 +20,8 @@ export function useApiClientsPage() {
   const [creating, setCreating] = useState(false);
   // The one piece of state that must not be lost: a minted secret exists
   // nowhere else.
-  const [minted, setMinted] = useState<(Minted & { about: string }) | null>(null);
+  // `openAfter` is the client to open once it has been copied (a new one).
+  const [minted, setMinted] = useState<(Minted & { about: string; openAfter?: string }) | null>(null);
 
   const catalogue = useQuery({
     queryKey: queryKeys.apiClients("catalogue"),
