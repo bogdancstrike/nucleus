@@ -45,6 +45,33 @@ def text(limit: int | None = None, *, squash: bool = False, empty: Any = "",
     return clean
 
 
+def safe_link(raw: Any, *, field: str = "link", images: bool = False) -> str:
+    """A link the browser may follow: an in-app path or an http(s) address.
+
+    Stored links are rendered as `<a href>` (or `<img src>`) for other people,
+    so `javascript:` — or `data:text/html`, or `//evil.example` — is stored XSS
+    waiting for a click. `images=True` also accepts a `data:image/...` URL,
+    which is what generated avatars are and which an `<img>` cannot execute.
+    """
+    from urllib.parse import urlparse
+
+    value = str(raw or "").strip()
+    if not value:
+        return value
+    if value.startswith("/") and not value.startswith(("//", "/\\")):
+        return value
+    lowered = value.lower()
+    if images and lowered.startswith("data:image/"):
+        return value
+    parsed = urlparse(value)
+    if parsed.scheme in ("http", "https") and parsed.netloc:
+        return value
+    raise ValidationError(
+        f"{field} must be a path inside the app or an http(s) address.",
+        details={"field": field},
+    )
+
+
 def bounded_name(field: str = "name", maximum: int = 200):
     """Collapsed text of 1..maximum characters; longer is refused, not cut."""
 

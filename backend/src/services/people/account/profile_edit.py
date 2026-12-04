@@ -174,6 +174,15 @@ def update_profile(session, user_id: UUID, patch: Any) -> dict[str, Any]:
         # nobody can identify.
         if key == "full_name" and not text:
             _invalid("user.full_name", "A name is how everybody else finds you.")
+        if key == "avatar_url" and text:
+            # Rendered as everybody else's `<img src>`: an http(s) picture or
+            # an inline image, never a script URL.
+            from src.core.cleaners import safe_link
+
+            try:
+                safe_link(text, field="avatar_url", images=True)
+            except ValidationError:
+                _invalid("user.avatar_url", "An avatar is an http(s) or inline image address.")
         setattr(user, key, text or (None if key != "full_name" else user.full_name))
 
     session.flush()

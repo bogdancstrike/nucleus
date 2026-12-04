@@ -7,7 +7,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.cleaners import choice, flag, not_a, text
+from src.core.cleaners import choice, flag, not_a, safe_link, text
 from src.core.clock import iso
 from src.core.errors import NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
@@ -73,7 +73,7 @@ _SCHEMA = Schema(
         Field("audience_roles", lambda raw, ctx: _roles(raw)),
         Field("requires_acknowledgement", flag),
         Field("is_pinned", flag),
-        Field("link", text(500, empty=None)),
+        Field("link", lambda raw, ctx: safe_link(text(500, empty=None)(raw)) or None),
         Field("organization_id", _organization),
     ],
     not_object="The announcement must be a JSON object.",
