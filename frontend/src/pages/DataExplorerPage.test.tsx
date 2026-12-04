@@ -204,6 +204,25 @@ describe("Data Explorer", () => {
     await waitFor(() => expect(sent.at(-1)).toBe("task"));
   });
 
+  it("runs a draft saved from the rules drawer, and closes the drawer as Search would", async () => {
+    const user = userEvent.setup();
+    const tree = encodeURIComponent(JSON.stringify({
+      id: "r", type: "group", properties: { conjunction: "AND" },
+      children1: { a: { id: "a", type: "rule", properties: { field: "status", operator: "select_equals", value: ["NEW"] } } },
+    }));
+    renderWithProviders(<DataExplorerPage />, { route: `/explore?resource=task&tree=${tree}` });
+    await user.click(await screen.findByTestId("open-rules"));
+    const drawer = await screen.findByRole("dialog");
+    await user.click(within(drawer).getByRole("button", { name: "Save as…" }));
+    await user.type(await screen.findByLabelText("Name"), "New work");
+    const form = screen.getAllByRole("dialog").find((d) => within(d).queryByLabelText("Name"))!;
+    await user.click(within(form).getByRole("button", { name: "Save search" }));
+
+    expect(await screen.findByText("Search saved")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByTestId("run-advanced-search")).not.toBeInTheDocument());
+    expect(screen.getByTestId("condition-chips")).toBeInTheDocument();
+  });
+
   it("starts with recent searches as chips, and a chip asks a filter", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem("nucleus.search.recent.task", JSON.stringify(["migration"]));

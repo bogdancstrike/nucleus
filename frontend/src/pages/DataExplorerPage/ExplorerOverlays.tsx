@@ -75,8 +75,11 @@ export function ExplorerOverlays({ m }: { m: ExplorerPage }) {
             // screen; only a freshly saved draft has a new question to show.
             if (!editing) {
               set({
+                // A draft saved from the rules drawer is run like Search runs
+                // it, so the drawer goes too — in this same write, into its own
+                // entry, as `searchRules` does.
                 ...(draftToSave !== undefined
-                  ? { tree: draftToSave ? JSON.stringify(draftToSave) : null }
+                  ? { tree: draftToSave ? JSON.stringify(draftToSave) : null, panel: null, page: null }
                   : {}),
                 saved: saved.id,
               });
