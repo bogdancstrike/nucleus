@@ -17,6 +17,7 @@ from src.services.work.kanban.vocabulary import (
     SHARE_PERMISSION,
     STARTER_LANES,
 )
+from src.services.work.kanban import inputs
 
 
 def create_board(session, payload: Any, *, principal) -> dict[str, Any]:
@@ -25,7 +26,7 @@ def create_board(session, payload: Any, *, principal) -> dict[str, Any]:
     from src.models.kanban import Board, BoardLane
 
     body = payload if isinstance(payload, dict) else {}
-    name = str(body.get("name") or "").strip()
+    name = inputs.text(body, "name", limit=160)
     if not name:
         raise ValidationError("A board needs a name.")
 
@@ -33,9 +34,9 @@ def create_board(session, payload: Any, *, principal) -> dict[str, Any]:
         body.get("scope"), principal=principal, share_permission=SHARE_PERMISSION
     )
     row = Board(
-        key=_board_key(session, body.get("key"), name),
+        key=_board_key(session, inputs.text(body, "key", limit=40), name),
         name=name[:160],
-        description=str(body.get("description") or "").strip() or None,
+        description=inputs.text(body, "description", limit=inputs.DESCRIPTION_LIMIT) or None,
         owner_id=principal.user_id,
         organization_id=principal.organization_id,
         scope=scope,
@@ -81,14 +82,14 @@ def update_board(session, board_id: Any, payload: Any, *, principal) -> dict[str
     before = {"name": row.name, "scope": row.scope, "is_archived": row.is_archived}
 
     if "name" in body:
-        name = str(body.get("name") or "").strip()
+        name = inputs.text(body, "name", limit=160)
         if not name:
             raise ValidationError("A board needs a name.")
         row.name = name[:160]
     if "description" in body:
-        row.description = str(body.get("description") or "").strip() or None
+        row.description = inputs.text(body, "description", limit=inputs.DESCRIPTION_LIMIT) or None
     if "is_archived" in body:
-        row.is_archived = bool(body.get("is_archived"))
+        row.is_archived = inputs.flag(body, "is_archived")
     if "scope" in body:
         row.scope = sharing.scope_of(
             body.get("scope"),

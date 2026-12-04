@@ -27,6 +27,7 @@ from src.services.work.kanban.fields import (
 )
 from src.services.work.kanban.moves import _renumber
 from src.services.work.kanban.serializers import _card, _state
+from src.services.work.kanban import inputs
 
 
 def create_card(session, board_id: Any, payload: Any, *, principal) -> dict[str, Any]:
@@ -37,7 +38,7 @@ def create_card(session, board_id: Any, payload: Any, *, principal) -> dict[str,
     _require_writable(row, principal)
     body = payload if isinstance(payload, dict) else {}
 
-    title = str(body.get("title") or "").strip()
+    title = inputs.text(body, "title", limit=240)
     if not title:
         raise ValidationError("A card needs a title.")
 
@@ -51,11 +52,11 @@ def create_card(session, board_id: Any, payload: Any, *, principal) -> dict[str,
         reference=_next_reference(session, row),
         kind=kind,
         title=title[:240],
-        description=str(body.get("description") or "").strip() or None,
+        description=inputs.text(body, "description", limit=inputs.DESCRIPTION_LIMIT) or None,
         parent_id=parent.id if parent else None,
         position=_next_position(session, lane.id),
         priority=_priority(body.get("priority") or "NORMAL"),
-        story_points=body.get("story_points"),
+        story_points=inputs.points(body.get("story_points")),
         assignee_id=_person(body.get("assignee_id")),
         reporter_id=principal.user_id,
         labels=_labels(body.get("labels")),
@@ -85,12 +86,12 @@ def update_card(session, card_id: Any, payload: Any, *, principal) -> dict[str, 
     before = _state(row)
 
     if "title" in body:
-        title = str(body.get("title") or "").strip()
+        title = inputs.text(body, "title", limit=240)
         if not title:
             raise ValidationError("A card needs a title.")
         row.title = title[:240]
     if "description" in body:
-        row.description = str(body.get("description") or "").strip() or None
+        row.description = inputs.text(body, "description", limit=inputs.DESCRIPTION_LIMIT) or None
     if "kind" in body:
         row.kind = _kind(body.get("kind"))
         # Re-checked, because the new kind may not belong under the old parent.
@@ -99,7 +100,7 @@ def update_card(session, card_id: Any, payload: Any, *, principal) -> dict[str, 
     if "priority" in body:
         row.priority = _priority(body.get("priority"))
     if "story_points" in body:
-        row.story_points = body.get("story_points")
+        row.story_points = inputs.points(body.get("story_points"))
     if "assignee_id" in body:
         row.assignee_id = _person(body.get("assignee_id"))
     if "labels" in body:

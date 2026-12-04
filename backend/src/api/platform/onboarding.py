@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import authenticated, me, requires
+from src.core.auth import authenticated, me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.platform import onboarding as service
 
@@ -22,14 +22,14 @@ def checklist(call: Call):
 def step(app=None, operation: str = "", request=None, step_key=None, **_: Any):
     """Mark a step done or skipped, or back to to-do."""
     with session_scope() as session:
-        return service.answer(session, str(step_key), request.get_json(silent=True) if request else None, principal=me()), 200
+        return service.answer(session, str(step_key), optional_json_object(), principal=me()), 200
 
 
 @authenticated
 def dismiss(app=None, operation: str = "", request=None, **_: Any):
     """Hide or bring back the checklist card on Home."""
     with session_scope() as session:
-        return service.dismiss(session, request.get_json(silent=True) if request else None, principal=me()), 200
+        return service.dismiss(session, optional_json_object(), principal=me()), 200
 
 
 @requires("admin.access")

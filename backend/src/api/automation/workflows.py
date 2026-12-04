@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.cleaners import whole
 from src.core.db import session_scope
 from src.services.automation import workflows as service
@@ -66,7 +66,7 @@ def run(app=None, operation: str = "", request=None, rule_id=None, **_: Any):
     with session_scope() as session:
         return (
             service.run_now(
-                session, rule_id, request.get_json(silent=True) if request else None,
+                session, rule_id, optional_json_object(),
                 principal=principal,
             ),
             200,
@@ -125,7 +125,7 @@ def publish(app=None, operation: str = "", request=None, rule_id=None, **_: Any)
     with session_scope() as session:
         return (
             automation_graph.publish(
-                session, rule_id, request.get_json(silent=True) if request else None,
+                session, rule_id, optional_json_object(),
                 principal=principal,
             ),
             200,
@@ -141,7 +141,7 @@ def restore(app=None, operation: str = "", request=None, rule_id=None, **_: Any)
     with session_scope() as session:
         return (
             automation_graph.restore(
-                session, rule_id, request.get_json(silent=True) if request else None,
+                session, rule_id, optional_json_object(),
                 principal=principal,
             ),
             200,
@@ -157,7 +157,7 @@ def test(app=None, operation: str = "", request=None, rule_id=None, **_: Any):
     with session_scope() as session:
         return (
             automation_graph.trace(
-                session, rule_id, request.get_json(silent=True) if request else None,
+                session, rule_id, optional_json_object(),
                 principal=principal,
             ),
             200,
@@ -194,7 +194,7 @@ def hook(app=None, operation: str = "", request=None, token=None, **_: Any):
     with session_scope() as session:
         return (
             automation_graph.fire_webhook(
-                session, token, request.get_json(silent=True) if request else None
+                session, token, optional_json_object()
             ),
             202,
         )

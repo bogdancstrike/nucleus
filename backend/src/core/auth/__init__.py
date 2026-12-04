@@ -7,7 +7,7 @@ export records?", never "is this an admin?". See docs/architecture/backend/auth.
 
 from __future__ import annotations
 
-from src.core.auth.caller import json_body, maybe_me, me, principal_from_request
+from src.core.auth.caller import json_body, maybe_me, me, optional_json_object, principal_from_request
 from src.core.auth.guards import authenticated, optional, requires
 from src.core.auth.permissions import (
     ADMIN_AREA_PERMISSION,
@@ -35,6 +35,7 @@ __all__ = [
     "authenticated",
     "device_of",
     "json_body",
+    "optional_json_object",
     "maybe_me",
     "me",
     "optional",

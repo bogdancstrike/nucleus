@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import authenticated, me
+from src.core.auth import authenticated, me, optional_json_object
 from src.core.db import session_scope
 from src.services.collaboration import announcements as service
 
@@ -73,7 +73,7 @@ def receipt(app=None, operation: str = "", request=None, announcement_id=None, *
     with session_scope() as session:
         return (
             service.mark(
-                session, announcement_id, request.get_json(silent=True) if request else None,
+                session, announcement_id, optional_json_object(),
                 principal=me(),
             ),
             200,

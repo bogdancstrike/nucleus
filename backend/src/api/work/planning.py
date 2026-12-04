@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.work import (
     sprints,
@@ -33,7 +33,7 @@ def _args(request) -> dict[str, Any]:
 
 
 def _json(request) -> Any:
-    return request.get_json(silent=True) if request is not None else None
+    return optional_json_object()
 
 
 def _catch_up() -> None:

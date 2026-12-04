@@ -25,7 +25,7 @@ import functools
 from functools import cached_property
 from typing import Any, Callable
 
-from src.core.auth import json_body, me
+from src.core.auth import json_body, me, optional_json_object
 from src.core.db import session_scope
 
 
@@ -52,10 +52,10 @@ class Call:
         return json_body()
 
     @cached_property
-    def loose_body(self) -> Any:
-        """The JSON body if it parses, else `None` — for handlers whose service
-        validates the shape itself."""
-        return self.request.get_json(silent=True) if self.request is not None else None
+    def loose_body(self) -> dict[str, Any] | None:
+        """The JSON object body, or `None` for no body — for services that tell
+        "nothing sent" from `{}`. Malformed JSON or a non-object is still a 400."""
+        return optional_json_object() if self.request is not None else None
 
     @property
     def principal(self):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import authenticated, me, requires
+from src.core.auth import authenticated, me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.platform import developer_portal as service
 
@@ -22,7 +22,7 @@ def reference(call: Call):
 def examples(app=None, operation: str = "", request=None, **_: Any):
     """Keep a successful try-it call as that route's example."""
     with session_scope() as session:
-        return service.capture(session, request.get_json(silent=True) if request else None, principal=me()), 201
+        return service.capture(session, optional_json_object(), principal=me()), 201
 
 
 @requires("api.manage")

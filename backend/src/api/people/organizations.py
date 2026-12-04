@@ -19,7 +19,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.people import organizations as service
 
@@ -80,5 +80,5 @@ def department(
     with session_scope() as session:
         if method == "DELETE":
             return service.remove_department(session, identifier, principal=me()), 200
-        payload = (request.get_json(silent=True) if request is not None else None) or {}
+        payload = optional_json_object() or {}
         return service.move_department(session, identifier, payload, principal=me()), 200

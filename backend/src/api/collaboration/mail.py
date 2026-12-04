@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.core.pagination import parse_page
 from src.services.collaboration import mail as service
@@ -68,7 +68,7 @@ def bulk(app=None, operation: str = "", request=None, **_: Any):
     principal = me()
     with session_scope() as session:
         return (
-            service.bulk(session, request.get_json(silent=True) if request else None,
+            service.bulk(session, optional_json_object(),
                          principal=principal),
             200,
         )
@@ -80,7 +80,7 @@ def messages(app=None, operation: str = "", request=None, **_: Any):
     principal = me()
     with session_scope() as session:
         return (
-            service.compose(session, request.get_json(silent=True) if request else None,
+            service.compose(session, optional_json_object(),
                             principal=principal),
             201,
         )

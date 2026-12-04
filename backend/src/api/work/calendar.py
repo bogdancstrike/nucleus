@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.work import calendar as service
 
@@ -61,7 +61,7 @@ def respond(app=None, operation: str = "", request=None, event_id=None, **_: Any
     with session_scope() as session:
         return (
             service.respond(
-                session, event_id, request.get_json(silent=True) if request else None,
+                session, event_id, optional_json_object(),
                 principal=principal,
             ),
             200,

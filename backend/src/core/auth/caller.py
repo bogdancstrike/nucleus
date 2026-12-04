@@ -67,18 +67,31 @@ def maybe_me() -> Principal | None:
     return getattr(g, "principal", None)
 
 
-def json_body() -> dict[str, Any]:
-    """Parsed request body, tolerant of an empty one."""
+def optional_json_object() -> dict[str, Any] | None:
+    """The JSON object body, or None when there is no body (or it is `null`).
+
+    The one reader for every handler: malformed JSON and a body that is not an
+    object are a 400 here, rather than read as "no body" — which let a typo
+    in a `PUT` answer 200 and change nothing.
+    """
     from src.core.errors import ValidationError
 
     if not request.data:
-        return {}
+        if request.mimetype == "application/x-www-form-urlencoded" and request.content_length:
+            # Werkzeug parsed it into `form`, leaving `data` empty: not "no body".
+            raise ValidationError("Request body must be JSON.")
+        return None
     try:
         body = request.get_json(force=True, silent=False)
     except Exception as exc:
         raise ValidationError("Request body must be valid JSON.") from exc
     if body is None:
-        return {}
+        return None
     if not isinstance(body, dict):
         raise ValidationError("Request body must be a JSON object.")
     return body
+
+
+def json_body() -> dict[str, Any]:
+    """Parsed request body, tolerant of an empty one."""
+    return optional_json_object() or {}

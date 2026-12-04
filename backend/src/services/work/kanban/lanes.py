@@ -12,6 +12,7 @@ from src.services.work.kanban.access import _board_row, _lane_row, _require_writ
 from src.services.work.kanban.fields import _next_position
 from src.services.work.kanban.serializers import _lane
 from src.services.work.kanban.vocabulary import MAX_LANES
+from src.services.work.kanban import inputs
 
 
 def create_lane(session, board_id: Any, payload: Any, *, principal) -> dict[str, Any]:
@@ -28,11 +29,11 @@ def create_lane(session, board_id: Any, payload: Any, *, principal) -> dict[str,
             f"A board holds at most {MAX_LANES} lanes.", details={"lanes": len(live)}
         )
 
-    name = str(body.get("name") or "").strip()
+    name = inputs.text(body, "name", limit=80)
     if not name:
         raise ValidationError("A lane needs a name.")
 
-    is_done = bool(body.get("is_done"))
+    is_done = inputs.flag(body, "is_done")
     if is_done:
         _clear_done(live)
 
@@ -55,14 +56,14 @@ def update_lane(session, lane_id: Any, payload: Any, *, principal) -> dict[str, 
     body = payload if isinstance(payload, dict) else {}
 
     if "name" in body:
-        name = str(body.get("name") or "").strip()
+        name = inputs.text(body, "name", limit=80)
         if not name:
             raise ValidationError("A lane needs a name.")
         row.name = name[:80]
     if "wip_limit" in body:
         row.wip_limit = _wip_limit(body.get("wip_limit"))
     if "is_done" in body:
-        wanted = bool(body.get("is_done"))
+        wanted = inputs.flag(body, "is_done")
         if wanted:
             # One "done" per board: two of them is two answers to "how much
             # have we shipped".

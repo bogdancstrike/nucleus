@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import me, requires
+from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.services.people import groups as service
 
@@ -38,7 +38,7 @@ def collection(app=None, operation: str = "", request=None, **_: Any):
     method = (request.method if request is not None else "GET").upper()
     with session_scope() as session:
         if method == "POST":
-            payload = (request.get_json(silent=True) if request is not None else None) or {}
+            payload = optional_json_object() or {}
             return service.create(session, payload, principal=me()), 201
         return service.listing(session, args, principal=me()), 200
 
