@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { explorerApi, type SavedSearch } from "@/api/explorer";
 import { treeStats } from "@/components/explorer/conditionTree";
@@ -115,7 +115,26 @@ export function useExplorerPage() {
     if (askedForRules) set({ mode: null, panel: "rules" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [askedForRules]);
-  const closeRules = () => closePanel({ panel: null });
+  /**
+   * Running the rules writes the question *into* the drawer's history entry
+   * (replacing it, `panel` dropped) and the drawer then asks to close. A
+   * pushed drawer closes by stepping back, which would land on the entry
+   * before it and throw the search away — Search did nothing at all. So the
+   * close that follows a search is already done; back from the results then
+   * returns to the question before it.
+   */
+  const searched = useRef(false);
+  const searchRules = (next: QueryNode | null) => {
+    searched.current = true;
+    set({ tree: next ? JSON.stringify(next) : null, page: null, panel: null });
+  };
+  const closeRules = () => {
+    if (searched.current) {
+      searched.current = false;
+      return;
+    }
+    closePanel({ panel: null });
+  };
 
   const saveValue = request ? {
     resource_type: request.resource_type,
@@ -140,7 +159,7 @@ export function useExplorerPage() {
   return {
     ...nav, ...query, advancedSearch, bulkAllowed, savedOn, saveOpen, setSaveOpen, draftToSave, setDraftToSave,
     editing, setEditing, bulk, previewId, scanning, scanned, loadMore, savedOpen, advancedOpen, setAdvancedOpen,
-    savedInUrl, savedLink, clearQuestion, activeFilterCount, mode, closeRules, saveValue, savedName, stats, total,
+    savedInUrl, savedLink, clearQuestion, activeFilterCount, mode, closeRules, searchRules, saveValue, savedName, stats, total,
     noun, allRecords, sortable, suggestions,
   };
 }

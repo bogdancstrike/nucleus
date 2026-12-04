@@ -143,6 +143,41 @@ describe("Data Explorer", () => {
     await waitFor(() => expect(sent.at(-1)?.condition_tree).toBeTruthy());
   });
 
+  it("runs the rules from a drawer opened by a click, rather than stepping back past the search", async () => {
+    // Opened with the button, the drawer is a pushed history entry that
+    // closes by going back. Search writes the question into that entry and
+    // then closes — once, that close stepped back and threw the search away.
+    const user = userEvent.setup();
+    const sent: Array<Record<string, unknown>> = [];
+    server.use(http.post("/platform/api/explorer/query", async ({ request }) => {
+      const body = await request.json() as Record<string, unknown>;
+      sent.push(body);
+      return HttpResponse.json({
+        items: [], total: body.condition_tree ? 3 : 9, page: 1, page_size: 25, pages: 1,
+        sort: "updated_at", order: "desc", resource_type: "task",
+        columns: [], fields: [], facets: {},
+        condition_text: body.condition_tree ? "Status = 'NEW'" : "", rule_count: body.condition_tree ? 1 : 0,
+        query_text: "", searchable: [],
+      });
+    }));
+    const tree = encodeURIComponent(JSON.stringify({
+      id: "r", type: "group", properties: { conjunction: "AND" },
+      children1: { a: { id: "a", type: "rule", properties: { field: "status", operator: "select_equals", value: ["NEW"] } } },
+    }));
+    renderWithProviders(<DataExplorerPage />, { route: `/explore?resource=task&tree=${tree}` });
+    expect(await screen.findByTestId("condition-chips")).toBeInTheDocument();
+
+    await user.click(screen.getByTestId("open-rules"));
+    const drawer = await screen.findByRole("dialog");
+    await user.click(within(drawer).getByRole("button", { name: "Clear all" }));
+    await user.click(screen.getByTestId("run-advanced-search"));
+
+    // The emptied question is the one asked, and the drawer is gone.
+    await waitFor(() => expect(screen.queryByTestId("condition-chips")).not.toBeInTheDocument());
+    await waitFor(() => expect(sent.at(-1)?.condition_tree).toBeFalsy());
+    await waitFor(() => expect(screen.queryByTestId("run-advanced-search")).not.toBeInTheDocument());
+  });
+
   it("starts with recent searches as chips, and a chip asks a filter", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem("nucleus.search.recent.task", JSON.stringify(["migration"]));

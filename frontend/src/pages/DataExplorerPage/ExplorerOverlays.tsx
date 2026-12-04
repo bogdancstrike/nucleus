@@ -9,7 +9,7 @@ import type { ExplorerPage } from "./useExplorerPage";
 
 /** The drawers and dialogs the address opens: rules, saved searches, a preview, the save form, bulk. */
 export function ExplorerOverlays({ m }: { m: ExplorerPage }) {
-  const { advancedOpen, advancedSearch, bulk, chooseResource, closePanel, closeRules, draftToSave, editing, openPanel, openSaved, params, previewId, queryText, request, requestedResource, resource, resources, saveOpen, saveValue, savedOn, savedOpen, set, setDraftToSave, setEditing, setSaveOpen } = m;
+  const { advancedOpen, advancedSearch, bulk, chooseResource, closePanel, closeRules, draftToSave, editing, openPanel, openSaved, params, previewId, queryText, request, requestedResource, resource, resources, saveOpen, saveValue, savedOn, savedOpen, searchRules, set, setDraftToSave, setEditing, setSaveOpen } = m;
   return (
     <>
       {resource && request && advancedSearch && (
@@ -23,7 +23,7 @@ export function ExplorerOverlays({ m }: { m: ExplorerPage }) {
           onChooseResource={chooseResource}
           {...(savedOn ? { onOpenSaved: () => openPanel({ panel: "saved", from: "rules" }) } : {})}
           onClose={closeRules}
-          onSearch={(next) => set({ tree: next ? JSON.stringify(next) : null, page: null, panel: null })}
+          onSearch={searchRules}
           {...(savedOn
             ? {
                 onSave: (next: QueryNode | null) => {
