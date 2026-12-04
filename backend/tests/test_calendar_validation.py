@@ -165,3 +165,26 @@ def test_a_monthly_series_crosses_the_year_and_stops_at_its_horizon():
     assert [m.month for m in moments] == [11, 12, 1, 3]  # no 30 February
     every_five = list(service._series(start, "MONTHLY", 5, (), datetime(2029, 1, 1, tzinfo=UTC)))
     assert [(m.year, m.month) for m in every_five] == [(2027, 11), (2028, 4), (2028, 9)]
+
+
+def test_an_organiser_cannot_answer_for_the_people_they_invite(client, monkeypatch):
+    from sqlalchemy import select
+
+    from src.core.db import session_scope
+    from src.models.identity import User
+
+    with session_scope() as session:
+        operator = str(session.scalars(select(User.id).where(User.username == "operator")).one())
+    headers = as_each(monkeypatch)
+    created = client.post(EVENTS, json=_event(
+        participants=[{"user_id": operator, "response": "ACCEPTED"}],
+    ), headers=headers("admin")).get_json()
+    theirs = next(p for p in created["participants"] if p["user_id"] == operator)
+    assert theirs["response"] == "NEEDS_ACTION"
+
+    # Their own answer stands through the organiser's later edits.
+    assert client.post(f"{EVENTS}/{created['id']}/respond", json={"response": "DECLINED"},
+                       headers=headers("operator")).status_code == 200
+    edited = client.put(f"{EVENTS}/{created['id']}", json={
+        "participants": [{"user_id": operator, "response": "ACCEPTED"}]}, headers=headers("admin")).get_json()
+    assert next(p for p in edited["participants"] if p["user_id"] == operator)["response"] == "DECLINED"
