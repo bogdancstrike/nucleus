@@ -30,8 +30,8 @@ test.afterEach(async ({ page }) => {
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const leftover = list.locator(".ant-table-row").filter({ hasText: /^e2e-/ }).first();
     if ((await leftover.count()) === 0) return;
-    const name = ((await leftover.locator("td").first().innerText()) ?? "").trim();
-    await page.getByLabel(`Delete ${name}`).click();
+    // The row's own Delete: its first cell is the selection box, not the name.
+    await leftover.getByRole("button", { name: /^Delete / }).click();
     await page.locator(".ant-modal-confirm").getByRole("button", { name: "Delete" }).click();
     await expect(page.locator(".ant-modal-confirm")).toBeHidden();
   }
@@ -305,7 +305,9 @@ test.describe("the preview pane (§20, §64)", () => {
   });
 
   test("a kind a browser cannot render says so, and offers the download", async ({ page }) => {
-    await openPreview(page, "pptx");
+    // A Word file: the seed stopped writing slides, and a .docx takes the same
+    // path — no browser draws one.
+    await openPreview(page, "docx");
 
     // An empty frame that looks broken is worse than a sentence saying so.
     const frame = page.getByTestId("file-preview-frame");

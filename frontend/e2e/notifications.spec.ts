@@ -177,13 +177,28 @@ test.describe("marking everything read", () => {
     await signIn(page, "operator", "/notifications");
 
     const markAll = page.getByRole("button", { name: /Mark all read/ });
+    let markedAt = new Date().toISOString();
     if (await markAll.isEnabled()) {
+      const marked = page.waitForResponse((response) => response.url().includes("/notifications/read-all"));
       await markAll.click();
+      markedAt = ((await (await marked).json()) as { read_at: string }).read_at;
     }
 
-    await expect(page.getByTestId("unread-count")).toHaveText("0 unread");
+    // "For good" means everything that existed when it was pressed stays read
+    // after a reload. Not "0 unread": the rest of the suite runs alongside and
+    // notifies the operator too, and one that lands a second later is new.
     await page.reload();
-    await expect(page.getByTestId("unread-count")).toHaveText("0 unread");
+    await expect(page.getByTestId("unread-count")).toBeVisible();
+    const token = await bearerOf(page);
+    const unread = (await (
+      await page.request.get("/platform/notifications?read=unread&page_size=100", {
+        headers: { Authorization: token },
+      })
+    ).json()) as { items: { id: string; created_at: string }[] };
+    const older = unread.items.filter((item) => new Date(item.created_at) <= new Date(markedAt));
+    expect(older, "a notification from before 'Mark all read' is unread again").toEqual([]);
+    const shown = Number(((await page.getByTestId("unread-count").textContent()) ?? "").replace(/\D/g, ""));
+    expect(shown).toBeLessThanOrEqual(unread.items.length);
   });
 });
 
