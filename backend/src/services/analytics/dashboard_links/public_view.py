@@ -27,6 +27,10 @@ from src.services.analytics.dashboard_links.rate_limits import (
 )
 
 
+#: Wrong passwords one link accepts in ten minutes, from everybody together.
+UNLOCK_LINK_FAILURES = 30
+
+
 def unlock(session, token: str, payload: dict[str, Any], *, client: str) -> dict[str, Any]:
     _limit(f"unlock:{token}:{client}", limit=UNLOCK_LIMIT, window=600)
     row = _live_link(session, token)
@@ -34,6 +38,11 @@ def unlock(session, token: str, payload: dict[str, Any], *, client: str) -> dict
         return {"grant": None, "expires_in": None}
     password = str(_object(payload).get("password") or "")
     if not password or not check_password_hash(row.password_hash, password):
+        # Counted per *link* as well as per address: an address is cheap to
+        # change, so the per-address limit alone let a password be guessed
+        # from as many addresses as somebody had. Only failures count, so
+        # the people who know the password are never locked out by it.
+        _limit(f"unlock-failures:{token}", limit=UNLOCK_LINK_FAILURES, window=600)
         raise UnauthorizedError("That password is not right.", details={"reason": "wrong_password"})
     grant = _serializer().dumps({"link": str(row.id), "v": int(row.password_version or 0)})
     return {"grant": grant, "expires_in": GRANT_SECONDS}

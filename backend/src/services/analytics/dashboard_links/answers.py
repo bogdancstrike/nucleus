@@ -64,7 +64,9 @@ def _owner_principal(session, owner_id):
     user = session.scalars(
         select(User).options(selectinload(User.groups), selectinload(User.role)).where(User.id == owner_id)
     ).first()
-    if user is None or user.deleted_at is not None:
+    if user is None or user.deleted_at is not None or user.status != "ACTIVE":
+        # A suspended owner's links stop with them: the link answers with the
+        # owner's access, and a suspended account has none.
         raise _gone("The owner of this dashboard no longer has an account.", "owner_gone")
     role_code = user.role.code if user.role else DEFAULT_ROLE_CODE
     permissions = permissions_for(session, user, role_code) & READ_ONLY

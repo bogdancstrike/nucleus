@@ -18,6 +18,7 @@ from datetime import timedelta
 from uuid import uuid4
 
 import pytest
+from sqlalchemy import select
 
 from src.config import Config
 from src.core import cache
@@ -214,6 +215,38 @@ def test_both_doors_are_rate_limited(client, headers, dashboard, monkeypatch):
     client.get(f"{PUBLIC}/{link['token']}", headers={"X-Forwarded-For": "203.0.113.9"})
     assert client.get(f"{PUBLIC}/{link['token']}", headers={"X-Forwarded-For": "203.0.113.9"}).status_code == 429
     assert client.get(f"{PUBLIC}/{link['token']}", headers={"X-Forwarded-For": "203.0.113.10"}).status_code == 200
+
+
+def test_wrong_passwords_from_many_addresses_still_run_out(client, headers, dashboard, monkeypatch):
+    """A new address per guess used to reset the limit; failures count per link."""
+    from src.services.analytics.dashboard_links import public_view
+
+    link = _link(client, headers, dashboard, password="opensesame")
+    monkeypatch.setattr(public_view, "UNLOCK_LINK_FAILURES", 2)
+    for octet in (1, 2):
+        wrong = client.post(f"{PUBLIC}/{link['token']}/unlock", json={"password": "wrong"},
+                            headers={"X-Forwarded-For": f"198.51.100.{octet}"})
+        assert wrong.status_code == 401
+    third = client.post(f"{PUBLIC}/{link['token']}/unlock", json={"password": "wrong"},
+                        headers={"X-Forwarded-For": "198.51.100.3"})
+    assert third.status_code == 429
+
+
+def test_a_suspended_owners_link_stops_answering(client, headers, dashboard):
+    from src.core.db import session_scope
+    from src.models.identity import User
+    from src.services.analytics.dashboard_links import answers
+
+    link = _link(client, headers, dashboard)
+    assert client.get(f"{PUBLIC}/{link['token']}/view").status_code == 200
+    with session_scope() as session:
+        owner = session.scalars(select(User).where(User.username == "admin")).one()
+        owner.status = "SUSPENDED"
+        session.flush()
+        with pytest.raises(Exception) as gone:
+            answers._owner_principal(session, owner.id)
+        assert getattr(gone.value, "status_code", None) == 410
+        session.rollback()
 
 
 def test_a_widget_that_fails_says_so_in_place(client, headers, dashboard):
