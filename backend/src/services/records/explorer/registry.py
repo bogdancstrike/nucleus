@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 from typing import Any
 
 from src.core.errors import ValidationError
@@ -19,8 +20,14 @@ from src.services.records.explorer.model import (
 )
 
 
+@functools.lru_cache(maxsize=1)
 def _resources() -> dict[str, Resource]:
-    """Built on first use so importing the explorer does not pull every model at boot."""
+    """Built on first use so importing the explorer does not pull every model at boot.
+
+    And built *once*: the declarations are immutable, and rebuilding all six
+    on every call was most of `/api/relationships/network`'s time (it asks
+    hundreds of times per request).
+    """
     import src.models.records_analytics  # noqa: F401  (Customer.health_score / health_band)
 
     return {key: module.declare() for key, module in (
@@ -35,8 +42,8 @@ def _resources() -> dict[str, Resource]:
 
 
 def resources() -> dict[str, Resource]:
-    """Public registry accessor; returned declarations are immutable."""
-    return _resources()
+    """Public registry accessor; returned declarations are immutable (the dict is a copy)."""
+    return dict(_resources())
 
 
 def resource_for(key: Any, *, principal=None) -> Resource:

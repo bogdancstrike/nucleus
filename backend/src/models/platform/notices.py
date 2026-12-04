@@ -97,11 +97,14 @@ class Announcement(Base, TimestampMixin, SoftDeleteMixin, MetadataMixin):
     author_id: Mapped[UUID | None] = fk("users.id")
     author_label: Mapped[str | None] = mapped_column(String(160))
 
+    # Loaded only when asked for: every listed notice used to pull in every
+    # reader's receipt (users × notices rows), and nothing reads them this way
+    # — the feed fetches the caller's own receipts in one query.
     receipts = relationship(
         "AnnouncementReceipt",
         back_populates="announcement",
         cascade="all, delete-orphan",
-        lazy="selectin",
+        lazy="select",
     )
 
 
