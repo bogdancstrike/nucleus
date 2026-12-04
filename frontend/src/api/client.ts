@@ -303,14 +303,23 @@ export function filenameFrom(header: string | null): string | undefined {
   return quoted?.[1] ? decodeURIComponent(quoted[1]) : undefined;
 }
 
+/**
+ * A request body is a JSON *object*. The API refuses anything else with 400 —
+ * an array, a bare string or number, `null` — so the type says so and the
+ * compiler finds a call that would send one.
+ */
+// `any` rather than `unknown`: only an `any` index signature accepts interfaces.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type JsonBody = Record<string, any> & { readonly length?: never };
+
 export const api = {
   get: <T>(path: string, options?: Omit<RequestOptions, "method" | "body">) =>
     request<T>(path, { ...options, method: "GET" }),
-  post: <T>(path: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">) =>
+  post: <T>(path: string, body?: JsonBody, options?: Omit<RequestOptions, "method" | "body">) =>
     request<T>(path, { ...options, method: "POST", body }),
-  put: <T>(path: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">) =>
+  put: <T>(path: string, body?: JsonBody, options?: Omit<RequestOptions, "method" | "body">) =>
     request<T>(path, { ...options, method: "PUT", body }),
-  patch: <T>(path: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">) =>
+  patch: <T>(path: string, body?: JsonBody, options?: Omit<RequestOptions, "method" | "body">) =>
     request<T>(path, { ...options, method: "PATCH", body }),
   delete: <T>(path: string, options?: Omit<RequestOptions, "method" | "body">) =>
     request<T>(path, { ...options, method: "DELETE" }),

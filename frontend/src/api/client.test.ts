@@ -153,3 +153,27 @@ describe("request", () => {
     await expect(request("/slow", { signal: controller.signal })).rejects.toThrow();
   });
 });
+
+describe("request bodies", () => {
+  it("are JSON objects — the compiler refuses an array, a primitive or null", () => {
+    // Never called: these lines exist for `tsc`, which fails if any of them
+    // stops being an error. The API answers every one of them 400.
+    const never = (): void => {
+      // @ts-expect-error an array is not a request body
+      void api.post("/x", [1, 2]);
+      // @ts-expect-error nor is a string
+      void api.put("/x", "text");
+      // @ts-expect-error nor is a number
+      void api.patch("/x", 3);
+      // @ts-expect-error nor is null
+      void api.post("/x", null);
+    };
+    expect(typeof never).toBe("function");
+    // An interface-typed object, and no body at all, are both fine.
+    const fine = (): void => {
+      void api.post("/x", { ids: ["a"] });
+      void api.post("/x");
+    };
+    expect(typeof fine).toBe("function");
+  });
+});
