@@ -239,4 +239,10 @@ def test_listing_every_flags_endpoints_is_cheap():
     started = time.perf_counter()
     rows = [features.endpoints_of(feature.key) for feature in FEATURES]
     assert time.perf_counter() - started < 0.05
-    assert sum(len(found) for found in rows) == sum(1 for owner in features.endpoint_owners().values() if owner)
+    assert sum(len(found) for found in rows) == len(FLAGGED_ENTRIES())
+
+
+def FLAGGED_ENTRIES():  # noqa: N802 - reads like the constant it stands for
+    from src.core.features.endpoints import _endpoint_entries
+
+    return [entry for entry in _endpoint_entries() if features.owner_of(entry["api_url"])[0]]
