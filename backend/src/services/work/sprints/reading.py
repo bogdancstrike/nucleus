@@ -20,6 +20,8 @@ from src.services.work.sprints.metrics import (
     _scope,
     _sprint,
     card,
+    projects_of,
+    scopes_of,
     stats,
     summary,
 )
@@ -39,6 +41,8 @@ def listing(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
             raise ValidationError(f"A sprint is one of {', '.join(STATES)}.", details={"state": state})
         statement = statement.where(Sprint.state == state)
     rows = session.scalars(statement).all()
+    scopes = scopes_of(session, [row.id for row in rows])
+    projects = projects_of(session, rows)
     order = {"ACTIVE": 0, "PLANNED": 1, "COMPLETED": 2}
     rows = sorted(
         rows,
@@ -51,7 +55,9 @@ def listing(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
         ),
     )
     return {
-        "items": [summary(session, row) for row in rows],
+        "items": [
+            summary(session, row, scopes[row.id], projects=projects) for row in rows
+        ],
         "can_manage": principal.can(MANAGE),
     }
 

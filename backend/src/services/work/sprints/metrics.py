@@ -76,11 +76,42 @@ def stats(tasks: list) -> dict[str, Any]:
     }
 
 
-def summary(session, row, tasks: list | None = None) -> dict[str, Any]:
+def scopes_of(session, sprint_ids: list) -> dict[Any, list]:
+    """Every listed sprint's scope in one query — status and points only.
+
+    The list used to load each sprint's full Task rows (with their eager
+    joins) one sprint at a time, and its project with another query each.
+    """
+    from src.models.business import Task
+
+    grouped: dict[Any, list] = {identifier: [] for identifier in sprint_ids}
+    if not sprint_ids:
+        return grouped
+    for item in session.execute(
+        select(Task.sprint_id, Task.status, Task.story_points)
+        .where(Task.sprint_id.in_(sprint_ids), Task.deleted_at.is_(None))
+    ):
+        grouped[item.sprint_id].append(item)
+    return grouped
+
+
+def projects_of(session, rows: list) -> dict[Any, Any]:
+    from src.models.business import Project
+
+    ids = {row.project_id for row in rows if row.project_id}
+    if not ids:
+        return {}
+    return {project.id: project for project in session.scalars(select(Project).where(Project.id.in_(ids)))}
+
+
+def summary(session, row, tasks: list | None = None, *, projects: dict | None = None) -> dict[str, Any]:
     from src.models.business import Project
 
     tasks = _scope(session, row.id) if tasks is None else tasks
-    project = session.get(Project, row.project_id) if row.project_id else None
+    if projects is not None:
+        project = projects.get(row.project_id) if row.project_id else None
+    else:
+        project = session.get(Project, row.project_id) if row.project_id else None
     today = now().date()
     days_left = None
     if row.state == "ACTIVE" and row.end_date:

@@ -73,6 +73,9 @@ BUDGETS: list[tuple[str, str, dict | None, int]] = [
     ("GET", "/admin/roles", None, 9),
     ("GET", "/security/overview", None, 14),
     ("GET", "/security/sessions", None, 8),
+    # One query for every sprint's scope and one for their projects — it was
+    # two per sprint (53 statements for 24 sprints).
+    ("GET", "/api/work/sprints", None, 12),
 ]
 
 
