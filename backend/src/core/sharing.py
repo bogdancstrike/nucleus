@@ -24,6 +24,10 @@ VIEW = "VIEW"
 MAX_MEMBERS = 100
 
 
+#: Giving somebody else access to a thing of yours.
+SHARE_PERMISSION = "searches.share"
+
+
 def visibility(model, resource_type: str, principal):
     """The predicate that decides whether this reader may see a row.
 
@@ -146,12 +150,18 @@ def replace_members(
     *,
     principal,
     owner_id: Any,
+    share_permission: str = SHARE_PERMISSION,
 ) -> None:
     """Set the explicit audience, replacing whatever was there.
 
     Replacement rather than merge, because the UI edits the whole list: a
     member removed on screen has to disappear here, and an "add" endpoint that
     cannot remove leaves an audience nobody can shrink.
+
+    *Adding* somebody is sharing, and needs `share_permission` — checked here,
+    once, because `scope_of` only checked it when the scope changed: a
+    "PRIVATE" dashboard with `member_ids` was shared by somebody who may not
+    share. Taking people off never needs it.
     """
     from src.models.identity import User
     from src.models.personal import ResourceShare
@@ -160,6 +170,10 @@ def replace_members(
     # The owner already sees it; a share row for them would be a second answer
     # to the same question, and `can_edit` would then depend on which one won.
     identifiers = [value for value in dict.fromkeys(identifiers) if value != owner_id]
+    if identifiers and share_permission:
+        existing = set(member_ids(session, resource_type, resource_id))
+        if set(identifiers) - existing:
+            principal.require(share_permission)
     present = set(session.scalars(
         select(User.id).where(
             User.id.in_(identifiers), User.deleted_at.is_(None), User.status == "ACTIVE"

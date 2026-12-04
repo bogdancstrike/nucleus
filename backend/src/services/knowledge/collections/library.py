@@ -90,7 +90,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     session.flush()
     if scope == "SHARED":
         sharing.replace_members(session, KIND, row.id, sharing.requested_members(payload),
-                                principal=principal, owner_id=row.owner_id)
+                                principal=principal, owner_id=row.owner_id, share_permission="")
     audit.record(session, action="CREATE", resource_type="knowledge_collection",
                  resource_id=row.id, resource_label=row.name, principal=principal,
                  after={"name": row.name, "scope": scope}, message=f"created collection {row.name}")
@@ -113,7 +113,7 @@ def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[s
         row.scope = sharing.scope_of(payload.get("scope"), current=row.scope, principal=principal)
     if "member_ids" in payload:
         sharing.replace_members(session, KIND, row.id, sharing.requested_members(payload),
-                                principal=principal, owner_id=row.owner_id)
+                                principal=principal, owner_id=row.owner_id, share_permission="")
     session.flush()
     audit.record(session, action="UPDATE", resource_type="knowledge_collection",
                  resource_id=row.id, resource_label=row.name, principal=principal,

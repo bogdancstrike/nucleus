@@ -200,3 +200,29 @@ def test_a_viewer_reading_the_directory_does_not_see_where_people_sign_in(client
     assert seen["sessions"] == [] and seen["sign_ins"] == []
     managed = client.get(f"{PREFIX}/admin/users/{admin}", headers=headers("manager")).get_json()
     assert "sessions" in managed and isinstance(managed["sign_ins"], list)
+
+
+def test_naming_members_is_sharing_and_needs_the_share_permission(client, monkeypatch):
+    """A "PRIVATE" dashboard with member_ids was shared by someone who may not share."""
+    headers = as_each(monkeypatch)
+    viewer = str(_user_id("user"))
+    made = client.post(
+        f"{PREFIX}/api/dashboards", headers=headers("operator"),
+        json={"name": f"Mine {uuid.uuid4().hex[:6]}", "scope": "PRIVATE", "member_ids": [viewer]},
+    )
+    assert made.status_code == 403
+    assert "searches.share" in made.get_json()["details"]["missing"]
+    own = client.post(
+        f"{PREFIX}/api/dashboards", headers=headers("operator"),
+        json={"name": f"Mine {uuid.uuid4().hex[:6]}", "scope": "PRIVATE"},
+    )
+    assert own.status_code == 201, own.get_json()
+    assert client.put(
+        f"{PREFIX}/api/dashboards/{own.get_json()['id']}", headers=headers("operator"),
+        json={"member_ids": [viewer]},
+    ).status_code == 403
+    # Somebody who may share, can.
+    assert client.post(
+        f"{PREFIX}/api/dashboards", headers=headers("analyst"),
+        json={"name": f"Ours {uuid.uuid4().hex[:6]}", "scope": "SHARED", "member_ids": [viewer]},
+    ).status_code == 201
