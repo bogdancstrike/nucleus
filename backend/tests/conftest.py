@@ -10,6 +10,7 @@ for the `database` marker and are skipped without `TEST_DATABASE_URL`.
 from __future__ import annotations
 
 import os
+import uuid
 
 import pytest
 
@@ -219,13 +220,26 @@ PERSONA_NAMES: dict[str, str] = {
 }
 
 
-def persona_claims(username: str, role: str, *, sid: str = "") -> dict:
-    """The JWT claims a signed-in persona would actually arrive with."""
+#: Suffix for this run's session ids. The test sessions live in the shared
+#: database, and a real person signing a persona out of "every other session"
+#: (the e2e suite does) revoked fixed ids like `cal-operator` for every later
+#: run — a 401 for a test that had nothing to do with sessions.
+_RUN = uuid.uuid4().hex[:8]
+
+
+def persona_claims(username: str, role: str, *, sid: str = "", exact: bool = False) -> dict:
+    """The JWT claims a signed-in persona would actually arrive with.
+
+    `exact`: use `sid` as given (a test that looks its own session up by id).
+    """
+    sid = sid or f"test-{username}"
+    if not exact:
+        sid = f"{sid}-{_RUN}"
     return {
         "sub": "",
         "email": f"{username}@nucleus.example",
         "preferred_username": username,
         "name": PERSONA_NAMES.get(username, username.title()),
-        "sid": sid or f"test-{username}",
+        "sid": sid,
         "realm_access": {"roles": [role]},
     }

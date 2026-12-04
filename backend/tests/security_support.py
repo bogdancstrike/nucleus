@@ -57,7 +57,7 @@ def _authenticate(monkeypatch, username: str = "analyst", role: str = "analyst",
     """
     session_id = sid or f"sec-{username}-{uuid.uuid4().hex[:8]}"
     token = f"tok-{session_id}"
-    _CLAIMS[token] = persona_claims(username, role, sid=session_id)
+    _CLAIMS[token] = persona_claims(username, role, sid=session_id, exact=True)
     return {"Authorization": f"Bearer {token}"}, session_id
 
 
