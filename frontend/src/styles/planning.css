@@ -81,7 +81,7 @@
 .nx-pl-bar:hover .nx-pl-connector, .nx-pl-bar:focus-visible .nx-pl-connector, .nx-app--phone .nx-pl-connector, .nx-app--tablet .nx-pl-connector { opacity: 1; }
 .nx-pl-connector:hover { transform: scale(1.3); }
 .nx-pl-bar-tip { position: absolute; bottom: calc(100% + 6px); left: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--nu-on-ink, #fff); background: var(--nu-text); pointer-events: none; z-index: 6; }
-.nx-pl-bar.is-conflict .nx-pl-bar-tip { background: var(--nu-warn); color: #fff; }
+.nx-pl-bar.is-conflict .nx-pl-bar-tip { background: var(--nu-warn); color: var(--nu-on-ink); }
 .nx-pl-bar.is-milestone { width: 18px; top: 50%; bottom: auto; height: 18px; margin-top: -9px; background: transparent; border: 0; }
 .nx-pl-diamond { display: block; width: 14px; height: 14px; margin: 2px; transform: rotate(45deg); border-radius: 3px; background: var(--nx-pl-tone); box-shadow: 0 0 0 2px var(--nu-raised); }
 .nx-pl-bar.is-milestone.is-critical { box-shadow: none; }
@@ -188,7 +188,7 @@
 .nx-pl-quick { display: flex; gap: 6px; padding: 6px 2px 2px; }
 .nx-pl-quick .ant-input { border-radius: 12px; }
 .nx-pl-wip { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; color: var(--nu-text-secondary); background: rgba(var(--nu-ink-rgb), 0.07); font-variant-numeric: tabular-nums; }
-.nx-pl-wip.is-over { color: #fff; background: var(--nu-bad); }
+.nx-pl-wip.is-over { color: var(--nu-on-ink); background: var(--nu-bad); } /* on-ink: white on the light theme's dark red, near-black on the dark theme's pink */
 .nx-pl-shortcuts kbd { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 6px; font: 600 11px var(--nu-font); text-align: center; background: rgba(var(--nu-ink-rgb), 0.08); color: var(--nu-text-secondary); margin: 0 2px; }
 
 /* ── Templates ────────────────────────────────────────────────────────── */

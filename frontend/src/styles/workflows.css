@@ -71,7 +71,7 @@
 .nx-wf-node-title { font-size: 13.5px; font-weight: 650; color: var(--nu-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-wf-node-detail { font-size: 12px; color: var(--nu-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-wf-node-problem { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--nu-bad); color: #fff; font-weight: 800; font-size: 12px; }
+  display: grid; place-items: center; background: var(--nu-bad); color: var(--nu-on-ink); font-weight: 800; font-size: 12px; }
 .nx-wf-badges { position: absolute; top: -11px; left: 14px; display: flex; gap: 4px; }
 .nx-wf-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .nx-wf-badge--acc { background: var(--nu-tint); color: var(--nu-accent-ink, var(--nu-accent)); }
