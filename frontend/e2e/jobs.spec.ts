@@ -209,7 +209,9 @@ test("the server refuses a retry the page would not offer", async ({ page }) => 
   // `/platform/admin/…` and not under `/platform/api`.
   const answer = await api.post(namespaced(`/admin/jobs/${id}/retry`));
   expect(answer.status()).toBe(409);
-  expect((await answer.json()).message).toContain("twice");
+  // Why depends on the job the first running row happens to be: a job is not
+  // run twice at once, and an export is re-requested on /exports, not retried.
+  expect((await answer.json()).message).toMatch(/twice|does not retry/);
 });
 
 test("cancelling keeps the row, marked cancelled", async ({ page }) => {

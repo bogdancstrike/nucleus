@@ -137,6 +137,15 @@ test("a seeded file downloads as the format it claims to be", async ({ page }) =
   });
 
   await signIn(page, "admin", "/files");
+  // The page opens on the first folder, which may hold only subfolders; open
+  // the first one the rail says has files in it.
+  const stocked = page
+    .getByTestId("folder-tree")
+    .locator(".nu-folder-node")
+    .filter({ has: page.locator(".ant-typography", { hasText: /^[1-9]\d*$/ }) })
+    .first();
+  await expect(stocked).toBeVisible();
+  await stocked.click();
   // A *seeded* file, so anything this suite uploaded is excluded — a leftover
   // from a failed run would otherwise be read as the seed's own work.
   const rows = page
@@ -149,8 +158,10 @@ test("a seeded file downloads as the format it claims to be", async ({ page }) =
   // the claim is that the *bytes match the extension*, and every seeded format
   // has to hold that — a `.pdf` whose bytes are plain text is a file that
   // fails in the reader somebody opens it with.
-  const name = ((await rows.first().locator("td").first().innerText()) ?? "").trim();
-  await page.getByLabel(`Download ${name}`).click();
+  // From the row's own download button: the first cell is the selection box.
+  const download = rows.first().getByRole("button", { name: /^Download / });
+  const name = ((await download.getAttribute("aria-label")) ?? "").replace(/^Download /, "").trim();
+  await download.click();
   await expect.poll(() => downloads.length, { timeout: 15_000 }).toBeGreaterThan(0);
 
   const fetched = await page.request.get(downloads[0]!);

@@ -95,7 +95,8 @@ test.describe("notification centre", () => {
   }) => {
     // If this reads "Polling", the socket never opened: the proxy dropped the
     // upgrade, the token was refused, or flask-sock is not mounted.
-    await expect(page.getByTestId("live-status")).toHaveText("Live");
+    // The page's own status tag, not the header's chip (which says the same).
+    await expect(page.locator("#nu-main").getByTestId("live-status")).toHaveText("Live");
   });
 
   test("filtering asks the server and round-trips through the URL", async ({ page }) => {

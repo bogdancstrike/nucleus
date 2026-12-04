@@ -1,8 +1,21 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 import { apiAs, endpoint } from "./api";
 import { signIn, storageStateFor } from "./auth";
+
+/**
+ * One permission as the access tab shows it: grouped by area, so
+ * `records.view` is the "view" pill under "Records".
+ */
+function grant(access: Locator, code: string): Locator {
+  const [area = "", verb = ""] = code.split(".");
+  const heading = area.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  return access
+    .locator("dl > div")
+    .filter({ has: access.page().locator("dt", { hasText: new RegExp(`^${heading}$`) }) })
+    .locator(".nx-fd-pill", { hasText: new RegExp(`^${verb}$`) });
+}
 
 /**
  * A person's own page, and a colleague's (§40, §41).
@@ -60,7 +73,7 @@ test("the access tab lists what the API will actually allow", async ({ page }) =
   await expect(access).toBeVisible();
 
   // Read the page's claim…
-  await expect(access).toContainText("records.view");
+  await expect(grant(access, "records.view")).toBeVisible();
   const heading = (await access.locator(".ant-card-head-title").first().textContent()) ?? "";
   expect(heading).toMatch(/permissions in effect/);
 
@@ -76,7 +89,7 @@ test("the access tab lists what the API will actually allow", async ({ page }) =
     expect(me.status()).toBe(200);
     const profile = (await me.json()) as { permissions: string[] };
     for (const permission of profile.permissions.slice(0, 6)) {
-      await expect(access, permission).toContainText(permission);
+      await expect(grant(access, permission), permission).toBeVisible();
     }
   } finally {
     await api.dispose();
@@ -136,10 +149,10 @@ test.describe("what a viewer is shown", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Uma User");
     // And it explains their own access, which is the whole point.
     await page.getByRole("tab", { name: "Access" }).click();
-    await expect(page.getByTestId("profile-access")).toContainText("records.view");
+    await expect(grant(page.getByTestId("profile-access"), "records.view")).toBeVisible();
     // The permission they do *not* have is absent, which is how the page
     // answers "why can I not export?".
-    await expect(page.getByTestId("profile-access")).not.toContainText("records.export");
+    await expect(grant(page.getByTestId("profile-access"), "records.export")).toHaveCount(0);
   });
 
   test("a colleague's page is refused the parts they may not see", async ({ page }) => {

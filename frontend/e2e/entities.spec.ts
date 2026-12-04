@@ -27,11 +27,11 @@ function main(page: Page) {
 /**
  * The header's Export control.
  *
- * Scoped to the page header on purpose: a seeded ticket is called "Export
+ * Scoped to the list's toolbar on purpose: a seeded ticket is called "Export
  * finishes but the file is empty", and an unscoped name match picks it up.
  */
 function exportButton(page: Page) {
-  return page.locator(".nu-page-header").getByRole("button", { name: /Export/ });
+  return page.locator(".nx-rec-toolbar").getByRole("button", { name: /Export/ });
 }
 
 async function shown(page: Page): Promise<number> {

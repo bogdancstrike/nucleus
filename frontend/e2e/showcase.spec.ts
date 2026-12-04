@@ -41,9 +41,11 @@ test("every shared component renders, and the page admits what it omits", async 
   // And the coverage is published rather than implied: the inventory comes
   // from the directory, so this is the real gap or the real absence of one.
   await expect(page.getByTestId("coverage-gap")).toBeVisible();
-  await expect(page.getByTestId("feature-note")).toContainText("components/mail");
+  await expect(page.getByTestId("feature-note")).toContainText("A selection, not an inventory");
 
-  // The states that are decisions, not one happy path.
+  // The states that are decisions, not one happy path. The gallery shows each
+  // component's first example; the polarity one is found by searching for it.
+  await page.goto("/showcase/components?q=polarity");
   const stat = page.getByTestId("demo-StatCard");
   await expect(stat).toContainText("a rise reads as bad news");
   await expect(stat).toContainText("the same arrow reads as good");

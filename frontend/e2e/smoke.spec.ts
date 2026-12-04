@@ -52,10 +52,12 @@ test.describe("the application boots", () => {
     // but an inline-level child inside one still sits on that item's text
     // baseline — so this is measured in a real browser rather than asserted
     // against a class name that says nothing about where the pixels landed.
-    const controls = ["Notifications", "Toggle theme", "Help", "Open profile menu"];
+    // Help moved into the profile menu with the glass shell; the header is
+    // the page's banner landmark.
+    const controls = ["Notifications", "Toggle theme", "Open profile menu"];
     const centres: number[] = [];
     for (const name of controls) {
-      const box = await page.locator(".nu-header").getByRole("button", { name }).boundingBox();
+      const box = await page.getByRole("banner").getByRole("button", { name }).boundingBox();
       expect(box, `${name} is not in the header`).not.toBeNull();
       centres.push(box!.y + box!.height / 2);
     }
@@ -77,7 +79,9 @@ test.describe("the application boots", () => {
     const errors = collectErrors(page);
     await page.goto("/admin/health");
 
-    await expect(page.getByText("Nucleus", { exact: true }).first()).toBeVisible();
+    // The service card: what `/meta/app` published (the name is the sidebar's,
+    // not this page's, so it proves nothing here).
+    await expect(page.getByText("template", { exact: true })).toBeVisible();
     await expect(page.getByText("template-spa")).toBeVisible();
     await expect(page.getByText("http://localhost:8080/realms/template")).toBeVisible();
 

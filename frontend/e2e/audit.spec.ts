@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 import { signIn, storageStateFor } from "./auth";
+import { navLink } from "./nav";
 
 /**
  * The audit explorer (§21) against the real stack and the seeded ledger.
@@ -155,7 +156,8 @@ test.describe("audit permissions", () => {
 
     // The menu hides what the role cannot reach, rather than offering a dead
     // end…
-    await expect(page.getByRole("menuitem", { name: "Audit log" })).toHaveCount(0);
+    await expect(navLink(page, "Home")).toBeVisible();
+    await expect(navLink(page, "Audit log")).toHaveCount(0);
 
     // …the deep link says which permission is missing, in words…
     const [request] = await Promise.all([
@@ -245,10 +247,15 @@ test("a record's history widens to the records it touches", async ({ page }) => 
   // Counted after the history has arrived: a baseline read while the panel is
   // still a skeleton is zero, and every later comparison is then against a
   // number that was never true.
-  await expect(page.locator(".nu-timeline .ant-collapse-item").first()).toBeVisible();
+  // A ticket nobody has touched since it was seeded has no history of its own,
+  // which is a baseline too (zero), not a failure to load.
+  await expect(
+    page.locator(".nu-timeline .ant-collapse-item").first()
+      .or(page.getByText("Nothing has happened to this record yet")),
+  ).toBeVisible();
   const own = await rows();
 
-  await page.getByText("And what it touches").click();
+  await scope.getByText("And what it touches").click();
   // The count says what is being merged, by number of records.
   await expect(page.getByTestId("timeline-subjects")).toContainText(/records? in this thread/);
   // A thread is never *narrower* than the record's own history: it is the same
@@ -257,7 +264,7 @@ test("a record's history widens to the records it touches", async ({ page }) => 
   await expect.poll(rows).toBeGreaterThanOrEqual(own);
 
   // Back, and the record's own history is what it was.
-  await page.getByText("This record").click();
+  await scope.getByText("This record", { exact: true }).click();
   await expect(page.getByTestId("timeline-subjects")).toHaveCount(0);
   await expect.poll(rows).toBe(own);
 });

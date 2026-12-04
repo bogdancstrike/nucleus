@@ -95,7 +95,7 @@ test.describe("impersonation", () => {
     await (await find(page, "Uma User")).click();
 
     await page.getByTestId("impersonate").click();
-    await page.getByRole("button", { name: "Start" }).click();
+    await page.getByRole("button", { name: "Start", exact: true }).click();
 
     // The banner is unmissable on purpose: a forgotten impersonation is the
     // failure mode this feature has.

@@ -96,15 +96,18 @@ test.describe("a project reads as a delivery review", () => {
     });
 
     const before = ((await select.locator(".ant-select-selection-item").textContent()) ?? "").trim();
-    const after = before === "OFF TRACK" ? "AT RISK" : "OFF TRACK";
+    // Labels as shown ("Off track"), whatever the stored code is.
+    const after = /off track/i.test(before) ? "At risk" : "Off track";
 
     await select.locator(".ant-select-selector").click();
-    await page.locator(".ant-select-item-option").filter({ hasText: after }).first().click();
+    const saved = page.waitForResponse((r) => r.request().method() === "PUT" && r.url().includes("/api/records/project/"));
+    await page.locator(".ant-select-item-option").filter({ hasText: new RegExp(`^${after}$`, "i") }).first().click();
+    expect((await saved).ok()).toBe(true);
 
     // Reloaded, so what is on screen came back from the database rather than
     // from the control that sent it.
     await page.reload();
-    await expect(page.getByTestId("project-review")).toContainText(after);
+    await expect(page.getByTestId("project-review")).toContainText(new RegExp(after, "i"));
 
     // The change is also on the record's own history, as a change (§21).
     await expect(main(page).getByText("History")).toBeVisible();
@@ -141,12 +144,14 @@ test.describe("a ticket reads as a support console", () => {
     });
 
     const before = ((await select.locator(".ant-select-selection-item").textContent()) ?? "").trim();
-    const after = before === "CRITICAL" ? "MAJOR" : "CRITICAL";
+    const after = /critical/i.test(before) ? "Major" : "Critical";
 
     await select.locator(".ant-select-selector").click();
-    await page.locator(".ant-select-item-option").filter({ hasText: after }).first().click();
+    const saved = page.waitForResponse((r) => r.request().method() === "PUT" && r.url().includes("/api/records/ticket/"));
+    await page.locator(".ant-select-item-option").filter({ hasText: new RegExp(`^${after}$`, "i") }).first().click();
+    expect((await saved).ok()).toBe(true);
     await page.reload();
-    await expect(page.getByTestId("ticket-triage")).toContainText(after);
+    await expect(page.getByTestId("ticket-triage")).toContainText(new RegExp(after, "i"));
 
     await select.locator(".ant-select-selector").click();
     await page.locator(".ant-select-item-option").filter({ hasText: before }).first().click();
