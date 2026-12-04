@@ -51,3 +51,11 @@ describe("Markdown", () => {
     expect(inline("nothing special")).toEqual(["nothing special"]);
   });
 });
+
+describe("Markdown links that leave the origin", () => {
+  it("does not make a protocol-relative or backslash path a link", () => {
+    renderWithProviders(<Markdown text={"[a](//evil.example/x) and [b](/\\evil.example)"} />);
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
+    expect(screen.getByText(/a and b/)).toBeInTheDocument();
+  });
+});

@@ -8,6 +8,7 @@
  * never crash the page. So every node goes through `parseNode`, which returns
  * a typed node or `null`, and the renderer only ever sees typed nodes.
  */
+import { isAppPath } from "../../lib/appPath";
 
 export type Width = "full" | "half" | "third";
 export type Format = "number" | "currency" | "percent" | "duration" | "text";
@@ -106,7 +107,7 @@ const tone = (value: unknown): Tone =>
   value === "success" || value === "warning" || value === "danger" ? value : "info";
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const href = (value: unknown): string | undefined =>
-  typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : undefined;
+  typeof value === "string" && isAppPath(value) ? value : undefined;
 
 export function parseNode(raw: unknown, depth = 1): InsightNode | null {
   if (!isObject(raw)) return null;

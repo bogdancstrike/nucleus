@@ -54,6 +54,11 @@ describe("markdown-lite", () => {
     expect(screen.getByText("@Nobody Here")).not.toHaveClass("nx-co-mention");
     expect(screen.getByRole("link", { name: "docs" })).not.toHaveAttribute("target");
   });
+
+  it("does not link a protocol-relative or backslash path, which would leave the origin in the same tab", () => {
+    plainRender(<>{renderInline("[a](//evil.example/x) [b](/\\evil.example)", "k")}</>);
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
+  });
 });
 
 describe("small rules", () => {

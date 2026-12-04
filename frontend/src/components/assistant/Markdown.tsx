@@ -11,6 +11,8 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+import { isAppPath } from "../../lib/appPath";
+
 const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
 
 export function inline(text: string, onNavigate?: () => void): ReactNode[] {
@@ -25,7 +27,7 @@ export function inline(text: string, onNavigate?: () => void): ReactNode[] {
     else if (match[2]) out.push(<strong key={key++}>{inline(token.slice(2, -2), onNavigate)}</strong>);
     else if (match[3]) {
       const [, label = "", href = ""] = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token) ?? [];
-      if (href.startsWith("/")) {
+      if (isAppPath(href)) {
         out.push(
           <Link key={key++} to={href} onClick={onNavigate} className="nx-ai-link">
             {label}

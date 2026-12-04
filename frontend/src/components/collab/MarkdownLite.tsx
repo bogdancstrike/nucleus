@@ -10,12 +10,14 @@
 
 import type { ReactNode } from "react";
 
+import { isAppPath } from "../../lib/appPath";
+
 /** One inline token, in the order they are tried. */
 const INLINE =
   /(\*\*[^*\n]+\*\*)|(~~[^~\n]+~~)|(`[^`\n]+`)|(\[[^\]\n]+\]\((?:https?:\/\/|\/)[^)\s]+\))|((?:https?:\/\/)[^\s<]+[^\s<.,;:!?)\]'"])|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(@[A-Z][\w'’.-]*(?:\s[A-Z][\w'’.-]*)?)/g;
 
 function safeHref(raw: string): string | null {
-  if (raw.startsWith("/")) return raw;
+  if (raw.startsWith("/")) return isAppPath(raw) ? raw : null;
   try {
     const url = new URL(raw);
     return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
