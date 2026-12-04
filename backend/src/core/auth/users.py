@@ -158,7 +158,7 @@ def impersonate(admin: Principal, target: str) -> Principal:
         # starts: the header is only the transport, and without them every
         # header-carrying request skipped the rank and status rules.
         from src.core.errors import ForbiddenError
-        from src.services.people.users.impersonation import _may_impersonate
+        from src.core.auth.impersonation import _may_impersonate
 
         allowed, reason = _may_impersonate(session, admin, user)
         if not allowed:

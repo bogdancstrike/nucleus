@@ -14,6 +14,7 @@ from src.core.naming import initials
 from src.core.pagination import envelope, parse_page
 from src.core.query import count_of
 from src.services.analytics.analysis import period_window
+from src.services.collaboration.activity_access import readable_types
 
 VIEW_PERMISSION = "records.view"
 
@@ -37,32 +38,9 @@ KINDS: tuple[tuple[str, str], ...] = (
 
 KIND_LABELS = dict(KINDS)
 
-#: How far back the feed looks by default. A feed with no window is a feed that
-#: reads the whole table to answer "what happened", which gets slower every day
-#: the platform is used.
+#: How far back the feed looks by default: a feed with no window reads the
+#: whole table to answer "what happened", slower every day.
 DEFAULT_PERIOD = "last_30_days"
-
-
-#: The ledger permission: whoever holds it reads every kind of entry.
-AUDIT_PERMISSION = "audit.view"
-
-
-def readable_types(principal) -> set[str] | None:
-    """The resource types whose entries this reader may see; None for all.
-
-    The feed is written by `core/audit` for *every* audited change — feature
-    flags, API clients, groups, sessions, security events, private boards and
-    dashboards — and it used to be shown whole to anyone with `records.view`.
-    Without the ledger, the feed is the business records the reader can open.
-    """
-    if principal is None or principal.can(AUDIT_PERMISSION):
-        return None
-    from src.services.records.explorer import resources
-
-    allowed = {key for key, resource in resources().items() if principal.can(resource.permission)}
-    if principal.can("records.view"):
-        allowed.add("contract")
-    return allowed
 
 
 def feed(session, args, *, principal) -> dict[str, Any]:
@@ -79,8 +57,7 @@ def feed(session, args, *, principal) -> dict[str, Any]:
     # The window is the analysis compiler's, so "last 30 days" means the same
     # thing on this page as it does on every chart in the product.
     window = period_window(period)
-
-    readable = readable_types(principal)
+    readable = readable_types(principal)  # None: every kind (`audit.view`)
 
     def scoped():
         statement = select(ActivityEntry)

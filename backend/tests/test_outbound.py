@@ -98,7 +98,12 @@ def test_the_webhook_action_says_why_it_did_not_send(monkeypatch):
 
     from src.services.automation.workflows import webhook
 
-    monkeypatch.setattr("src.core.features.job_allowed", lambda _key: True)
+    from src.core import features
+    from tests.patching import patch_package
+
+    # Through the submodules, not the facade: a value set on the facade would
+    # be left behind as a cached binding that later patches cannot reach.
+    patch_package(monkeypatch, features, "job_allowed", lambda _key: True)
     rule = SimpleNamespace(id="r", name="n", severity="INFO", resource_type="ticket")
     match = SimpleNamespace(id="1", label="l", path="/p")
     monkeypatch.setattr(webhook, "_webhook_url", lambda raw: raw)

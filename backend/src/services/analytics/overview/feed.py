@@ -12,7 +12,7 @@ from src.core.clock import iso
 def recent_activity(session, limit: int = 12, *, principal=None) -> list[dict[str, Any]]:
     """The newest entries this reader may see (`activity.readable_types`)."""
     from src.models.platform import ActivityEntry
-    from src.services.collaboration.activity import readable_types
+    from src.services.collaboration.activity_access import readable_types
 
     statement = select(ActivityEntry)
     readable = readable_types(principal)

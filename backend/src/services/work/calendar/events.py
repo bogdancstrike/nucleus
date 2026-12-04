@@ -13,6 +13,7 @@ from src.core.vocabulary import EVENT_RESPONSE
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, VIEW
 from src.services.work.calendar.serializers import _audit_state, _serialize
+from src.services.work.calendar.participants import _answers_kept
 from src.services.work.calendar.validation import _validated
 
 
@@ -177,30 +178,6 @@ def _require_organiser(row: CalendarEvent, principal) -> None:
     if row.organizer_id and row.organizer_id != getattr(principal, "user_id", None):
         if not principal.can("admin.access"):
             raise ForbiddenError("Only the organiser of an event can change it.")
-
-
-def _answers_kept(wanted: Any, current: Any, principal) -> list[dict[str, Any]] | None:
-    """Everybody's answer is their own: an organiser lists people, not their replies.
-
-    The participant list arrived with a `response` per person, and it was
-    stored as sent — so an organiser could mark a colleague "accepted" for a
-    meeting they never saw. The organiser's own answer is theirs to give;
-    everybody else keeps what they last said (`respond`), or has not answered.
-    """
-    if not wanted:
-        return wanted
-    me = str(getattr(principal, "user_id", "") or "")
-    said = {
-        str(entry.get("user_id")): entry.get("response")
-        for entry in (current or []) if isinstance(entry, dict)
-    }
-    kept = []
-    for entry in wanted:
-        person = str(entry.get("user_id"))
-        if person != me:
-            entry = {**entry, "response": said.get(person) or "NEEDS_ACTION"}
-        kept.append(entry)
-    return kept
 
 
 def _with_organiser(participants: Any, principal) -> list[dict[str, Any]] | None:

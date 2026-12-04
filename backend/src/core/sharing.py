@@ -20,12 +20,8 @@ SCOPES = frozenset({"PRIVATE", "SHARED", "PUBLIC"})
 #: would make "only the owner writes" a claim rather than a property.
 VIEW = "VIEW"
 
-#: An audience larger than this is what `PUBLIC` is for.
-MAX_MEMBERS = 100
-
-
-#: Giving somebody else access to a thing of yours.
-SHARE_PERMISSION = "searches.share"
+MAX_MEMBERS = 100  # an audience larger than this is what `PUBLIC` is for
+SHARE_PERMISSION = "searches.share"  # giving somebody else access to a thing of yours
 
 
 def visibility(model, resource_type: str, principal):
@@ -154,14 +150,9 @@ def replace_members(
 ) -> None:
     """Set the explicit audience, replacing whatever was there.
 
-    Replacement rather than merge, because the UI edits the whole list: a
-    member removed on screen has to disappear here, and an "add" endpoint that
-    cannot remove leaves an audience nobody can shrink.
-
-    *Adding* somebody is sharing, and needs `share_permission` — checked here,
-    once, because `scope_of` only checked it when the scope changed: a
-    "PRIVATE" dashboard with `member_ids` was shared by somebody who may not
-    share. Taking people off never needs it.
+    Replacement rather than merge: the UI edits the whole list. *Adding*
+    somebody is sharing and needs `share_permission` (`scope_of` checked it
+    only when the scope changed); taking people off never does.
     """
     from src.models.identity import User
     from src.models.personal import ResourceShare
@@ -170,10 +161,8 @@ def replace_members(
     # The owner already sees it; a share row for them would be a second answer
     # to the same question, and `can_edit` would then depend on which one won.
     identifiers = [value for value in dict.fromkeys(identifiers) if value != owner_id]
-    if identifiers and share_permission:
-        existing = set(member_ids(session, resource_type, resource_id))
-        if set(identifiers) - existing:
-            principal.require(share_permission)
+    if share_permission and set(identifiers) - set(member_ids(session, resource_type, resource_id)):
+        principal.require(share_permission)
     present = set(session.scalars(
         select(User.id).where(
             User.id.in_(identifiers), User.deleted_at.is_(None), User.status == "ACTIVE"
