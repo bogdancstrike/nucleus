@@ -54,7 +54,7 @@ async function newTag(name: string): Promise<string> {
 /** Put one tag on the first task and return its reference. */
 async function tagFirstTask(page: Page, name: string): Promise<string> {
   await signIn(page, "admin", "/tasks");
-  await page.locator(".nu-task-card").first().getByRole("button", { name: /^Move / }).waitFor();
+  await page.locator(".nu-task-card .nu-task-ref").first().waitFor();
   const reference = ((await page.locator(".nu-task-ref").first().textContent()) ?? "").trim();
   await page.locator(".nu-task-card").first().click();
   await expect(page.getByTestId("record-tags")).toBeVisible();

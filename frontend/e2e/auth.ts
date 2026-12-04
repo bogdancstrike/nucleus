@@ -89,9 +89,11 @@ export async function signIn(
    * below `lg`: a phone shows the avatar and nothing else. So every test that
    * set a mobile viewport before signing in timed out here, which is why the
    * suite had exactly one assertion at mobile width (§56). The profile button
-   * carries the same fact and is there at every width.
+   * carries the same fact and is there at every width — in the header on a
+   * phone and a desktop, at the foot of the rail on a tablet, so it is looked
+   * for anywhere on the page.
    */
-  const banner = page.getByRole("banner").getByRole("button", { name: "Open profile menu" });
+  const banner = page.getByRole("button", { name: "Open profile menu" });
   // The third outcome, and it is a real one rather than a failure: this
   // persona's session may have been revoked by `security.spec`, and a browser
   // still holding the identity provider's cookie re-authenticates silently
@@ -134,7 +136,7 @@ export async function signIn(
   // provider's login page. A hard-coded :5174 made the whole suite unusable
   // against any other BASE_URL.
   await page.waitForURL((url) => !url.pathname.startsWith("/realms/"));
-  await expect(banner).toBeVisible({ timeout: 90_000 });
+  await expect(banner.first()).toBeVisible({ timeout: 90_000 });
 
   // **And it is really this persona**, or the test says so loudly.
   //

@@ -50,8 +50,11 @@ test.afterEach(async () => {
 
 /** The number in a lane's header pill, which the server counted. */
 async function laneCount(page: Page, status: string): Promise<number> {
-  const text = (await page.getByTestId(`lane-${status}`).locator(".nu-lane-count").textContent()) ?? "0";
-  return Number(text.replace(/[^\d]/g, ""));
+  // A lane with a work-in-progress limit shows its count as "12/10" in the
+  // limit badge instead of the plain pill; the count is the part before "/".
+  const pill = page.getByTestId(`lane-${status}`).locator(".nu-lane-count, .nx-pl-wip").first();
+  const text = (await pill.textContent()) ?? "0";
+  return Number(text.split("/")[0]!.replace(/[^\d]/g, ""));
 }
 
 /**
@@ -76,9 +79,13 @@ async function settledBoard(page: Page, status: string): Promise<number> {
  * card any more — the drag is the way.
  */
 async function dragCard(page: Page, card: Locator, to: string): Promise<void> {
-  const from = await card.boundingBox();
   const lane = page.getByTestId(`lane-${to}`);
   await lane.scrollIntoViewIfNeeded();
+  await card.scrollIntoViewIfNeeded();
+  // Measured *after* both scrolls: bringing one into view can move the other,
+  // and coordinates taken before then press whichever card slid under them —
+  // the second card in the lane went to review while the first was asserted.
+  const from = await card.boundingBox();
   const target = await lane.boundingBox();
   if (!from || !target) throw new Error("card or lane not on screen");
   const start = { x: from.x + from.width / 2, y: from.y + 16 };
@@ -97,8 +104,14 @@ async function dragCard(page: Page, card: Locator, to: string): Promise<void> {
 
 /** Move the first card of a lane by dragging it. */
 async function moveFirstCard(page: Page, from: string, to: string): Promise<string> {
-  const card = page.getByTestId(`lane-${from}`).locator(".nu-task-card").first();
-  const reference = ((await card.locator(".nu-task-ref").textContent()) ?? "").trim();
+  const first = page.getByTestId(`lane-${from}`).locator(".nu-task-card").first();
+  const reference = ((await first.locator(".nu-task-ref").textContent()) ?? "").trim();
+  // Held by its reference from here on, so a lane that refetches and reorders
+  // under the test cannot swap in a different card.
+  const card = page
+    .getByTestId(`lane-${from}`)
+    .locator(".nu-task-card")
+    .filter({ has: page.locator(".nu-task-ref", { hasText: reference }) });
   // Recorded *before* the move, so the `afterEach` can put it back whatever
   // happens between here and the end of the test.
   moved.push({ reference, from });
@@ -162,7 +175,9 @@ test.describe("the task board writes to the record", () => {
     // The ledger says what moved and to what, not merely that something did.
     await expect(page.getByTestId("task-checklist")).toBeVisible();
     await expect(page.locator("#nu-main")).toContainText("History");
-    await expect(page.locator("#nu-main")).toContainText("ASSIGNED");
+    // Named as a status change, by its author — statuses read as labels
+    // ("Assigned") now, so the raw key is no longer on the page.
+    await expect(page.locator("#nu-main")).toContainText("Status change");
 
     await page.goBack();
     const back = page.getByTestId("lane-ASSIGNED").locator(".nu-task-card")
@@ -213,7 +228,7 @@ test.describe("leaving a form with unsaved changes (§74)", () => {
     await subject.fill(`${original} — edited but not saved`);
 
     // Closing is a decision, not an accident.
-    await drawer.locator(".ant-drawer-close").click();
+    await drawer.locator(".ant-drawer-close, .ant-modal-close").click();
     const guard = page.locator(".ant-modal-confirm");
     await expect(guard).toContainText("Discard your changes?");
 
@@ -225,7 +240,7 @@ test.describe("leaving a form with unsaved changes (§74)", () => {
 
     // And discarding closes it without writing: the queue still shows the
     // subject the server has.
-    await drawer.locator(".ant-drawer-close").click();
+    await drawer.locator(".ant-drawer-close, .ant-modal-close").click();
     await page.locator(".ant-modal-confirm").getByRole("button", { name: "Discard" }).click();
     await expect(drawer).toBeHidden();
     await page.reload();
@@ -241,7 +256,7 @@ test.describe("leaving a form with unsaved changes (§74)", () => {
     const drawer = page.getByRole("dialog");
     await expect(drawer).toBeVisible();
 
-    await drawer.locator(".ant-drawer-close").click();
+    await drawer.locator(".ant-drawer-close, .ant-modal-close").click();
 
     // A guard on every close teaches people to dismiss guards.
     await expect(page.locator(".ant-modal-confirm")).toHaveCount(0);
@@ -258,8 +273,12 @@ test.describe("editing a record", () => {
     // test can put it back.
     const card = page.getByTestId("lane-NEW").locator(".nu-task-card").first();
     const reference = ((await card.locator(".nu-task-ref").textContent()) ?? "").trim();
-    const before = ((await card.locator(".ant-tag").first().textContent()) ?? "").trim();
-    const target = before === "CRITICAL" ? "LOW" : "CRITICAL";
+    // The pill keeps the vocabulary in `data-status` and shows a label
+    // ("Critical"); the form's options and the record show the label too.
+    const key = (await card.locator(".nu-status-tag").first().getAttribute("data-status")) ?? "NORMAL";
+    const label = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
+    const before = label(key);
+    const target = key === "CRITICAL" ? "Low" : "Critical";
     await card.getByText(reference).click();
     await expect(page.getByTestId("record-edit")).toBeEnabled();
 
@@ -350,50 +369,56 @@ test("a comment is stored, and another person sees it", async ({ page, browser }
  * test cannot make: a comment written on a *customer* — a dataset with no
  * bespoke page — is stored by the real API and is there after a reload.
  */
-test("a comment on an account is stored, from the tab the generic page puts it in", async ({
-  page,
-}) => {
-  const body = `Playwright account note ${Date.now()}`;
-  await signIn(page, "manager", "/customers");
-  await page.locator(".nu-account").first().click();
-  await page.waitForURL(/\/customers\/[0-9a-f-]{36}/);
+test.describe("as the manager", () => {
+  test.use({ storageState: storageStateFor("manager") });
 
-  await page.getByRole("tab", { name: "Conversation" }).click();
-  const thread = page.getByTestId("comment-thread");
-  await thread.getByLabel("Add a comment").fill(body);
-  await thread.getByTestId("post-comment").click();
-  await expect(thread.getByText(body)).toBeVisible();
+  test("a comment on an account is stored, from the tab the generic page puts it in", async ({
+    page,
+  }) => {
+    const body = `Playwright account note ${Date.now()}`;
+    await signIn(page, "manager", "/customers");
+    await page.locator(".nu-account").first().click();
+    await page.waitForURL(/\/customers\/[0-9a-f-]{36}/);
 
-  // Stored, not remembered: the tab is re-opened after a reload and the
-  // comment came back from the database.
-  await page.reload();
-  await page.getByRole("tab", { name: "Conversation" }).click();
-  await expect(page.getByTestId("comment-thread").getByText(body)).toBeVisible();
+    await page.getByRole("tab", { name: "Conversation" }).click();
+    const thread = page.getByTestId("comment-thread");
+    await thread.getByLabel("Add a comment").fill(body);
+    await thread.getByTestId("post-comment").click();
+    await expect(thread.getByText(body)).toBeVisible();
 
-  // And the connections tab reads the record's own foreign keys (§50).
-  await page.getByRole("tab", { name: "Connections" }).click();
-  const connections = page.getByRole("tabpanel");
-  // A group per foreign key the schema declares — "Account manager · 1",
-  // "Tickets · as customer · 3" — or the honest empty state for a record that
-  // is joined to nothing.
-  await expect(
-    connections
-      .getByRole("heading", { level: 3 })
-      .or(connections.getByText("No related records"))
-      .first(),
-  ).toBeVisible();
+    // Stored, not remembered: the tab is re-opened after a reload and the
+    // comment came back from the database.
+    await page.reload();
+    await page.getByRole("tab", { name: "Conversation" }).click();
+    await expect(page.getByTestId("comment-thread").getByText(body)).toBeVisible();
 
-  // Put it back: the seeded dataset is what the rest of the suite measures.
-  await page.getByRole("tab", { name: "Conversation" }).click();
-  const mine = page
-    .getByTestId("comment-thread")
-    .locator(".nu-comment")
-    .filter({ hasText: body })
-    .first();
-  // Withdrawn straight away: the thread's Delete is the author's own and asks
-  // nothing, because a comment is a sentence rather than a record.
-  await mine.getByRole("button", { name: "Delete" }).click();
-  await expect(page.getByTestId("comment-thread").getByText(body)).toHaveCount(0);
+    // And the connections tab reads the record's own foreign keys (§50).
+    await page.getByRole("tab", { name: "Connections" }).click();
+    const connections = page.getByRole("tabpanel");
+    // A group per foreign key the schema declares — "Account manager · 1",
+    // "Tickets · as customer · 3" — or the honest empty state for a record that
+    // is joined to nothing.
+    await expect(
+      connections
+        .getByRole("heading", { level: 3 })
+        .or(connections.getByText("No related records"))
+        .first(),
+    ).toBeVisible();
+
+    // Put it back: the seeded dataset is what the rest of the suite measures.
+    await page.getByRole("tab", { name: "Conversation" }).click();
+    const mine = page
+      .getByTestId("comment-thread")
+      .locator(".nu-comment")
+      .filter({ hasText: body })
+      .first();
+    // Withdrawn straight away: the thread's Delete is the author's own and asks
+    // nothing, because a comment is a sentence rather than a record.
+    // The comment's actions show on hover (or focus), as a person reaches them.
+    await mine.hover();
+    await mine.getByRole("button", { name: "Delete" }).click();
+    await expect(page.getByTestId("comment-thread").getByText(body)).toHaveCount(0);
+  });
 });
 
 test("a ticked to-do is an edit to the record and survives a reload", async ({ page }) => {

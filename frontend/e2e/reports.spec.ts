@@ -44,17 +44,15 @@ test.afterEach(() => sweepReports([PREFIX]));
 
 test("a report built in the browser survives a reload and answers", async ({ page }) => {
   const name = stamp();
-  await signIn(page, "admin", "/reports/builder?resource=order&period=all_time");
+  await signIn(page, "admin", "/charts/builder?resource=order&period=all_time");
 
-  await expect(page.getByTestId("report-question")).toBeVisible();
+  await expect(page.getByTestId("chart-question")).toBeVisible();
   await choose(page, "Group by", "Channel");
-  // The kind strip lives in the chart's own header now, as icons: its radio
-  // input is visually hidden, so the label is what a person actually clicks,
-  // and the kind key is kept as the icon's `title`.
-  await page.locator('label:has([title="pie"])').click();
-  await page.getByTestId("open-save-report").click();
+  // The builder offers its kinds as a gallery of thumbnails beside the question.
+  await page.getByTestId("chart-kind-pie").click();
+  await page.getByTestId("open-save-chart").click();
   await page.getByRole("dialog").getByRole("textbox", { name: "Name" }).fill(name);
-  await page.getByTestId("save-report").click();
+  await page.getByTestId("save-chart").click();
 
   // Lands on the saved report, with its answer already computed.
   await expect(page).toHaveURL(/\/reports\?report=/);
@@ -78,10 +76,10 @@ test("a report built in the browser survives a reload and answers", async ({ pag
 
 test("a private report is invisible to somebody else", async ({ page, browser }) => {
   const name = stamp();
-  await signIn(page, "admin", "/reports/builder?resource=ticket&period=all_time&group=severity");
-  await page.getByTestId("open-save-report").click();
+  await signIn(page, "admin", "/charts/builder?resource=ticket&period=all_time&group=severity");
+  await page.getByTestId("open-save-chart").click();
   await page.getByRole("dialog").getByRole("textbox", { name: "Name" }).fill(name);
-  await page.getByTestId("save-report").click();
+  await page.getByTestId("save-chart").click();
   await expect(page).toHaveURL(/\/reports\?report=/);
 
   const other = await browser.newContext({ storageState: storageStateFor("manager") });

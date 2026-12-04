@@ -50,7 +50,7 @@ test.describe("each entity gets the page its data deserves", () => {
     await expect(board.getByLabel("IN_PROGRESS")).toBeVisible();
     await expect(board.getByLabel("BLOCKED")).toBeVisible();
     // Each lane carries its own server-side total.
-    await expect(board.locator(".nu-lane-count").first()).toHaveText(/\d/);
+    await expect(board.locator(".nu-lane-count, .nx-pl-wip").first()).toHaveText(/\d/);
     await expect(board.locator(".nu-task-card").first()).toBeVisible();
   });
 
