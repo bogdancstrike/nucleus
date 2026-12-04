@@ -31,3 +31,19 @@ def test_a_not_null_column_sorts_without_a_nulls_clause_so_an_index_can_serve_it
 def test_a_nullable_column_still_puts_nulls_last():
     assert "logger DESC NULLS LAST" in _sql("logger")
     assert "logger ASC NULLS FIRST" in _sql("logger", "asc")
+
+
+def test_facets_over_the_newest_rows_count_only_that_window():
+    """`facets_for(newest=...)` groups a bounded, newest-first subquery."""
+    from unittest.mock import MagicMock
+
+    from src.core.query.statements import facets_for
+    from src.models.platform import SystemLog
+
+    spec = FieldSet(Field("level", SystemLog.level, kind="enum", facet=True))
+    session = MagicMock()
+    session.execute.return_value.all.return_value = [("INFO", 3), (None, 1)]
+    out = facets_for(session, select(SystemLog), spec, newest=(SystemLog.logged_at, 10))
+    assert out == {"level": [{"value": "INFO", "count": 3}]}
+    sql = str(session.execute.call_args[0][0].compile(dialect=postgresql.dialect()))
+    assert "ORDER BY system_logs.logged_at DESC" in sql and "LIMIT" in sql

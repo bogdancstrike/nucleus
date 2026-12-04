@@ -138,7 +138,9 @@ def count_of(session, stmt: Select) -> int:
     ) or 0
 
 
-def facets_for(session, stmt: Select, spec: FieldSet, *, limit: int = 50) -> dict[str, list[dict]]:
+def facets_for(
+    session, stmt: Select, spec: FieldSet, *, limit: int = 50, newest: tuple[Any, int] | None = None
+) -> dict[str, list[dict]]:
     """Distinct values and counts for each faceted column, under the *other*
     filters currently applied.
 
@@ -147,6 +149,8 @@ def facets_for(session, stmt: Select, spec: FieldSet, *, limit: int = 50) -> dic
     statement is reused rather than rebuilt, which is what keeps facet counts
     honest: they can never disagree with the rows below them.
     """
+    if newest is not None:
+        return _facets_of_newest(session, stmt, spec, limit=limit, order_by=newest[0], rows=newest[1])
     out: dict[str, list[dict]] = {}
     for field_spec in spec.facets:
         column = field_spec.column
@@ -156,6 +160,27 @@ def facets_for(session, stmt: Select, spec: FieldSet, *, limit: int = 50) -> dic
             .order_by(func.count().desc())
             .limit(limit)
         )
+        out[field_spec.name] = [
+            {"value": str(value), "count": count}
+            for value, count in session.execute(counted).all()
+            if value is not None
+        ]
+    return out
+
+
+def _facets_of_newest(session, stmt: Select, spec: FieldSet, *, limit: int, order_by, rows: int):
+    """Facets over the newest `rows` matching rows only.
+
+    For an append-only table (the log): grouping every line ever kept grows
+    with retention, and the menu is for "what is in what I'm looking at",
+    which the newest lines answer. The window is read backwards along the
+    `order_by` index, so its cost is bounded whatever the table's size.
+    """
+    recent = stmt.order_by(order_by.desc()).limit(rows).subquery()
+    out: dict[str, list[dict]] = {}
+    for field_spec in spec.facets:
+        column = recent.c[field_spec.column.key]
+        counted = select(column, func.count()).group_by(column).order_by(func.count().desc()).limit(limit)
         out[field_spec.name] = [
             {"value": str(value), "count": count}
             for value, count in session.execute(counted).all()
