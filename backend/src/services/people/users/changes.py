@@ -7,14 +7,53 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, NotFoundError, ValidationError
+from src.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
 from src.services.people.users.directory_view import MANAGE_PERMISSION, STATUSES, detail
 from src.services.people.users.impersonation import (
     IMPERSONATE_PERMISSION,
     _may_impersonate,
+    _role_rank,
 )
+
+#: Granting what a role or group carries beyond your own access.
+GRANTS_PERMISSION = "roles.manage"
+
+
+def _outranks(session, principal, user) -> None:
+    """Refuse to change somebody ranked above the caller.
+
+    `users.manage` is a manager's permission, and without this it reached the
+    administrators too: a manager could suspend the only administrator (who is
+    then refused at sign-in) or demote them. Same rule as impersonation.
+    """
+    own = _role_rank(session, principal.role_code)
+    target = user.role.rank if user.role else 0
+    if own is not None and target > own:
+        raise ForbiddenError(
+            "You cannot change somebody with more access than you have.",
+            details={"user_id": str(user.id)},
+        )
+
+
+def require_may_grant(principal, permissions, *, what: str) -> None:
+    """Refuse to hand somebody permissions the caller does not hold.
+
+    Holding `roles.manage` is holding the matrix itself, so it may grant
+    anything; otherwise a role or group may only be given out by somebody who
+    already has everything it carries — the rule `api_clients` applies to
+    scopes. Without it, membership of an administrator-made group was a menu
+    of permissions for anybody with `users.manage`.
+    """
+    if principal.can(GRANTS_PERMISSION):
+        return
+    beyond = sorted({str(code) for code in (permissions or [])} - set(principal.permissions))
+    if beyond:
+        raise ForbiddenError(
+            f"{what} grants permissions you do not hold.",
+            details={"beyond": beyond},
+        )
 from src.services.people.users.serializers import _load, _state
 
 
@@ -27,6 +66,7 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
     from src.models.identity import Group, Role
 
     user = _load(session, user_id)
+    _outranks(session, principal, user)
     before = _state(user)
     changed = False
 
@@ -61,6 +101,13 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
                 details={"user_id": str(user.id)},
             )
         if user.role_id != role.id:
+            own = _role_rank(session, principal.role_code)
+            if own is not None and (role.rank or 0) > own:
+                raise ForbiddenError(
+                    "You cannot give somebody a role above your own.",
+                    details={"role_code": role.code},
+                )
+            require_may_grant(principal, role.permissions, what=f"The {role.name} role")
             user.role_id = role.id
             user.role = role
             changed = True
@@ -76,7 +123,13 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
         missing = sorted({str(value) for value in wanted} - {str(g.id) for g in groups})
         if missing:
             raise NotFoundError("Unknown group.", details={"group_ids": missing})
-        if {g.id for g in groups} != {g.id for g in user.groups}:
+        current = {g.id: g for g in user.groups}
+        if {g.id for g in groups} != set(current):
+            changing = [g for g in groups if g.id not in current] + [
+                g for gid, g in current.items() if gid not in {g.id for g in groups}
+            ]
+            for group in changing:
+                require_may_grant(principal, group.permissions, what=f"The group {group.name}")
             user.groups = list(groups)
             changed = True
 

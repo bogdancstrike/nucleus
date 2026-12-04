@@ -18,7 +18,7 @@ from src.services.platform.api_clients.credentials import (
     credential_state,
     summarise_credential,
 )
-from src.services.platform.api_clients.reads import _client
+from src.services.platform.api_clients.reads import _managed_client, _require_owner
 
 
 def rotate(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -39,7 +39,7 @@ def rotate(session, client_id: str, payload: dict[str, Any], *, principal) -> di
 
     from src.models.platform import ApiCredential
 
-    row = _client(session, client_id)
+    row = _managed_client(session, client_id, principal=principal)
     replacing_id = payload.get("credential_id")
     replacing = None
     if replacing_id:
@@ -113,6 +113,11 @@ def revoke(session, credential_id: str, *, principal) -> dict[str, Any]:
         parse_uuid(credential_id, field="id"),
         "That credential does not exist.",
     )
+    from src.models.platform import ApiClient
+
+    owner = session.get(ApiClient, row.api_client_id)
+    if owner is not None:
+        _require_owner(owner, principal)
     if row.revoked_at is not None:
         raise ConflictError(
             f"{row.prefix}… was already revoked {iso(row.revoked_at)[:10]}.",
@@ -149,7 +154,7 @@ def remove(session, client_id: str, *, principal) -> dict[str, Any]:
     principal.require(PERMISSION)
     from src.models.platform import ApiCredential
 
-    row = _client(session, client_id)
+    row = _managed_client(session, client_id, principal=principal)
     moment = now()
     live = [
         item

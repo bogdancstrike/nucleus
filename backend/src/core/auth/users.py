@@ -152,8 +152,17 @@ def impersonate(admin: Principal, target: str) -> Principal:
         user = session.scalars(
             select(User).options(selectinload(User.groups), selectinload(User.role)).where(clause)
         ).first()
-        if user is None:
+        if user is None or user.deleted_at is not None:
             raise NotFoundError("The user to impersonate does not exist.")
+        # The same checks `/admin/users/<id>/impersonate` makes before the UI
+        # starts: the header is only the transport, and without them every
+        # header-carrying request skipped the rank and status rules.
+        from src.core.errors import ForbiddenError
+        from src.services.people.users.impersonation import _may_impersonate
+
+        allowed, reason = _may_impersonate(session, admin, user)
+        if not allowed:
+            raise ForbiddenError(reason, details={"user_id": str(user.id)})
         role_code = user.role.code if user.role else DEFAULT_ROLE_CODE
         return Principal(
             user_id=user.id,

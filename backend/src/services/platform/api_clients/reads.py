@@ -9,6 +9,7 @@ from sqlalchemy import select
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS, PERMISSION_LABELS
 from src.core.clock import iso
+from src.core.errors import ForbiddenError
 from src.core.pagination import envelope, parse_page, parse_uuid
 from src.core.query import apply_filters, apply_sort, count_of, facets_for
 from src.core.repository import get_or_404
@@ -125,6 +126,27 @@ def _client(session, client_id: str):
         live=True,
     )
     return row
+
+
+def _managed_client(session, client_id: str, *, principal):
+    """A client the caller may change: their own, or any when an administrator.
+
+    A key acts as the client's *owner*, so rotating somebody else's client
+    mints a working key that acts as them — `api.manage` alone must not reach
+    that far. Reading stays open to every `api.manage` holder (no secret is
+    ever shown twice); minting, editing, revoking and removing do not.
+    """
+    row = _client(session, client_id)
+    _require_owner(row, principal)
+    return row
+
+
+def _require_owner(row, principal) -> None:
+    if row.owner_id != principal.user_id and not principal.is_admin:
+        raise ForbiddenError(
+            "Only the client's owner or an administrator can change it.",
+            details={"client_id": str(row.id)},
+        )
 
 
 def entry(session, client_id: str, *, principal) -> dict[str, Any]:

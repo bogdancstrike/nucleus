@@ -50,6 +50,13 @@ def set_members(session, group_id: str, payload: dict[str, Any], *, principal) -
         )
 
     before = {user.id for user in row.members}
+    if before != {user.id for user in users}:
+        from src.services.people.users.changes import require_may_grant
+
+        # Putting people in (or taking them out of) a group is granting what
+        # it carries: `users.manage` alone must not reach permissions the
+        # caller does not hold (see `require_may_grant`).
+        require_may_grant(principal, row.permissions, what=f"The group {row.name}")
     row.members = users
     after = {user.id for user in users}
 

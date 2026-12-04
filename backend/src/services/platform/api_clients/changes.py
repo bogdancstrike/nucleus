@@ -15,7 +15,7 @@ from src.services.platform.api_clients.credentials import (
     _mint,
     summarise_credential,
 )
-from src.services.platform.api_clients.reads import _client, _counts, summarise
+from src.services.platform.api_clients.reads import _counts, _managed_client, summarise
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -103,7 +103,7 @@ def _bounded(value: Any, default: int, low: int, high: int) -> int:
 def update(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Edit a client: its name, its scopes, its limits, its addresses."""
     principal.require(PERMISSION)
-    row = _client(session, client_id)
+    row = _managed_client(session, client_id, principal=principal)
 
     before = {"name": row.name, "scopes": sorted(row.scopes or []), "status": row.status}
     if "name" in payload:
