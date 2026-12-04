@@ -95,28 +95,29 @@ for (const [name, size] of Object.entries(WIDTHS)) {
   });
 }
 
-test("the sidebar is a drawer on a phone and a rail on a laptop", async ({ page }) => {
+test("a phone navigates from a tab bar and a sheet, a laptop from the sidebar", async ({ page }) => {
   await page.setViewportSize(WIDTHS.mobile);
   await signIn(page, "admin", "/tasks");
 
-  // Below `lg`: no rail, and a control that opens one.
-  const rail = page.locator("aside.nu-sider");
-  await expect(rail).not.toBeInViewport();
-  const opener = page.getByRole("button", { name: "Open navigation" });
-  await expect(opener).toBeVisible();
+  // Below `lg`: no sidebar, a tab bar, and a "More" sheet for everything else.
+  const sidebar = page.locator(".nx-side");
+  const tabs = page.locator(".nx-tabs");
+  await expect(tabs).toBeInViewport();
+  await expect(sidebar).toHaveCount(0);
 
-  await opener.click();
-  await expect(rail).toBeInViewport();
-  // Choosing a destination closes it: leaving a drawer open over the page
+  await page.getByRole("button", { name: "More navigation" }).click();
+  const sheet = page.getByRole("dialog", { name: "Navigation" });
+  await expect(sheet).toBeVisible();
+  // Choosing a destination closes it: leaving a sheet open over the page
   // somebody just navigated to is the classic drawer bug.
-  await page.getByRole("menuitem", { name: /Tickets/ }).click();
+  await sheet.getByRole("link", { name: /Tickets/ }).first().click();
   await expect(page).toHaveURL(/\/tickets/);
-  await expect(rail).not.toBeInViewport();
+  await expect(sheet).toBeHidden();
 
-  // Above `lg` the drawer control is gone and the rail is simply there.
+  // At laptop width the tab bar is gone and the sidebar is simply there.
   await page.setViewportSize(WIDTHS.laptop);
-  await expect(page.getByRole("button", { name: "Open navigation" })).toHaveCount(0);
-  await expect(rail).toBeInViewport();
+  await expect(tabs).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Tickets/ })).toBeInViewport();
 });
 
 test("a phone gets controls a thumb can hit, whatever density was chosen", async ({ page }) => {
