@@ -49,6 +49,7 @@ def create_application() -> Flask:
     # the namespace must agree with the prefix the frontend and proxy expect.
     endpoint_map.verify()
     endpoint_map.check_prefix(Config.API_PREFIX)
+    refuse_unsafe_configuration()
 
     settings = FrameworkSettings(
         # No Kafka in this template. QF's runner still imports the ETL module at
@@ -71,6 +72,9 @@ def create_application() -> Flask:
     handles = FrameworkApp(settings, app_root=BACKEND_ROOT).run()
     app = handles.app
 
+    # A 60 MB JSON body used to be read and parsed before any validator saw
+    # it; past this size the request is refused unread (413).
+    app.config["MAX_CONTENT_LENGTH"] = Config.MAX_REQUEST_MB * 1024 * 1024
     install_flask_hooks(app)
     # After the correlation hooks, because a log line's whole value is the id
     # they assign — and before the error handlers, so a request that fails
@@ -92,6 +96,30 @@ def create_application() -> Flask:
         "green",
     )
     return app
+
+
+#: Environments in which the development defaults are acceptable.
+DEVELOPMENT_ENVIRONMENTS = frozenset({"local", "dev", "development", "test", "load", "ci"})
+
+#: The `SECRET_KEY` the code ships with.
+DEFAULT_SECRET_KEY = "dev-only-change-me"
+
+
+def refuse_unsafe_configuration() -> None:
+    """Refuse to start a deployment that still uses the published secret.
+
+    `SECRET_KEY` signs dashboard unlock grants, form challenges and local
+    storage URLs; with the default from this repository anybody can forge
+    them. Fine on a laptop, a startup error anywhere else.
+    """
+    environment = str(Config.ENVIRONMENT or "").strip().lower()
+    if environment in DEVELOPMENT_ENVIRONMENTS:
+        return
+    if not Config.SECRET_KEY or Config.SECRET_KEY == DEFAULT_SECRET_KEY or len(Config.SECRET_KEY) < 16:
+        raise RuntimeError(
+            f"SECRET_KEY is unset, too short or the published default; set a random one "
+            f"for ENVIRONMENT={Config.ENVIRONMENT!r}."
+        )
 
 
 def _install_websocket(app: Flask) -> None:

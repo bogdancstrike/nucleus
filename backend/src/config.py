@@ -126,6 +126,10 @@ class Config:
     STORAGE_SECRET_KEY = os.getenv("STORAGE_SECRET_KEY", "")
     STORAGE_REGION = os.getenv("STORAGE_REGION", "us-east-1")
     MAX_UPLOAD_MB = _int("MAX_UPLOAD_MB", 25)
+    #: The largest request body the API reads at all (Flask's
+    #: `MAX_CONTENT_LENGTH`; larger is a 413 before it is parsed). Above the
+    #: through-the-API upload limit so that limit can still answer in words.
+    MAX_REQUEST_MB = _int("MAX_REQUEST_MB", MAX_UPLOAD_MB + 1)
 
     # ── Seeding ──────────────────────────────────────────────────────────
     SEED_DEMO = _flag("SEED_DEMO", True)
