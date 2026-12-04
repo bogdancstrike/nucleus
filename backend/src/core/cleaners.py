@@ -185,11 +185,9 @@ def optional(cleaner):
 
 def string_of(value: Any, *, field: str) -> str:
     """Text, "" for null — a 400 for anything else (not `str({"a": 1})`)."""
-    if value is None:
-        return ""
-    if not isinstance(value, str):
+    if value is not None and not isinstance(value, str):
         raise ValidationError(f"{field} must be text.", details={"field": field})
-    return value
+    return value or ""
 
 
 def flag_of(value: Any, *, field: str, default: bool = False) -> bool:
