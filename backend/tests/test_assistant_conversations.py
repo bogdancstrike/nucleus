@@ -188,9 +188,26 @@ def test_rate_limit_and_permission(client, monkeypatch):
     from src.services.ai import assistant as service
     from src.services.ai import usage as ai
 
+    from datetime import timedelta
+
+    from sqlalchemy import func, select
+
+    from src.core.clock import now
+    from src.models.assistant import AiUsage
+
     h = _auth(monkeypatch)
     convo = _new(client, h)
-    monkeypatch.setattr(Config, "LLM_RATE_PER_MINUTE", 1)
+    # The admin persona is shared with whoever else uses the stack (and with
+    # the tests before this one): count the calls already made this minute so
+    # the limit leaves room for exactly one more.
+    with session_scope() as session:
+        admin_id = _principal().user_id
+        recent = session.scalar(
+            select(func.count()).select_from(AiUsage).where(
+                AiUsage.user_id == admin_id, AiUsage.created_at > now() - timedelta(minutes=1)
+            )
+        ) or 0
+    monkeypatch.setattr(Config, "LLM_RATE_PER_MINUTE", recent + 1)
     _events(client.post(f"{BASE}/conversations/{convo['id']}/messages", json={"content": "one"}, headers=h))
     refused = client.post(f"{BASE}/conversations/{convo['id']}/messages", json={"content": "two"}, headers=h)
     assert refused.status_code == 429 and refused.get_json()["error"] == "rate_limited"

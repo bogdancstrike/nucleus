@@ -140,6 +140,25 @@ def test_the_history_says_what_each_service_was_doing(client, monkeypatch):
     o'clock* — and the incident is then reconstructed from memory. The history
     was already recorded on `service_health.history`; nothing served it.
     """
+    from datetime import timedelta
+
+    from sqlalchemy import select
+
+    from src.core.clock import iso, now
+    from src.core.db import session_scope
+    from src.models.platform import ServiceHealth
+
+    # The seeded readings end when the seed ran, so a database seeded more
+    # than a week ago has none in the window: give the first service one an
+    # hour old (the undo log puts the row back afterwards).
+    with session_scope() as session:
+        first = session.scalars(
+            select(ServiceHealth).order_by(ServiceHealth.category, ServiceHealth.name)
+        ).first()
+        assert first is not None, "the seed monitors at least one service"
+        reading = {"at": iso(now() - timedelta(hours=1)), "status": "HEALTHY", "latency_ms": 12.5}
+        first.history = [*(first.history or []), reading]
+
     headers = _authenticate(monkeypatch, "admin", "administrator")
     body = client.get(
         f"{PREFIX}/health/history?period=7d", headers=headers

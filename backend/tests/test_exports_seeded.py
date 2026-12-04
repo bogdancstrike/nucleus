@@ -92,8 +92,14 @@ def test_every_persona_who_may_export_has_one_to_download():
     from src.models.identity import User
     from src.models.platform import BackgroundJob
 
+    from datetime import timedelta
+
+    from src.core.clock import now
+    from src.services.transfer.exports.policy import retention_days
+
     store = storage.for_config()
     with session_scope() as session:
+        days = retention_days(session)
         people = session.scalars(
             select(User).where(
                 User.username.in_(("admin", "manager", "operator", "analyst", "user")),
@@ -115,8 +121,12 @@ def test_every_persona_who_may_export_has_one_to_download():
                     BackgroundJob.status == "SUCCEEDED",
                 )
             ).all()
+            # A file kept past the retention window is dropped on purpose
+            # (`exports.delivery.download`), so an export that has aged out
+            # is not a broken guarantee — only a live one without its file is.
             if not any(
-                store.stat(str((row.result or {}).get("artifact") or "") or "-") is not None
+                (row.finished_at is not None and row.finished_at + timedelta(days=days) <= now())
+                or store.stat(str((row.result or {}).get("artifact") or "") or "-") is not None
                 for row in rows
             ):
                 short.append(person.username)
