@@ -113,15 +113,33 @@ export function WidgetModal({
   const [pickingState, setPicking] = useState(widget === null);
   const controlled = onChooseKind !== undefined;
   const picking = controlled ? widget === null && !chosenKind : pickingState;
+  /**
+   * The form's store outlives the modal: `useForm` lives here, and
+   * `destroyOnHidden` only unmounts the `<Form>`. On the next mount AntD merges
+   * `initialValues` *under* whatever the store still holds, so the previous
+   * widget's kind won — a "Bars" widget added after a headline number was
+   * saved as a second headline number. Each opening starts from its own values.
+   */
+  const startFrom = (next: WidgetKind) => {
+    form.resetFields();
+    form.setFieldsValue(initialValues(widget, next, datasets));
+    setValues({});
+  };
   useEffect(() => {
     if (open) {
       setPicking(widget === null);
-      if (widget) setKind(widget.kind);
+      const next = widget?.kind ?? chosenKind ?? "KPI";
+      setKind(next);
+      startFrom(next);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, widget]);
   useEffect(() => {
-    if (chosenKind) setKind(chosenKind);
-  }, [chosenKind]);
+    if (chosenKind) {
+      setKind(chosenKind);
+      form.setFieldsValue({ kind: chosenKind });
+    }
+  }, [chosenKind, form]);
   // A widget's question is several choices — a dataset, a dimension, a
   // period — and closing the modal would take them all (§74).
   const { touch, requestClose } = useDiscardGuard({ close: onClose, what: "widget" });
@@ -165,6 +183,7 @@ export function WidgetModal({
 
   const pickKind = (item: WidgetKind) => {
     setKind(item);
+    form.setFieldsValue({ kind: item });
     setValues((current) => ({ ...current, kind: item }));
     if (onChooseKind) onChooseKind(item);
     else setPicking(false);

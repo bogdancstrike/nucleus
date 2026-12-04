@@ -142,6 +142,48 @@ describe("choosing what a widget shows", () => {
   });
 });
 
+describe("adding one widget after another", () => {
+  /** The modal as the dashboard page drives it: kept mounted, opened again for the next widget. */
+  function modal(isOpen: boolean, chosenKind: WidgetKind | null, onSave: (input: WidgetInput) => void) {
+    return (
+      <WidgetModal
+        open={isOpen}
+        widget={null}
+        datasets={DATASETS}
+        kinds={ALL_KINDS}
+        saving={false}
+        period="30d"
+        resources={explorerCatalogue.items}
+        onClose={vi.fn()}
+        onSave={onSave}
+        chosenKind={chosenKind}
+        onChooseKind={vi.fn()}
+      />
+    );
+  }
+
+  it("saves the second widget as the kind chosen for it, not the first one's", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn<(input: WidgetInput) => void>();
+    const { rerender } = renderWithProviders(modal(true, "KPI", onSave));
+    fireEvent.change(await screen.findByPlaceholderText("Open tickets by severity"), { target: { value: "Open" } });
+    await user.click(screen.getByTestId("save-widget"));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]![0].kind).toBe("KPI");
+
+    rerender(modal(false, null, onSave));
+    rerender(modal(true, null, onSave));
+    rerender(modal(true, "BAR_CHART", onSave));
+    const title = await screen.findByPlaceholderText("Open tickets by severity");
+    // A fresh form: nothing carried over from the widget just added.
+    expect(title).toHaveValue("");
+    fireEvent.change(title, { target: { value: "Bars" } });
+    await user.click(screen.getByTestId("save-widget"));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(2));
+    expect(onSave.mock.calls[1]![0]).toMatchObject({ kind: "BAR_CHART", title: "Bars" });
+  });
+});
+
 describe("every kind saves the config its widget reads", () => {
   it.each(ALL_KINDS)("%s", async (kind) => {
     const user = userEvent.setup();
