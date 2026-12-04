@@ -135,13 +135,20 @@ def blob(app=None, operation: str = "", request=None, **_: Any):
     verify(key, expires_at, signature)
     body = store.get(key)
 
+    from urllib.parse import quote
+
     name = str(args.get("filename") or key.rsplit("/", 1)[-1])
     shown = str(args.get("inline") or "").lower() in ("1", "true", "yes")
+    # `filename` and `inline` are not signed, so they must not be able to turn
+    # a stored file into a page: `presentation` serves anything that is not a
+    # plain image, PDF, text or media file as an octet-stream download.
+    disposition, kind = storage.presentation(name, shown)
     return Response(
         body,
-        mimetype=storage.content_type_for(name),
+        mimetype=kind,
         headers={
-            "Content-Disposition": f'{"inline" if shown else "attachment"}; filename="{name}"',
+            "Content-Disposition": f'{disposition}; filename="{quote(name)}"',
+            "X-Content-Type-Options": "nosniff",
             # A signed link is a capability with an expiry; a cache that
             # outlived it would serve the object after the link stopped
             # working, which is the one thing the expiry is for.

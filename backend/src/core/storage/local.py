@@ -41,7 +41,9 @@ class LocalStorage:
         # `key_for`, but a store that trusts its input is one traversal away
         # from serving `/etc/passwd`.
         target = (self._root / key).resolve()
-        if not str(target).startswith(str(self._root.resolve())):
+        # `is_relative_to`, not a string prefix: `/data/storage2/x` starts
+        # with `/data/storage` and is outside it.
+        if not target.is_relative_to(self._root.resolve()):
             raise ValidationError("That storage key is not inside the store.")
         return target
 

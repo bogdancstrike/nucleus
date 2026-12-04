@@ -10,7 +10,10 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "CONNECT_TIMEOUT_SECONDS", "READ_TIMEOUT_SECONDS", "_unreachable", "URL_TTL_SECONDS",
         "MAX_UPLOAD_BYTES", "REFUSED_EXTENSIONS", "SignedUrl", "StoredObject", "Storage",
     ),
-    "keys": ("key_for", "extension_of", "content_type_for", "refuse_unacceptable"),
+    "keys": (
+        "key_for", "extension_of", "content_type_for", "refuse_unacceptable",
+        "INLINE_SAFE_TYPES", "presentation",
+    ),
     "object_storage": ("ObjectStorage",),
     "local": ("LocalStorage", "_store", "for_config"),
 })

@@ -112,17 +112,18 @@ class ObjectStorage:
         )
 
     def download_url(self, key: str, *, filename: str = "", inline: bool = False) -> SignedUrl:
+        from src.core.storage.keys import presentation
+
         params: dict[str, Any] = {"Bucket": self._bucket, "Key": key}
-        if filename:
-            # So the browser saves it under the name the person gave it rather
-            # than under the generated key — or *shows* it under that name,
-            # when the caller wants a preview rather than a download (§20).
-            # The disposition is the only difference between the two: the same
-            # object, the same signature, one word.
-            disposition = "inline" if inline else "attachment"
-            params["ResponseContentDisposition"] = (
-                f'{disposition}; filename="{quote(filename)}"'
-            )
+        # The browser saves (or shows) it under the name the person gave it
+        # rather than the generated key. Whether it may be *shown* at all is
+        # decided by `presentation`, and the content type is overridden with
+        # it, so an object stored as `text/html` is never rendered from here.
+        disposition, kind = presentation(filename or key.rsplit("/", 1)[-1], inline)
+        params["ResponseContentType"] = kind
+        params["ResponseContentDisposition"] = (
+            f'{disposition}; filename="{quote(filename)}"' if filename else disposition
+        )
         return self._signed("get_object", params, "GET")
 
     def put(self, key: str, stream: BinaryIO | bytes, *, content_type: str) -> StoredObject:

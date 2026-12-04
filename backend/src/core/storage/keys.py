@@ -47,6 +47,32 @@ def content_type_for(filename: str, declared: str = "") -> str:
     return guessed or declared or "application/octet-stream"
 
 
+#: What a browser may be shown *in place* rather than handed as a download.
+#: Everything else — HTML, SVG, XML, scripts, and any type nobody listed — is
+#: served as `application/octet-stream` with `attachment`, whatever it was
+#: uploaded as: a file someone uploads is shown on the storage origin, and an
+#: HTML or SVG file shown there runs its script for whoever opens the link.
+INLINE_SAFE_TYPES = frozenset({
+    "image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp",
+    "application/pdf", "text/plain", "text/csv", "text/markdown", "application/json",
+    "audio/mpeg", "audio/ogg", "audio/wav", "audio/webm",
+    "video/mp4", "video/webm", "video/ogg",
+})
+
+
+def presentation(name: str, inline: bool) -> tuple[str, str]:
+    """How a stored file is served: `(disposition, content type)`.
+
+    Derived from the name alone, never from what was declared at upload, so an
+    `.html` uploaded as `image/png` — or an unknown extension declared as
+    `text/html` — is still a download.
+    """
+    kind = content_type_for(name)
+    if kind not in INLINE_SAFE_TYPES:
+        return "attachment", "application/octet-stream"
+    return ("inline" if inline else "attachment"), kind
+
+
 def refuse_unacceptable(filename: str, size_bytes: int) -> None:
     """Say no before a URL is issued, not after the bytes have moved."""
     extension = extension_of(filename)
