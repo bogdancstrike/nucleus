@@ -90,7 +90,7 @@
   background: var(--nu-surface); color: var(--nu-accent-ink); font-size: 15px;
 }
 .nu-door-text { display: flex; flex-direction: column; min-width: 0; }
-.nu-door-label { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.nu-door-label { font-size: 13px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nu-door-hint {
   font-size: 11px; color: var(--nu-text-secondary); line-height: 1.3;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

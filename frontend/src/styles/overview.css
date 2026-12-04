@@ -81,7 +81,10 @@
 .nx-ov-home .nu-home-task .ant-typography-danger { font-weight: 600; }
 .nx-ov-home .nu-home-feed { padding: 10px 0; align-items: baseline; font-size: 13.5px; line-height: 1.4; }
 
-.nx-ov-home .nu-home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Two across where the side column is wide enough for a label (desktop and
+   phone), one where it is not: at tablet width the column is ~190px, two doors
+   were 93px each, and "Analytics" ran out of its tile and scrolled the page. */
+.nx-ov-home .nu-home-doors { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); }
 .nx-ov-home .nu-door {
   min-height: 44px; padding: 9px 10px; border-radius: 18px;
   background: rgba(var(--nu-ink-rgb), 0.04); border: 0;
