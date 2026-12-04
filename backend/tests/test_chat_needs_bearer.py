@@ -360,3 +360,18 @@ def test_the_owner_renames_archives_and_manages_members(client, people, live_cal
     assert _post(client, people["manager"], channel["id"], "anyone?").status_code == 409
     listing = client.get(CHANNELS, headers=people["manager"]).get_json()
     assert channel["id"] not in {item["id"] for item in listing["items"]}
+
+
+@pytest.mark.database
+def test_a_mention_in_a_private_channel_does_not_carry_the_message_outside_it(client, people, live_calls):
+    """The notification body is the message: nobody outside the channel gets it."""
+    from src.core.db import session_scope
+    from src.models.platform import Notification
+
+    private = client.post(CHANNELS, json={"name": _name(), "visibility": "PRIVATE"},
+                          headers=people["admin"]).get_json()
+    _post(client, people["admin"], private["id"], "@Otto Operator the secret plan")
+    with session_scope() as session:
+        assert session.scalar(select(Notification.id).where(
+            Notification.user_id == _user_id("operator"),
+            Notification.resource_id == private["id"])) is None

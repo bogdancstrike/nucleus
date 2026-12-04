@@ -81,8 +81,18 @@ def _notify_mentions(session, row: Comment, resource, record_id, label: str, pri
 
     excerpt = row.body if len(row.body) <= 160 else f"{row.body[:157]}…"
     where = f"#{label}" if getattr(resource, "key", "") == "chat_channel" else label
+    # A private conversation (a private channel, a DM) has an audience; a
+    # mention of somebody outside it must not carry the message to them —
+    # the notification body *is* the message.
+    audience = None
+    if getattr(resource, "key", "") == "chat_channel":
+        from src.services.collaboration.chat.access import readers
+
+        audience = readers(session, record_id)
     for person in row.mentions or []:
         if person == str(principal.user_id) or person in skip:
+            continue
+        if audience is not None and str(person) not in audience:
             continue
         notifications.publish(
             session,

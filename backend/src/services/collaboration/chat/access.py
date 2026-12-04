@@ -84,6 +84,16 @@ def label(session, channel_id: Any) -> str:
     return row.name if row.kind == "CHANNEL" else "a direct message"
 
 
+def readers(session, channel_id: Any) -> set[str] | None:
+    """Who may read this conversation: None when anybody may (a public channel)."""
+    from src.models.collab import ChatChannel
+
+    row = session.get(ChatChannel, channel_id)
+    if row is not None and row.visibility == "PUBLIC" and row.kind == "CHANNEL":
+        return None
+    return set(audience(session, channel_id))
+
+
 def audience(session, channel_id: Any) -> list[str]:
     from src.models.collab import ChatMember
 
