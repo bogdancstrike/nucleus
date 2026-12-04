@@ -55,7 +55,7 @@ def test_reading_the_list_does_not_carry_the_right_to_change_it(client, monkeypa
 
     refused = client.post(BULK, json=body, headers=headers)
     assert refused.status_code == 403
-    assert refused.get_json()["details"]["missing"] == ["records.update"]
+    assert refused.get_json()["details"]["missing"] == ["records.bulk", "records.update"]
 
     # But the *preview* answers, with the refusal as a counted reason. A 403
     # with no number in it tells a reader nothing about the selection they are

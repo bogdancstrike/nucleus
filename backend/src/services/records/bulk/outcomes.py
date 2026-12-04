@@ -87,7 +87,7 @@ def apply_rows(session, resource_type: Any, payload: dict[str, Any], *, principa
     found = {row.id: row for row in session.scalars(_lookup(resource, list(wanted)))}
 
     results: list[dict[str, Any]] = []
-    applied = unchanged = 0
+    applied = unchanged = held = 0
     failed: list[dict[str, Any]] = []
     for identifier, item in wanted.items():
         row = found.get(identifier)
@@ -109,6 +109,17 @@ def apply_rows(session, resource_type: Any, payload: dict[str, Any], *, principa
         nested = session.begin_nested()
         try:
             writes._refuse_a_lost_race(resource, row, item.get("expected_updated_at"))
+            # A grid save is as subject to approval rules as a form save.
+            held_request = writes.update_requested.first(
+                session, resource, row, values, item["changes"], principal=principal
+            )
+            if held_request is not None:
+                nested.commit()
+                entry.update(status="held", pending_approval=held_request, problems=[],
+                             message="Held for approval.")
+                results.append(entry)
+                held += 1
+                continue
             moved = writes.apply_values(session, resource, row, values, principal=principal)
             nested.commit()
         except ApiError as error:
@@ -132,6 +143,7 @@ def apply_rows(session, resource_type: Any, payload: dict[str, Any], *, principa
         "requested": len(wanted),
         "applied": applied,
         "unchanged": unchanged,
+        "held": held,
         "failed": failed,
         "results": results,
         "records": [{"id": r["id"], "title": r["title"]} for r in results if r["status"] == "applied"][:SAMPLE],

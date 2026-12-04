@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
 from typing import Any, Callable
 
 from sqlalchemy import select
@@ -30,6 +30,8 @@ class Subject:
     current: dict[str, Any]
     edit_permission: str
     apply: Callable[..., set[str]]
+    #: Filled by `apply` when an approval rule held the restore back instead.
+    pending: dict[str, Any] = dataclass_field(default_factory=dict)
 
 
 def _subject(session, resource_type: str, record_id: Any, *, principal) -> Subject:
@@ -67,6 +69,7 @@ def _subject(session, resource_type: str, record_id: Any, *, principal) -> Subje
         raise ValidationError(f"{resource.label} have no editable fields to version.",
                               details={"resource_type": resource.key})
     row = writes._load(session, resource, record_id)
+    pending: dict[str, Any] = {}
 
     def apply_record(values: dict[str, Any], *, metadata, message) -> set[str]:
         try:
@@ -81,6 +84,13 @@ def _subject(session, resource_type: str, record_id: Any, *, principal) -> Subje
                 f"That version cannot be restored: {first['message']}",
                 details={"problems": problems, **dict(first.get("details") or {})},
             )
+        # A restore is an edit, and an approval rule that holds a form save
+        # holds this too — otherwise restoring an old version was the way
+        # round a rule (set priority CRITICAL, then "restore" it).
+        held = writes.update_requested.first(session, resource, row, coerced, values, principal=principal)
+        if held is not None:
+            pending.update(held)
+            return set()
         before = writes._state(resource, row, only=coerced)
         for name, value in coerced.items():
             setattr(row, name, value)
@@ -107,7 +117,7 @@ def _subject(session, resource_type: str, record_id: Any, *, principal) -> Subje
     return Subject(
         key=resource.key, label=resource.label.rstrip("s"), fields=fields, row=row,
         title=resource.label_for(row), current=writes._state(resource, row),
-        edit_permission=writes.UPDATE_PERMISSION, apply=apply_record,
+        edit_permission=writes.UPDATE_PERMISSION, apply=apply_record, pending=pending,
     )
 
 

@@ -51,6 +51,14 @@ def restore(session, resource_type: str, record_id: Any, payload: dict[str, Any]
                   "whole_version": whole, "restored_at": now().isoformat()},
         message=message,
     )
+    if subject.pending:
+        return {
+            "restored": [],
+            "version": number,
+            "pending_approval": dict(subject.pending),
+            "message": "That change needs approval; it was sent for review.",
+            "history": history(session, subject.key, subject.row.id, {}, principal=principal),
+        }
     return {
         "restored": sorted(changed),
         "version": number,

@@ -26,6 +26,10 @@ from src.services.records.bulk.resolution import (
 from src.services.records.explorer import resource_for
 
 
+#: Acting on a whole selection at once (§43).
+BULK_PERMISSION = "records.bulk"
+
+
 def parse_selection(payload: dict[str, Any]) -> Selection:
     """Read a selection off a request body, refusing an empty one."""
     body = _object(payload)
@@ -97,8 +101,10 @@ def apply(session, resource_type: Any, payload: dict[str, Any], *, principal) ->
     # forty rows and then discovered it was not allowed is worse than one that
     # never started.
     principal.require(
-        writes.DELETE_PERMISSION if action == "delete" else writes.UPDATE_PERMISSION
+        BULK_PERMISSION,
+        writes.DELETE_PERMISSION if action == "delete" else writes.UPDATE_PERMISSION,
     )
+    raw_changes = dict(_object(payload).get("changes") or {}) if action == "update" else {}
 
     rows = _rows(session, resource, selection, principal=principal)
     if len(rows) > MAX_ROWS:
@@ -111,6 +117,7 @@ def apply(session, resource_type: Any, payload: dict[str, Any], *, principal) ->
     applied: list[dict[str, Any]] = []
     unchanged: list[dict[str, Any]] = []
     failed: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
 
     for row in rows:
         entry = {"id": str(row.id), "title": resource.label_for(row)}
@@ -124,10 +131,18 @@ def apply(session, resource_type: Any, payload: dict[str, Any], *, principal) ->
                 writes.remove_row(session, resource, row, principal=principal)
                 applied.append(entry)
             else:
-                moved = writes.apply_values(
-                    session, resource, row, dict(changes), principal=principal
+                # The same approval rules as a single save: an edit a rule
+                # says needs a second pair of eyes is held, not applied.
+                held_request = writes.update_requested.first(
+                    session, resource, row, dict(changes), raw_changes, principal=principal
                 )
-                (applied if moved else unchanged).append(entry)
+                if held_request is not None:
+                    held.append({**entry, "pending_approval": held_request})
+                else:
+                    moved = writes.apply_values(
+                        session, resource, row, dict(changes), principal=principal
+                    )
+                    (applied if moved else unchanged).append(entry)
             nested.commit()
         except ApiError as error:
             nested.rollback()
@@ -143,6 +158,7 @@ def apply(session, resource_type: Any, payload: dict[str, Any], *, principal) ->
         # folding them into "failed" would report it as a problem.
         "unchanged": len(unchanged),
         "failed": failed,
+        "held": held,
         "records": applied[:SAMPLE],
         "message": _outcome(resource, action, len(applied), len(unchanged), failed),
     }
