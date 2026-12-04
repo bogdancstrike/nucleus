@@ -9,6 +9,7 @@ from flask import g, request
 from src.core.auth import tokens, users
 from src.core.auth.api_keys import principal_for_key
 from src.core.auth.principal import Principal
+from src.core.auth.sessions import client_address
 from src.core.errors import UnauthorizedError
 
 
@@ -30,7 +31,7 @@ def principal_from_request(*, required: bool = True) -> Principal | None:
         # A machine calling with an API client's key (§25, §31): it acts as
         # the client's owner, holding only what both owner and scopes grant.
         principal, client_id = principal_for_key(
-            request.headers["X-Api-Key"], address=request.remote_addr
+            request.headers["X-Api-Key"], address=client_address()
         )
         g.api_client_id = client_id
         g.principal = principal

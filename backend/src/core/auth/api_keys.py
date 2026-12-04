@@ -43,6 +43,37 @@ def _hash(plaintext: str) -> str:
     return f"sha256${hashlib.sha256(plaintext.encode()).hexdigest()}"
 
 
+def _address_allowed(address: str | None, allowed: list[str]) -> bool:
+    """Whether `address` is inside one of the client's allowed addresses or ranges.
+
+    The allow-list holds CIDR ranges as well as single addresses
+    (`10.0.0.0/8`); comparing strings matched only exact single addresses, so
+    a client restricted to a range was refused from every address in it. An
+    unknown caller address never matches a non-empty list.
+    """
+    import ipaddress
+
+    if not address:
+        return False
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    for entry in allowed:
+        try:
+            if ip in ipaddress.ip_network(str(entry).strip(), strict=False):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def _caller_address() -> str:
+    from src.core.auth.sessions import client_address
+
+    return client_address()
+
+
 def principal_for_key(plaintext: str, *, address: str | None = None):
     """The principal an API key acts as, or a refusal saying why not."""
 
@@ -66,7 +97,7 @@ def principal_for_key(plaintext: str, *, address: str | None = None):
         client = session.get(ApiClient, credential.api_client_id)
         if client is None or client.deleted_at is not None or client.status != "ACTIVE":
             raise UnauthorizedError("That API key's client is not active.")
-        if client.allowed_ips and address and address not in client.allowed_ips:
+        if client.allowed_ips and not _address_allowed(address, client.allowed_ips):
             raise ForbiddenError("Calls with this key are not allowed from your address.",
                                  details={"address": address})
         owner = client.owner
@@ -116,7 +147,7 @@ def capture(status_code: int) -> dict[str, Any] | None:
         "path": str(request.url_rule or request.path)[:300],
         "status_code": int(status_code),
         "duration_ms": round((perf_counter() - started) * 1000, 2) if started else 0,
-        "ip_address": (request.headers.get("X-Forwarded-For") or request.remote_addr or "")[:64] or None,
+        "ip_address": (_caller_address() or "")[:64] or None,
         "bytes_out": 0,
     }
 

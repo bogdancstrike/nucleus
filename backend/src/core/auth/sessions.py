@@ -126,11 +126,38 @@ def only_current(session, *, user_id, token_id: str) -> None:
     )
 
 
+def client_address() -> str:
+    """The caller's address, as far as it can be trusted.
+
+    The *leftmost* `X-Forwarded-For` entry is whatever the caller sent, so a
+    rate limit keyed on it was a rate limit anybody could reset by inventing a
+    new address per request. Each trusted proxy appends the address it saw, so
+    the caller is the entry `TRUSTED_PROXY_HOPS` from the right — and the
+    header is only read at all when the connection itself comes from a private
+    or loopback address, i.e. from a proxy rather than from the internet.
+    """
+    import ipaddress
+
+    from src.config import Config
+
+    peer = request.remote_addr or ""
+    hops = max(0, int(Config.TRUSTED_PROXY_HOPS or 0))
+    chain = [part.strip() for part in (request.headers.get("X-Forwarded-For") or "").split(",") if part.strip()]
+    if hops and chain:
+        try:
+            behind_proxy = ipaddress.ip_address(peer).is_private or ipaddress.ip_address(peer).is_loopback
+        except ValueError:
+            behind_proxy = False
+        if behind_proxy:
+            return chain[-hops] if len(chain) >= hops else chain[0]
+    return peer or "unknown"
+
+
 def session_fingerprint() -> dict[str, str]:
     """What gets recorded on a session/audit row about *how* a call arrived."""
     agent = request.headers.get("User-Agent", "")
-    forwarded = request.headers.get("X-Forwarded-For", "")
-    ip = (forwarded.split(",")[0].strip() if forwarded else request.remote_addr) or "0.0.0.0"
+    address = client_address()
+    ip = address if address != "unknown" else "0.0.0.0"
     return {"ip_address": ip, "user_agent": agent[:400], "device": device_of(agent)}
 
 

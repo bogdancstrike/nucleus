@@ -19,10 +19,9 @@ def _method(request, default: str = "GET") -> str:
 
 
 def _client() -> str:
-    from flask import request as flask_request
+    from src.core.auth.sessions import client_address
 
-    forwarded = (flask_request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-    return forwarded or flask_request.remote_addr or "unknown"
+    return client_address()
 
 
 @requires("dashboards.manage")

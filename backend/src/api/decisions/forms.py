@@ -68,10 +68,9 @@ def public_form(app=None, operation: str = "", request=None, **kwargs: Any):
 @optional
 def public_submit(app=None, operation: str = "", request=None, **kwargs: Any):
     """Answer a form. Rate-limited per address and guarded by a challenge."""
-    from flask import request as flask_request
+    from src.core.auth.sessions import client_address
 
-    forwarded = (flask_request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-    client = forwarded or flask_request.remote_addr or "unknown"
+    client = client_address()
     with session_scope() as session:
         return service.submit(session, str(kwargs.get("slug") or ""), json_body(),
                               principal=maybe_me(), client=client), 201

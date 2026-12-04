@@ -36,6 +36,11 @@ class Config:
     API_PORT = _int("API_PORT", 5101)
     API_PREFIX = os.getenv("API_PREFIX", "/platform")
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
+    #: How many reverse proxies in front of the API append to
+    #: `X-Forwarded-For` (the bundled nginx is one). The caller's address is
+    #: the entry that many hops from the right; anything further left was
+    #: written by the caller and is never trusted (`core.auth.sessions`).
+    TRUSTED_PROXY_HOPS = _int("TRUSTED_PROXY_HOPS", 1)
     ALLOWED_ORIGINS = [
         o.strip()
         for o in os.getenv(
