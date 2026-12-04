@@ -54,14 +54,19 @@ def test_a_thread_is_no_wider_than_what_the_reader_may_see(client, monkeypatch, 
 @pytest.mark.database
 def test_a_timeline_needs_only_the_permission_to_read_the_record(client, monkeypatch, planted):
     resource_id = str(uuid4())
-    _plant(planted, resource_type="audit_test_entity", resource_id=resource_id)
-    # VIEWER holds records.view and not audit.view.
+    _plant(planted, resource_type="task", resource_id=resource_id)
+    # VIEWER holds records.view and not audit.view: a record's own history is
+    # theirs to read; another kind's is not (tests/test_audit_timeline_access).
     headers = _authenticate(monkeypatch, "user", "viewer")
 
     timeline = client.get(
-        f"{PREFIX}/api/audit/timeline?resource_type=audit_test_entity&resource_id={resource_id}",
+        f"{PREFIX}/api/audit/timeline?resource_type=task&resource_id={resource_id}",
         headers=headers,
     )
+    assert client.get(
+        f"{PREFIX}/api/audit/timeline?resource_type=audit_test_entity&resource_id={resource_id}",
+        headers=headers,
+    ).status_code == 403
     ledger = client.get(f"{PREFIX}/admin/audit", headers=headers)
 
     assert timeline.status_code == 200
