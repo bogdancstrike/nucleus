@@ -35,14 +35,14 @@ def _webhook(session, *, rule: AlertRule, match: Match, config: dict[str, Any], 
         }
     ).encode()
     from src.core import outbound
+    from src.services.automation.workflows import signing
 
+    headers = {"Content-Type": "application/json", "User-Agent": "Nucleus-Automation/1"}
+    key = signing.signing_key(session)
+    if key:
+        headers[signing.HEADER] = signing.signature(key, payload)
     try:
-        status = outbound.post_json(
-            url,
-            payload,
-            timeout=WEBHOOK_TIMEOUT_SECONDS,
-            headers={"Content-Type": "application/json", "User-Agent": "Nucleus-Automation/1"},
-        )
+        status = outbound.post_json(url, payload, timeout=WEBHOOK_TIMEOUT_SECONDS, headers=headers)
     except outbound.BlockedAddress as exc:
         raise WebhookRefused(f"blocked: {exc}") from exc
     if status >= 300:

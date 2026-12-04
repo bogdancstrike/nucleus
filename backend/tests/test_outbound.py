@@ -107,6 +107,9 @@ def test_the_webhook_action_says_why_it_did_not_send(monkeypatch):
     rule = SimpleNamespace(id="r", name="n", severity="INFO", resource_type="ticket")
     match = SimpleNamespace(id="1", label="l", path="/p")
     monkeypatch.setattr(webhook, "_webhook_url", lambda raw: raw)
+    from src.services.automation.workflows import signing
+
+    monkeypatch.setattr(signing, "signing_key", lambda _session: None)  # no database here
     with pytest.raises(webhook.WebhookRefused, match="blocked"):
         webhook._webhook(None, rule=rule, match=match, config={"url": "http://127.0.0.1:1/x"})
     monkeypatch.setattr(outbound, "post_json", lambda *_a, **_k: 500)
