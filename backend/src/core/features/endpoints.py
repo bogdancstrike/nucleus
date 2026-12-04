@@ -53,6 +53,7 @@ def _score(pattern: str, url: str) -> int | None:
     return 10_000 + len(pattern) if url == pattern else None
 
 
+@functools.lru_cache(maxsize=4096)
 def owner_of(url: str) -> tuple[str | None, bool]:
     """(flag key, decided) for an `api_url`. `decided` is False when neither a
     flag nor the core list claims it — which the endpoint-map test refuses."""
@@ -77,9 +78,20 @@ def endpoint_owners() -> dict[str, str | None]:
 
 
 def endpoints_of(key: str) -> list[dict[str, Any]]:
-    """The endpoints one flag owns, as `METHOD /url` rows for the admin screen."""
-    return [
-        {"methods": [m.upper() for m in entry["request_method"]], "url": entry["api_url"]}
-        for entry in _endpoint_entries()
-        if owner_of(entry["api_url"])[0] == key
-    ]
+    """The endpoints one flag owns, as `METHOD /url` rows for the admin screen.
+
+    Read from a map built once: the feature catalogue and the endpoint map do
+    not change while the process runs, and working the owner out afresh for
+    every endpoint for every flag was 18 000 `owner_of` calls per `/admin/flags`.
+    """
+    return [dict(row, methods=list(row["methods"])) for row in _endpoints_by_owner().get(key, ())]
+
+
+@functools.lru_cache(maxsize=1)
+def _endpoints_by_owner() -> dict[str | None, tuple[dict[str, Any], ...]]:
+    grouped: dict[str | None, list[dict[str, Any]]] = {}
+    for entry in _endpoint_entries():
+        grouped.setdefault(owner_of(entry["api_url"])[0], []).append(
+            {"methods": [m.upper() for m in entry["request_method"]], "url": entry["api_url"]}
+        )
+    return {key: tuple(rows) for key, rows in grouped.items()}

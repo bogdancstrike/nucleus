@@ -227,3 +227,16 @@ def test_require_raises_the_documented_error(flags):
 
 def test_state_on_with_no_row_gates_nothing():
     assert features.state_on(None) is True
+
+
+def test_listing_every_flags_endpoints_is_cheap():
+    """`/admin/flags` asks for every flag's endpoints; it used to cost ~200 ms."""
+    import time
+
+    from src.core.feature_catalogue import FEATURES
+
+    features.endpoints_of(FEATURES[0].key)  # warm
+    started = time.perf_counter()
+    rows = [features.endpoints_of(feature.key) for feature in FEATURES]
+    assert time.perf_counter() - started < 0.05
+    assert sum(len(found) for found in rows) == sum(1 for owner in features.endpoint_owners().values() if owner)
