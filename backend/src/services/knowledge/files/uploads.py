@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from src.core import audit, storage
 from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError, ValidationError
+from src.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from src.models.content import FileObject
 from src.services.knowledge.files.browsing import (
     MANAGE_PERMISSION,
@@ -81,6 +81,20 @@ def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, An
     }
 
 
+def _require_uploader(row, principal) -> None:
+    """Only whoever started an upload may finish it.
+
+    Otherwise anybody with `files.manage` could put their own bytes behind a
+    colleague's half-finished upload — and the file would then be listed as
+    the colleague's.
+    """
+    if row.owner_id and row.owner_id != principal.user_id and not principal.is_admin:
+        raise ForbiddenError(
+            "Only the person who started this upload can finish it.",
+            details={"file_id": str(row.id)},
+        )
+
+
 def confirm_upload(session, file_id: Any, *, principal) -> dict[str, Any]:
     """Check the object is actually there, then let the file be seen.
 
@@ -90,12 +104,30 @@ def confirm_upload(session, file_id: Any, *, principal) -> dict[str, Any]:
     """
     principal.require(MANAGE_PERMISSION)
     row = _file(session, file_id)
+    _require_uploader(row, principal)
 
-    stored = storage.for_config().stat(row.storage_key or "")
+    store = storage.for_config()
+    stored = store.stat(row.storage_key or "")
     if stored is None:
         raise ConflictError(
             "Those bytes never arrived. The upload can be retried.",
             details={"file_id": str(row.id), "status": row.status},
+        )
+    # The limit was checked against the size the client *declared*, and the
+    # presigned PUT carries no length condition — so the bytes that arrived
+    # are checked here, and refused (and removed) if they break either.
+    declared = int(row.size_bytes or 0)
+    if row.status == UPLOADING and (
+        stored.size_bytes > storage.MAX_UPLOAD_BYTES or (declared and stored.size_bytes > declared)
+    ):
+        store.delete(row.storage_key or "")
+        raise ValidationError(
+            "The file that arrived is larger than the upload allowed.",
+            details={
+                "size_bytes": stored.size_bytes,
+                "declared": declared,
+                "maximum": storage.MAX_UPLOAD_BYTES,
+            },
         )
 
     row.size_bytes = stored.size_bytes
@@ -125,6 +157,7 @@ def receive_bytes(session, file_id: Any, data: bytes, *, principal) -> dict[str,
 
     principal.require(MANAGE_PERMISSION)
     row = _file(session, file_id)
+    _require_uploader(row, principal)
     if row.status != UPLOADING:
         raise ConflictError("That file has already been uploaded.", details={"status": row.status})
     limit = Config.MAX_UPLOAD_MB * 1024 * 1024

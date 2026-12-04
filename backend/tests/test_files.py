@@ -285,3 +285,47 @@ def test_reading_files_does_not_carry_the_right_to_change_them(client, monkeypat
     refused = client.post(FILES, json={"name": "mine.txt", "size_bytes": 4}, headers=headers)
     assert refused.status_code == 403
     assert "files.manage" in str(refused.get_json())
+
+
+def _begin(client, headers, name: str, size: int) -> dict:
+    begun = client.post(FILES, json={"name": name, "size_bytes": size}, headers=headers)
+    assert begun.status_code == 201, begun.get_json()
+    return begun.get_json()
+
+
+@pytest.mark.database
+def test_bytes_larger_than_declared_are_refused_and_removed(client, monkeypatch):
+    """The presigned PUT has no length condition, so the confirm checks."""
+    from src.core import storage
+
+    headers = _authenticate(monkeypatch)
+    opening = _begin(client, headers, f"small-{uuid4().hex[:6]}.txt", 4)
+    status = _put(opening["upload"]["url"], b"far more than four bytes", "text/plain")
+    if status >= 400:
+        pytest.skip(f"object storage refused the upload ({status}); is MinIO running?")
+
+    refused = client.post(f"{FILES}/{opening['file']['id']}/confirm", headers=headers)
+    assert refused.status_code == 400
+    assert refused.get_json()["details"]["declared"] == 4
+    key = storage.for_config()
+    from src.core.db import session_scope
+    from src.models.content import FileObject
+
+    with session_scope() as session:
+        row = session.get(FileObject, opening["file"]["id"])
+        assert row.status == "UPLOADING"
+        assert key.stat(row.storage_key) is None
+
+
+@pytest.mark.database
+def test_only_the_uploader_finishes_an_upload(client, monkeypatch):
+    """Otherwise a colleague's bytes appear behind somebody else's name."""
+    from tests.personas import as_each
+
+    headers = as_each(monkeypatch)
+    opening = _begin(client, headers("manager"), f"theirs-{uuid4().hex[:6]}.txt", 3)
+    file_id = opening["file"]["id"]
+    assert client.post(f"{FILES}/{file_id}/confirm", headers=headers("operator")).status_code == 403
+    assert client.post(
+        f"{FILES}/{file_id}/content", data=b"abc", headers=headers("operator")
+    ).status_code == 403
