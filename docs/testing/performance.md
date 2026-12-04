@@ -160,6 +160,22 @@ seeded database:
 * The once-a-minute session touches are excluded from counts so a budget never
   depends on the clock.
 
+### Audit 2026-12-04
+
+| endpoint | before | after | change |
+|---|---|---|---|
+| `GET /admin/flags` | ≈220 ms (18 000 `owner_of` calls) | ≈10 ms | endpoint ownership computed once per process (`core/features/endpoints.py`) |
+| `GET /api/work/sprints` | 53 statements for 24 sprints | ≤12 (budgeted) | scopes and projects in one query each (`services/work/sprints`) |
+| `GET /api/relationships/network` | ≈100 ms, dataset declarations rebuilt ~300×/request | declarations built once | `explorer/registry._resources` memoised |
+| `GET /api/announcements` | every reader's receipt loaded per notice | not loaded | `Announcement.receipts` no longer `selectin` |
+| newest-first lists (`apply_sort`) | `DESC NULLS LAST` on NOT NULL columns → seq scan + sort (5.4 ms on 62k logs) | index scan backward (0.08 ms) | nulls clause only on nullable columns |
+
+Left, measured but not changed: the default `lazy="joined"` chains on
+`User.role/department` and the business models (4–8× hydration cost on wide
+lists), `/api/customer-health` and `/api/contracts*` filtering and paging in
+Python, `/admin/logs` facets over the whole table, and
+`/api/relationships/overview`'s ~60 count statements.
+
 ## Frontend
 
 **Bundle budget** (`make bundle-budget`, `loadtest/frontend/bundle-budget.mjs`),
