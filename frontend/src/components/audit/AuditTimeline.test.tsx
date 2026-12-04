@@ -78,9 +78,9 @@ describe("the per-record audit timeline", () => {
 
     renderWithProviders(<AuditTimeline resourceType="ticket" resourceId="ticket-1" />);
 
-    expect(
-      await screen.findByText("You do not have permission to read this record's history"),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/View records/)).toBeInTheDocument();
+    // A clean no-access state: not an error, and no retry that would be refused again.
+    expect(await screen.findByText("This history is not open to you")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
   });
 });

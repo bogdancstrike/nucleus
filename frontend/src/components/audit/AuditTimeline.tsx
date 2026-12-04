@@ -102,16 +102,23 @@ export function AuditTimeline({
 
   if (timeline.isError) {
     const error = timeline.error;
-    const forbidden = error instanceof ApiError && error.isForbidden;
+    if (error instanceof ApiError && error.isForbidden) {
+      // A refusal is an answer, not a failure: no red, no retry that would be
+      // refused again (a person's history, for instance, is for whoever
+      // manages their account — reading the directory is not enough).
+      return (
+        <EmptyState
+          compact
+          title="This history is not open to you"
+          hint="Your role can see this record but not its change history."
+        />
+      );
+    }
     return (
       <Alert
-        type={forbidden ? "warning" : "error"}
+        type="error"
         showIcon
-        message={
-          forbidden
-            ? "You do not have permission to read this record's history"
-            : "Could not load this record's history"
-        }
+        message="Could not load this record's history"
         description={apiErrorDetails(error, 2)}
         action={
           <Button size="small" onClick={() => void timeline.refetch()}>
