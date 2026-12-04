@@ -58,7 +58,17 @@ function draw(Body: (props: ModuleBodyProps) => JSX.Element, kind: string, confi
 const refused = () => HttpResponse.json({ error: "forbidden", message: "no" }, { status: 403 });
 
 const soon = new Date(Date.now() + 2 * 3_600_000).toISOString();
-const today = new Date().toISOString().slice(0, 10);
+/**
+ * A local calendar day, `offset` days from now. The agenda labels days in the
+ * reader's zone, so a UTC date (`toISOString`) is yesterday's between local
+ * midnight and the UTC one — and the test failed after midnight east of UTC.
+ */
+function localDay(offset = 0): string {
+  const at = new Date();
+  at.setDate(at.getDate() + offset);
+  return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+}
+const today = localDay();
 
 describe("tasks", () => {
   it("draws the status lanes and the latest work items", async () => {
@@ -375,8 +385,8 @@ describe("favourites", () => {
 
 describe("calendar", () => {
   it("lists what is coming, by day, asking for replies", async () => {
-    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-    const later = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+    const tomorrow = localDay(1);
+    const later = localDay(3);
     server.use(
       http.get("/platform/api/calendar/events", () =>
         HttpResponse.json({
