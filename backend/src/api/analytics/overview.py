@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.api.handler import Call, endpoint
-from src.core.auth import requires
+from src.core.auth import me, requires
 from src.core.db import session_scope
 from src.services.analytics import overview as service
 
@@ -33,6 +33,7 @@ def summary(app=None, operation: str = "", request=None, **_: Any):
             period=period,
             frm=args.get("from"),
             to=args.get("to"),
+            principal=me(),
         ), 200
 
 

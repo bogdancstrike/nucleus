@@ -9,11 +9,19 @@ from sqlalchemy import select
 from src.core.clock import iso
 
 
-def recent_activity(session, limit: int = 12) -> list[dict[str, Any]]:
+def recent_activity(session, limit: int = 12, *, principal=None) -> list[dict[str, Any]]:
+    """The newest entries this reader may see (`activity.readable_types`)."""
     from src.models.platform import ActivityEntry
+    from src.services.collaboration.activity import readable_types
 
+    statement = select(ActivityEntry)
+    readable = readable_types(principal)
+    if readable is not None:
+        statement = statement.where(ActivityEntry.resource_type.in_(sorted(readable)))
+    if principal is not None and principal.organization_id:
+        statement = statement.where(ActivityEntry.organization_id == principal.organization_id)
     rows = session.scalars(
-        select(ActivityEntry).order_by(ActivityEntry.occurred_at.desc()).limit(limit)
+        statement.order_by(ActivityEntry.occurred_at.desc()).limit(limit)
     ).all()
     return [
         {

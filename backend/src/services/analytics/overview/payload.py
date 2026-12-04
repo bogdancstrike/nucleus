@@ -31,7 +31,9 @@ SUMMARISES = (
 )
 
 
-def summary(session, *, period: str, frm: str | None = None, to: str | None = None) -> dict[str, Any]:
+def summary(
+    session, *, period: str, frm: str | None = None, to: str | None = None, principal=None
+) -> dict[str, Any]:
     """The whole overview for one period, cached until something changes it.
 
     Twenty-odd aggregates over the whole dataset for a screen people open first
@@ -42,12 +44,17 @@ def summary(session, *, period: str, frm: str | None = None, to: str | None = No
     closed a ticket that it is still open, and the number they are checking is
     precisely the one they changed.
     """
-    return cache.aggregate(
+    body = cache.aggregate(
         "dashboard:summary",
         {"period": period or "last_30_days", "from": frm or "", "to": to or ""},
         depends_on=SUMMARISES,
         producer=lambda: _summary(session, period=period, frm=frm, to=to),
     )
+    if principal is None:
+        return body
+    # The cache is shared by everybody; the activity strip is not — it shows
+    # only what this reader may see, so it is read per request.
+    return {**body, "activity": recent_activity(session, principal=principal)}
 
 
 def _summary(session, *, period: str, frm: str | None, to: str | None) -> dict[str, Any]:
