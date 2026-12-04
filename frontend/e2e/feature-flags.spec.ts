@@ -2,6 +2,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 
 import { apiAs, endpoint, namespaced } from "./api";
 import { signIn, storageStateFor } from "./auth";
+import { navLink } from "./nav";
 
 /**
  * Feature flags against the real stack (§27).
@@ -52,7 +53,7 @@ test.beforeAll(async () => {
 
 test.afterAll(restoreAll);
 
-const menu = (page: Page, name: RegExp) => page.getByRole("menuitem", { name });
+const menu = (page: Page, name: RegExp) => navLink(page, name);
 
 test.describe("for the reader they are off for", () => {
   test.use({ storageState: storageStateFor("analyst") });

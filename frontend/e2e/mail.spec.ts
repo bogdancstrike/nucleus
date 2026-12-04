@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { sweepMailThreads } from "./api";
 import { signIn, storageStateFor } from "./auth";
 import { openSelect } from "./query";
+import { navLink } from "./nav";
 
 /**
  * The mailbox against the real stack (§14–§16).
@@ -235,8 +236,8 @@ test.describe("what an analyst is offered", () => {
 
   test("nothing — an analyst has no mailbox", async ({ page }) => {
     await signIn(page, "analyst", "/dashboard");
-    await expect(page.getByRole("menuitem", { name: "Reports" })).toBeVisible();
-    await expect(page.getByRole("menuitem", { name: "Mail" })).toHaveCount(0);
+    await expect(navLink(page, "Reports")).toBeVisible();
+    await expect(navLink(page, "Mail")).toHaveCount(0);
   });
 });
 

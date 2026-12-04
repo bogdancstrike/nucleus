@@ -21,7 +21,8 @@ import { signIn, storageStateFor, type Persona } from "./auth";
 
 /** The sidebar, as a set of the group headings and item labels it shows. */
 async function navigation(page: Page): Promise<string[]> {
-  const items = page.locator("aside [role='menuitem'], aside .nu-nav-group-label");
+  // The sidebar is a landmark of links in named groups since the glass shell.
+  const items = page.getByRole("navigation", { name: "Main" }).locator(".nx-side-menu a");
   await expect(items.first()).toBeVisible();
   return (await items.allInnerTexts()).map((text) => text.split("\n")[0]!.trim());
 }

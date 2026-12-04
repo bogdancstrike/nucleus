@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { signIn } from "./auth";
+import { navLink } from "./nav";
 
 /**
  * A list page is usable in under a second and a half, with the whole seeded
@@ -39,12 +40,12 @@ import { signIn } from "./auth";
 const BUDGET = 1_500;
 
 const LISTS = [
-  { path: "/tasks", nav: /Tasks/, ready: "[data-testid^='task-card-']" },
-  { path: "/projects", nav: /Projects/, ready: ".ant-table-row" },
-  { path: "/customers", nav: /Customers/, ready: ".nu-account, .ant-table-row" },
-  { path: "/orders", nav: /Orders/, ready: ".ant-table-row" },
-  { path: "/tickets", nav: /Tickets/, ready: ".ant-table-row" },
-  { path: "/devices", nav: /Devices/, ready: "[data-testid='device-fleet'] > *" },
+  { path: "/tasks", nav: "Tasks", ready: "[data-testid^='task-card-']" },
+  { path: "/projects", nav: "Projects", ready: ".ant-table-row" },
+  { path: "/customers", nav: "Customers", ready: ".nu-account, .ant-table-row" },
+  { path: "/orders", nav: "Orders", ready: ".ant-table-row" },
+  { path: "/tickets", nav: "Tickets", ready: ".ant-table-row" },
+  { path: "/devices", nav: "Devices", ready: "[data-testid='device-fleet'] > *" },
 ] as const;
 
 /** The middle of three, which is the number worth asserting. */
@@ -86,11 +87,11 @@ test("every list is interactive inside the budget, cold and warm", async ({ page
     const warm = await medianOf(3, async () => {
       // Back to the front page between runs, so each measurement starts from
       // the same place rather than from the list it just measured.
-      await page.getByRole("menuitem", { name: /Home/ }).click();
+      await navLink(page, "Home").click();
       await expect(page).toHaveURL(/\/home$/);
       return timeUntilRows(
         page,
-        () => page.getByRole("menuitem", { name: list.nav }).click(),
+        () => navLink(page, list.nav).click(),
         list.ready,
       );
     });

@@ -140,7 +140,8 @@ test("a day with more than fits offers a way to see the rest", async ({ page }) 
   // offering no way to look is the worst version of this control.
   await more.click();
   await expect(page).toHaveURL(/view=day/);
-  await expect(page.getByTestId("calendar-agenda")).toBeVisible();
+  // The day view is the hour grid, one column wide.
+  await expect(page.getByTestId("calendar-week")).toBeVisible();
 });
 
 test("an answer to an invitation is a row a colleague can see", async ({ page, browser }) => {

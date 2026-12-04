@@ -92,12 +92,28 @@ async function awaitDialogsClosed(page: Page): Promise<void> {
   await expect(page.locator(".ant-modal-wrap")).toHaveCount(0);
 }
 
-async function saveCurrentSearch(page: Page, name: string): Promise<void> {
+/**
+ * Open the save form. The explorer's start screen asks nothing yet and so
+ * offers nothing to save; a question is asked first when the page is there.
+ */
+async function openSaveForm(page: Page): Promise<void> {
+  const box = page.getByPlaceholder(/^Search .*, and everywhere else…$/);
+  await expect(box).toBeVisible();
+  if (!(await page.getByTestId("save-search").isVisible())) {
+    await box.fill("audit");
+  }
   // The button's accessible name carries its icon's label too, so it is
   // addressed by test id rather than by a name that reads as "save Save".
   await page.getByTestId("save-search").click();
+}
+
+/** The form's own confirm — the toolbar's "Save search" button is still behind it. */
+const confirmSave = (page: Page) => page.getByRole("dialog").getByRole("button", { name: "Save search" });
+
+async function saveCurrentSearch(page: Page, name: string): Promise<void> {
+  await openSaveForm(page);
   await page.getByLabel("Name", { exact: true }).fill(name);
-  await page.getByRole("button", { name: "Save search" }).click();
+  await confirmSave(page).click();
   await expect(page.getByText("Search saved")).toBeVisible();
   await awaitDialogsClosed(page);
 }
@@ -250,7 +266,7 @@ test.describe("saved searches", () => {
     const name = uniqueName("Viewer private", "viewer");
     await signIn(viewer, "viewer", "/explore");
 
-    await viewer.getByTestId("save-search").click();
+    await openSaveForm(viewer);
     await viewer.getByLabel("Name", { exact: true }).fill(name);
 
     await expect(
@@ -260,7 +276,7 @@ test.describe("saved searches", () => {
       viewer.getByTestId("saved-search-scope").getByRole("radio", { name: "Public" }),
     ).toBeDisabled();
 
-    await viewer.getByRole("button", { name: "Save search" }).click();
+    await confirmSave(viewer).click();
     await expect(viewer.getByText("Search saved")).toBeVisible();
     await awaitDialogsClosed(viewer);
     await context.close();

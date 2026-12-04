@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { sweepAutomations } from "./api";
 import { signIn, storageStateFor } from "./auth";
 import { RULE, chooseOption, openSelect } from "./query";
+import { navLink } from "./nav";
 
 /**
  * Automations against the real stack (§49).
@@ -223,8 +224,8 @@ test.describe("what an analyst is offered", () => {
     await signIn(page, "analyst", "/dashboard");
     // A positive assertion first, so "Workflows is absent" means the reader
     // was not offered it rather than that the sidebar had not rendered.
-    await expect(page.getByRole("menuitem", { name: "Reports" })).toBeVisible();
-    await expect(page.getByRole("menuitem", { name: "Workflows" })).toHaveCount(0);
+    await expect(navLink(page, "Reports")).toBeVisible();
+    await expect(navLink(page, "Workflows")).toHaveCount(0);
   });
 });
 

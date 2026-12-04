@@ -17,7 +17,7 @@ test.describe("data catalogue", () => {
     // Scoped to the catalogue: the navigation has a "Tasks" of its own.
     const catalog = page.getByTestId("catalog");
 
-    await expect(page.getByRole("heading", { name: "Data catalogue" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Data catalog", level: 1 })).toBeVisible();
     await expect(catalog.getByText("Tasks", { exact: true })).toBeVisible();
     await expect(catalog.getByText("Devices", { exact: true })).toBeVisible();
     await expect(catalog.getByText(/\d+ fields/).first()).toBeVisible();

@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import { signIn, storageStateFor } from "./auth";
+import { navLink } from "./nav";
 
 /**
  * `/home` against the real stack (§40).
@@ -23,7 +24,7 @@ test("arriving with no address lands on home", async ({ page }) => {
   // accessible name of one carries its badge count, so matching it exactly is
   // a test about how many notifications the demo happens to hold.
   expect(new URL(page.url()).pathname).not.toBe("/");
-  await expect(page.getByRole("menuitem", { name: "Home" })).toBeVisible();
+  await expect(navLink(page, "Home")).toBeVisible();
 });
 
 test("the greeting, the role and the version all come from the server", async ({ page }) => {

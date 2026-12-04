@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import { signIn, storageStateFor } from "./auth";
+import { navLink } from "./nav";
 
 /**
  * The problem pages against the real stack (§34).
@@ -39,10 +40,8 @@ test("an address nobody serves answers, with the navigation intact", async ({ pa
 
   await expect(page.getByTestId("problem-not_found")).toBeVisible();
   // The shell survived it. A failure that unmounts the navigation leaves the
-  // reader with nothing but the browser's back button. The sidebar's own menu
-  // rather than a role: the breadcrumb is a `nav` too, so `getByRole` matches
-  // twice and a strict locator refuses both.
-  await expect(page.locator(".ant-menu-root")).toBeVisible();
+  // reader with nothing but the browser's back button.
+  await expect(navLink(page, "Home")).toBeVisible();
 
   // And the way out works, rather than merely being drawn.
   await page.getByRole("link", { name: "Back to home" }).click();

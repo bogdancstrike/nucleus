@@ -118,10 +118,9 @@ async function onlyOurs(page: Page, expected: number) {
   await expect(page.getByTestId("ticket-queue")).toBeVisible();
   // The header's count is the server's over the whole filtered set, which is
   // the number the bulk bar has to agree with. It reads "3 of 53" — matched of
-  // the dataset — so only the first half is this file's to assert.
-  // No word boundary before the number: the heading renders as
-  // "Tickets3 of 53" with no space, so `\b3` never matches.
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+  // the dataset — so only the first half is this file's to assert. It sits
+  // beside the title rather than inside the `h1` since the glass redesign.
+  await expect(page.getByTestId("entity-total")).toContainText(
     new RegExp(`${expected} of \\d+`),
   );
 }

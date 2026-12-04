@@ -49,8 +49,20 @@ async function matchCount(page: Page): Promise<number> {
 async function previewCount(page: Page): Promise<number> {
   await expect(page.getByText("Previewing…")).toBeHidden();
   // "1,234 of 2,500 tasks match" — the first number is the draft's count.
-  const text = (await page.getByTestId("preview-count").innerText()).split(" of ")[0] ?? "";
+  // textContent, not innerText: the " of …" half is a visually hidden span,
+  // and innerText drops its leading space ("922of 1,100"), merging the numbers.
+  const text = ((await page.getByTestId("preview-count").textContent()) ?? "").split(" of ")[0] ?? "";
   return Number(text.replace(/[^\d]/g, ""));
+}
+
+/**
+ * The first row's reference ("TSK-00042"). Not simply the first cell: that is
+ * the row's selection checkbox, whose text is empty.
+ */
+async function firstReference(page: Page): Promise<string> {
+  const cell = page.getByRole("cell").filter({ hasText: /^[A-Z]+-\d+$/ }).first();
+  await expect(cell).toBeVisible();
+  return (await cell.innerText()).trim();
 }
 
 /** Build the nth rule in the open editor as `Status = <value>`. */
@@ -251,7 +263,8 @@ test.describe("Data Explorer", () => {
     await expect.poll(() => matchCount(page)).toBeGreaterThan(narrowed);
 
     await box.click();
-    await expect(page.getByText("Recent searches")).toBeVisible();
+    // In the box's own dropdown — the start page has a "Recent searches" heading too.
+    await expect(page.locator(".ant-select-dropdown:visible").getByText("Recent searches")).toBeVisible();
     await chooseOption(page, /harden/);
 
     await expect(box).toHaveValue("harden");
@@ -262,7 +275,7 @@ test.describe("Data Explorer", () => {
     // Read after the first result lands: before it, the only cell in the table
     // is the empty state, and every later step then looks for that.
     await matchCount(page);
-    const reference = await page.getByRole("cell").first().innerText();
+    const reference = await firstReference(page);
 
     // A cell, not the row: the row is wider than the viewport, so clicking its
     // centre lands wherever the horizontal scroll happens to have put it.
@@ -313,7 +326,7 @@ test.describe("Data Explorer", () => {
 
   test("the preview opens the record's connections (§50)", async ({ page }) => {
     await matchCount(page);
-    const reference = await page.getByRole("cell").first().innerText();
+    const reference = await firstReference(page);
     await page.getByRole("cell", { name: reference, exact: true }).click();
 
     await page.getByRole("button", { name: "Show connections" }).click();
