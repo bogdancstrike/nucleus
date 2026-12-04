@@ -5,6 +5,7 @@ import { filesApi } from "@/api/files";
 import { PageHeader } from "@/components/PageHeader";
 import { FilePreview } from "@/components/files/FilePreview";
 import { CollectionModal } from "@/components/knowledge/CollectionModal";
+import { startDownload } from "@/lib/download";
 
 import { CollectionDetail } from "./parts/CollectionDetail";
 import { CollectionPicker } from "./parts/CollectionPicker";
@@ -75,7 +76,7 @@ export default function DocumentsPage() {
         onDownload={(file) =>
           void filesApi
             .downloadUrl(file.id)
-            .then(({ download }) => window.open(download.url, "_blank"))
+            .then(({ download }) => startDownload(download.url))
         }
         focus={
           passage.value && cited

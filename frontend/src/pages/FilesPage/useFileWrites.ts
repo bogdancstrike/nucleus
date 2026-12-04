@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { App as AntApp } from "antd";
 import { ApiError } from "@/api/client";
 import { filesApi, type StoredFile } from "@/api/files";
+import { startDownload } from "@/lib/download";
 import { UNFILED } from "./transfers";
 
 /** Every write to the store: download, rename, move, delete — one or many — and folders. */
@@ -28,17 +29,7 @@ export function useFileWrites({
     onSuccess: (answer) => {
       // The browser fetches the bytes itself, from storage — which is the
       // whole point of the signed URL.
-      //
-      // An anchor rather than `window.open`: the URL carries
-      // `Content-Disposition: attachment`, so the browser downloads and stays
-      // on this page, and a popup for a download is the sort of thing popup
-      // blockers exist to stop.
-      const link = document.createElement("a");
-      link.href = answer.download.url;
-      link.rel = "noopener";
-      document.body.append(link);
-      link.click();
-      link.remove();
+      startDownload(answer.download.url);
       refresh();
     },
     onError: failed,
