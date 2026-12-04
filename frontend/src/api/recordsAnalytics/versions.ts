@@ -37,6 +37,8 @@ export interface VersionHistory {
 
 export interface RestoreResult {
   restored: string[];
+  /** Set when an approval rule held the restore: nothing changed yet. */
+  pending_approval?: Record<string, unknown> | null;
   version: number;
   message: string;
   history: VersionHistory;

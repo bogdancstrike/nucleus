@@ -62,7 +62,13 @@ export function useVersionHistory(resourceType: string, recordId: string, onRest
     mutationFn: (fields?: string[]) =>
       versionsApi.restore(resourceType, recordId, { version: target!.number, fields, expected_updated_at: data?.updated_at }),
     onSuccess: (result) => {
-      void message.success(result.message);
+      if (result.pending_approval) {
+        // Held by an approval rule: nothing was restored, so not a success
+        // toast and not "restored" — the record is as it was until approved.
+        void message.info(`Restore pending approval. ${result.message}`);
+      } else {
+        void message.success(result.message);
+      }
       client.setQueryData(queryKeys.recordVersions(resourceType, recordId, null), result.history);
       setAsOf(null);
       void client.invalidateQueries({ queryKey: queryKeys.recordVersions(resourceType, recordId) });

@@ -96,6 +96,20 @@ describe("VersionHistory", () => {
     await waitFor(() => expect(ra.restored[0]).toMatchObject({ version: 2 }));
   });
 
+  it("says a restore an approval rule held is pending approval, not restored", async () => {
+    server.use(http.post("/platform/api/records/:type/:id/versions/restore", () =>
+      HttpResponse.json({
+        restored: [], version: 2, pending_approval: { id: "apr-1" },
+        message: "That change needs approval; it was sent for review.", history: ra.versions,
+      })));
+    renderWithProviders(<VersionHistory resourceType="task" recordId="tsk-1" />);
+    await screen.findByText(/Comparing/);
+    fireEvent.click(screen.getByTestId("restore-version"));
+    fireEvent.click(await screen.findByTestId("restore-confirm"));
+    expect(await screen.findByText(/^Restore pending approval\./)).toBeInTheDocument();
+    expect(screen.queryByText(/^Restored/)).not.toBeInTheDocument();
+  });
+
   it("views the record as of a date, and says when nothing is that old", async () => {
     server.use(http.get("/platform/api/records/:type/:id/versions", ({ request }) =>
       new URL(request.url).searchParams.get("at")
