@@ -25,6 +25,7 @@ import { App as AntApp, Button, Form, Modal, Space } from "antd";
 
 import { announcementsApi, type Announcement } from "@/api/announcements";
 import { ApiError } from "@/api/client";
+import { placeServerFieldError } from "@/lib/serverFieldError";
 import { useDiscardGuard } from "@/hooks/useDiscardGuard";
 
 import { AnnouncementFields } from "./AnnouncementFields";
@@ -59,10 +60,12 @@ export function AnnouncementEditor({
       settled();
       onSaved();
     },
-    onError: (error) =>
-      message.error(
+    onError: (error) => {
+      placeServerFieldError(form, error, ["link"]);
+      void message.error(
         error instanceof ApiError ? error.message : "That announcement could not be saved.",
-      ),
+      );
+    },
   });
 
   /**

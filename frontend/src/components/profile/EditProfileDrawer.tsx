@@ -32,6 +32,7 @@ import { App as AntApp, Button, Drawer, Form, Input, Select, Space, Typography }
 import { useMemo } from "react";
 
 import { ApiError } from "@/api/client";
+import { placeServerFieldError } from "@/lib/serverFieldError";
 import { URL_OVERLAY } from "@/app/history";
 import { meApi, type CurrentUser, type ProfilePatch } from "@/api/me";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -95,8 +96,10 @@ export function EditProfileDrawer({
       message.success("Saved");
       onClose();
     },
-    onError: (error) =>
-      message.error(error instanceof ApiError ? error.message : "That change was not saved."),
+    onError: (error) => {
+      placeServerFieldError(form, error, ["avatar_url"]);
+      void message.error(error instanceof ApiError ? error.message : "That change was not saved.");
+    },
   });
 
   const user = profile?.user;

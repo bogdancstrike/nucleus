@@ -2,6 +2,9 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { Route, Routes } from "react-router-dom";
+import { HttpResponse, http } from "msw";
+
+import { server } from "@/test/server";
 
 import AnnouncementsPage from "@/pages/AnnouncementsPage";
 import { CommandProvider } from "@/commands/CommandContext";
@@ -122,6 +125,34 @@ describe("the noticeboard", () => {
     await waitFor(() =>
       expect(announcements.some((item) => item["title"] === "Certificate rotation")).toBe(true),
     );
+  });
+
+  it("puts the server's refusal of an unsafe link on the link field", async () => {
+    server.use(
+      http.post("/platform/api/announcements", () =>
+        HttpResponse.json(
+          {
+            error: "validation_error",
+            message: "link must be a path inside the app or an http(s) address.",
+            details: { field: "link" },
+          },
+          { status: 400 },
+        ),
+      ),
+    );
+    const user = userEvent.setup();
+    render();
+
+    await user.click(await screen.findByTestId("new-announcement"));
+    const drawer = await screen.findByRole("dialog");
+    await user.type(within(drawer).getByLabelText("Title"), "Certificate rotation");
+    await user.type(within(drawer).getByLabelText("Where to go to act on it"), "javascript:alert(1)");
+    await user.click(within(drawer).getByTestId("save-announcement"));
+
+    // On the field, next to the value to fix — not only in a passing toast.
+    const field = within(drawer).getByLabelText("Where to go to act on it");
+    await waitFor(() => expect(field).toHaveAttribute("aria-invalid", "true"));
+    expect(within(drawer).getByText("link must be a path inside the app or an http(s) address.")).toBeInTheDocument();
   });
 
   /**
