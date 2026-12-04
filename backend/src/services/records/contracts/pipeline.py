@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlalchemy import or_
 
+from src.core.cleaners import whole
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
@@ -102,7 +103,10 @@ def board(session, args, *, principal) -> dict[str, Any]:
     _catch_up(session)
     statement = _filtered(_base(), args)
     # A closed column shows what closed recently, not every renewal ever won.
-    horizon = now() - timedelta(days=int(args.get("closed_days") or 120))
+    days = whole("closed_days must be a whole number of days.", details={"field": "closed_days"})(
+        args.get("closed_days") or 120
+    )
+    horizon = now() - timedelta(days=max(1, min(days, 3650)))
     statement = statement.where(or_(Contract.stage.in_(OPEN_STAGES), Contract.closed_at >= horizon,
                                     Contract.closed_at.is_(None)))
     rows = session.scalars(statement.order_by(Contract.rank, Contract.end_date)).unique().all()

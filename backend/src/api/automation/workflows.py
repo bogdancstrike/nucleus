@@ -19,6 +19,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
+from src.core.cleaners import whole
 from src.core.db import session_scope
 from src.services.automation import workflows as service
 
@@ -77,10 +78,10 @@ def run(app=None, operation: str = "", request=None, rule_id=None, **_: Any):
 def runs(call: Call, rule_id=None):
     """What this automation has done, most recent first."""
     principal = me()
-    args = call.args
+    limit = whole("limit must be a whole number.", details={"field": "limit"})(call.args.get("limit", 25))
     with session_scope() as session:
         return (
-            service.runs(session, rule_id, principal=principal, limit=int(args.get("limit", 25))),
+            service.runs(session, rule_id, principal=principal, limit=limit),
             200,
         )
 

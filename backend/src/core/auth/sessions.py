@@ -71,8 +71,14 @@ def touch_session(session, user, claims: dict[str, Any]) -> None:
     expires = claims.get("exp")
 
     if row is None:
-        session.add(
-            UserSession(
+        # An insert that tolerates a twin: a page's first burst of requests
+        # carries the same new token, and two of them reaching here together
+        # both found no row — the loser was a 500 on a unique violation.
+        from sqlalchemy.dialects.postgresql import insert
+
+        session.execute(
+            insert(UserSession)
+            .values(
                 user_id=user.id,
                 token_id=token_id,
                 ip_address=fingerprint["ip_address"],
@@ -86,6 +92,7 @@ def touch_session(session, user, claims: dict[str, Any]) -> None:
                     else None
                 ),
             )
+            .on_conflict_do_nothing(index_elements=[UserSession.token_id])
         )
         only_current(session, user_id=user.id, token_id=token_id)
         return

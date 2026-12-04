@@ -121,6 +121,15 @@ def install_restx_error_handlers(api) -> None:
     def _handle_domain(err: ApiError):
         return err.to_dict(), err.status_code
 
+    # psycopg2 refuses a NUL as a plain ValueError, which no SQLAlchemy handler
+    # sees, and Flask-RESTX answered it with its own bare 500.
+    @api.errorhandler(ValueError)
+    def _handle_refused_value(err: Exception):
+        answer = database_rejected_input(err)
+        if answer is None:
+            raise err
+        return answer
+
     try:
         from sqlalchemy.exc import SQLAlchemyError
     except ImportError:  # pragma: no cover
