@@ -148,6 +148,17 @@ describe("WorkflowCanvasPage", () => {
     expect(screen.getByText(/\/platform\/public\/automations\/hooks\/abc/)).toBeInTheDocument();
   });
 
+  it("shows no webhook address to somebody the server withholds it from", async () => {
+    // `webhook_path` is null for a reader who cannot edit the rule: the
+    // address is a credential, and an empty "Webhook address" row would ask
+    // for it.
+    resetCanvas({ webhook_path: null });
+    renderAt();
+    await ready();
+    expect(screen.queryByText("Webhook address")).not.toBeInTheDocument();
+    expect(screen.queryByText(/\/platform\/public\/automations\/hooks/)).not.toBeInTheDocument();
+  });
+
   it("answers a missing workflow with the not-found page", async () => {
     renderAt("missing");
     expect(await screen.findByText(/No page answers/)).toBeInTheDocument();
