@@ -91,7 +91,8 @@ export function setFeatureDisabledHandler(handler: ((feature: string | undefined
 }
 
 /** Supplies a fresh bearer token. Set once, when auth initialises. */
-type TokenProvider = () => string | null | Promise<string | null>;
+/** `fresh` asks for a newly minted token rather than one still inside its validity window. */
+type TokenProvider = (fresh?: boolean) => string | null | Promise<string | null>;
 let tokenProvider: TokenProvider = () => null;
 
 export function setTokenProvider(provider: TokenProvider): void {
@@ -104,10 +105,12 @@ export function setTokenProvider(provider: TokenProvider): void {
  * A browser's `WebSocket` constructor cannot set an `Authorization` header, so
  * the live channel has to carry the token itself. Reading it through the same
  * provider every request uses means the socket reconnects with a refreshed
- * token rather than a copy captured when the tab was opened.
+ * token rather than a copy captured when the tab was opened. `fresh` is for
+ * when the server has refused the current one although it has not expired by
+ * the browser's clock (skew, or a session ended server-side).
  */
-export function accessToken(): Promise<string | null> {
-  return Promise.resolve(tokenProvider());
+export function accessToken(fresh = false): Promise<string | null> {
+  return Promise.resolve(tokenProvider(fresh));
 }
 
 /**

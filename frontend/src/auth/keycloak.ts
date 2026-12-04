@@ -33,10 +33,11 @@ export async function initializeAuth(meta: AppMeta): Promise<void> {
 
   keycloak = client;
 
-  setTokenProvider(async () => {
+  setTokenProvider(async (fresh) => {
     const active = requireClient();
     try {
-      await active.updateToken(30);
+      // -1 forces a refresh whatever the token's remaining lifetime.
+      await active.updateToken(fresh ? -1 : 30);
     } catch {
       await reauthenticate(active);
       return null;

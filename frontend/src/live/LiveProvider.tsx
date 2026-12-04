@@ -13,7 +13,7 @@ import {
 
 import { accessToken } from "@/api/client";
 import type { Notification } from "@/api/notifications";
-import { API_PREFIX } from "@/config";
+import { isRefusal, socketUrl } from "./socket";
 import { usePreferences } from "@/settings/PreferencesProvider";
 import { queryKeys } from "@/lib/queryKeys";
 
@@ -77,11 +77,6 @@ const BACKOFF = [1_000, 2_000, 5_000, 10_000, 30_000];
 /** Cap on how long a socket may stay silent before it is treated as dead. */
 const SILENCE_LIMIT_MS = 90_000;
 
-function socketUrl(): string {
-  const base = window.location.origin.replace(/^http/, "ws");
-  return `${base}${API_PREFIX}/live`;
-}
-
 export function LiveProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const { notification: toast } = AntApp.useApp();
@@ -122,6 +117,8 @@ export function LiveProvider({ children }: { children: ReactNode }) {
   const timerRef = useRef<number | undefined>(undefined);
   const watchdogRef = useRef<number | undefined>(undefined);
   const closedByUs = useRef(false);
+  /** The server refused the last token: the next connect needs a new one. */
+  const refusedRef = useRef(false);
 
   const onMessage = useCallback(
     (raw: string) => {
@@ -185,8 +182,9 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     const connect = async () => {
       if (!running()) return;
       let token: string | null = null;
+      const fresh = refusedRef.current;
       try {
-        token = await accessToken();
+        token = await accessToken(fresh);
       } catch {
         token = null;
       }
@@ -216,7 +214,12 @@ export function LiveProvider({ children }: { children: ReactNode }) {
 
       socket.onopen = () => {
         if (!running()) return;
-        attemptRef.current = 0;
+        // Opening is not being accepted: the server checks the token after the
+        // handshake and says `unauthorized` in a frame. The backoff resets
+        // once a socket has lived past that, not here — or a token the server
+        // keeps refusing is retried every second for ever.
+        if (!fresh) attemptRef.current = 0;
+        refusedRef.current = false;
         setStatus("live");
         resetWatchdog();
         // The server marks a new socket online; a tab opened (or reconnected)
@@ -229,6 +232,16 @@ export function LiveProvider({ children }: { children: ReactNode }) {
 
       socket.onmessage = (event: MessageEvent<string>) => {
         resetWatchdog();
+        if (isRefusal(event.data)) {
+          // The token expired or its session ended mid-connection. The server
+          // closes next; the reconnect then asks Keycloak for a new token
+          // rather than presenting the one just refused.
+          refusedRef.current = true;
+          setStatus("polling");
+          return;
+        }
+        // Anything else means the server accepted this token.
+        attemptRef.current = 0;
         if (event.data === "ping" || event.data.includes('"type": "ping"')) {
           try {
             socket.send("pong");

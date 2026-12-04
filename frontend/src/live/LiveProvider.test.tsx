@@ -7,6 +7,7 @@ import { setTokenProvider } from "@/api/client";
 import { makeQueryClient } from "@/test/render";
 
 import { LiveProvider, useLive, usePollInterval } from "./LiveProvider";
+import { isRefusal } from "./socket";
 
 /**
  * The live channel (§17): one socket, a status the rest of the app polls by,
@@ -228,6 +229,72 @@ describe("the live channel", () => {
     });
     await flush();
     expect(FakeSocket.instances).toHaveLength(2);
+  });
+
+  it("reconnects with a newly minted token when the server ends the session mid-connection", async () => {
+    const asked: boolean[] = [];
+    setTokenProvider((fresh) => {
+      asked.push(Boolean(fresh));
+      return fresh ? "token-new" : "token-old";
+    });
+    renderLive();
+    await flush();
+    const first = FakeSocket.instances[0]!;
+    expect(first.protocols).toEqual(["bearer", "token-old"]);
+    act(() => first.onopen?.());
+    act(() => first.onmessage?.({ data: JSON.stringify({ type: "hello", heartbeat_seconds: 25 }) }));
+    act(() =>
+      first.onmessage?.({
+        data: JSON.stringify({ type: "error", error: "unauthorized", message: "Your session has ended." }),
+      }),
+    );
+    expect(screen.getByTestId("status")).toHaveTextContent("polling");
+    act(() => first.close());
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
+    await flush();
+    expect(FakeSocket.instances).toHaveLength(2);
+    expect(asked).toEqual([false, true]);
+    expect(FakeSocket.instances[1]!.protocols).toEqual(["bearer", "token-new"]);
+    act(() => FakeSocket.instances[1]!.onopen?.());
+    expect(screen.getByTestId("status")).toHaveTextContent("live");
+  });
+
+  it("backs off from a server that keeps refusing, rather than retrying every second", async () => {
+    renderLive();
+    await flush();
+    const refuse = (socket: FakeSocket) => {
+      act(() => socket.onopen?.());
+      act(() => socket.onmessage?.({ data: JSON.stringify({ type: "error", error: "unauthorized" }) }));
+      act(() => socket.close());
+    };
+    refuse(FakeSocket.instances[0]!);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
+    await flush();
+    expect(FakeSocket.instances).toHaveLength(2);
+    refuse(FakeSocket.instances[1]!);
+    // The second refusal waits the second step of the backoff, not the first.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
+    await flush();
+    expect(FakeSocket.instances).toHaveLength(2);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
+    await flush();
+    expect(FakeSocket.instances).toHaveLength(3);
+  });
+
+  it("knows a refusal frame from a notification that mentions the word", () => {
+    expect(isRefusal(JSON.stringify({ type: "error", error: "unauthorized" }))).toBe(true);
+    expect(isRefusal(notification("n-1", { title: "unauthorized" }))).toBe(false);
+    expect(isRefusal('{"unauthorized"')).toBe(false);
+    expect(isRefusal("ping")).toBe(false);
   });
 
   it("treats a silent socket as dead", async () => {
