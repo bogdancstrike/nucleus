@@ -131,7 +131,8 @@ def whole(message: str, *, details: dict[str, Any] | None = None) -> Callable[[A
     def parse(value: Any) -> int:
         try:
             return int(value)
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
+            # OverflowError: JSON's 1e400 parses as infinity.
             raise ValidationError(message, details=details) from exc
 
     return parse

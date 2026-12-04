@@ -75,6 +75,7 @@ def create_application() -> Flask:
     # A 60 MB JSON body used to be read and parsed before any validator saw
     # it; past this size the request is refused unread (413).
     app.config["MAX_CONTENT_LENGTH"] = Config.MAX_REQUEST_MB * 1024 * 1024
+    _refuse_non_finite_json(app)
     install_flask_hooks(app)
     # After the correlation hooks, because a log line's whole value is the id
     # they assign — and before the error handlers, so a request that fails
@@ -96,6 +97,36 @@ def create_application() -> Flask:
         "green",
     )
     return app
+
+
+def _refuse_non_finite_json(app: Flask) -> None:
+    """Request bodies may not carry `NaN`, `Infinity` or a number like `1e400`.
+
+    Python's `json` accepts all three (the last as `inf`), and they then reach
+    validators written for numbers — `int(inf)` is an `OverflowError` nobody
+    catches, a 500 for a typo. Refused at parse time, so every body reader
+    (`json_body`, `get_json(silent=True)`) sees an invalid body instead.
+    """
+    import math
+
+    base = type(app.json)
+
+    def _reject(token: str):
+        raise ValueError(f"{token} is not a JSON number")
+
+    def _finite(token: str) -> float:
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError(f"{token} is out of range")
+        return value
+
+    class FiniteJSONProvider(base):  # type: ignore[misc, valid-type]
+        def loads(self, s, **kwargs):
+            kwargs.setdefault("parse_constant", _reject)
+            kwargs.setdefault("parse_float", _finite)
+            return super().loads(s, **kwargs)
+
+    app.json = FiniteJSONProvider(app)
 
 
 #: Environments in which the development defaults are acceptable.

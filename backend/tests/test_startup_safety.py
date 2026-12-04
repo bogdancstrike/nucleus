@@ -36,3 +36,18 @@ def test_a_body_over_the_limit_is_refused_unread(app, client, monkeypatch):
     answer = client.post(f"{PREFIX}/api/announcements", headers={**headers, "Content-Type": "application/json"},
                          data=b"{" + b" " * (limit + 10) + b"}")
     assert answer.status_code == 413
+
+
+@pytest.mark.database
+@pytest.mark.parametrize("raw", [b'{"size_bytes": 1e400}', b'{"size_bytes": NaN}', b'{"size_bytes": Infinity}',
+                                 b'{"name": "a.txt", "size_bytes": "abc"}'])
+def test_a_number_that_is_not_one_is_a_400(client, monkeypatch, raw):
+    from tests.personas import PREFIX, sign_in
+
+    headers = sign_in(monkeypatch, "operator")
+    answer = client.post(f"{PREFIX}/api/files", headers={**headers, "Content-Type": "application/json"}, data=raw)
+    assert answer.status_code == 400, answer.get_data(as_text=True)
+
+
+def test_ordinary_floats_still_parse(app):
+    assert app.json.loads('{"a": 1.5, "b": -2e3}') == {"a": 1.5, "b": -2000.0}

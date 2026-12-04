@@ -6,6 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 from src.core import audit, storage
+from src.core.cleaners import whole
 from src.core.clock import now
 from src.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from src.models.content import FileObject
@@ -37,7 +38,9 @@ def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, An
     name = str(payload.get("name") or "").strip()
     if not name:
         raise ValidationError("A file needs a name.")
-    size = int(payload.get("size_bytes") or 0)
+    size = whole("size_bytes must be a whole number of bytes.", details={"field": "size_bytes"})(
+        payload.get("size_bytes") or 0
+    )
     storage.refuse_unacceptable(name, size)
 
     folder = _folder_of(session, payload.get("folder_id"))
