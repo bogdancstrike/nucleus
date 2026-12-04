@@ -181,3 +181,21 @@ def object_or_null(message: str):
 def optional(cleaner):
     """`None` for an empty value, otherwise `cleaner`."""
     return lambda value, ctx=None: None if blank(value) else cleaner(value, ctx)
+
+
+def string_of(value: Any, *, field: str) -> str:
+    """Text, "" for null — a 400 for anything else (not `str({"a": 1})`)."""
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise ValidationError(f"{field} must be text.", details={"field": field})
+    return value
+
+
+def flag_of(value: Any, *, field: str, default: bool = False) -> bool:
+    """A JSON boolean, or `default` for null/absent; "false" is not True."""
+    if value is None:
+        return default
+    if not isinstance(value, bool):
+        raise ValidationError(f"{field} must be true or false.", details={"field": field})
+    return value

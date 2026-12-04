@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from src.core.cleaners import string_of
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.ai import tools as assistant_tools
@@ -103,7 +104,7 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
         convo.message_count = len(messages)
         user_message = last_user
     else:
-        content = str(body.get("content") or "").strip()
+        content = string_of(body.get("content"), field="content").strip()
         if not content:
             raise ValidationError("Write a message first.", details={"field": "content"})
         if len(content) > MAX_MESSAGE:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.core.cleaners import string_of
 from src.core import llm
 from src.core.errors import ValidationError
 from src.core.rules import describe_tree, rule_count
@@ -17,7 +18,7 @@ from src.services.records import explorer
 def compile_question(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValidationError("The request must be a JSON object.")
-    question = str(payload.get("question") or "").strip()
+    question = string_of(payload.get("question"), field="question").strip()
     if not question:
         raise ValidationError("Describe what you want to find.", details={"field": "question"})
     if len(question) > MAX_QUESTION:

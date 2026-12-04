@@ -13,6 +13,7 @@ from src.core.errors import ValidationError
 from src.services.analytics import jobs as analytics_jobs
 from src.services.analytics.metric_watches.detection import (
     HISTORY,
+    MANAGE,
     SEASON,
     SEASON_CYCLES,
     VIEW,
@@ -95,6 +96,10 @@ def evaluate_now(session, watch_id: Any, *, principal) -> dict[str, Any]:
     principal.require(VIEW)
     row = _load(session, watch_id)
     principal.require(_resource(row.dataset).permission)
+    if str(row.owner_id) != str(principal.user_id):
+        # A manual run notifies the watch's people; that is the owner's or an
+        # alerts manager's call, not every reader's.
+        principal.require(MANAGE)
     result = evaluate(session, row, notify=True)
     return {**result, "watch": _watch_dict(row, principal)}
 

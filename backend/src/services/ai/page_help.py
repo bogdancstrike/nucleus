@@ -17,6 +17,7 @@ import json
 import re
 from typing import Any
 
+from src.core.cleaners import string_of
 from src.core import llm
 from src.core.errors import ValidationError
 from src.services.ai import usage as ai
@@ -61,7 +62,7 @@ def _best(question: str, candidates: list[dict[str, str]], fields: tuple[str, ..
 def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValidationError("The request must be a JSON object.")
-    question = str(payload.get("question") or "").strip()
+    question = string_of(payload.get("question"), field="question").strip()
     if not question:
         raise ValidationError("Ask a question about this page.", details={"field": "question"})
     if len(question) > MAX_QUESTION:
