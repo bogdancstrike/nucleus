@@ -57,6 +57,38 @@ once. There is no general per-user API rate limit on bearer-token traffic; the
 `api_clients.rate_limit_per_minute` column describes machine clients and is
 not enforced on browser sessions. Noted as a gap, not changed.
 
+## Audit 2026-12-04: authorization, SSRF, uploads, links
+
+A second pass — code review of every service that loads a row by id, plus
+live probes with the five personas. Each fix has a regression test (named).
+
+| bug | before | after | test |
+|---|---|---|---|
+| a manager could become an administrator | `users.manage` put anyone in any group (gaining its grants), gave any role, suspended the admin; `api.manage` rotated anybody's API client, minting a key that acts as its owner | membership of a group and a role are given only by whoever holds what they grant (or `roles.manage`); nobody changes a person ranked above them; API clients are changed by their owner or an admin; the `X-Impersonate-User` header applies the rank and status rules | `test_privilege_escalation.py` |
+| record timeline read the audit ledger | `records.view` read any `resource_type` (users' role changes, API clients, sessions, private dashboards) | without `audit.view`: datasets by their permission, users for account managers and the person, cards/events when visible; thread neighbours filtered too | `test_audit_timeline_access.py` |
+| activity feed / dashboard strip | showed every audited change to every reader | readers without `audit.view` see the business records they can open | `test_activity_visibility.py` |
+| approval rules bypassed | grid save, selection bulk edit and version restore applied changes a rule holds; `records.bulk` was never checked | all three ask the rule; selection bulk needs `records.bulk` | `test_approvals.py`, `test_bulk_cases_every.py` |
+| automation webhook SSRF | any URL, including `127.0.0.1`, `169.254.169.254`, `redis:6379`; the run drawer echoed which ports answered | public addresses only, at save and at send, pinned to the checked address (`core/outbound`, `OUTBOUND_ALLOW_PRIVATE` to opt out) | `test_outbound.py`, `test_workflows_validation_edges.py` |
+| webhook trigger token | shown to every `automations.manage` holder; it fires the rule as its author | shown to whoever may edit the rule | `test_automation_graph_api_create.py` |
+| uploaded HTML/SVG rendered | presigned GET served the stored type `inline` | only plain images, PDF, text, media are shown in place; everything else is an octet-stream attachment (MinIO and the local blob, which also sends `nosniff`) | `test_storage.py` |
+| upload size not enforced | the presigned PUT has no length condition; confirm stored whatever arrived | confirm refuses (and deletes) bytes over the declared size or 512 MB; only the uploader finishes an upload | `test_files.py` |
+| `X-Forwarded-For` trusted from the caller | rate limits (share-link unlock, public forms) reset by inventing addresses; session/API-usage IPs spoofable | `core.auth.sessions.client_address`: the entry `TRUSTED_PROXY_HOPS` from the right, only behind a private-network peer; unlock also limited per link | `test_privilege_escalation.py`, `test_dashboard_links.py` |
+| form challenge replay | a solved challenge was good until it expired | one accepted submission per challenge (nonce, spent in Redis) | `test_intake_forms.py` |
+| stored `javascript:` links | announcement links and avatars accepted any text | in-app path or http(s) (avatars: also `data:image/`) | `test_safe_links.py` |
+| sharing without `searches.share` | `member_ids` on a "PRIVATE" dashboard/report/insight shared it | adding members needs the share permission | `test_privilege_escalation.py` |
+| other details | viewers saw everyone's sessions/sign-ins; a private-channel mention notified outsiders with the message; organisers set invitees' RSVPs; suspended owners' share links kept working; share/webhook tokens in request logs; live sockets outlived token expiry and sign-out; the default `SECRET_KEY` was accepted in any environment; no request-body limit; `NaN`/`1e400` in a body was a 500 | all fixed | `test_privilege_escalation.py`, `test_chat_needs_bearer.py`, `test_calendar_validation.py`, `test_dashboard_links.py`, `test_logsink_redaction.py`, `test_websocket_expiry.py`, `test_startup_safety.py` |
+
+Configuration added: `TRUSTED_PROXY_HOPS` (1), `OUTBOUND_ALLOW_PRIVATE`
+(false), `MAX_REQUEST_MB` (`MAX_UPLOAD_MB + 1`). Outside
+`local/dev/development/test/load/ci` the API refuses to start with the
+published or a short `SECRET_KEY`.
+
+Known and left: request-log rows written before the redaction still hold
+tokens (rotate share links that matter); `jobs.view` shows every job's payload;
+form submissions (with submitter e-mails) are readable with `records.view`;
+any `docs.edit` holder may delete any wiki page; no general per-user API rate
+limit.
+
 ## Not done here
 
 * No fuzzing of every write endpoint. The probe covered explorer, search,
