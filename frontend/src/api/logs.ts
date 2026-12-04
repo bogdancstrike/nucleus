@@ -65,6 +65,8 @@ export interface LogsPage {
   sort: string;
   order: string;
   facets: Record<string, LogFacetValue[]>;
+  /** The facets are counted over at most this many of the newest matching lines. */
+  facet_window?: number;
   columns: string[];
 }
 

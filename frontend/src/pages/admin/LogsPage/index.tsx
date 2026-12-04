@@ -114,6 +114,11 @@ export default function LogsPage() {
   );
 }
 
+function windowNote(data: { total: number; facet_window?: number } | undefined) {
+  if (!data?.facet_window || data.total <= data.facet_window) return null;
+  return <div className="nu-select-note" data-testid="log-facet-window">Counted over the newest {data.facet_window.toLocaleString()} matching lines</div>;
+}
+
 function LogFilters({ page }: { page: Page }) {
   const { search, service, listing } = page;
   return (
@@ -132,6 +137,9 @@ function LogFilters({ page }: { page: Page }) {
         popupMatchSelectWidth={false}
         style={{ minWidth: 160 }}
         onChange={(next) => search.set({ service: next === "all" ? null : next })}
+        // Past the window the counts are the newest lines' only — said, so
+        // they are not read as totals.
+        popupRender={(menu) => <>{menu}{windowNote(listing.data)}</>}
         options={[
           { value: "all", label: "Service: any" },
           ...(listing.data?.facets["service"] ?? []).map((item) => ({

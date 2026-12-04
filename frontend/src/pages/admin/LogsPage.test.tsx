@@ -69,6 +69,25 @@ describe("what a level and a duration are called", () => {
   });
 });
 
+describe("the service filter", () => {
+  it("says its counts are the newest lines' only once the match exceeds the facet window", async () => {
+    withPermissions();
+    server.use(
+      http.get("/platform/admin/logs", () =>
+        HttpResponse.json({
+          items: logRows, total: 25_000, page: 1, page_size: 50, pages: 500, sort: "logged_at", order: "desc",
+          facets: { service: [{ value: "api", count: 20_000 }] }, facet_window: 20_000, columns: [],
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    render();
+    await screen.findByTestId("log-table");
+    await user.click(screen.getByRole("combobox", { name: "Service" }));
+    expect(await screen.findByTestId("log-facet-window")).toHaveTextContent("Counted over the newest 20,000 matching lines");
+  });
+});
+
 describe("the log table", () => {
   it("lists the lines, newest first", async () => {
     withPermissions();
