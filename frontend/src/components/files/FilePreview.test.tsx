@@ -71,6 +71,15 @@ describe("what can be shown", () => {
 
   it("treats an SVG as a download, because a browser executes one", () => {
     expect(previewKind(file({ extension: "svg", kind: "IMAGE" }))).toBe("none");
+    expect(previewKind(file({ extension: "SVG", kind: "IMAGE" }))).toBe("none");
+  });
+
+  it("downloads HTML and anything the server does not recognise rather than rendering it", () => {
+    expect(previewKind(file({ extension: "html", kind: "DOCUMENT" }))).toBe("none");
+    expect(previewKind(file({ extension: "htm", kind: "OTHER" }))).toBe("none");
+    expect(previewKind(file({ extension: "svgz", kind: "IMAGE" }))).toBe("none");
+    expect(previewKind(file({ extension: "", kind: "IMAGE" }))).toBe("none");
+    expect(previewKind(file({ extension: "webp", kind: "IMAGE" }))).toBe("image");
   });
 });
 

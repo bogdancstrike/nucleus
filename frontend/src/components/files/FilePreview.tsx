@@ -41,13 +41,19 @@ const { Text, Paragraph } = Typography;
 /** How much of a text file is a preview rather than a download. */
 export const TEXT_LIMIT = 64 * 1024;
 
+/** Raster formats every browser draws and none executes. */
+const RASTER = new Set(["png", "jpg", "jpeg", "gif", "webp", "bmp", "avif", "ico"]);
+
 /** What a browser can show without pretending. */
 export function previewKind(file: StoredFile): "image" | "pdf" | "text" | "none" {
   const extension = (file.extension ?? "").toLowerCase();
   // An SVG is an image a browser will *execute*: it can carry script, and one
   // uploaded by a colleague is not a document this app should run inside its
   // own origin. Offered as a download instead.
-  if (file.kind === "IMAGE" && extension !== "svg") return "image";
+  // The rest of the images by name, not by kind: the server sends anything it
+  // does not recognise as a download (octet-stream), and an `<img>` pointed
+  // at one is a broken picture rather than a preview.
+  if (file.kind === "IMAGE" && RASTER.has(extension)) return "image";
   if (extension === "pdf") return "pdf";
   if (["txt", "md", "csv", "tsv", "json", "xml", "yaml", "yml", "sql", "log"].includes(extension)) {
     return "text";
