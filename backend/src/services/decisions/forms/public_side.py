@@ -30,22 +30,43 @@ def _sign(payload: str) -> str:
 
 
 def challenge(slug: str) -> dict[str, Any]:
+    import secrets
+
     a, b = random.randint(2, 9), random.randint(2, 9)
     expires = int(time.time()) + CHALLENGE_TTL
-    payload = f"{slug}:{a + b}:{expires}"
-    return {"question": f"What is {a} + {b}?", "token": f"{expires}.{_sign(payload)}"}
+    # A nonce, so two challenges with the same sum issued in the same second
+    # are still two challenges — each one is spent on use (`_spend_challenge`).
+    nonce = secrets.token_hex(6)
+    payload = f"{slug}:{a + b}:{expires}:{nonce}"
+    return {"question": f"What is {a} + {b}?", "token": f"{expires}.{nonce}.{_sign(payload)}"}
 
 
 def _check_challenge(slug: str, token: Any, answer: Any) -> None:
     try:
-        expires_raw, signature = str(token).split(".", 1)
+        expires_raw, nonce, signature = str(token).split(".", 2)
         expires = int(expires_raw)
-        expected = _sign(f"{slug}:{int(str(answer).strip())}:{expires}")
+        expected = _sign(f"{slug}:{int(str(answer).strip())}:{expires}:{nonce}")
     except (TypeError, ValueError) as exc:
         raise ValidationError("Answer the question to show you are a person.",
                               details={"field": "captcha"}) from exc
     if expires < time.time() or not hmac.compare_digest(expected, signature):
         raise ValidationError("That answer is not right — try again.", details={"field": "captcha"})
+
+
+def _spend_challenge(token: Any) -> None:
+    """One solved challenge, one accepted submission.
+
+    A solved challenge was otherwise good for every submission a script made
+    until it expired. Spent only once the answers are accepted, so somebody
+    correcting a field keeps their challenge. Remembered in Redis for the
+    challenge's lifetime; without Redis the expiry is the only limit.
+    """
+    from src.core import cache
+
+    signature = str(token).rsplit(".", 1)[-1]
+    if cache.incr(f"form-challenge:{signature}", ttl=CHALLENGE_TTL) > 1:
+        raise ValidationError("That question was already answered — load the form again.",
+                              details={"field": "captcha"})
 
 
 def _live(session, slug: str, principal) -> IntakeForm:

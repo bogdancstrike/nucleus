@@ -23,6 +23,7 @@ from src.services.decisions.forms.public_side import (
     _check_challenge,
     _clean_answers,
     _live,
+    _spend_challenge,
 )
 from src.services.decisions.forms.submissions_admin import _convert, _record_path
 
@@ -84,6 +85,8 @@ def submit(session, slug: str, payload: dict[str, Any], *, principal, client: st
         return {"ok": True, "message": settings["confirmation"], "reference": None}
 
     answers, files = _clean_answers(session, form, answers_in)
+    if principal is None and settings["captcha"]:
+        _spend_challenge(payload.get("captcha_token"))
     if files:
         answers["_files"] = files
     email = next((answers[field["id"]] for field in form.fields or []

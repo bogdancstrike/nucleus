@@ -238,3 +238,17 @@ def test_expired_and_malformed_challenges_are_refused():
     token = forms.challenge("x")
     with pytest.raises(ValidationError):
         forms._check_challenge("y", token["token"], "0")
+
+
+def test_a_solved_challenge_is_good_for_one_submission(client, as_):
+    from src.core import cache
+
+    if cache.client() is None:
+        pytest.skip("needs Redis to remember spent challenges")
+    _make(client, as_("manager"), slug="test-replay", status="PUBLISHED")
+    page = client.get(f"{PUBLIC}/test-replay").json
+    body = {"answers": {"email": "a@b.co", "subject": "Hello"}, "captcha_token": page["challenge"]["token"],
+            "captcha_answer": _answer(page["challenge"])}
+    assert client.post(f"{PUBLIC}/test-replay/submit", json=body).status_code == 201
+    again = client.post(f"{PUBLIC}/test-replay/submit", json=body)
+    assert again.status_code == 400 and "already answered" in again.json["message"]
