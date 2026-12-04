@@ -12,7 +12,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_inbound_relations", "_key",
     ),
     "record_links": ("graph", "_outbound", "_inbound"),
-    "relation_map": ("PROFILED_EDGES", "HUBS_PER_EDGE", "overview", "_live_count", "_hubs"),
+    "relation_map": ("PROFILED_EDGES", "HUBS_PER_EDGE", "overview", "_live_counts", "_hubs"),
     "record_network": ("network", "_hop_out", "_edges_within", "_node_for"),
     "anchors": (
         "_anchor_records", "_anchors_by_shared_parent", "_SelfLinkable", "_rows_per_anchor",

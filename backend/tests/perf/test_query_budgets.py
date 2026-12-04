@@ -79,6 +79,8 @@ BUDGETS: list[tuple[str, str, dict | None, int]] = [
     # Counted, ranked and paged in SQL — they loaded the whole book or table.
     ("GET", "/api/customer-health", None, 15),
     ("GET", "/api/contracts", None, 9),
+    # One count per entity (rows and every link in one scan) plus the hubs — it was ~66.
+    ("GET", "/api/relationships/overview", None, 28),
 ]
 
 

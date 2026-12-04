@@ -47,32 +47,32 @@ def overview(session, *, principal) -> dict[str, Any]:
         table: linkable for table, linkable in linkables.items() if _may_read(linkable, principal)
     }
 
+    # One statement per entity: its live rows and, in the same scan, how many
+    # carry each readable foreign key (`COUNT(column)` skips NULLs). It was a
+    # count per entity plus one per foreign key — about sixty round trips.
     nodes = []
+    edges = []
     for table, linkable in readable.items():
+        links = []
+        for fk in sorted(linkable.model.__table__.foreign_keys, key=lambda item: item.parent.name):
+            target = readable.get(fk.column.table.name)
+            column = getattr(linkable.model, fk.parent.name, None)
+            if target is not None and column is not None:
+                links.append((fk.parent.name, target, column))
+        total, *linked_counts = _live_counts(session, linkable.model, [column for _, _, column in links])
         nodes.append({
             "key": linkable.resource_key or table,
             "table": table,
             "label": _plural(linkable),
-            "count": _live_count(session, linkable.model),
+            "count": total,
             "explorable": linkable.resource_key is not None,
         })
-
-    edges = []
-    for table, linkable in readable.items():
-        total = next((node["count"] for node in nodes if node["table"] == table), 0)
-        for fk in sorted(linkable.model.__table__.foreign_keys, key=lambda item: item.parent.name):
-            target = readable.get(fk.column.table.name)
-            if target is None:
-                continue
-            column = getattr(linkable.model, fk.parent.name, None)
-            if column is None:
-                continue
-            linked = _live_count(session, linkable.model, column.isnot(None))
+        for (relation, target, _column), linked in zip(links, linked_counts):
             if linked == 0:
                 continue
             edges.append({
-                "relation": fk.parent.name,
-                "label": _label_for(fk.parent.name),
+                "relation": relation,
+                "label": _label_for(relation),
                 "source": linkable.resource_key or table,
                 "source_label": _plural(linkable),
                 "target": target.resource_key or target.table,
@@ -98,14 +98,13 @@ def overview(session, *, principal) -> dict[str, Any]:
     }
 
 
-def _live_count(session, model, *conditions) -> int:
-    statement = select(func.count()).select_from(model)
+def _live_counts(session, model, columns: list) -> list[int]:
+    """`[live rows, non-null count of each column]`, in one statement."""
+    statement = select(func.count(), *(func.count(column) for column in columns)).select_from(model)
     deleted = getattr(model, "deleted_at", None)
     if deleted is not None:
         statement = statement.where(deleted.is_(None))
-    for condition in conditions:
-        statement = statement.where(condition)
-    return int(session.scalar(statement) or 0)
+    return [int(value or 0) for value in session.execute(statement).one()]
 
 
 def _hubs(session, edges: list[dict[str, Any]], readable: dict[str, Linkable]) -> list[dict[str, Any]]:
