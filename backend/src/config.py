@@ -41,6 +41,10 @@ class Config:
     #: the entry that many hops from the right; anything further left was
     #: written by the caller and is never trusted (`core.auth.sessions`).
     TRUSTED_PROXY_HOPS = _int("TRUSTED_PROXY_HOPS", 1)
+    #: Let webhooks and other user-configured outbound calls reach private,
+    #: loopback and link-local addresses (`core.outbound`). Off: a rule's URL
+    #: must not be a way into the deployment's own network.
+    OUTBOUND_ALLOW_PRIVATE = _flag("OUTBOUND_ALLOW_PRIVATE", False)
     ALLOWED_ORIGINS = [
         o.strip()
         for o in os.getenv(

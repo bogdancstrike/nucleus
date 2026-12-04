@@ -7,7 +7,7 @@ import pytest
 from src.core.errors import ValidationError
 from src.services.automation.workflows import queries
 from src.services.automation.workflows.validation import _validated, _validated_actions, _whole
-from src.services.automation.workflows.webhook import _NoRedirect, _webhook_url
+from src.services.automation.workflows.webhook import _webhook_url
 from tests.personas import principal
 
 
@@ -51,11 +51,28 @@ def test_a_webhook_needs_a_full_http_address(url):
         _webhook_url(url)
 
 
-def test_a_webhook_address_has_a_length_limit_and_redirects_are_not_followed():
+def test_a_webhook_address_has_a_length_limit():
     with pytest.raises(ValidationError, match="too long"):
         _webhook_url("https://example.com/" + "a" * 500)
     assert _webhook_url(" https://example.com/hook ") == "https://example.com/hook"
-    assert _NoRedirect().redirect_request() is None
+
+
+@pytest.mark.parametrize("url", [
+    "http://127.0.0.1:5101/platform/health/live",
+    "http://localhost/x",
+    "http://api.localhost/x",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://10.0.0.5/",
+    "http://192.168.1.1/",
+    "http://[::1]/",
+    "http://[::ffff:127.0.0.1]/",
+    "http://2130706433/",  # 127.0.0.1 as one decimal number
+    "http://0x7f.1/",
+    "http://0.0.0.0/",
+])
+def test_a_webhook_cannot_target_an_internal_address(url):
+    with pytest.raises(ValidationError, match="internal address"):
+        _webhook_url(url)
 
 
 @pytest.mark.database

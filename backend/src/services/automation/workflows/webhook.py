@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import urllib.request
 from typing import Any
 from urllib.parse import urlparse
 
@@ -35,22 +34,25 @@ def _webhook(session, *, rule: AlertRule, match: Match, config: dict[str, Any], 
             "at": iso(now()),
         }
     ).encode()
-    request = urllib.request.Request(
-        url,
-        data=payload,
-        method="POST",
-        headers={"Content-Type": "application/json", "User-Agent": "Nucleus-Automation/1"},
-    )
-    opener = urllib.request.build_opener(_NoRedirect())
-    with opener.open(request, timeout=WEBHOOK_TIMEOUT_SECONDS) as response:
-        return f"POST {response.status}"
+    from src.core import outbound
+
+    try:
+        status = outbound.post_json(
+            url,
+            payload,
+            timeout=WEBHOOK_TIMEOUT_SECONDS,
+            headers={"Content-Type": "application/json", "User-Agent": "Nucleus-Automation/1"},
+        )
+    except outbound.BlockedAddress as exc:
+        raise WebhookRefused(f"blocked: {exc}") from exc
+    if status >= 300:
+        # A redirect is not followed and an error is not a delivery.
+        raise WebhookRefused(f"HTTP {status}")
+    return f"POST {status}"
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    """A webhook target that answers with a redirect is not the target."""
-
-    def redirect_request(self, *_args: Any, **_kwargs: Any):  # noqa: D102
-        return None
+class WebhookRefused(Exception):
+    """The target was not called, or did not accept the delivery."""
 
 
 def _webhook_url(raw: Any) -> str:
@@ -67,4 +69,12 @@ def _webhook_url(raw: Any) -> str:
         )
     if len(url) > 500:
         raise ValidationError("That webhook address is too long.")
+    from src.core import outbound
+
+    try:
+        outbound.refuse_private_host(parsed.hostname)
+    except outbound.BlockedAddress as exc:
+        raise ValidationError(
+            f"A webhook cannot call an internal address: {exc}.", details={"url": url}
+        ) from exc
     return url

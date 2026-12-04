@@ -13,7 +13,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "messages": ("_notify", "_email"),
     "record_actions": ("_task", "_update_field", "_assign", "_create_record"),
-    "webhook": ("_webhook", "_NoRedirect", "_webhook_url"),
+    "webhook": ("_webhook", "WebhookRefused", "_webhook_url"),
     "registry": ("ACTIONS", "FORM_ACTIONS", "catalogue", "_recipient_config"),
     "matching": (
         "MAX_MATCHES", "MAX_FIRES", "SAMPLE_SIZE", "_matches", "_reason", "_cooldown_ledger",
