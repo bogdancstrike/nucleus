@@ -154,6 +154,10 @@ def detail(session, user_id: Any, *, principal) -> dict[str, Any]:
     principal.require(VIEW_PERMISSION)
     user = _load(session, user_id)
     allowed, blocked_because = _may_impersonate(session, principal, user)
+    # Where somebody signs in from — addresses, devices, failed attempts — is
+    # security detail, not directory information: `users.view` is held by
+    # every viewer. Shown to whoever manages accounts, and to the person.
+    private = principal.can(MANAGE_PERMISSION) or user.id == principal.user_id
 
     return {
         **summarise(user),
@@ -166,8 +170,8 @@ def detail(session, user_id: Any, *, principal) -> dict[str, Any]:
         "manager": _named(user.manager),
         "groups": groups_of(user),
         "access": access_of(user),
-        "sessions": _sessions(session, user),
-        "sign_ins": _sign_ins(session, user),
+        "sessions": _sessions(session, user) if private else [],
+        "sign_ins": _sign_ins(session, user) if private else [],
         "can_manage": principal.can(MANAGE_PERMISSION),
         "can_impersonate": allowed,
         "impersonation_blocked_because": blocked_because,

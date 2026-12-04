@@ -191,3 +191,12 @@ def test_the_client_address_trusts_only_the_proxy_hops(app, monkeypatch, peer, f
     headers = {"X-Forwarded-For": forwarded} if forwarded else {}
     with app.test_request_context("/", headers=headers, environ_base={"REMOTE_ADDR": peer}):
         assert client_address() == expected
+
+
+def test_a_viewer_reading_the_directory_does_not_see_where_people_sign_in(client, monkeypatch):
+    headers = as_each(monkeypatch)
+    admin = _user_id("admin")
+    seen = client.get(f"{PREFIX}/admin/users/{admin}", headers=headers("user")).get_json()
+    assert seen["sessions"] == [] and seen["sign_ins"] == []
+    managed = client.get(f"{PREFIX}/admin/users/{admin}", headers=headers("manager")).get_json()
+    assert "sessions" in managed and isinstance(managed["sign_ins"], list)
