@@ -9,6 +9,7 @@ import { CollectionModal } from "@/components/knowledge/CollectionModal";
 import { CollectionDetail } from "./parts/CollectionDetail";
 import { CollectionPicker } from "./parts/CollectionPicker";
 import { useDocumentsPage } from "./useDocumentsPage";
+import "@/styles/knowledge.css";
 
 export default function DocumentsPage() {
   const page = useDocumentsPage();

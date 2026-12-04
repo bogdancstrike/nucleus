@@ -9,6 +9,8 @@ import { AskBox } from "./parts/AskBox";
 import { InsightGallery } from "./parts/InsightGallery";
 import { InsightPanel } from "./parts/InsightPanel";
 import { useInsightsPage } from "./useInsightsPage";
+import "@/styles/insights.css";
+import "@/styles/knowledge.css";
 
 const { Text } = Typography;
 

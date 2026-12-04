@@ -38,6 +38,7 @@ import { apiMessage } from "@/lib/errors";
 
 import { ruleColumns } from "./ruleColumns";
 import { useWorkflowsPage } from "./useWorkflowsPage";
+import "@/styles/workflows.css";
 
 export { firingSummary } from "./ruleCopy";
 

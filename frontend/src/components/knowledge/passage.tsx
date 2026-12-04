@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import "@/styles/knowledge.css";
+
 /**
  * A text file's body with the cited passage marked (§44).
  *
