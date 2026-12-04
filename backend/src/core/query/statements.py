@@ -90,6 +90,13 @@ def apply_sort(stmt: Select, page, spec: FieldSet, *, default: str) -> Select:
     for index, name in enumerate(fields):
         column = spec.sort_column(name, default)
         direction = orders[index] if index < len(orders) else orders[-1] if orders else "desc"
+        if not _nullable(column):
+            # NULLS LAST on a column that has none changes nothing in the
+            # answer and everything in the plan: a btree read backwards gives
+            # DESC NULLS FIRST, so the clause turned an index scan of a
+            # newest-first page into a sort of the whole table.
+            clauses.append(column.desc() if direction == "desc" else column.asc())
+            continue
         clauses.append(
             column.desc().nullslast() if direction == "desc" else column.asc().nullsfirst()
         )
@@ -104,6 +111,17 @@ def apply_sort(stmt: Select, page, spec: FieldSet, *, default: str) -> Select:
     if identity is not None and "id" not in fields:
         clauses.append(identity.column.asc())
     return stmt.order_by(*clauses)
+
+
+def _nullable(column) -> bool:
+    """Whether a sort expression can hold NULL; True when it cannot be told."""
+    target = getattr(column, "expression", column)
+    nullable = getattr(target, "nullable", None)
+    if nullable is None:
+        # An annotated or labelled column: look through to the table column.
+        inner = getattr(target, "element", None)
+        nullable = getattr(inner, "nullable", None)
+    return True if nullable is None else bool(nullable)
 
 
 def count_of(session, stmt: Select) -> int:
