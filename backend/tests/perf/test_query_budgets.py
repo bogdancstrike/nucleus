@@ -76,6 +76,9 @@ BUDGETS: list[tuple[str, str, dict | None, int]] = [
     # One query for every sprint's scope and one for their projects — it was
     # two per sprint (53 statements for 24 sprints).
     ("GET", "/api/work/sprints", None, 12),
+    # Counted, ranked and paged in SQL — they loaded the whole book or table.
+    ("GET", "/api/customer-health", None, 15),
+    ("GET", "/api/contracts", None, 9),
 ]
 
 

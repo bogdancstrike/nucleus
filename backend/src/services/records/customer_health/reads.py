@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import case, func, or_, select
 
 from src.core.clock import now
 from src.core.errors import ValidationError
@@ -76,24 +76,36 @@ def _health_dict(health) -> dict[str, Any]:
 
 
 def portfolio(session, args, *, principal) -> dict[str, Any]:
-    """The book by health: distribution, histogram, movers, and a filtered list."""
+    """The book by health: distribution, histogram, movers, and a filtered list.
+
+    Counted, ranked and paged by the database: the whole book used to be
+    loaded into Python on every visit to filter it and show 25 rows.
+    """
     from src.models.business import Customer
-    from src.models.records_analytics import CustomerHealth
+    from src.models.records_analytics import CustomerHealth as Health
 
     principal.require(VIEW)
-    base = (
-        select(CustomerHealth, Customer)
-        .join(Customer, Customer.id == CustomerHealth.customer_id)
-        .where(Customer.deleted_at.is_(None))
-    )
-    rows = session.execute(base).all()
+    try:
+        page = max(1, int(args.get("page") or 1))
+        size = max(1, min(100, int(args.get("page_size") or 25)))
+    except (TypeError, ValueError) as exc:
+        raise ValidationError("page and page_size must be integers.") from exc
+    period = "delta_7d" if str(args.get("period") or "30d") == "7d" else "delta_30d"
+    moved_by = getattr(Health, period)
+
+    def book(*columns):
+        return (select(*columns).select_from(Health).join(Customer, Customer.id == Health.customer_id)
+                .where(Customer.deleted_at.is_(None)))
+
+    count, total, computed = session.execute(
+        book(func.count(), func.coalesce(func.sum(Health.score), 0), func.max(Health.computed_at))
+    ).one()
     distribution = {band: 0 for band in BANDS}
+    distribution.update(dict(session.execute(book(Health.band, func.count()).group_by(Health.band)).all()))
+    bucket = func.least(9, func.greatest(0, Health.score // 10))
     histogram = [0] * 10
-    total = 0
-    for health, _customer in rows:
-        distribution[health.band] = distribution.get(health.band, 0) + 1
-        histogram[min(9, max(0, health.score // 10))] += 1
-        total += health.score
+    for index, n in session.execute(book(bucket, func.count()).group_by(bucket)).all():
+        histogram[int(index)] += n
 
     def entry(health, cust) -> dict[str, Any]:
         return {
@@ -104,52 +116,48 @@ def portfolio(session, args, *, principal) -> dict[str, Any]:
             "band_changed_at": health.band_changed_at.isoformat() if health.band_changed_at else None,
         }
 
-    period = "delta_7d" if str(args.get("period") or "30d") == "7d" else "delta_30d"
-    moved = [(getattr(h, period), h, c) for h, c in rows if getattr(h, period)]
-    up = sorted((m for m in moved if m[0] > 0), key=lambda m: -m[0])[:5]
-    down = sorted((m for m in moved if m[0] < 0), key=lambda m: m[0])[:5]
+    def pairs(statement) -> list[dict[str, Any]]:
+        return [entry(h, c) for h, c in session.execute(statement).all()]
 
+    up = pairs(book(Health, Customer).where(moved_by > 0).order_by(moved_by.desc(), Customer.id).limit(5))
+    down = pairs(book(Health, Customer).where(moved_by < 0).order_by(moved_by.asc(), Customer.id).limit(5))
+    rank = {band: index for index, band in enumerate(BANDS)}
+    drops = pairs(
+        book(Health, Customer)
+        .where(Health.band_changed_at.is_not(None), Health.previous_band.is_not(None),
+               case(rank, value=Health.band, else_=-1) > case(rank, value=Health.previous_band, else_=99))
+        .order_by(Health.band_changed_at.desc(), Customer.id).limit(6)
+    )
+
+    listed = book(Health, Customer)
     band = str(args.get("band") or "").upper()
-    query = str(args.get("q") or "").strip().lower()
-    listed = [
-        (h, c) for h, c in rows
-        if (not band or h.band == band) and (not query or query in c.name.lower() or query in c.code.lower())
-    ]
-    sort = str(args.get("sort") or "score")
-    reverse = str(args.get("order") or "asc") == "desc"
+    if band:
+        listed = listed.where(Health.band == band)
+    query = str(args.get("q") or "").strip()
+    if query:
+        listed = listed.where(or_(Customer.name.icontains(query, autoescape=True),
+                                  Customer.code.icontains(query, autoescape=True)))
+    matching = session.scalar(select(func.count()).select_from(listed.subquery())) or 0
     keys = {
-        "score": lambda pair: pair[0].score,
-        "delta": lambda pair: getattr(pair[0], period) or 0,
-        "name": lambda pair: pair[1].name.lower(),
-        "value": lambda pair: float(pair[1].lifetime_value or 0),
+        "score": Health.score,
+        "delta": func.coalesce(moved_by, 0),
+        "name": func.lower(Customer.name),
+        "value": func.coalesce(Customer.lifetime_value, 0),
     }
-    listed.sort(key=keys.get(sort, keys["score"]), reverse=reverse)
-    try:
-        page = max(1, int(args.get("page") or 1))
-        size = max(1, min(100, int(args.get("page_size") or 25)))
-    except (TypeError, ValueError) as exc:
-        raise ValidationError("page and page_size must be integers.") from exc
-
-    recent_drops = sorted(
-        (pair for pair in rows if pair[0].band_changed_at and pair[0].previous_band
-         and BANDS.index(pair[0].band) > BANDS.index(pair[0].previous_band)),
-        key=lambda pair: pair[0].band_changed_at, reverse=True,
-    )[:6]
-    computed = max((h.computed_at for h, _ in rows if h.computed_at), default=None)
+    key = keys.get(str(args.get("sort") or "score"), keys["score"])
+    descending = str(args.get("order") or "asc") == "desc"
+    items = pairs(listed.order_by(key.desc() if descending else key.asc(), Customer.id)
+                  .offset((page - 1) * size).limit(size))
     model = active_model(session)
     return {
-        "total": len(rows),
-        "average": round(total / len(rows)) if rows else None,
-        "distribution": [{"band": key, "label": BAND_LABELS[key], "count": distribution[key]} for key in BANDS],
+        "total": count,
+        "average": round(total / count) if count else None,
+        "distribution": [{"band": key, "label": BAND_LABELS[key], "count": distribution.get(key, 0)} for key in BANDS],
         "histogram": [{"from": i * 10, "to": i * 10 + 9 if i < 9 else 100, "count": n} for i, n in enumerate(histogram)],
-        "movers": {
-            "period": "7d" if period == "delta_7d" else "30d",
-            "up": [entry(h, c) for _, h, c in up],
-            "down": [entry(h, c) for _, h, c in down],
-        },
-        "drops": [entry(h, c) for h, c in recent_drops],
-        "items": [entry(h, c) for h, c in listed[(page - 1) * size: page * size]],
-        "matching": len(listed),
+        "movers": {"period": "7d" if period == "delta_7d" else "30d", "up": up, "down": down},
+        "drops": drops,
+        "items": items,
+        "matching": matching,
         "page": page,
         "page_size": size,
         "computed_at": computed.isoformat() if computed else None,
