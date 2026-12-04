@@ -67,6 +67,18 @@ export default defineConfig({
     {
       name: "chromium",
       dependencies: ["setup"],
+      testIgnore: /\.last\.spec\.ts$/,
+      use: { ...devices["Desktop Chrome"], storageState: ".auth/admin.json" },
+    },
+    // Specs that change a shared persona as a whole — sign the account out
+    // everywhere (`revoke-others`), or hold its preferences on a non-default
+    // value for a test. Run beside the rest they pulled the session or the
+    // layout out from under whichever spec was using that persona, so they
+    // wait until every other spec has finished.
+    {
+      name: "last",
+      dependencies: ["chromium"],
+      testMatch: /\.last\.spec\.ts$/,
       use: { ...devices["Desktop Chrome"], storageState: ".auth/admin.json" },
     },
   ],

@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, request, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { apiAs, namespaced } from "./api";
-import { PERSONAS, signIn, storageStateFor } from "./auth";
+import { signIn, storageStateFor } from "./auth";
+import { callerFor, freshToken } from "./sessions";
 
 /**
  * The reader's own security page against the real stack (§41).
@@ -32,48 +33,6 @@ function url(path = ""): string {
   return namespaced(`/security${path}`);
 }
 
-const KEYCLOAK = process.env["KEYCLOAK_URL"] ?? "http://localhost:8080";
-
-/**
- * A token of this spec's own, and the session id inside it.
- *
- * Deliberately not `apiAs`, which caches one token per persona for the whole
- * worker: revoking that session would sign every other spec's sweep out of
- * the same account. A fresh direct grant is its own session, so revoking it
- * damages nothing else.
- */
-async function freshToken(persona: keyof typeof PERSONAS) {
-  const account = PERSONAS[persona];
-  const context = await request.newContext();
-  try {
-    const response = await context.post(
-      `${KEYCLOAK}/realms/template/protocol/openid-connect/token`,
-      {
-        form: {
-          client_id: "template-spa",
-          grant_type: "password",
-          username: account.username,
-          password: account.password,
-        },
-      },
-    );
-    expect(response.ok(), `Keycloak refused a direct grant: ${response.status()}`).toBe(true);
-    const token = ((await response.json()) as { access_token: string }).access_token;
-    // The session id is a claim in the token, and it is what a revocation is
-    // checked against — so the test reads it rather than guessing.
-    const claims = JSON.parse(
-      Buffer.from(token.split(".")[1]!, "base64url").toString("utf8"),
-    ) as { sid?: string };
-    return { token, sid: String(claims.sid ?? "") };
-  } finally {
-    await context.dispose();
-  }
-}
-
-/** A caller carrying exactly that token and nothing cached. */
-async function callerFor(token: string) {
-  return request.newContext({ extraHTTPHeaders: { Authorization: `Bearer ${token}` } });
-}
 
 test("revoking a session refuses its next request", async () => {
   const { token, sid } = await freshToken("operator");
@@ -109,44 +68,6 @@ test("revoking a session refuses its next request", async () => {
     expect((await caller.get(namespaced("/notifications"))).status()).toBe(401);
   } finally {
     await caller.dispose();
-  }
-});
-
-test("signing out everywhere else keeps the session that asked", async () => {
-  /**
-   * This revokes the operator's *stored browser session* as well, which is
-   * worth knowing before wondering why `tags.spec` is slow.
-   *
-   * `revoke-others` means every session but the one that asked, and the
-   * suite's replayed `storageState` for this persona is one of them. Any later
-   * spec that signs the operator in therefore pays a full re-authentication
-   * rather than a replayed cookie — which is why `signIn` carries a 90-second
-   * deadline. Using a different persona would only move the problem: the realm
-   * has five accounts and every one of them is signed in by some spec.
-   */
-  // Two sessions on one account, which is the situation the sweep exists for.
-  const other = await freshToken("operator");
-  const mine = await freshToken("operator");
-  const otherCaller = await callerFor(other.token);
-  const myCaller = await callerFor(mine.token);
-
-  try {
-    // Both used, so both are recorded.
-    expect((await otherCaller.get(url("/sessions"))).status()).toBe(200);
-    expect((await myCaller.get(url("/sessions"))).status()).toBe(200);
-
-    const swept = await myCaller.post(url("/sessions/revoke-others"));
-    expect(swept.status()).toBe(200);
-    expect((await swept.json()).revoked).toBeGreaterThanOrEqual(1);
-
-    // This one still answers — an operation that signed you out too would
-    // make its own result impossible to look at.
-    expect((await myCaller.get(url("/sessions"))).status()).toBe(200);
-    // And the other one does not.
-    expect((await otherCaller.get(url("/sessions"))).status()).toBe(401);
-  } finally {
-    await otherCaller.dispose();
-    await myCaller.dispose();
   }
 });
 

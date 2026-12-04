@@ -146,7 +146,7 @@ test("a phone gets controls a thumb can hit, whatever density was chosen", async
 
   // And the choice survives the trip: whatever the stored preference is, it
   // is what a laptop renders. Read from the page rather than assumed, because
-  // `smoke.spec` and `preferences.spec` both change it.
+  // `appearance.last.spec` and `preferences.last.spec` both change it.
   await page.setViewportSize(WIDTHS.laptop);
   // Stored as a bare string, not as JSON — `AppearanceProvider` writes the
   // value it reads back.

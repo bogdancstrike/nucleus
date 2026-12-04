@@ -49,6 +49,7 @@ export async function pinTheme(context: BrowserContext, theme: Theme): Promise<v
   await context.addInitScript((value) => {
     try {
       localStorage.setItem("nucleus.appearance", value);
+      localStorage.setItem("nucleus.sidebar.collapsed", "false");
     } catch {
       /* private mode */
     }
@@ -79,7 +80,14 @@ export async function pinTheme(context: BrowserContext, theme: Theme): Promise<v
     if (method !== "GET") return route.continue();
     const response = await route.fetch();
     const body = await response.json().catch(() => null);
-    if (body?.preferences?.appearance) body.preferences.appearance.theme = theme;
+    if (body?.preferences?.appearance) {
+      body.preferences.appearance.theme = theme;
+      // Expanded, whatever the shared account says: `preferences.last.spec` folds
+      // the admin's sidebar for the length of its test, and a shell test
+      // running beside it started on the rail and could not find "Collapse
+      // sidebar".
+      body.preferences.appearance.sidebar_collapsed = false;
+    }
     profile = body;
     await route.fulfill({ response, json: body });
   });

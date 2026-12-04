@@ -14,6 +14,11 @@ import { signIn } from "./auth";
  * Serial and self-restoring: these edit the signed-in admin's own profile, and
  * a suite that leaves the demo account on 12-hour American dates is one people
  * stop running.
+ *
+ * And run after everything else (the `last` project): while a test here holds
+ * the shared admin folded, on Data Explorer as its home page or on another
+ * density, every admin spec running beside it saw that instead — a shell test
+ * started on the rail and could not find "Collapse sidebar".
  */
 test.describe.configure({ mode: "serial" });
 
