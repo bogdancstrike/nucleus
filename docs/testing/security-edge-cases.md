@@ -83,6 +83,17 @@ Configuration added: `TRUSTED_PROXY_HOPS` (1), `OUTBOUND_ALLOW_PRIVATE`
 `local/dev/development/test/load/ci` the API refuses to start with the
 published or a short `SECRET_KEY`.
 
+Second round, same day: every handler reads its body through
+`core.auth.optional_json_object` / `json_body`, so malformed JSON, a non-object
+or a form-encoded body is a 400 everywhere (it was "no body" and a 200 on
+kanban, calendar, announcements, workflows, groups, organisations,
+integrations, mail and onboarding), and kanban refuses wrong-typed names,
+flags and story points (`test_strict_bodies.py`). `/health/status` names the
+host, pid and Python version only to an administrator, and a 404 no longer
+suggests route templates (`RESTX_ERROR_404_HELP`). Outbound webhooks are
+signed when `integrations.webhook_signing_key` is set — see
+`docs/architecture/backend/modules/core-outbound.md`.
+
 Known and left: request-log rows written before the redaction still hold
 tokens (rotate share links that matter); `jobs.view` shows every job's payload;
 form submissions (with submitter e-mails) are readable with `records.view`;

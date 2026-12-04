@@ -170,11 +170,14 @@ seeded database:
 | `GET /api/announcements` | every reader's receipt loaded per notice | not loaded | `Announcement.receipts` no longer `selectin` |
 | newest-first lists (`apply_sort`) | `DESC NULLS LAST` on NOT NULL columns → seq scan + sort (5.4 ms on 62k logs) | index scan backward (0.08 ms) | nulls clause only on nullable columns |
 
+| `GET /api/customer-health`, `GET /api/contracts` | whole book/table loaded, filtered, sorted and paged in Python | counted, summed, sorted and paged in SQL (identical answers; budgets 15 and 9) | `customer_health/reads.portfolio`, `contracts/pipeline.listing` |
+| `GET /admin/logs` facets | five GROUP BYs over every line kept (164k) | over the newest 20 000 matching lines (`facet_window` in the envelope) | `core/query.facets_for(newest=…)` |
+| `GET /api/relationships/overview` | ~66 statements (a count per entity and per foreign key) | 28 (one count per entity, links counted in the same scan) | `relationships/relation_map` |
+
 Left, measured but not changed: the default `lazy="joined"` chains on
 `User.role/department` and the business models (4–8× hydration cost on wide
-lists), `/api/customer-health` and `/api/contracts*` filtering and paging in
-Python, `/admin/logs` facets over the whole table, and
-`/api/relationships/overview`'s ~60 count statements.
+lists), and the contract board (`/api/contracts/board`), which still builds
+every open card for its columns.
 
 ## Frontend
 
