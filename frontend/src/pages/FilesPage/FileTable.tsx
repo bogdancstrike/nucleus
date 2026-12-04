@@ -23,6 +23,9 @@ export function FileTable({ m }: { m: FilesPageModel }) {
         // Kept across paging and across a search: somebody who ticks
         // four files, searches for a fifth and ticks it means five.
         preserveSelectedRowKeys: true,
+        // Named per row: a column of unlabelled checkboxes reads as "checkbox,
+        // not checked" forty times over to a screen reader (axe: label).
+        getCheckboxProps: (row) => ({ "aria-label": `Select ${row.name}` }) as Record<string, string>,
       }}
       // Dragged by the row, dropped on a folder in the rail. The
       // selection comes with it when the dragged row is part of one,

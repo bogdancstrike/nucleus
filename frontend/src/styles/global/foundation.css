@@ -163,6 +163,13 @@ body {
    scroll under a header that stays. */
 .nu-pane--table > .ant-card-body { padding: 0; }
 .nu-pane--table .ant-table-wrapper { flex: 1 1 auto; min-height: 0; }
+/* rc-table measures column widths (sticky, scroll or fixed) in an aria-hidden
+   row that clones each header title — the selection column's "Select all"
+   checkbox included, so a keyboard could reach an input a screen reader is
+   told is not there (axe: aria-hidden-focus). Hidden content is not
+   focusable; `visibility` keeps the row's layout, so the widths it measures
+   are unchanged. */
+.ant-table-measure-row { visibility: hidden; }
 
 /* Below the breakpoint the columns stack, and stacked columns inside a
    fixed height would each get a scrollbar of their own. The page goes back

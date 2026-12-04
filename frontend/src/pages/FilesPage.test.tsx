@@ -78,6 +78,12 @@ describe("the file manager", () => {
     expect(within(tree).getByText("Unfiled")).toBeInTheDocument();
   });
 
+  it("names every row's tick box after the file it selects", async () => {
+    render();
+    // A column of bare "checkbox"es is a table a screen reader cannot select from.
+    expect(await screen.findByRole("checkbox", { name: "Select Statement of work 2026-03.pdf" })).toBeInTheDocument();
+  });
+
   it("uploads to the URL the API handed out, not through the API", async () => {
     const user = userEvent.setup();
     const sent = captureUploads();
