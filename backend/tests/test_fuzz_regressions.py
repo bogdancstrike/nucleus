@@ -94,3 +94,25 @@ def test_two_first_requests_with_one_new_token_record_one_session(app):
         with session_scope() as session:
             rows = session.scalars(select(UserSession).where(UserSession.token_id == sid)).all()
             assert len(rows) == 1 and rows[0].is_current
+
+
+def test_the_public_health_status_does_not_fingerprint_the_process(client, monkeypatch):
+    anonymous = client.get(f"{PREFIX}/health/status").get_json()
+    assert not {"host", "pid", "python"} & set(anonymous)
+    assert "checks" in anonymous and "status" in anonymous
+    viewer = client.get(f"{PREFIX}/health/status", headers=sign_in(monkeypatch, "user")).get_json()
+    assert not {"host", "pid", "python"} & set(viewer)
+    operator = client.get(f"{PREFIX}/health/status", headers=sign_in(monkeypatch, "admin")).get_json()
+    assert {"host", "pid", "python"} <= set(operator)
+
+
+def test_a_404_does_not_suggest_routes(client, monkeypatch, as_deployed):
+    from werkzeug.exceptions import NotFound
+
+    headers = sign_in(monkeypatch, "admin")
+    # A RESTX resource raising werkzeug's NotFound is where "did you mean" was added.
+    monkeypatch.setattr("src.services.work.kanban.board_view.board",
+                        lambda *a, **k: (_ for _ in ()).throw(NotFound()))
+    answer = client.get(f"{PREFIX}/api/kanban/boards/00000000-0000-0000-0000-000000000000", headers=headers)
+    assert answer.status_code == 404
+    assert "did you mean" not in answer.get_data(as_text=True).lower()

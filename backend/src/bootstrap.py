@@ -75,6 +75,9 @@ def create_application() -> Flask:
     # A 60 MB JSON body used to be read and parsed before any validator saw
     # it; past this size the request is refused unread (413).
     app.config["MAX_CONTENT_LENGTH"] = Config.MAX_REQUEST_MB * 1024 * 1024
+    # Flask-RESTX appended "did you mean /platform/…?" to a 404 — a route map
+    # for whoever probes, including routes behind switched-off features.
+    app.config["RESTX_ERROR_404_HELP"] = False
     _refuse_non_finite_json(app)
     install_flask_hooks(app)
     # After the correlation hooks, because a log line's whole value is the id

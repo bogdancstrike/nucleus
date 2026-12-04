@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.auth import me, requires
+from src.core.auth import maybe_me, me, optional, requires
 from src.core.db import session_scope
 from src.services.platform import health as probes
 
@@ -24,14 +24,17 @@ def readiness(app=None, operation: str = "", request=None, **_: Any):
     return body, 200 if ready else 503
 
 
+@optional
 def snapshot(app=None, operation: str = "", request=None, **_: Any):
     """Full dependency detail (§24).
 
     Public, and deliberately so: this is what a deploy pipeline and an uptime
     monitor poll, neither of which holds a token. It exposes service status and
-    latency — never configuration, credentials or connection strings.
+    latency — never configuration, credentials or connection strings — and the
+    host, worker pid and Python version only to an administrator.
     """
-    body = probes.snapshot()
+    caller = maybe_me()
+    body = probes.snapshot(include_process=bool(caller is not None and caller.is_admin))
     return body, 200 if body["status"] != "unhealthy" else 503
 
 

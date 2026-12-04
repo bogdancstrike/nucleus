@@ -132,7 +132,7 @@ def readiness() -> tuple[dict[str, Any], bool]:
     )
 
 
-def snapshot(*, include_auth: bool = True) -> dict[str, Any]:
+def snapshot(*, include_auth: bool = True, include_process: bool = False) -> dict[str, Any]:
     """Everything §24 renders: each dependency, plus who is reporting it."""
     checks = {
         "database": probe_database(),
@@ -144,17 +144,19 @@ def snapshot(*, include_auth: bool = True) -> dict[str, Any]:
 
     degraded = [name for name, state in checks.items() if state.get("status") == "unavailable"]
     critical = "database" in degraded
-    return {
+    body: dict[str, Any] = {
         "status": "unhealthy" if critical else "degraded" if degraded else "healthy",
         "degraded": degraded,
         "service": Config.SERVICE_NAME,
         "environment": Config.ENVIRONMENT,
         "version": Config.APP_VERSION,
-        "host": socket.gethostname(),
-        "pid": os.getpid(),
-        "python": platform.python_version(),
         "started_at": iso(_STARTED_AT),
         "uptime_seconds": uptime_seconds(),
         "checked_at": iso(now()),
         "checks": checks,
     }
+    if include_process:
+        # Which machine, which worker, which runtime: for whoever operates the
+        # platform, not for an anonymous poller fingerprinting it.
+        body.update({"host": socket.gethostname(), "pid": os.getpid(), "python": platform.python_version()})
+    return body
