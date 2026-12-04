@@ -51,7 +51,9 @@ async function settle(page: Page): Promise<void> {
   // it, which axe reports as a contrast failure that no reader ever sees.
   await page
     .waitForFunction(
-      () => document.getAnimations().every((animation) => animation.playState !== "running"),
+      () => document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
       undefined,
       { timeout: 5_000 },
     )

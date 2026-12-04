@@ -113,7 +113,9 @@ test.describe("matrix permissions", () => {
     await signIn(page, "manager", "/dashboard");
 
     // The menu does not offer it…
-    await expect(page.getByRole("menuitem", { name: "Roles & permissions" })).toHaveCount(0);
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Home", exact: true })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Roles & permissions" })).toHaveCount(0);
 
     // …and the deep link says which permission is missing.
     await page.goto("/admin/roles");

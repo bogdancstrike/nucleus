@@ -34,7 +34,9 @@ async function confirm(page: import("@playwright/test").Page, label: string) {
   const button = page.getByRole("button", { name: label, exact: true });
   await expect(button).toBeVisible();
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
   await button.click();
 }
@@ -247,7 +249,9 @@ test("the page is legible and keyboard-reachable", async ({ page }) => {
   await signIn(page, "admin", "/admin/api");
   await expect(page.getByTestId("clients-table")).toBeVisible();
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
 
   const audit = await new AxeBuilder({ page }).include("#nu-main").analyze();

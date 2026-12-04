@@ -115,7 +115,9 @@ test("the palette is legible and keyboard-reachable", async ({ page }) => {
   await page.keyboard.press(CHORD);
   await palette(page).fill("task");
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
 
   const audit = await new AxeBuilder({ page }).include("[cmdk-root]").analyze();

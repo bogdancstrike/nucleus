@@ -117,8 +117,12 @@ test("a viewer reads the feed while the ledger stays shut", async ({ browser }) 
     // …while the ledger is evidence, and needs `audit.view`.
     await page.goto("/admin/audit");
     // The refusal names the permission rather than drawing an empty page (§76).
-    await expect(page.locator(".ant-result-title")).toHaveText("Permission required");
-    await expect(page.locator(".ant-result-subtitle")).toContainText("audit.view");
+    // The problem page is the platform's own, not an AntD `Result`, since the
+    // glass redesign.
+    await expect(page.getByTestId("problem-forbidden").getByRole("heading", { level: 1 })).toHaveText(
+      "Permission required",
+    );
+    await expect(page.getByTestId("problem-missing")).toContainText("audit.view");
   } finally {
     await context.close();
   }
@@ -131,7 +135,9 @@ test("the feed is legible and keyboard-reachable", async ({ page }) => {
   // Measured at rest: a colour sampled mid-transition is a blend of the text
   // and whatever is behind it.
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
 
   const audit = await new AxeBuilder({ page }).include("#nu-main").analyze();

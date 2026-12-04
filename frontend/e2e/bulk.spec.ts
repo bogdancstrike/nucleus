@@ -307,7 +307,9 @@ test("the selection bar and its dialog are legible and keyboard-reachable", asyn
   await page.getByTestId("bulk-delete").click();
   await expect(page.getByTestId("bulk-preview")).toBeVisible();
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
 
   // Scoped to the page's own content, as every other axe test here is: the

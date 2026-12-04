@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { sweepAnnouncements, writeAnnouncement } from "./api";
-import { signIn, storageStateFor } from "./auth";
+import { apiAs, endpoint, sweepAnnouncements, writeAnnouncement } from "./api";
+import { signIn, storageStateFor, type Persona } from "./auth";
 
 /**
  * The shell's own band, against the real stack (§17).
@@ -48,6 +48,30 @@ async function publish(page: Page, notice: Record<string, unknown>): Promise<voi
   await expect(page.locator("#nu-main")).toBeVisible();
 }
 
+/**
+ * Agree to every notice this persona has still to agree to.
+ *
+ * A notice awaiting agreement outranks everything else on the band, so a
+ * band test that publishes a merely pinned notice finds the demo's own
+ * must-agree notice on screen instead — unless this reader has already agreed
+ * to it, which is history a test should establish rather than assume.
+ */
+async function agreeToOutstanding(persona: Persona): Promise<void> {
+  const api = await apiAs(persona);
+  try {
+    const response = await api.get(endpoint("/announcements?unread=true"));
+    if (!response.ok()) throw new Error(`Could not read the notices: ${response.status()}`);
+    const { items } = (await response.json()) as {
+      items: { id: string; requires_acknowledgement: boolean; acknowledged_at: string | null }[];
+    };
+    for (const notice of items.filter((n) => n.requires_acknowledgement && !n.acknowledged_at)) {
+      await api.post(endpoint(`/announcements/${notice.id}/receipt`), { data: { acknowledged: true } });
+    }
+  } finally {
+    await api.dispose();
+  }
+}
+
 /** This notice, on the band — whether or not the band is showing another. */
 function bandFor(page: Page, title: string) {
   return page.getByTestId("announcement-banner").filter({ hasText: title });
@@ -60,14 +84,17 @@ test.describe("the announcement band", () => {
     const title = `E2E band warning ${Date.now().toString(36)}`;
     await signIn(page, "manager", "/dashboard");
 
-    // Pinned *and* critical, so it is the one on screen: the demo dataset
-    // carries a pinned maintenance warning of its own, and one band at a time
-    // is the rule under test. Outranking it is how a test says "mine".
+    // Pinned, critical *and* awaiting agreement, so it is the one on screen:
+    // the demo dataset carries a pinned maintenance warning and a notice the
+    // reader must agree to (which outranks pinned), and one band at a time is
+    // the rule under test. Outranking both is how a test says "mine" without
+    // depending on what this persona has already acknowledged.
     await publish(page, {
       title,
       severity: "CRITICAL",
       category: "MAINTENANCE",
       is_pinned: true,
+      requires_acknowledgement: true,
     });
 
     // Still on the dashboard: the notice came to the reader.
@@ -78,6 +105,8 @@ test.describe("the announcement band", () => {
   test("dismissing it writes a receipt, so it stays gone", async ({ page }) => {
     const title = `E2E band dismiss ${Date.now().toString(36)}`;
     await signIn(page, "manager", "/dashboard");
+    // Signed in first, so the helper reuses this page's token (see `publish`).
+    await agreeToOutstanding("manager");
     await publish(page, { title, severity: "CRITICAL", is_pinned: true });
     await expect(bandFor(page, title)).toBeVisible();
 

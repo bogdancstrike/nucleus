@@ -36,7 +36,9 @@ test("a narrow table opens full text, metadata and related records, and survives
   // not a sleep: a fixed delay is either too short on a loaded machine or
   // wasted on a fast one.
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== "running"),
+    document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
   );
 
   const accessibility = await new AxeBuilder({ page }).include(".ant-drawer-content").analyze();

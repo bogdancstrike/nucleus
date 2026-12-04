@@ -142,7 +142,12 @@ test.describe("what a manager is offered", () => {
     // administration section exists for a reader. So there is no map to
     // filter: the area is closed, and the navigation never offered it.
     await expect(page.getByTestId("admin-map")).toHaveCount(0);
-    await expect(page.getByRole("menuitem", { name: "Administration" })).toHaveCount(0);
+    // The sidebar is a landmark of links (not a menu). The pages a manager
+    // does hold (people, jobs) are offered; the area's own overview is not —
+    // and the shell must be there for an absence to mean anything.
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Home", exact: true })).toBeVisible();
+    await expect(nav.locator('a[href="/admin"]')).toHaveCount(0);
   });
 
   test("and the pages inside it are closed too, not merely unlinked", async ({ page }) => {
@@ -157,7 +162,9 @@ test("the administration pages are legible and keyboard-reachable", async ({ pag
   for (const path of ["/admin", "/admin/settings", "/admin/flags"]) {
     await signIn(page, "admin", path);
     await page.waitForFunction(() =>
-      document.getAnimations().every((animation) => animation.playState !== "running"),
+      document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
     );
 
     const audit = await new AxeBuilder({ page }).include("#nu-main").analyze();

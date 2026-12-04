@@ -146,7 +146,9 @@ test.describe("maps", () => {
     ).toBeVisible();
 
     await page.waitForFunction(() =>
-      document.getAnimations().every((animation) => animation.playState !== "running"),
+      document.getAnimations().every((animation) =>
+        // An infinite animation (the Live dot's pulse) never stops; it is decoration, not a transition.
+        animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
     );
     const audit = await new AxeBuilder({ page }).include("#nu-main").analyze();
     const serious = audit.violations.filter((violation) =>

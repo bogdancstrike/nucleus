@@ -35,7 +35,7 @@ test("the sidebar folds to a rail and back, and remembers nothing it should not"
   await page.getByRole("button", { name: "Collapse sidebar" }).click();
   await expect(page.locator(".nx-app--folded")).toBeVisible();
   // Folded, every page is still one press away and named.
-  await expect(page.getByRole("menuitem", { name: "Calendar" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Calendar", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Expand sidebar" }).click();
   await expect(page.locator(".nx-app--folded")).toHaveCount(0);
   expect(found.console).toEqual([]);
@@ -48,7 +48,7 @@ test("collapse-all folds every group but the current page's, and opens them agai
   const heads = page.locator(".nx-grouphead");
   const expanded = await heads.evaluateAll((els) => els.filter((el) => el.getAttribute("aria-expanded") === "true").length);
   expect(expanded).toBe(1);
-  await expect(page.getByRole("menuitem", { name: "Calendar" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Calendar", exact: true })).toBeVisible();
   await toggle.click();
   const after = await heads.evaluateAll((els) => els.filter((el) => el.getAttribute("aria-expanded") === "false").length);
   expect(after).toBe(0);
