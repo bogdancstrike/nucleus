@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from typing import Any
 
 from flask import g, request
@@ -118,6 +120,7 @@ def _describe(status_code: int) -> dict[str, Any] | None:
     path = request.path or ""
     if any(path.startswith(prefix) for prefix in IGNORED_PREFIXES):
         return None
+    path = redact_path(path)
 
     started = getattr(g, "request_started", None)
     duration_ms = (perf_counter() - started) * 1000 if started else 0.0
@@ -145,11 +148,36 @@ def _describe(status_code: int) -> dict[str, Any] | None:
         "context": {
             "method": request.method,
             "path": path,
-            "query": request.query_string.decode("utf-8", "replace")[:500] or None,
+            "query": redact_query(request.query_string.decode("utf-8", "replace"))[:500] or None,
             "route": str(request.url_rule) if request.url_rule else None,
             "referrer": (request.referrer or None),
         },
     }
+
+
+#: Public routes whose path segment *is* the credential: a share link's token
+#: and a webhook trigger's token. Logged in full, they were readable — and
+#: usable — by anyone with `logs.view`.
+_SECRET_SEGMENT = re.compile(r"(/public/(?:dashboards|automations/hooks)/)([^/?#]+)")
+
+#: Query parameters that carry a credential.
+_SECRET_PARAMETERS = frozenset({"signature", "token", "access_token", "api_key", "key_secret"})
+
+
+def redact_path(path: str) -> str:
+    """The path with any credential segment cut to a recognisable stub."""
+    return _SECRET_SEGMENT.sub(lambda m: f"{m.group(1)}{m.group(2)[:4]}…", path)
+
+
+def redact_query(query: str) -> str:
+    """The query string with credential parameters' values removed."""
+    if not query:
+        return query
+    parts = []
+    for part in query.split("&"):
+        name, sep, _value = part.partition("=")
+        parts.append(f"{name}=…" if sep and name.lower() in _SECRET_PARAMETERS else part)
+    return "&".join(parts)
 
 
 def _trace_id(traceparent: str | None) -> str | None:
