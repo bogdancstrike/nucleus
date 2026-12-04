@@ -92,7 +92,13 @@ def detail(session, rule_id: Any, *, principal) -> dict[str, Any]:
             for item in versions
         ],
         "stats": node_stats(session, rule.id),
-        "webhook_path": f"/public/automations/hooks/{row.webhook_token}" if row.webhook_token else None,
+        # The token in the path is the trigger's only credential, and a call
+        # to it runs as the rule's author: shown to whoever may edit the rule,
+        # not to everybody who may read it.
+        "webhook_path": (
+            f"/public/automations/hooks/{row.webhook_token}"
+            if row.webhook_token and _can_edit(rule, principal) else None
+        ),
         "can_edit": _can_edit(rule, principal),
     }
 

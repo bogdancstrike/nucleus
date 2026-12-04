@@ -254,3 +254,17 @@ def test_a_webhook_trigger_runs_for_the_record_it_names(client, monkeypatch):
     client.put(f"{RULES}/{rule['id']}/graph", json={"graph": _graph("WEBHOOK")}, headers=headers)
     again = client.post(f"{RULES}/{rule['id']}/publish", json={}, headers=headers).get_json()
     assert again["webhook_path"] == path
+
+
+@pytestmark_db
+def test_the_webhook_address_is_shown_only_to_who_may_edit_the_rule(client, monkeypatch):
+    """The token is the trigger's credential and the call runs as the author."""
+    from tests.personas import as_each
+
+    headers = as_each(monkeypatch)
+    rule = _create(client, headers("admin"), _graph("WEBHOOK"))
+    mine = client.get(f"{RULES}/{rule['id']}/graph", headers=headers("admin")).get_json()
+    assert mine["webhook_path"]
+    theirs = client.get(f"{RULES}/{rule['id']}/graph", headers=headers("manager")).get_json()
+    assert theirs["can_edit"] is False
+    assert theirs["webhook_path"] is None
