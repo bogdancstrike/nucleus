@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 import { CommandPalette, recordAddress } from "@/components/CommandPalette";
+import { orderGroups } from "@/components/CommandPalette/palette";
 import { CommandProvider, useCommands, usePageCommands } from "@/commands/CommandContext";
 import { globalHits } from "@/test/handlers";
 import { renderWithProviders } from "@/test/render";
@@ -80,6 +81,39 @@ describe("the palette", () => {
     await user.type(screen.getByPlaceholderText(/Search pages/), "orders");
     await user.click(await screen.findByText("Orders"));
 
+    expect(await screen.findByText("the ledger")).toBeInTheDocument();
+  });
+
+  it("puts the best match first, so Enter opens the page named rather than a page action that merely fuzzy-matches", async () => {
+    // cmdk re-sorts groups by looking up `[data-value="<encoded id>"]`, and a
+    // group's id is its heading unless it is given one: a heading with a space
+    // ("On Tasks", "Quick views") never matched, so that group stayed on top
+    // and Enter ran its weak match — "tickets" on the dashboard opened
+    // Analytics.
+    function Fuzzy() {
+      const { setOpen } = useCommands();
+      usePageCommands("fuzzy", [
+        { id: "fuzzy.act", label: "Overview", keywords: "rendered desk", run: () => setOpen(false) },
+      ]);
+      return <button onClick={() => setOpen(true)}>open the palette</button>;
+    }
+    const user = userEvent.setup();
+    renderWithProviders(
+      <CommandProvider>
+        <CommandPalette />
+        <Routes>
+          <Route path="/tasks" element={<Fuzzy />} />
+          <Route path="/orders" element={<div>the ledger</div>} />
+        </Routes>
+      </CommandProvider>,
+      { route: "/tasks" },
+    );
+    await user.click(await screen.findByText("open the palette"));
+    await user.type(await screen.findByPlaceholderText(/Search pages/), "orders");
+    await waitFor(() =>
+      expect(document.querySelector('[cmdk-item][data-selected="true"]')).toHaveTextContent("Orders"),
+    );
+    await user.keyboard("{Enter}");
     expect(await screen.findByText("the ledger")).toBeInTheDocument();
   });
 
@@ -166,5 +200,23 @@ describe("where a record opens", () => {
     expect(
       recordAddress({ resource_type: "file", id: "file-9" } as never, "/files"),
     ).toBe("/explore?resource=file&f.id=file-9");
+  });
+});
+
+describe("the order of the groups", () => {
+  const groups = [
+    { key: "page", values: ["page:a:Overview rendered desk"], node: null },
+    { key: "general", values: ["nav:/orders:Records Orders"], node: null },
+    { key: "empty", values: [], node: null },
+  ];
+  const score = (value: string, search: string) => (value.toLowerCase().includes(search) ? 1 : 0.01);
+
+  it("is the declared one while nothing is typed", () => {
+    expect(orderGroups(groups, "  ", score).map((g) => g.key)).toEqual(["page", "general", "empty"]);
+  });
+
+  it("puts the group with the best match first, and keeps the declared order between equals", () => {
+    expect(orderGroups(groups, "orders", score).map((g) => g.key)).toEqual(["general", "page", "empty"]);
+    expect(orderGroups(groups, "zzz", score).map((g) => g.key)).toEqual(["page", "general", "empty"]);
   });
 });
