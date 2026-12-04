@@ -154,7 +154,16 @@ test("a department is added, moved and retired through the page", async ({ page 
     );
     if (destination) {
       await page.getByTestId(`move-${code}`).click();
-      await page.getByTitle(destination.name, { exact: true }).first().click();
+      // By keyboard: the list is virtual and can open scrolled anywhere, and an
+      // option outside its window cannot be clicked — the arrows make AntD
+      // scroll to the option they reach.
+      const active = page.locator(".ant-select-dropdown:visible .ant-select-item-option-active");
+      for (let step = 0; step < 60; step += 1) {
+        if ((await active.getAttribute("title").catch(() => null)) === destination.name) break;
+        await page.keyboard.press("ArrowDown");
+      }
+      await expect(active).toHaveAttribute("title", destination.name);
+      await page.keyboard.press("Enter");
       await expect(page.getByText("Moved.")).toBeVisible();
     }
 

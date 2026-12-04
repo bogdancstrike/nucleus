@@ -224,8 +224,10 @@ test("cancelling keeps the row, marked cancelled", async ({ page }) => {
   const queued = await (
     await api.get(namespaced("/admin/jobs?status=QUEUED&page_size=50"))
   ).json();
-  const target = (queued.items as Array<{ reference: string; attempt: number; max_attempts: number }>)
-    .find((job) => job.attempt < job.max_attempts);
+  // Not an export either: an export is re-requested on /exports, never
+  // retried here, so a cancelled one cannot be put back.
+  const target = (queued.items as Array<{ reference: string; kind: string; attempt: number; max_attempts: number }>)
+    .find((job) => job.kind !== "EXPORT" && job.attempt < job.max_attempts);
   expect(
     target,
     "no queued job is within its attempts — run 'make sync-jobs'",

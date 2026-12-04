@@ -123,12 +123,15 @@ test("the level filter is a floor, and the server is the one that slices it", as
     await api.get(namespaced("/admin/logs?min_level=WARNING&page_size=1"))
   ).json();
   const levels = sliced.facets.level as Array<{ value: string; count: number }>;
-  expect(levels.map((entry) => entry.value).sort()).toEqual([
-    "CRITICAL",
-    "ERROR",
-    "WARNING",
-  ]);
-  expect(levels.reduce((sum, entry) => sum + entry.count, 0)).toBe(sliced.total);
+  // Nothing below the floor, and the floor itself is there. CRITICAL is not
+  // required: the facets count only the newest `facet_window` matching lines,
+  // and a stack can go that long without one.
+  for (const entry of levels) expect(["CRITICAL", "ERROR", "WARNING"]).toContain(entry.value);
+  expect(levels.map((entry) => entry.value)).toContain("WARNING");
+  // Over that window, the server's own arithmetic: the facets add up to the
+  // lines they counted — all of them when the match fits in the window.
+  const window = Number(sliced.facet_window ?? sliced.total);
+  expect(levels.reduce((sum, entry) => sum + entry.count, 0)).toBe(Math.min(sliced.total, window));
 
   // And every row on the page is still at or above the floor.
   const shown = await page

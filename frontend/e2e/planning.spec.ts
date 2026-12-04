@@ -81,6 +81,12 @@ test("a dependency is drawn from one bar's end to another", async ({ page }) => 
   const second = await makeTask("second", 5, 7);
   await page.goto(`/timeline?project=${project}&zoom=day&q=${encodeURIComponent(PREFIX)}`);
   const source = page.getByTestId(`gantt-bar-${first.reference}`);
+  // Both bars drawn and the timeline done arranging its rows before anything
+  // is measured: a box taken while rows were still settling dropped the link
+  // on empty space, and nothing was linked.
+  await expect(source).toBeVisible();
+  await expect(page.getByTestId(`gantt-bar-${second.reference}`)).toBeVisible();
+  await page.waitForLoadState("networkidle");
   await source.hover();
   const connector = page.getByTestId(`gantt-connector-${first.reference}`);
   const target = (await page.getByTestId(`gantt-bar-${second.reference}`).boundingBox())!;
@@ -103,6 +109,11 @@ test("a backlog item dragged into a sprint joins it", async ({ page }) => {
   const item = page.getByTestId(`plan-item-${task.reference}`);
   await expect(item).toBeVisible();
   const list = page.getByTestId(`sprint-${sprint.name}`).locator("[data-drop-list]");
+  // Both on screen and the page done loading before anything is measured: a
+  // box taken before a scroll or a late render points at somewhere else.
+  await page.waitForLoadState("networkidle");
+  await list.scrollIntoViewIfNeeded();
+  await item.scrollIntoViewIfNeeded();
   const box = (await list.boundingBox())!;
   await drag(page, item, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
   await expect(page.getByTestId(`sprint-${sprint.name}`).getByTestId(`plan-item-${task.reference}`)).toBeVisible();

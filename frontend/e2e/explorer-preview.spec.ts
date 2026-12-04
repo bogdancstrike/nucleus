@@ -22,6 +22,10 @@ test("a narrow table opens full text, metadata and related records, and survives
   await dialog.screenshot({ path: "test-results/explorer-record-preview.png" });
 
   await dialog.getByRole("tab", { name: "Related records" }).click();
+  // The connections open as a drawn shape; the list is the other reading.
+  // The label, not the radio: AntD's Segmented puts `pointer-events: none`
+  // on the input.
+  await dialog.locator(".ant-segmented-item-label", { hasText: "List" }).click();
   await expect(dialog.locator(".ant-list-item").first()).toBeVisible();
   await page.reload();
   await expect(dialog.getByRole("article").locator("p")).toHaveText(String(text));

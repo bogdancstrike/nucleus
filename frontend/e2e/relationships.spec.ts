@@ -133,14 +133,17 @@ test.describe("relationship explorer", () => {
 
     await page.getByRole("button", { name: "Follow" }).first().click();
 
-    // Somewhere else now, with a breadcrumb back to where it began.
-    await expect(page.getByRole("heading", { name: first })).toBeHidden();
+    // Somewhere else now, with a breadcrumb back to where it began. The page's
+    // own title: the record it came from is a connection card here, and a
+    // card's name is a heading too.
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).not.toContainText(first);
     const trail = page.getByRole("button", { name: first, exact: true });
     await expect(trail).toBeVisible();
     expect(new URL(page.url()).searchParams.get("trail")).toContain(first);
 
     await trail.click();
-    await expect(page.getByRole("heading", { name: first })).toBeVisible();
+    await expect(title).toContainText(first);
     // Stepping back discards what came after it.
     expect(new URL(page.url()).searchParams.get("trail")).toBe("[]");
   });

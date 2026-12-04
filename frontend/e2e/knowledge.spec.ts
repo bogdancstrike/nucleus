@@ -18,6 +18,8 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test, type Page } from "@playwright/test";
 
+import { apiAs, endpoint } from "./api";
+
 test.describe.configure({ mode: "serial" });
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -153,14 +155,20 @@ test("the assistant's Data mode answers from the collection, citing file and pag
   await expect(passage).toHaveAttribute("href", /\/ai\/documents\?collection=.+&passage=/);
 });
 
-test.afterAll(async ({ browser }, testInfo) => {
-  // A page made here does not inherit the project's options, so say them.
-  const page = await browser.newPage({ storageState: ".auth/admin.json", baseURL: testInfo.project.use.baseURL });
-  await page.goto("/ai/documents");
-  const row = page.getByTestId("collection-list").getByText(NAME);
-  if ((await row.count()) === 0) return;
-  await row.click();
-  await page.getByRole("button", { name: "Remove collection" }).click();
-  await page.getByRole("button", { name: "Remove" }).click();
-  await page.close();
+test.afterAll(async () => {
+  // Through the API rather than the page: the page's remove control moved
+  // into an icon, the click-through cleanup stopped finding it, and every run
+  // left a collection behind. Every collection this suite has made goes —
+  // including a failed run's — by the prefix only it uses.
+  const api = await apiAs("admin");
+  try {
+    const listed = (await (await api.get(endpoint("/knowledge/collections"), { params: { page_size: 100 } })).json()) as {
+      items: { id: string; name: string }[];
+    };
+    for (const item of listed.items.filter((entry) => entry.name.startsWith("E2E knowledge "))) {
+      await api.delete(endpoint(`/knowledge/collections/${item.id}`));
+    }
+  } finally {
+    await api.dispose();
+  }
 });

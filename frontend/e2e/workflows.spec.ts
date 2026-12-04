@@ -41,7 +41,7 @@ test.afterEach(async () => {
  * be worth asserting, and the seed guarantees every declared task status has
  * a task in it — which is why that guarantee exists.
  */
-async function newRule(page: Page, name: string): Promise<string> {
+async function newRule(page: Page, name: string, status = "New"): Promise<string> {
   await page.getByTestId("new-automation").click();
   const modal = page.getByRole("dialog");
 
@@ -60,7 +60,7 @@ async function newRule(page: Page, name: string): Promise<string> {
   await modal.locator(RULE.field).first().click();
   await chooseOption(page, "Status");
   await modal.locator(RULE.value).first().click();
-  await chooseOption(page, "New");
+  await chooseOption(page, status);
   await page.getByTestId("wizard-next").click();
 
   // Step three: the default notify action already reaches the rule's owner.
@@ -143,7 +143,12 @@ test("firing for real notifies, and firing again is quiet about the same records
   page,
 }) => {
   await signIn(page, "admin", "/workflows");
-  const ruleId = await newRule(page, `${PREFIX} fire ${Date.now()}`);
+  // Blocked, not New: a run looks at fifty records, and New holds hundreds —
+  // so the second run went on to the *next* fifty and fired them, which is the
+  // engine making progress rather than a cooldown that failed. A status with
+  // fewer tasks than one run takes is the case where "again" means the same
+  // records.
+  const ruleId = await newRule(page, `${PREFIX} fire ${Date.now()}`, "Blocked");
 
   const drawer = drawerOf(page);
   // Enabled first: "paused" has to mean something, so a real run is refused

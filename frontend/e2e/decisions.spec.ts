@@ -151,6 +151,28 @@ test("tightening an SLA policy brings a ticket's deadline forward", async ({ bro
 });
 
 test("a public form answered without signing in becomes a ticket", async ({ browser }) => {
+  // The seeded form has to be taking answers, and it is shared data somebody
+  // may have closed from the designer; open it for this test and leave it as
+  // it was found.
+  const owner = await apiAs("admin");
+  const listed = await (await owner.get(endpoint("/forms"))).json() as {
+    items: { id: string; slug: string; status: string }[];
+  };
+  const support = listed.items.find((item) => item.slug === "support")!;
+  const wasOpen = support.status === "PUBLISHED";
+  if (!wasOpen) {
+    const opened = await owner.put(endpoint(`/forms/${support.id}`), { data: { status: "PUBLISHED" } });
+    expect(opened.status(), await opened.text()).toBe(200);
+  }
+  try {
+    await answerTheSupportForm(browser);
+  } finally {
+    if (!wasOpen) await owner.put(endpoint(`/forms/${support.id}`), { data: { status: support.status } });
+    await owner.dispose();
+  }
+});
+
+async function answerTheSupportForm(browser: Browser): Promise<void> {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await context.newPage();
   await page.goto("/f/support");
@@ -180,4 +202,5 @@ test("a public form answered without signing in becomes a ticket", async ({ brow
   const ticket = await (await admin.get(endpoint(`/records/ticket/${mine.record_id}`))).json() as { title: string };
   expect(ticket.title).toBe(marker);
   await admin.delete(endpoint(`/records/ticket/${mine.record_id}`));
-});
+  await admin.dispose();
+}
