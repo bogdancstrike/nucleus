@@ -5,7 +5,7 @@ import { ApiError } from "@/api/client";
 import { placeServerFieldError } from "./serverFieldError";
 
 function refusal(field: unknown, message = "link must be a path inside the app or an http(s) address.") {
-  return new ApiError(400, { error: "validation_error", message, details: { field } as Record<string, unknown> }, "cid");
+  return new ApiError(400, { error: "validation_error", message, details: { field } }, "cid");
 }
 
 describe("placeServerFieldError", () => {

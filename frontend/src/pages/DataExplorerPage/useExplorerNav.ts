@@ -45,7 +45,7 @@ export function useExplorerNav() {
     next.set("resource", key);
     if (inRules) {
       next.set("panel", "rules");
-      setParams(next, { replace: true, state: location.state });
+      setParams(next, { replace: true, state: location.state as unknown });
     } else {
       setParams(next);
     }
