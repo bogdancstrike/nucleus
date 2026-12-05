@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { Button, Card, Segmented, Table, Tooltip, Typography } from "antd";
+import { Button, Card, Segmented, Skeleton, Table, Tooltip, Typography } from "antd";
 import { BarChartOutlined, DownloadOutlined, TableOutlined } from "@ant-design/icons";
 import ReactECharts from "echarts-for-react";
 
@@ -117,7 +117,7 @@ export function ChartCard({
       className={className ? `nu-chartcard ${className}` : "nu-chartcard"}
       data-chart-id={id}
       data-testid={id}
-      loading={loading}
+      aria-busy={loading || undefined}
       title={panel?.title ?? ""}
       extra={
         <span className="nu-chart-extra">
@@ -147,7 +147,14 @@ export function ChartCard({
       {panel?.description && <Typography.Paragraph type="secondary" style={{ fontSize: 12 }}>
         {panel.description}
       </Typography.Paragraph>}
-      {error ? (
+      {loading ? (
+        // The chart's own height while it loads, not the card's short stock
+        // skeleton: that grew into the chart when the data came and pushed
+        // everything beneath it down (§44).
+        <div style={{ height, overflow: "hidden" }} data-testid={`${id}-loading`}>
+          <Skeleton active paragraph={{ rows: 6 }} />
+        </div>
+      ) : error ? (
         <FailureAlert
           error={error}
           titles={{
