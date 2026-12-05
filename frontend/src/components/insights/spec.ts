@@ -10,87 +10,18 @@
  */
 import { isAppPath } from "../../lib/appPath";
 
-export type Width = "full" | "half" | "third";
-export type Format = "number" | "currency" | "percent" | "duration" | "text";
-export type Tone = "info" | "success" | "warning" | "danger";
-
-interface Base {
-  width: Width;
-  title?: string;
-  /** A query the server could not run for this viewer — shown in place. */
-  error?: string;
-}
-
-export interface KpiNode extends Base {
-  type: "kpi";
-  label: string;
-  format: Format;
-  hint?: string;
-  value: number | string | null;
-  previous?: number | null;
-  delta?: number | null;
-  path?: string;
-}
-export interface ChartNode extends Base {
-  type: "bar" | "line" | "area" | "pie";
-  format: Format;
-  stacked?: boolean;
-  horizontal?: boolean;
-  categories: string[];
-  series: { name: string; values: (number | null)[] }[];
-  path?: string;
-}
-export interface TableNode extends Base {
-  type: "table";
-  columns: { key: string; label: string; numeric?: boolean }[];
-  rows: Record<string, unknown>[];
-}
-export interface ListNode extends Base {
-  type: "list";
-  items: { title: string; subtitle?: string; value?: number | string | null; status?: string | null; href?: string }[];
-}
-interface MarkdownNode extends Base {
-  type: "markdown";
-  text: string;
-}
-interface CalloutNode extends Base {
-  type: "callout";
-  tone: Tone;
-  text: string;
-}
-export interface ProgressNode extends Base {
-  type: "progress";
-  label: string;
-  format: Format;
-  hint?: string;
-  value: number | null;
-  max: number | null;
-}
-export interface ComparisonNode extends Base {
-  type: "comparison";
-  format: Format;
-  items: { label: string; value: number | null }[];
-}
-export interface TimelineNode extends Base {
-  type: "timeline";
-  events: { date: string; title: string; text?: string; tone?: Tone | null; href?: string }[];
-}
-interface SectionNode extends Base {
-  type: "section";
-  blocks: InsightNode[];
-}
-
-export type InsightNode =
-  | KpiNode
-  | ChartNode
-  | TableNode
-  | ListNode
-  | MarkdownNode
-  | CalloutNode
-  | ProgressNode
-  | ComparisonNode
-  | TimelineNode
-  | SectionNode;
+export * from "./specTypes";
+import {
+  CHART_KINDS,
+  RANKING_KINDS,
+  type Base,
+  type ChartKind,
+  type Format,
+  type InsightNode,
+  type RankingKind,
+  type Tone,
+  type Width,
+} from "./specTypes";
 
 type Raw = Record<string, unknown>;
 
@@ -124,19 +55,6 @@ export function parseNode(raw: unknown, depth = 1): InsightNode | null {
         value: "value" in data ? scalar(data["value"]) : scalar(raw["value"]),
         previous: num(data["previous"]), delta: num(data["delta"]), path: href(data["path"]),
       };
-    case "bar":
-    case "line":
-    case "area":
-    case "pie": {
-      const categories = list(data["categories"]).map((c) => text(c, 120));
-      const series = list(data["series"]).filter(isObject).map((s) => ({
-        name: text(s["name"], 120),
-        values: list(s["values"]).map(num),
-      }));
-      if (!base.error && (!categories.length || !series.length)) return { ...base, type, format: format(raw["format"]), categories: [], series: [] };
-      return { ...base, type, format: format(raw["format"]), stacked: raw["stacked"] === true,
-               horizontal: raw["horizontal"] === true, categories, series, path: href(data["path"]) };
-    }
     case "table":
       return {
         ...base, type,
@@ -180,8 +98,68 @@ export function parseNode(raw: unknown, depth = 1): InsightNode | null {
       if (depth >= 2) return null;
       return { ...base, type, blocks: parseBlocks(raw["blocks"], depth + 1) };
     default:
+      return parseLater(type, raw, base, data);
+  }
+}
+
+/** The kinds the thirty-component registry added: scalars, sparkline, steps, quote, divider, rankings. */
+function parseLater(type: unknown, raw: Raw, base: Base, data: Raw): InsightNode | null {
+  switch (type) {
+    case "gauge":
+    case "bullet":
+      return {
+        ...base, type, label: text(raw["label"], 200), format: format(raw["format"]),
+        hint: text(raw["hint"], 200) || undefined,
+        value: num("value" in data ? data["value"] : raw["value"]), max: num(raw["max"]) ?? num(data["max"]),
+        target: num(raw["target"]),
+      };
+    case "sparkline": {
+      const series = list(data["series"]).filter(isObject)[0];
+      return {
+        ...base, type, label: text(raw["label"], 200) || base.title || "", format: format(raw["format"]),
+        hint: text(raw["hint"], 200) || undefined,
+        categories: list(data["categories"]).map((c) => text(c, 120)),
+        values: series ? list(series["values"]).map(num) : [],
+      };
+    }
+    case "steps":
+      return {
+        ...base, type,
+        items: list(data["items"]).filter(isObject).map((i) => ({
+          title: text(i["title"], 200), text: text(i["text"], 400) || undefined,
+          status: i["status"] === "done" || i["status"] === "current" ? i["status"] : "todo",
+        })),
+      };
+    case "quote":
+      return raw["text"] ? { ...base, type, text: text(raw["text"]) } : null;
+    case "divider":
+      return { ...base, type, width: "full" };
+    default:
+      if (isChart(type)) return chartOf(type, raw, base, data);
+      if (isRanking(type)) {
+        return {
+          ...base, type, format: format(raw["format"]),
+          items: list(data["items"]).filter(isObject).map((i) => ({
+            title: text(i["title"], 200), subtitle: text(i["subtitle"], 200) || undefined, value: scalar(i["value"]),
+            status: i["status"] ? tone(i["status"]) : null,
+          })),
+        };
+      }
       return null;
   }
+}
+
+const isChart = (type: unknown): type is ChartKind => (CHART_KINDS as readonly unknown[]).includes(type);
+const isRanking = (type: unknown): type is RankingKind => (RANKING_KINDS as readonly unknown[]).includes(type);
+
+function chartOf(type: ChartKind, raw: Raw, base: Base, data: Raw): InsightNode {
+  const categories = list(data["categories"]).map((c) => text(c, 120));
+  const series = list(data["series"]).filter(isObject).map((s) => ({ name: text(s["name"], 120), values: list(s["values"]).map(num) }));
+  const empty = !base.error && (!categories.length || !series.length);
+  return {
+    ...base, type, format: format(raw["format"]), stacked: raw["stacked"] === true, horizontal: raw["horizontal"] === true,
+    categories: empty ? [] : categories, series: empty ? [] : series, path: href(data["path"]),
+  };
 }
 
 export function parseBlocks(raw: unknown, depth = 1): InsightNode[] {

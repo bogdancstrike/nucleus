@@ -1,34 +1,38 @@
 import { useAppearance } from "@/theme/AppearanceProvider";
 
 import { formatValue, type ChartNode } from "../spec";
+import { extraChartOption } from "./chartKinds";
 
 type ChartTheme = ReturnType<typeof useAppearance>["chartTheme"];
 
 export function chartOption(node: ChartNode, theme: ChartTheme): Record<string, unknown> {
   const format = (value: number) => formatValue(value, node.format, true);
+  const extra = extraChartOption(node, theme as never, format);
+  if (extra) return extra;
+  const round = node.type === "pie" || node.type === "donut";
   const common = {
-    color: node.series.length === 1 && node.type !== "pie" ? [theme.accent] : theme.color,
+    color: node.series.length === 1 && !round ? [theme.accent] : theme.color,
     textStyle: theme.textStyle,
     tooltip: {
       ...theme.tooltip,
-      trigger: node.type === "pie" ? "item" : "axis",
+      trigger: round ? "item" : "axis",
       valueFormatter: format,
     },
     legend:
-      node.series.length > 1 || node.type === "pie" ? { ...theme.legend, bottom: 0 } : undefined,
+      node.series.length > 1 || round ? { ...theme.legend, bottom: 0 } : undefined,
     animationDuration: 400,
   };
-  if (node.type === "pie") {
+  if (round) {
     const series = node.series[0];
     return {
       ...common,
       series: [
         {
           type: "pie",
-          radius: ["48%", "72%"],
+          radius: node.type === "donut" ? ["50%", "72%"] : [0, "70%"],
           center: ["50%", "44%"],
           itemStyle: theme.pie.itemStyle,
-          label: { show: false },
+          label: node.type === "donut" ? { show: true, position: "center", formatter: () => format(series?.values.reduce<number>((a, v) => a + (v ?? 0), 0) ?? 0), fontSize: 18, fontWeight: 700, color: theme.textStyle.color } : { show: false },
           data: node.categories.map((name, index) => ({ name, value: series?.values[index] ?? 0 })),
         },
       ],

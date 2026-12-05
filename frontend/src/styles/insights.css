@@ -484,3 +484,58 @@
    chips (CLS 0.19, audit A). */
 .nx-in-chips.is-loading { min-height: 96px; }
 .nx-app--phone .nx-in-chips.is-loading { min-height: 330px; }
+
+/* ── The components added with the thirty-component registry ─────────────── */
+.nx-in-bullet, .nx-in-gauge { display: flex; flex-direction: column; gap: 6px; }
+.nx-in-gauge { align-items: stretch; text-align: center; }
+.nx-in-bullet-track { position: relative; height: 10px; border-radius: 6px; background: rgba(var(--nu-ink-rgb), 0.08); margin: 6px 0 2px; }
+.nx-in-bullet-track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--nu-accent); }
+.nx-in-bullet-track i.is-reached { background: var(--nu-success, #16a34a); }
+.nx-in-bullet-track b { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--nu-text); }
+.nx-in-spark .nx-in-kpi-value { margin-bottom: 2px; }
+
+.nx-in-board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.nx-in-board li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
+.nx-in-board-rank {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  color: var(--nu-text-secondary); background: rgba(var(--nu-ink-rgb), 0.06); font-variant-numeric: tabular-nums;
+}
+.nx-in-board li.is-1 .nx-in-board-rank { background: var(--nu-accent); color: #fff; }
+.nx-in-board li.is-2 .nx-in-board-rank, .nx-in-board li.is-3 .nx-in-board-rank { background: color-mix(in srgb, var(--nu-accent) 22%, transparent); color: var(--nu-accent); }
+.nx-in-board-name { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-transform: capitalize; color: var(--nu-text); }
+.nx-in-board-bar { height: 4px; border-radius: 2px; background: rgba(var(--nu-ink-rgb), 0.06); overflow: hidden; }
+.nx-in-board-bar i { display: block; height: 100%; border-radius: 2px; background: var(--nu-accent); opacity: 0.75; }
+.nx-in-board-value { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--nu-text); }
+
+.nx-in-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.nx-in-stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgba(var(--nu-ink-rgb), 0.035); }
+.nx-in-stat-value { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--nu-text); font-variant-numeric: tabular-nums; }
+.nx-in-stat-label { font-size: 12px; color: var(--nu-text-secondary); text-transform: capitalize; }
+
+.nx-in-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.nx-in-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--nu-accent); background: rgba(var(--nu-ink-rgb), 0.035); }
+.nx-in-tile.is-success { border-left-color: var(--nu-success, #16a34a); }
+.nx-in-tile.is-warning { border-left-color: var(--nu-warning, #d97706); }
+.nx-in-tile.is-danger { border-left-color: var(--nu-error, #dc2626); }
+.nx-in-tile-value { font-size: 18px; font-weight: 700; color: var(--nu-text); font-variant-numeric: tabular-nums; }
+.nx-in-tile-label { font-size: 12px; color: var(--nu-text-secondary); text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nx-in-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-in-badges .ant-tag { margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 12px; text-transform: capitalize; }
+.nx-in-badges .ant-tag b { margin-left: 6px; font-weight: 700; }
+
+.nx-in-kv { margin: 0; display: flex; flex-direction: column; }
+.nx-in-kv > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(var(--nu-ink-rgb), 0.1); font-size: 13px; }
+.nx-in-kv > div:last-child { border-bottom: 0; }
+.nx-in-kv dt { color: var(--nu-text-secondary); text-transform: capitalize; }
+.nx-in-kv dd { margin: 0; font-weight: 600; color: var(--nu-text); font-variant-numeric: tabular-nums; }
+
+.nx-in-quote { margin: 0; padding: 14px 18px; border-left: 3px solid var(--nu-accent); border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--nu-accent) 6%, transparent); font-size: 15px; line-height: 1.55; color: var(--nu-text); }
+.nx-in-quote p { margin: 0; }
+.nx-in-quote cite { display: block; margin-top: 6px; font-size: 12px; font-style: normal; color: var(--nu-text-tertiary); }
+.nx-in-divider { display: flex; align-items: center; gap: 12px; margin: 6px 0 -2px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--nu-text-tertiary); }
+.nx-in-divider::before, .nx-in-divider::after { content: ""; flex: 1; height: 1px; background: rgba(var(--nu-ink-rgb), 0.1); }
+.nx-in-divider:empty::after { display: none; }
+.nx-in-empty { font-size: 13px; color: var(--nu-text-tertiary); }

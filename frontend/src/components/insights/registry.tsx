@@ -15,7 +15,9 @@ import { DataTable } from "./nodes/DataTable";
 import { Kpi } from "./nodes/Kpi";
 import { ProgressBlock } from "./nodes/ProgressBlock";
 import { TimelineBlock } from "./nodes/TimelineBlock";
-import type { InsightNode } from "./spec";
+import { Ranking, StepsBlock } from "./nodes/Rankings";
+import { GaugeBlock, Sparkline } from "./nodes/Scalars";
+import type { ChartKind, InsightNode } from "./spec";
 
 type Drawn = Exclude<InsightNode, { type: "section" }>;
 
@@ -35,7 +37,7 @@ type NodeBody<T extends Drawn["type"]> = (props: {
 
 type Registry = { [T in Drawn["type"]]: NodeBody<T> };
 
-const chart: NodeBody<"bar" | "line" | "area" | "pie"> = ({ node, compact }) => (
+const chart: NodeBody<ChartKind> = ({ node, compact }) => (
   <Chart node={node} height={compact ? 180 : 240} />
 );
 
@@ -45,6 +47,31 @@ export const NODE_BODIES: Registry = {
   line: chart,
   area: chart,
   pie: chart,
+  donut: chart,
+  funnel: chart,
+  treemap: chart,
+  radar: chart,
+  heatmap: chart,
+  scatter: chart,
+  waterfall: chart,
+  sankey: chart,
+  calendar: chart,
+  gauge: ({ node }) => <GaugeBlock node={node} />,
+  bullet: ({ node }) => <GaugeBlock node={node} />,
+  sparkline: ({ node }) => <Sparkline node={node} />,
+  leaderboard: ({ node }) => <Ranking node={node} />,
+  stat_group: ({ node }) => <Ranking node={node} />,
+  status_grid: ({ node }) => <Ranking node={node} />,
+  badges: ({ node }) => <Ranking node={node} />,
+  key_value: ({ node }) => <Ranking node={node} />,
+  steps: ({ node }) => <StepsBlock node={node} />,
+  quote: ({ node }) => (
+    <blockquote className="nx-in-quote">
+      <MiniMarkdown text={node.text} />
+      {node.title && <cite>{node.title}</cite>}
+    </blockquote>
+  ),
+  divider: ({ node }) => <div className="nx-in-divider" role="separator">{node.title && <span>{node.title}</span>}</div>,
   table: ({ node }) => <DataTable node={node} />,
   list: ({ node }) => <DataList node={node} />,
   markdown: ({ node }) => <MiniMarkdown text={node.text} className="nx-in-md" />,

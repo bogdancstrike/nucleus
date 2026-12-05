@@ -47,14 +47,16 @@ function Block({ node, compact }: { node: InsightNode; compact: boolean }) {
       </section>
     );
   }
-  const framed = node.type !== "markdown" && node.type !== "callout";
+  const framed = !["markdown", "callout", "quote", "divider"].includes(node.type);
   return (
     <div
       className={`nx-in-node nx-in-w-${node.width}${framed ? " nx-in-card" : ""} nx-in-${node.type}`}
       data-type={node.type}
       data-testid="insight-node"
     >
-      {node.title && node.type !== "kpi" && node.type !== "callout" && <div className="nx-in-title">{node.title}</div>}
+      {node.title && !["kpi", "callout", "quote", "divider", "sparkline"].includes(node.type) && (
+        <div className="nx-in-title">{node.title}</div>
+      )}
       {body}
     </div>
   );
