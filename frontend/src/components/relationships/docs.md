@@ -9,4 +9,4 @@ How records connect (§50): the connection map and network views, each in its ow
 
 ## Tests
 
-`ConnectionMapView.test.tsx`, `NetworkView.test.tsx`.
+`ConnectionMapView.test.tsx`, `NetworkView.graph.test.tsx`, `NetworkView.test.tsx`.

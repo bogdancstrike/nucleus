@@ -26,7 +26,7 @@ function Where() {
 
 function setup(extra: { actions?: (key: string) => GraphAction[]; onOpen?: (key: string) => void } = {}) {
   const open = vi.fn();
-  const actions = extra.actions ?? ((key: string) => [{ key: "open", label: "Open record", onClick: () => open(key) }]);
+  const actions = extra.actions ?? ((key: string) => [{ key: "open", label: "Open record", onClick: () => { open(key); } }]);
   const view = renderWithProviders(
     <>
       <GraphWorkbench nodes={nodes} links={links} description="A test graph" actions={actions} onOpen={extra.onOpen} groupLabel={(g) => `${g}s`} />

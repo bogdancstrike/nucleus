@@ -125,7 +125,7 @@ export const ForceGraph = forwardRef<GraphController, ForceGraphProps>(function 
   );
 
   return (
-    <div ref={host} className={`nu-force${fill ? " is-fill" : ""}`} data-testid="force-graph" data-near="false">
+    <div ref={host} className={`nu-force${fill ? " is-fill" : ""}`} data-testid="force-graph" data-near="false" data-far="false">
       <svg
         ref={svgRef}
         // A group rather than an image: every node inside is a `role="button"`

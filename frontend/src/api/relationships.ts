@@ -81,6 +81,14 @@ export const relationshipsApi = {
   of: (resourceType: string, id: string, signal?: AbortSignal) =>
     api.get<RelationshipGraph>(`/api/relationships/${resourceType}/${id}`, { signal }),
 
+  /** One record's neighbours, in the network's shape: the record first, then what it links to. */
+  expand: (key: string, limit = 40) =>
+    api.get<RecordNeighbourhood>("/api/relationships/expand", { params: { key, limit } }),
+
+  /** The shortest chain of links between two records, `from` first. */
+  path: (from: string, to: string, maxDepth = 4) =>
+    api.get<RecordPath>("/api/relationships/path", { params: { from, to, max_depth: maxDepth } }),
+
   /** A clustered slice of the record graph, communities detected server-side. */
   network: (focus: string, signal?: AbortSignal) =>
     api.get<RecordNetwork>(
@@ -153,4 +161,18 @@ export interface RecordNetwork {
     modularity: number;
     bridges: number;
   };
+}
+
+export interface RecordNeighbourhood {
+  nodes: NetworkNode[];
+  edges: NetworkEdge[];
+  has_more: boolean;
+  total: number;
+}
+
+export interface RecordPath {
+  found: boolean;
+  nodes: NetworkNode[];
+  edges: NetworkEdge[];
+  depth: number;
 }

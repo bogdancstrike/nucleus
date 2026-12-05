@@ -50,7 +50,7 @@ One module per backend area: the request and response types and a small object o
 | `profile.ts` | A person's own page, and a colleague's (§40, §41) |
 | `quality.ts` | Data quality — what is wrong with the records (§65) |
 | `records.ts` | Whether a form may write it, and the limits the server will enforce (§9) |
-| `relationships.ts` | How records connect (§44, §50) |
+| `relationships.ts` | How records connect (§44, §50): the overview, one record, the clustered network, a record's neighbours and the path between two |
 | `reportDocuments.ts` | Report documents — a composed page, exported as PDF or DOCX (§28) |
 | `reports.ts` | Saved reports (§28) |
 | `roles.ts` | One role, as it is actually in force — not as it shipped |

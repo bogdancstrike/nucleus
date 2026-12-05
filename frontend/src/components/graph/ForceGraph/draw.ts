@@ -109,7 +109,8 @@ export function drawGraph(svg: SVGSVGElement, options: DrawOptions): Scene {
   group.append("circle").attr("class", "nu-force-dot").attr("r", (node) => node.size).attr("fill", (node) => node.color).attr("stroke-width", (node) => (node.ring ? 2.5 : 1));
   group
     .append("text")
-    .attr("class", (node) => (settings.labels === "auto" && !node.labelled ? "nu-force-label is-extra" : "nu-force-label"))
+    // `auto`: the caller's few (the ringed ones always, the rest once not far out), every name once near.
+    .attr("class", (node) => (settings.labels !== "auto" ? "nu-force-label" : !node.labelled ? "nu-force-label is-extra" : node.ring ? "nu-force-label" : "nu-force-label is-minor"))
     .attr("dy", (node) => -node.size - 4)
     .attr("text-anchor", "middle")
     .text((node) => (settings.labels === "none" ? "" : node.label));

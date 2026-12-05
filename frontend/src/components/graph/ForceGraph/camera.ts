@@ -12,6 +12,8 @@ import type { Placed } from "./types";
 
 /** Past this zoom every name is shown in `auto` label mode. */
 export const NEAR = 1.6;
+/** Below this zoom only the ringed records keep their names in `auto` label mode. */
+export const FAR = 0.7;
 
 export interface Camera {
   zoomBy: (factor: number) => void;
@@ -38,8 +40,12 @@ export function camera(
     .scaleExtent([0.1, 8])
     .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       if (event.sourceEvent) moved = true;
+      const { k } = event.transform;
       layer.attr("transform", event.transform.toString());
-      svg.parentElement?.setAttribute("data-near", String(event.transform.k >= NEAR));
+      // Names keep their size on screen whatever the zoom (the stylesheet divides by this).
+      layer.style("--nu-k", String(k));
+      svg.parentElement?.setAttribute("data-near", String(k >= NEAR));
+      svg.parentElement?.setAttribute("data-far", String(k < FAR));
     });
   root.call(behaviour);
   // Double-click is "open this record", so it must not also zoom.

@@ -32,6 +32,7 @@ import { queryKeys } from "@/lib/queryKeys";
 
 import { NetworkError } from "./NetworkError";
 import { describe } from "./describe";
+import { useGraphExtras } from "./useGraphExtras";
 import { useNodeActions } from "./useNodeActions";
 
 import { Clusters } from "./Clusters";
@@ -63,6 +64,7 @@ export function NetworkView({
   });
 
   const data = network.data;
+  const extras = useGraphExtras(data, focus);
 
   /** Community → colour, assigned by size so the biggest is always first. */
   const colors = useMemo(() => {
@@ -75,7 +77,7 @@ export function NetworkView({
 
   const nodes = useMemo<GraphNode[]>(
     () =>
-      (data?.nodes ?? []).map((node) => ({
+      extras.nodes.map((node) => ({
         key: node.key,
         label: node.label,
         size: 5 + Math.min(node.degree, 24) * 0.9,
@@ -88,27 +90,27 @@ export function NetworkView({
           .filter(Boolean)
           .join(" — "),
       })),
-    [data, colors],
+    [extras.nodes, colors],
   );
 
   const links = useMemo<GraphLink[]>(
     () =>
-      (data?.edges ?? []).map((edge) => ({
+      extras.edges.map((edge) => ({
         source: edge.source,
         target: edge.target,
         label: edge.label,
         weight: edge.bridge ? 1.4 : 1,
         dashed: edge.bridge,
       })),
-    [data],
+    [extras.edges],
   );
 
   const byKey = useMemo(
-    () => new Map((data?.nodes ?? []).map((node) => [node.key, node])),
-    [data],
+    () => new Map(extras.nodes.map((node) => [node.key, node])),
+    [extras.nodes],
   );
   const chosen = selected ? byKey.get(selected) : undefined;
-  const { actions, groupLabel } = useNodeActions(data, byKey, onExplore, setHighlighted);
+  const { actions, groupLabel } = useNodeActions(data, byKey, onExplore, setHighlighted, extras);
 
   if (network.isLoading) return <Skeleton active paragraph={{ rows: 12 }} />;
   if (network.isError) return <NetworkError error={network.error} onRetry={() => void network.refetch()} />;
@@ -193,11 +195,11 @@ export function NetworkView({
               </Space>
             }
             extra={
-              highlighted && (
-                <Button size="small" type="text" onClick={() => setHighlighted(null)}>
-                  Show every cluster
-                </Button>
-              )
+              <Space size={4}>
+                {extras.pathFrom && <Tag color="blue">Right-click a second record for the path</Tag>}
+                {extras.path && <Button type="text" onClick={extras.clearPath}>Clear the path</Button>}
+                {highlighted && <Button type="text" onClick={() => setHighlighted(null)}>Show every cluster</Button>}
+              </Space>
             }
           >
             {data.nodes.length === 0 ? (
@@ -209,6 +211,7 @@ export function NetworkView({
                   links={links}
                   height={600}
                   highlighted={highlighted}
+                  spotlight={extras.path}
                   onSelect={setSelected}
                   actions={actions}
                   groupLabel={groupLabel}

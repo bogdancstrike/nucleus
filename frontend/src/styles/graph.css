@@ -67,8 +67,12 @@
   fill: var(--nu-text-tertiary); font: 500 9px var(--nu-font); pointer-events: none;
   paint-order: stroke; stroke: var(--nu-surface); stroke-width: 3px; stroke-linejoin: round;
 }
-/* `auto` names: the caller's few, and every one once zoomed in. */
+/* Names stay the same size on screen at any zoom (`--nu-k` is the camera's scale). */
+.nu-force .nu-force-label { font-size: calc(10.5px / var(--nu-k, 1)); stroke-width: calc(3px / var(--nu-k, 1)); }
+.nu-force .nu-force-edge-label { font-size: calc(9px / var(--nu-k, 1)); stroke-width: calc(3px / var(--nu-k, 1)); }
+/* `auto` names: the ringed records always, the caller's few once not far out, every one once near. */
 .nu-force[data-near="false"] .nu-force-label.is-extra { display: none; }
+.nu-force[data-far="true"] .nu-force-label.is-minor { display: none; }
 /* Hovering a node lights its neighbourhood. */
 .nu-force svg.is-hovering .nu-force-node:not(.is-near) { opacity: .18; }
 .nu-force svg.is-hovering .nu-force-link:not(.is-near) { stroke-opacity: .06; }
