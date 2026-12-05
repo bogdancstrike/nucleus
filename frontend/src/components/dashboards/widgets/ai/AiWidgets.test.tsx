@@ -41,13 +41,13 @@ describe("the facts an AI briefing reads", () => {
     const client = new QueryClient();
     client.setQueryData(queryKeys.analysis("widget", "w1", { any: 1 }), analysis);
     client.setQueryData(queryKeys.entityInsights("task", undefined, undefined), {
-      total: 40, metrics: [{ key: "open", label: "Open", value: 12 }] });
+      total: 40, metrics: [{ key: "open", label: "Open", value: 12, format: "number" }, { key: "late", label: "Late", value: 6.5, format: "percent" }] });
     const facts = widgetFacts(client, [widget("w1", "BAR_CHART", {}, "Channels"), widget("w2", "KPI", { entity: "task" }, "Tasks"),
       widget("w3", "LIST", { entity: "nothing" }), widget("w4", "AI_BRIEF")]);
     expect(facts).toEqual([
       { title: "Channels", kind: "BAR_CHART", description: "Orders by channel", total: 8,
         rows: [{ label: "web", values: { count: 5 } }, { label: "phone", values: { count: 3 } }] },
-      { title: "Tasks", kind: "KPI", total: 40, rows: [{ label: "Open", values: { open: 12 } }] },
+      { title: "Tasks", kind: "KPI", total: 40, rows: [{ label: "Open", values: { open: 12 } }, { label: "Late (percent)", values: { late: 6.5 } }] },
     ]);
   });
 });

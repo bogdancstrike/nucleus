@@ -8,7 +8,7 @@ import { server } from "@/test/server";
 import { AppearanceProvider } from "@/theme/AppearanceProvider";
 
 import GenUiBlock from "./GenUiBlock";
-import { shapeAnalysis, toolProvider } from "./tools";
+import { period, shapeAnalysis, toolProvider } from "./tools";
 
 vi.mock("echarts-for-react", () => ({ default: ({ option }: { option: { xAxis?: { data?: string[] } } }) => <div data-testid="echarts">{option.xAxis?.data?.join("|")}</div> }));
 vi.mock("leaflet", () => ({ default: {} }));
@@ -31,6 +31,16 @@ describe("shaping an analysis for charts", () => {
     }));
     expect(two.series).toEqual([{ name: "open", values: [2, null] }, { name: "done", values: [3, 1] }]);
     expect(shapeAnalysis(analysis({ rows: [], measures: [], totals: {} }))).toMatchObject({ categories: [], series: [], total: null });
+  });
+});
+
+describe("a period the model names", () => {
+  it("is mapped to the endpoints' vocabulary when it is a common near miss", () => {
+    expect(period("this_year")).toBe("current_year");
+    expect(period("Last Month")).toBe("previous_month");
+    expect(period("last_90_days")).toBe("last_90_days");
+    expect(period("")).toBeUndefined();
+    expect(period(3)).toBeUndefined();
   });
 });
 

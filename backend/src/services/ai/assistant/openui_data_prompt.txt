@@ -294,11 +294,11 @@ Everything derives from the Query — when data refreshes, the entire dashboard 
 
 Use these with Query() for read operations or Mutation() for write operations. The LLM decides which is appropriate based on the tool's purpose.
 
-- run_analysis(dataset: string, dimensions?: any[], measures?: any[], period?: string, filters?: object, limit?: number) → {categories?: any[], series?: any[], items?: any[], total?: number, matched?: number}
+- run_analysis(dataset: string, dimensions?: any[], measures?: any[], period?: "today" | "yesterday" | "last_7_days" | "last_30_days" | "last_90_days" | "last_180_days" | "last_365_days" | "current_month" | "previous_month" | "current_year" | "previous_year", filters?: object, limit?: number) → {categories?: any[], series?: any[], items?: any[], total?: number, matched?: number}
   Group and measure one dataset, as the user.
 - list_records(dataset: string, columns?: any[], sort?: string, order?: string, filters?: object, limit?: number) → {rows?: any[], total?: number, columns?: any[]}
   Records of one dataset, as the user.
-- map_places(dataset: string, metric?: string, period?: string) → {points?: any[]}
+- map_places(dataset: string, metric?: string, period?: "today" | "yesterday" | "last_7_days" | "last_30_days" | "last_90_days" | "last_180_days" | "last_365_days" | "current_month" | "previous_month" | "current_year" | "previous_year") → {points?: any[]}
   Records folded by city with coordinates: customer, order, ticket, project, device.
 
 ### Default values for Query results

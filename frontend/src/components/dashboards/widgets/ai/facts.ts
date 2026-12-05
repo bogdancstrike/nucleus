@@ -19,10 +19,13 @@ function latest<T>(client: QueryClient, key: readonly unknown[]): T | undefined 
   return client.getQueriesData<T>({ queryKey: key }).map(([, data]) => data).find((data) => data !== undefined);
 }
 
+/** A number's unit, said beside its label so "66.8" reads as a percentage and not a count. */
+const unit = (format: string | undefined) => (format && format !== "number" ? ` (${format})` : "");
+
 function fromAnalysis(result: AnalysisResult): Pick<WidgetFact, "description" | "total" | "rows"> {
   const first = result.measures[0]?.key ?? "count";
   return {
-    description: result.description,
+    description: `${result.description}${unit(result.measures[0]?.format)}`,
     total: result.totals[first] ?? null,
     rows: result.rows.slice(0, 20).map((row) => ({ label: row.keys.join(" · ") || "All", values: row.values })),
   };
@@ -32,7 +35,7 @@ function fromInsights(result: ExplorerInsights): Pick<WidgetFact, "total" | "row
   return {
     total: result.total,
     rows: result.metrics.slice(0, 8).map((metric) => ({
-      label: metric.label,
+      label: `${metric.label}${unit(metric.format)}`,
       values: { [metric.key]: metric.value },
     })),
   };
