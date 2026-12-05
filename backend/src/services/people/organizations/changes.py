@@ -14,6 +14,7 @@ from src.services.people.organizations.common import (
 )
 from src.services.people.organizations.org_summary import _people_by_organization, summarise
 from src.services.people.organizations.listing_view import _organization
+from src.core.cleaners import string_of
 
 
 def update(session, organization_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -31,7 +32,7 @@ def update(session, organization_id: str, payload: dict[str, Any], *, principal)
         row.status = _one_of(payload.get("status"), vocabulary.ORG_STATUS, "status")
     for field in ("legal_name", "industry", "website", "email", "phone", "address_line", "city", "country"):
         if field in payload:
-            setattr(row, field, str(payload.get(field) or "").strip() or None)
+            setattr(row, field, string_of(payload.get(field), field=field).strip() or None)
     if "employee_count" in payload:
         row.employee_count = _positive(payload.get("employee_count"), "employee_count")
 

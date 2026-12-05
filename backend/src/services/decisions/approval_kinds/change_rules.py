@@ -15,23 +15,25 @@ from src.services.decisions.approval_kinds.access_requests import (
     OPERATORS,
 )
 from src.services.decisions.approval_kinds.change_requests import _rule_body
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _checked_rule(payload: dict[str, Any], rule: ChangeRule) -> None:
     from src.services.records.explorer import resources
 
-    name = str(payload.get("name", rule.name or "")).strip()
+    name = string_of(payload.get("name", rule.name or ""), field="name").strip()
     if not name:
         raise ValidationError("Give the rule a name.", details={"field": "name"})
-    resource_type = str(payload.get("resource_type", rule.resource_type or ""))
+    resource_type = string_of(payload.get("resource_type", rule.resource_type or ""), field="resource_type")
     resource = resources().get(resource_type)
     if resource is None or not resource.editable:
         raise ValidationError("Choose a dataset that can be edited.", details={"field": "resource_type"})
-    field = str(payload.get("field", rule.field or ""))
+    field = string_of(payload.get("field", rule.field or ""), field="field")
     if field not in resource.writable:
         raise ValidationError(f"{field!r} is not an editable field of {resource.label}.",
                               details={"field": "field"})
-    operator = str(payload.get("operator", rule.operator or "ANY")).upper()
+    operator = string_of(payload.get("operator", rule.operator or "ANY"), field="operator").upper()
     if operator not in OPERATORS:
         raise ValidationError("Unknown operator.", details={"field": "operator", "allowed": OPERATORS})
     value = payload.get("value", rule.value)
@@ -44,12 +46,12 @@ def _checked_rule(payload: dict[str, Any], rule: ChangeRule) -> None:
     if operator == "IN" and not isinstance(value, list):
         raise ValidationError("A list of values is needed.", details={"field": "value"})
     rule.name = name[:160]
-    rule.description = str(payload.get("description", rule.description or "")) or None
+    rule.description = string_of(payload.get("description", rule.description or ""), field="description") or None
     rule.resource_type = resource_type
     rule.field = field
     rule.operator = operator
     rule.value = None if operator == "ANY" else value
-    rule.active = bool(payload.get("active", True if rule.active is None else rule.active))
+    rule.active = flag_of(payload.get("active"), field="active", default=True if rule.active is None else rule.active)
 
 
 def save_rule(session, payload: dict[str, Any], *, principal, rule_id: Any = None) -> dict[str, Any]:

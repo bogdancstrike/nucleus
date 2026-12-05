@@ -13,6 +13,8 @@ from src.services.work.sprints import MANAGE
 from src.services.work.task_templates.template_store import FREQUENCIES, UNITS
 from src.services.work.timeline import _task, as_day
 from src.services.work.task_templates.recurrence_rules import describe_rule, next_after
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[str, Any]:
@@ -21,7 +23,7 @@ def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[st
     principal.require(MANAGE)
     task = _task(session, task_id)
     body = payload if isinstance(payload, dict) else {}
-    frequency = str(body.get("frequency") or "WEEKLY").upper()
+    frequency = (string_of(body.get("frequency"), field="frequency") or "WEEKLY").upper()
     if frequency not in FREQUENCIES:
         raise ValidationError(f"A task recurs {', '.join(FREQUENCIES).lower()}.", details={"frequency": frequency})
     try:
@@ -31,7 +33,7 @@ def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[st
         raise ValidationError("The interval is a whole number.", details={"interval": body.get("interval")}) from exc
     if not 1 <= interval <= 365:
         raise ValidationError("The interval is between 1 and 365.", details={"interval": interval})
-    unit = str(body.get("unit") or "DAY").upper()
+    unit = (string_of(body.get("unit"), field="unit") or "DAY").upper()
     if unit not in UNITS:
         raise ValidationError("A custom rule counts days or weeks.", details={"unit": unit})
     weekdays = body.get("weekdays") or []
@@ -58,7 +60,7 @@ def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[st
     rule.weekdays = sorted(set(weekdays)) or None
     rule.month_day = month_day
     rule.until = as_day(body.get("until"))
-    rule.active = bool(body.get("active", True))
+    rule.active = flag_of(body.get("active"), field="active", default=True)
     anchor = task.due_date or task.start_date or now()
     rule.next_run_at = next_after(rule, max(anchor, now()) if anchor.tzinfo else now()) if rule.active else None
     session.flush()

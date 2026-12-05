@@ -10,6 +10,7 @@ from src.core.errors import ForbiddenError, ValidationError
 from src.services.collaboration.mail.rows import _message_row, _recount
 from src.services.collaboration.mail.serializers import _as_html, _message, _thread
 from src.services.collaboration.mail.validation import _validated_message
+from src.core.value_cleaners import flag_of
 
 
 def update_message(session, message_id: Any, payload: dict[str, Any], *, principal):
@@ -35,7 +36,7 @@ def update_message(session, message_id: Any, payload: dict[str, Any], *, princip
         if name in values:
             setattr(row, column, values[name] or None)
 
-    if bool(data.get("send")):
+    if flag_of(data.get("send"), field="send"):
         if not row.to_recipients:
             raise ValidationError("A message needs at least one recipient before it goes.")
         row.is_draft = False

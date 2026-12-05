@@ -14,6 +14,8 @@ from src.services.automation.graph.cron import _schedule_fields as _cron
 from src.services.automation.workflows.actions import SEVERITIES
 from src.services.automation.workflows.registry import FORM_ACTIONS
 from src.services.records.explorer import resource_for
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _validated(
@@ -29,15 +31,15 @@ def _validated(
     values: dict[str, Any] = {}
 
     if "name" in data or not partial:
-        name = str(data.get("name") or "").strip()
+        name = string_of(data.get("name"), field="name").strip()
         if not name:
             raise ValidationError("An automation needs a name.")
         values["name"] = name[:200]
 
     if "description" in data:
-        values["description"] = str(data.get("description") or "").strip()[:2000] or None
+        values["description"] = string_of(data.get("description"), field="description").strip()[:2000] or None
 
-    resource_type = str(data.get("resource_type") or "").strip()
+    resource_type = string_of(data.get("resource_type"), field="resource_type").strip()
     if resource_type or not partial:
         resource = resource_for(resource_type or "task", principal=principal)
         values["resource_type"] = resource.key
@@ -48,7 +50,7 @@ def _validated(
         tree = data.get("condition_tree")
         if tree is not None and not isinstance(tree, dict):
             raise ValidationError("condition_tree must be a query-builder tree")
-        spec = (resource or resource_for(str(data.get("resource_type") or "task"),
+        spec = (resource or resource_for(string_of(data.get("resource_type"), field="resource_type") or "task",
                                          principal=principal)).fields
         compile_tree(tree, spec)
         values["condition_tree"] = tree
@@ -61,7 +63,7 @@ def _validated(
         values["actions"] = _validated_actions(session, data.get("actions"), resource)
 
     if "severity" in data:
-        severity = str(data.get("severity") or "WARNING").upper()
+        severity = (string_of(data.get("severity"), field="severity") or "WARNING").upper()
         if severity not in SEVERITIES:
             raise ValidationError(
                 "Unknown severity.", details={"severity": severity, "allowed": list(SEVERITIES)}
@@ -69,7 +71,7 @@ def _validated(
         values["severity"] = severity
 
     if "enabled" in data:
-        values["enabled"] = bool(data.get("enabled"))
+        values["enabled"] = flag_of(data.get("enabled"), field="enabled")
 
     if "cooldown_minutes" in data:
         minutes = _whole(data.get("cooldown_minutes"), "cooldown_minutes")
@@ -78,7 +80,7 @@ def _validated(
         values["cooldown_minutes"] = minutes
 
     if "schedule" in data:
-        values["schedule"] = _cron(str(data.get("schedule") or ""))
+        values["schedule"] = _cron(string_of(data.get("schedule"), field="schedule"))
 
     return values
 

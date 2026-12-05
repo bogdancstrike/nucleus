@@ -21,6 +21,7 @@ from src.services.decisions.forms.field_checks import (
     _writable,
 )
 from src.services.decisions.forms.forms_admin import _row, entry
+from src.core.cleaners import string_of
 
 
 def _checked_settings(raw: Any, current: dict[str, Any] | None) -> dict[str, Any]:
@@ -51,16 +52,16 @@ def save(session, payload: dict[str, Any], *, principal, ident: Any = None) -> d
     principal.require(MANAGE)
     row = _row(session, ident) if ident else IntakeForm(owner_id=principal.user_id, status="DRAFT",
                                                          submission_count=0)
-    name = str(payload.get("name", row.name or "")).strip()
+    name = string_of(payload.get("name", row.name or ""), field="name").strip()
     if not name:
         raise ValidationError("Give the form a name.", details={"field": "name"})
     row.name = name[:160]
-    row.description = str(payload.get("description", row.description or "")).strip() or None
-    target = str(payload.get("target", row.target or "ticket"))
+    row.description = string_of(payload.get("description", row.description or ""), field="description").strip() or None
+    target = string_of(payload.get("target", row.target or "ticket"), field="target")
     if target not in TARGETS:
         raise ValidationError("Choose what the form creates.", details={"field": "target", "allowed": TARGETS})
     row.target = target
-    slug = str(payload.get("slug") or row.slug or _slug_from(name)).strip().lower()
+    slug = (string_of(payload.get("slug"), field="slug") or row.slug or _slug_from(name)).strip().lower()
     if not SLUG.match(slug):
         raise ValidationError("The address may use lowercase letters, digits and dashes.",
                               details={"field": "slug"})
@@ -70,7 +71,7 @@ def save(session, payload: dict[str, Any], *, principal, ident: Any = None) -> d
     row.slug = slug
     row.fields = _checked_fields(target, payload.get("fields", row.fields or []))
     row.settings = _checked_settings(payload.get("settings"), row.settings)
-    status = str(payload.get("status", row.status or "DRAFT")).upper()
+    status = string_of(payload.get("status", row.status or "DRAFT"), field="status").upper()
     if status not in STATUSES:
         raise ValidationError("Unknown status.", details={"field": "status"})
     if status == "PUBLISHED":

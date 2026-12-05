@@ -31,6 +31,10 @@ def text(limit: int | None = None, *, squash: bool = False, empty: Any = "",
     """Trimmed text cut to `limit`; empty is `empty`, or refused with `required`."""
 
     def clean(value: Any, ctx=None) -> Any:
+        if isinstance(value, (dict, list, bool)):
+            # str() would store `{'a': 1}` or "True" as somebody's title.
+            name = getattr(ctx, "field", "") or "value"
+            raise ValidationError(f"{name} must be text.", details={"field": name})
         raw = value if fallback is None else (value or fallback)
         out = collapse(raw) if squash else str(raw or "").strip()
         if not out:

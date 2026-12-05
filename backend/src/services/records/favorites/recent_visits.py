@@ -11,6 +11,7 @@ from src.core.errors import ValidationError
 from src.models.personal import RecentItem
 from src.services.records.favorites.favorite_state import MAX_RECENTS
 from src.services.records.favorites.recent_items import recents
+from src.core.cleaners import string_of
 
 
 def visit(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -22,10 +23,10 @@ def visit(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     unbounded by-product is a table that only grows.
     """
     body = payload if isinstance(payload, dict) else {}
-    resource_type = str(body.get("resource_type") or "").strip()
-    resource_id = str(body.get("resource_id") or "").strip()
-    label = str(body.get("label") or "").strip()
-    url = str(body.get("url") or "").strip()
+    resource_type = string_of(body.get("resource_type"), field="resource_type").strip()
+    resource_id = string_of(body.get("resource_id"), field="resource_id").strip()
+    label = string_of(body.get("label"), field="label").strip()
+    url = string_of(body.get("url"), field="url").strip()
 
     if not (resource_type and resource_id and label and url):
         raise ValidationError("A visit needs a type, an id, a name and an address.")
@@ -46,7 +47,7 @@ def visit(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
                 resource_id=resource_id,
                 label=label[:240],
                 url=url[:500],
-                icon=str(body.get("icon") or "") or None,
+                icon=string_of(body.get("icon"), field="icon") or None,
                 visited_at=moment,
                 visit_count=1,
             )

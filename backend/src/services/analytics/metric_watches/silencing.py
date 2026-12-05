@@ -10,6 +10,8 @@ from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.analytics.metric_watches.detection import MANAGE
 from src.services.analytics.metric_watches.rows import _load, _watch_dict
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def silence(session, watch_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,7 +25,7 @@ def silence(session, watch_id: Any, payload: dict[str, Any], *, principal) -> di
         row.muted = False
         row.snoozed_until = None
     if "muted" in payload:
-        row.muted = bool(payload.get("muted"))
+        row.muted = flag_of(payload.get("muted"), field="muted")
     if payload.get("hours") not in (None, ""):
         try:
             hours = float(payload["hours"])
@@ -34,7 +36,7 @@ def silence(session, watch_id: Any, payload: dict[str, Any], *, principal) -> di
         row.snoozed_until = now() + timedelta(hours=hours)
     elif payload.get("until"):
         try:
-            until = datetime.fromisoformat(str(payload["until"]).replace("Z", "+00:00"))
+            until = datetime.fromisoformat(string_of(payload["until"], field="until").replace("Z", "+00:00"))
         except ValueError as exc:
             raise ValidationError("until must be a timestamp.", details={"field": "until"}) from exc
         if until.tzinfo is None:

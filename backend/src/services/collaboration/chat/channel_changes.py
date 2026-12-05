@@ -14,6 +14,7 @@ from src.services.collaboration.chat.access import (
 )
 from src.services.collaboration.chat.channel_names import _slug, _taken, _topic
 from src.services.collaboration.chat.channel_admin import _changed, _may_manage, detail
+from src.core.value_cleaners import flag_of
 
 
 def update(session, channel_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -32,7 +33,7 @@ def update(session, channel_id: Any, payload: dict[str, Any], *, principal) -> d
     if "muted" in payload:
         membership = _member(row, principal.user_id)
         if membership is not None:
-            membership.muted = bool(payload.get("muted"))
+            membership.muted = flag_of(payload.get("muted"), field="muted")
     session.flush()
     _changed(session, row)
     return detail(session, row.id, principal=principal)

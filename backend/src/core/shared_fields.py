@@ -9,12 +9,13 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
+from src.core.cleaners import string_of
 
 
 def scope_step(share_permission: str):
     def step(out: dict[str, Any], ctx) -> None:
         existing, payload = ctx.existing, ctx.payload
-        changing = existing is None or str(payload.get("scope", existing.scope)).upper() != existing.scope
+        changing = existing is None or string_of(payload.get("scope", existing.scope), field="scope").upper() != existing.scope
         scope = sharing.scope_of(
             payload.get("scope", existing.scope if existing else "PRIVATE"),
             principal=ctx.principal if changing else None,

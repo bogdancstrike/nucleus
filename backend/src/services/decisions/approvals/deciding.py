@@ -16,6 +16,7 @@ from src.services.decisions.approvals.registry import (
     _event,
     provider_for,
 )
+from src.core.cleaners import string_of
 
 
 def _decide_row(session, row: ApprovalRequest, status: str, comment: str, *, principal) -> None:
@@ -79,11 +80,11 @@ def _decide_row(session, row: ApprovalRequest, status: str, comment: str, *, pri
 
 
 def decide(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    decision = str(payload.get("decision") or "").lower()
+    decision = string_of(payload.get("decision"), field="decision").lower()
     if decision not in DECISIONS:
         raise ValidationError("decision must be 'approve' or 'reject'.",
                               details={"allowed": sorted(DECISIONS)})
-    comment = str(payload.get("comment") or "").strip()[:2000]
+    comment = string_of(payload.get("comment"), field="comment").strip()[:2000]
     row = _load(session, ident)
     _decide_row(session, row, DECISIONS[decision], comment, principal=principal)
     return entry(session, row.id, principal=principal)
@@ -95,7 +96,7 @@ def decide_many(session, payload: dict[str, Any], *, principal) -> dict[str, Any
     One savepoint per request: a stale or forbidden item in a batch of thirty
     must not undo the twenty-nine that were fine.
     """
-    decision = str(payload.get("decision") or "").lower()
+    decision = string_of(payload.get("decision"), field="decision").lower()
     if decision not in DECISIONS:
         raise ValidationError("decision must be 'approve' or 'reject'.",
                               details={"allowed": sorted(DECISIONS)})
@@ -104,7 +105,7 @@ def decide_many(session, payload: dict[str, Any], *, principal) -> dict[str, Any
         raise ValidationError("Choose at least one request.", details={"field": "ids"})
     if len(ids) > MAX_BULK:
         raise ValidationError(f"At most {MAX_BULK} at a time.", details={"field": "ids"})
-    comment = str(payload.get("comment") or "").strip()[:2000]
+    comment = string_of(payload.get("comment"), field="comment").strip()[:2000]
 
     results = []
     for ident in ids:

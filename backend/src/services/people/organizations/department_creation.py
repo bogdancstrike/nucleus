@@ -16,6 +16,7 @@ from src.services.people.organizations.common import (
     _checked_name,
 )
 from src.services.people.organizations.listing_view import _department, _organization
+from src.core.cleaners import string_of
 
 
 def create_department(
@@ -31,7 +32,7 @@ def create_department(
 
     parent = None
     if payload.get("parent_id"):
-        parent = _department(session, str(payload["parent_id"]))
+        parent = _department(session, string_of(payload["parent_id"], field="parent_id"))
         if parent.organization_id != organization.id:
             raise ValidationError(
                 "A department cannot sit inside one from another organization.",
@@ -60,10 +61,10 @@ def create_department(
     row = Department(
         name=name,
         code=code,
-        description=str(payload.get("description") or "").strip() or None,
+        description=string_of(payload.get("description"), field="description").strip() or None,
         organization_id=organization.id,
         parent_id=parent.id if parent else None,
-        cost_center=str(payload.get("cost_center") or "").strip() or None,
+        cost_center=string_of(payload.get("cost_center"), field="cost_center").strip() or None,
         # Derived, always: see `_people_by_department`. Nobody is in it yet.
         headcount=0,
     )

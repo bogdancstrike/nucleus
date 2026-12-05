@@ -15,6 +15,7 @@ from src.services.platform.api_clients.credentials import (
 )
 from src.services.platform.api_clients.client_secrets import _mint, summarise_credential
 from src.services.platform.api_clients.reads import summarise
+from src.core.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -35,7 +36,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     row = ApiClient(
         name=name,
         client_id=client_id,
-        description=str(payload.get("description") or "").strip() or None,
+        description=string_of(payload.get("description"), field="description").strip() or None,
         status="ACTIVE",
         owner_id=principal.user_id,
         organization_id=principal.organization_id,
@@ -54,7 +55,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     plaintext, prefix, hashed = _mint()
     credential = ApiCredential(
         api_client_id=row.id,
-        label=str(payload.get("credential_label") or "Initial key").strip()[:120],
+        label=(string_of(payload.get("credential_label"), field="credential_label") or "Initial key").strip()[:120],
         prefix=prefix,
         secret_hash=hashed,
         status="ACTIVE",

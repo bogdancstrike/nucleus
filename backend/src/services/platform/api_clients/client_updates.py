@@ -15,6 +15,7 @@ from src.services.platform.api_clients.credentials import (
 from src.services.platform.api_clients.reads import _counts, summarise
 from src.services.platform.api_clients.client_access import _managed_client
 from src.services.platform.api_clients.changes import _bounded
+from src.core.cleaners import string_of
 
 
 def update(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -26,11 +27,11 @@ def update(session, client_id: str, payload: dict[str, Any], *, principal) -> di
     if "name" in payload:
         row.name = _checked(payload.get("name"), _NAME, "client name")
     if "description" in payload:
-        row.description = str(payload.get("description") or "").strip() or None
+        row.description = string_of(payload.get("description"), field="description").strip() or None
     if "scopes" in payload:
         row.scopes = _checked_scopes(payload.get("scopes"), principal=principal)
     if "status" in payload:
-        wanted = str(payload.get("status") or "").strip().upper()
+        wanted = string_of(payload.get("status"), field="status").strip().upper()
         if wanted not in vocabulary.API_CLIENT_STATUS:
             raise ValidationError(
                 f"{wanted!r} is not a client status.",

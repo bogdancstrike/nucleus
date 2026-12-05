@@ -8,6 +8,7 @@ from src.core import sharing
 from src.core.clock import iso
 from src.models.personal import SavedSearch
 from src.services.records import favorites
+from src.core.value_cleaners import flag_of
 
 #: The polymorphic key this kind of saved thing shares under. One string is
 #: what adopting `core/sharing` costs (§5, §46).
@@ -53,7 +54,7 @@ def _apply_favorite(session, row: SavedSearch, payload: Any, *, principal) -> No
         # a query string I would have had to keep in step with the router.
         url=f"/search/saved/{row.id}",
         icon="search",
-        wanted=bool(body["is_favorite"]),
+        wanted=flag_of(body["is_favorite"], field="is_favorite"),
     )
 
 

@@ -14,6 +14,8 @@ from src.services.decisions.sla.business_hours import (
     CONDITION_KEYS,
     NOTIFY_TARGETS,
 )
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _minutes(value: Any, *, field: str) -> int | None:
@@ -29,12 +31,12 @@ def _minutes(value: Any, *, field: str) -> int | None:
 
 
 def _checked_policy(session, payload: dict[str, Any], row: SlaPolicy) -> None:
-    name = str(payload.get("name", row.name or "")).strip()
+    name = string_of(payload.get("name", row.name or ""), field="name").strip()
     if not name:
         raise ValidationError("Give the policy a name.", details={"field": "name"})
     row.name = name[:160]
-    row.description = str(payload.get("description", row.description or "")).strip() or None
-    row.active = bool(payload.get("active", True if row.active is None else row.active))
+    row.description = string_of(payload.get("description", row.description or ""), field="description").strip() or None
+    row.active = flag_of(payload.get("active"), field="active", default=True if row.active is None else row.active)
     row.conditions = _conditions(payload.get("conditions", row.conditions or {}) or {})
     row.targets = _targets(payload.get("targets", row.targets or {}) or {})
     calendar = _calendar_choice(

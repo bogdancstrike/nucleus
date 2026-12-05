@@ -13,6 +13,7 @@ from src.services.collaboration.announcements.serializers import _state, _visibl
 from src.services.collaboration.announcements.validation import _row, _validated
 from src.services.collaboration.announcements.vocabulary import MANAGE_PERMISSION
 from src.services.collaboration.announcements.audience import _notice
+from src.core.value_cleaners import flag_of
 
 
 def update(session, announcement_id: Any, payload: Any, *, principal) -> dict[str, Any]:
@@ -66,7 +67,7 @@ def mark(session, announcement_id: Any, payload: Any, *, principal) -> dict[str,
         raise NotFoundError("That announcement does not exist.", details={"id": str(row.id)})
 
     body = payload if isinstance(payload, dict) else {}
-    acknowledge = bool(body.get("acknowledged"))
+    acknowledge = flag_of(body.get("acknowledged"), field="acknowledged")
     if acknowledge and not row.requires_acknowledgement:
         raise ValidationError(
             "That announcement does not ask to be acknowledged.",

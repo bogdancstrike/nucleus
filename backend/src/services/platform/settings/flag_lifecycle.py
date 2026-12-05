@@ -12,6 +12,8 @@ from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_list import _flag_row
 from src.services.platform.settings.flag_rows import _flag, _flag_state
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION, MAX_KEY
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def create_flag(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,27 +25,27 @@ def create_flag(session, payload: dict[str, Any], *, principal) -> dict[str, Any
     principal.require(FLAGS_PERMISSION)
     data = payload if isinstance(payload, dict) else {}
 
-    key = str(data.get("key") or "").strip().lower().replace(" ", "-")
+    key = string_of(data.get("key"), field="key").strip().lower().replace(" ", "-")
     if not key or len(key) > MAX_KEY:
         raise ValidationError(f"A flag needs a key of 1 to {MAX_KEY} characters.")
     if session.scalar(select(FeatureFlag.id).where(FeatureFlag.key == key)) is not None:
         raise ConflictError("A flag with that key already exists.", details={"key": key})
 
-    name = str(data.get("name") or "").strip()
+    name = string_of(data.get("name"), field="name").strip()
     if not name:
         raise ValidationError("A flag needs a name.")
 
     row = FeatureFlag(
         key=key,
         name=name[:160],
-        description=str(data.get("description") or "").strip()[:2000] or None,
+        description=string_of(data.get("description"), field="description").strip()[:2000] or None,
         enabled=False,
-        environment=str(data.get("environment") or "production")[:24],
-        stage=str(data.get("stage") or "BETA").upper()[:24],
+        environment=(string_of(data.get("environment"), field="environment") or "production")[:24],
+        stage=(string_of(data.get("stage"), field="stage") or "BETA").upper()[:24],
         rollout_percentage=0,
         owner_id=getattr(principal, "user_id", None),
         updated_by_id=getattr(principal, "user_id", None),
-        experimental=bool(data.get("experimental", True)),
+        experimental=flag_of(data.get("experimental"), field="experimental", default=True),
     )
     session.add(row)
     session.flush()

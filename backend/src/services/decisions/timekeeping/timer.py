@@ -14,6 +14,8 @@ from src.core.repository import found_or_404
 from src.models.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import MAX_ENTRY_MINUTES, TRACK, _refuse_if_locked
 from src.services.decisions.timekeeping.entry_rows import serialize, subject_info
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _running(session, user_id: Any) -> TimeEntry | None:
@@ -46,7 +48,7 @@ def _close(entry: TimeEntry, moment: datetime, note: str | None = None) -> None:
 
 def start(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     principal.require(TRACK)
-    subject_type = str(payload.get("subject_type") or "")
+    subject_type = string_of(payload.get("subject_type"), field="subject_type")
     info = subject_info(session, subject_type, payload.get("subject_id"))
     moment = now()
     _refuse_if_locked(session, principal.user_id, moment.date())
@@ -54,7 +56,7 @@ def start(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     stopped = None
     running = _running(session, principal.user_id)
     if running is not None:
-        if running.subject_type == subject_type and str(running.subject_id) == str(payload.get("subject_id")):
+        if running.subject_type == subject_type and str(running.subject_id) == string_of(payload.get("subject_id"), field="subject_id"):
             return {"running": serialize(running), "stopped": None}
         _close(running, moment)
         stopped = serialize(running)
@@ -70,8 +72,8 @@ def start(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         work_date=moment.date(),
         started_at=moment,
         minutes=0,
-        note=str(payload.get("note") or "").strip() or None,
-        billable=bool(payload.get("billable", True)),
+        note=string_of(payload.get("note"), field="note").strip() or None,
+        billable=flag_of(payload.get("billable"), field="billable", default=True),
         source="TIMER",
     )
     session.add(entry)
@@ -82,9 +84,9 @@ def start(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 def stop(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     principal.require(TRACK)
     running = found_or_404(_running(session, principal.user_id), "No timer is running.")
-    _close(running, now(), str(payload.get("note") or "").strip() or None)
+    _close(running, now(), string_of(payload.get("note"), field="note").strip() or None)
     if "billable" in payload:
-        running.billable = bool(payload.get("billable"))
+        running.billable = flag_of(payload.get("billable"), field="billable")
     session.flush()
     audit.record(session, action="CREATE", resource_type="time_entry", resource_id=running.id,
                  resource_label=running.subject_label or "", principal=principal,

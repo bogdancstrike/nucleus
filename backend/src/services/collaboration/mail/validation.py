@@ -15,6 +15,7 @@ from src.services.collaboration.mail.rows import (
     MAX_SUBJECT,
     MOVABLE,
 )
+from src.core.cleaners import string_of
 
 
 def _validated_message(
@@ -23,14 +24,14 @@ def _validated_message(
     values: dict[str, Any] = {}
 
     if "subject" in data or not partial:
-        values["subject"] = str(data.get("subject") or "").strip()[:MAX_SUBJECT]
+        values["subject"] = string_of(data.get("subject"), field="subject").strip()[:MAX_SUBJECT]
     if "body" in data or not partial:
-        body = str(data.get("body") or "")
+        body = string_of(data.get("body"), field="body")
         if len(body) > MAX_BODY:
             raise ValidationError("That message is too long to store.")
         values["body"] = body
     if "priority" in data or not partial:
-        priority = str(data.get("priority") or "NORMAL").upper()
+        priority = (string_of(data.get("priority"), field="priority") or "NORMAL").upper()
         if priority not in EMAIL_PRIORITY:
             raise ValidationError(
                 "Unknown priority.",
@@ -58,7 +59,7 @@ def _validated_message(
     # overwrites what somebody typed: a template that replaced an edited
     # subject would be a template nobody dares pick twice.
     if data.get("template"):
-        filled = _rendered(_template_row(session, str(data["template"])), data.get("variables"))
+        filled = _rendered(_template_row(session, string_of(data["template"], field="template")), data.get("variables"))
         if not values.get("subject"):
             values["subject"] = filled["subject"]
         if not values.get("body"):

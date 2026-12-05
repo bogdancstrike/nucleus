@@ -12,6 +12,7 @@ from src.core.pagination import parse_uuid
 from src.core.repository import get_or_404
 from src.services.collaboration.docs.blocks import EDIT, VIEW
 from src.services.collaboration.docs.page_view import _links, _page
+from src.core.cleaners import string_of
 
 
 def _record_label(session, resource_type: str, resource_id: Any, principal) -> str:
@@ -35,7 +36,7 @@ def add_link(session, page_id: Any, payload: dict[str, Any], *, principal, sourc
     principal.require(EDIT)
     row = _page(session, page_id)
     payload = payload or {}
-    resource_type = str(payload.get("resource_type") or "")
+    resource_type = string_of(payload.get("resource_type"), field="resource_type")
     resource_id = str(parse_uuid(payload.get("resource_id"), field="resource_id"))
     label = _record_label(session, resource_type, resource_id, principal)
     existing = session.scalars(

@@ -16,6 +16,7 @@ from src.services.platform.api_clients.client_secrets import (
     summarise_credential,
 )
 from src.services.platform.api_clients.client_access import _managed_client
+from src.core.cleaners import string_of
 
 
 def rotate(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -53,7 +54,7 @@ def rotate(session, client_id: str, payload: dict[str, Any], *, principal) -> di
     plaintext, prefix, hashed = _mint()
     credential = ApiCredential(
         api_client_id=row.id,
-        label=str(payload.get("label") or f"Rotated {iso(now())[:10]}").strip()[:120],
+        label=(string_of(payload.get("label"), field="label") or f"Rotated {iso(now())[:10]}").strip()[:120],
         prefix=prefix,
         secret_hash=hashed,
         status="ACTIVE",

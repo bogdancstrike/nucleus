@@ -20,6 +20,7 @@ from src.services.collaboration.chat.access import (
 from src.services.collaboration.chat.channel_names import _slug, _taken, _topic, _users
 from src.services.collaboration.chat.channel_list import _people, _summary
 from src.services.collaboration.chat.unread_counts import _unread
+from src.core.cleaners import string_of
 
 
 def detail(session, channel_id: Any, *, principal) -> dict[str, Any]:
@@ -48,7 +49,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     name = _slug(payload.get("name"))
     if _taken(session, name):
         raise ConflictError(f"There is already a channel called #{name}.", details={"field": "name"})
-    visibility = str(payload.get("visibility") or "PUBLIC").upper()
+    visibility = (string_of(payload.get("visibility"), field="visibility") or "PUBLIC").upper()
     if visibility not in VISIBILITIES:
         raise ValidationError("visibility must be PUBLIC or PRIVATE.", details={"field": "visibility"})
 

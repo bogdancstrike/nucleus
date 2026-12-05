@@ -32,6 +32,8 @@ from src.services.collaboration.comments.signals import (
 )
 from src.services.collaboration.comments.targets import COMMENTABLE
 from src.services.collaboration.comments.commentable import WRITE_PERMISSION, Commentable
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -41,7 +43,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     # The permission depends on what is being talked about — a channel needs
     # `chat.use`, a record `records.comment` — so it is checked once the
     # target is known, but before anything about the body is.
-    key = str(payload.get("resource_type") or "")
+    key = string_of(payload.get("resource_type"), field="resource_type")
     special = COMMENTABLE.get(key)
     principal.require(special.permission if special else WRITE_PERMISSION)
 
@@ -61,7 +63,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         body=body,
         mentions=_mentioned(session, body, payload.get("mention_ids")),
         attachments=attachments or None,
-        is_internal=bool(payload.get("is_internal", False)),
+        is_internal=flag_of(payload.get("is_internal"), field="is_internal", default=False),
     )
     session.add(row)
     session.flush()

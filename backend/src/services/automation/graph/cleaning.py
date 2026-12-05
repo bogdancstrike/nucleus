@@ -14,6 +14,8 @@ from src.services.automation.workflows.registry import ACTIONS
 from src.services.automation.workflows.action_catalogue import _recipient_config
 from src.services.automation.workflows.webhook import _webhook_url
 from src.services.records import writes as record_writes
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def clean_action(session, data: dict[str, Any], resource) -> dict[str, Any]:
@@ -23,7 +25,7 @@ def clean_action(session, data: dict[str, Any], resource) -> dict[str, Any]:
     different things under the same name.
     """
 
-    kind = str(data.get("kind") or data.get("type") or "").strip().upper()
+    kind = (string_of(data.get("kind"), field="kind") or data.get("type") or "").strip().upper()
     if kind in FLOW:
         return _clean_flow(kind, data)
     if kind not in ACTIONS:
@@ -39,7 +41,7 @@ def clean_action(session, data: dict[str, Any], resource) -> dict[str, Any]:
         config["url"] = _webhook_url(data.get("url"))
     for name in ("title", "body", "subject", "template", "priority", "label"):
         if data.get(name):
-            config[name] = str(data[name])[:2000]
+            config[name] = string_of(data[name], field=name)[:2000]
     if data.get("assignee_id"):
         config["assignee_id"] = str(parse_uuid(data["assignee_id"], field="assignee_id"))
     if config.get("template"):
@@ -56,7 +58,7 @@ def clean_action(session, data: dict[str, Any], resource) -> dict[str, Any]:
             raise ValidationError(f"{resource.label} have nobody to assign.")
         if not config.get("assignee_id") and not data.get("to_owner"):
             raise ValidationError("Choose who to assign it to.")
-        config["to_owner"] = bool(data.get("to_owner")) and not config.get("assignee_id")
+        config["to_owner"] = flag_of(data.get("to_owner"), field="to_owner") and not config.get("assignee_id")
     elif kind == "CREATE_RECORD":
         _clean_create(session, data, config)
     return config
@@ -73,9 +75,9 @@ def _clean_flow(kind: str, data: dict[str, Any]) -> dict[str, Any]:
         return {"kind": kind, "minutes": minutes}
     config: dict[str, Any] = {"kind": kind}
     if data.get("title"):
-        config["title"] = str(data["title"])[:240]
+        config["title"] = string_of(data["title"], field="title")[:240]
     if data.get("body"):
-        config["body"] = str(data["body"])[:2000]
+        config["body"] = string_of(data["body"], field="body")[:2000]
     if data.get("assignee_id"):
         config["assignee_id"] = str(parse_uuid(data["assignee_id"], field="assignee_id"))
     return config
@@ -83,7 +85,7 @@ def _clean_flow(kind: str, data: dict[str, Any]) -> dict[str, Any]:
 
 def _clean_update(session, data: dict[str, Any], resource, config: dict[str, Any]) -> None:
 
-    name = str(data.get("field") or "")
+    name = string_of(data.get("field"), field="field")
     if resource is None:
         raise ValidationError("Choose the dataset first.")
     if name not in resource.writable:

@@ -14,10 +14,11 @@ from src.services.collaboration.comments.targets import (
     MAX_ATTACHMENTS,
     MAX_BODY,
 )
+from src.core.cleaners import string_of
 
 
 def _body(payload: dict[str, Any], *, allow_empty: bool = False) -> str:
-    body = str(payload.get("body") or "").strip()
+    body = string_of(payload.get("body"), field="body").strip()
     if not body and allow_empty:
         return ""
     if not body:

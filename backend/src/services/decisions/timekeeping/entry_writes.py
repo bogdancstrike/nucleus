@@ -18,6 +18,8 @@ from src.services.decisions.timekeeping.common import (
     _refuse_if_locked,
 )
 from src.services.decisions.timekeeping.entry_rows import serialize, subject_info
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _load(session, ident: Any) -> TimeEntry:
@@ -56,7 +58,7 @@ def _apply_times(entry: TimeEntry, payload: dict[str, Any]) -> None:
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     principal.require(TRACK)
-    subject_type = str(payload.get("subject_type") or "")
+    subject_type = string_of(payload.get("subject_type"), field="subject_type")
     info = subject_info(session, subject_type, payload.get("subject_id"))
     if not (payload.get("minutes") or (payload.get("started_at") and payload.get("ended_at"))):
         raise ValidationError("Give a duration, or a start and an end.", details={"field": "minutes"})
@@ -68,8 +70,8 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         project_id=info["project_id"],
         customer_id=info["customer_id"],
         work_date=_day(payload.get("work_date") or now().date(), field="work_date"),
-        note=str(payload.get("note") or "").strip() or None,
-        billable=bool(payload.get("billable", True)),
+        note=string_of(payload.get("note"), field="note").strip() or None,
+        billable=flag_of(payload.get("billable"), field="billable", default=True),
         source="MANUAL",
     )
     _apply_times(entry, payload)
@@ -90,7 +92,7 @@ def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[s
     if entry.ended_at is None and entry.source == "TIMER":
         raise ConflictError("Stop the timer before editing it.")
     if payload.get("subject_type") or payload.get("subject_id"):
-        subject_type = str(payload.get("subject_type") or entry.subject_type)
+        subject_type = string_of(payload.get("subject_type"), field="subject_type") or entry.subject_type
         info = subject_info(session, subject_type, payload.get("subject_id") or entry.subject_id)
         entry.subject_type = subject_type
         entry.subject_id = parse_uuid(payload.get("subject_id") or entry.subject_id, field="subject_id")
@@ -99,9 +101,9 @@ def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[s
         entry.customer_id = info["customer_id"]
     _apply_times(entry, payload)
     if "note" in payload:
-        entry.note = str(payload.get("note") or "").strip() or None
+        entry.note = string_of(payload.get("note"), field="note").strip() or None
     if "billable" in payload:
-        entry.billable = bool(payload.get("billable"))
+        entry.billable = flag_of(payload.get("billable"), field="billable")
     _refuse_if_locked(session, principal.user_id, entry.work_date)
     session.flush()
     return serialize(entry)

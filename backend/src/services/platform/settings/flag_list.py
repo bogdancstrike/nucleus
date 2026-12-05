@@ -14,6 +14,8 @@ from src.core.repository import found_or_404
 from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_rows import _codes, _flag, _flag_state, _strings
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def flags(session, args, *, principal) -> dict[str, Any]:
@@ -88,7 +90,7 @@ def update_flag(session, key: Any, payload: dict[str, Any], *, principal):
     before = _flag_state(row)
 
     if "enabled" in data:
-        enabled = bool(data["enabled"])
+        enabled = flag_of(data["enabled"], field="enabled")
         if enabled != row.enabled:
             row.enabled = enabled
             # Stamped only when the switch actually moves, so "last toggled"
@@ -118,11 +120,11 @@ def update_flag(session, key: Any, payload: dict[str, Any], *, principal):
             for item in (data["target_organization_ids"] or [])
         ] or None
     if "description" in data:
-        row.description = str(data["description"] or "").strip()[:2000] or None
+        row.description = string_of(data["description"], field="description").strip()[:2000] or None
     if "stage" in data:
-        row.stage = str(data["stage"] or "BETA").strip().upper()[:24]
+        row.stage = (string_of(data["stage"], field="stage") or "BETA").strip().upper()[:24]
     if "experimental" in data:
-        row.experimental = bool(data["experimental"])
+        row.experimental = flag_of(data["experimental"], field="experimental")
 
     row.updated_by_id = getattr(principal, "user_id", None)
     session.flush()

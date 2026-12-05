@@ -16,6 +16,7 @@ from src.services.people.groups.checks import (
     _slug,
 )
 from src.services.people.groups.group_catalogue import summarise
+from src.core.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -46,8 +47,8 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         name=name,
         slug=slug,
         kind=kind,
-        description=str(payload.get("description") or "").strip() or None,
-        color=str(payload.get("color") or "#0891b2"),
+        description=string_of(payload.get("description"), field="description").strip() or None,
+        color=string_of(payload.get("color"), field="color") or "#0891b2",
         # Never on creation, whatever the payload says — see the docstring.
         permissions=[],
     )

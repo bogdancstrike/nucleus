@@ -16,6 +16,7 @@ from src.services.platform.developer_portal.guards import (
     SAMPLE_ITEMS,
     USAGE_PERMISSION,
 )
+from src.core.cleaners import string_of
 
 
 def sample(value: Any, depth: int = 0) -> Any:
@@ -63,8 +64,8 @@ def capture(session, payload: dict[str, Any] | None, *, principal) -> dict[str, 
 
     principal.require(USAGE_PERMISSION)
     body = payload if isinstance(payload, dict) else {}
-    method = str(body.get("method") or "").upper()
-    route = str(body.get("route") or "")
+    method = string_of(body.get("method"), field="method").upper()
+    route = string_of(body.get("route"), field="route")
     known = {(m, e["api_url"]) for e in _raw_map()["endpoints"] for m in e.get("request_method") or []}
     if (method, route) not in known:
         raise ValidationError("That route and method are not in the endpoint map.",
@@ -81,7 +82,7 @@ def capture(session, payload: dict[str, Any] | None, *, principal) -> dict[str, 
         session.add(row)
     response = body.get("response")
     row.status_code = status
-    row.path = str(body.get("path") or "")[:500] or None
+    row.path = string_of(body.get("path"), field="path")[:500] or None
     row.request_body = sample(body.get("request_body")) if body.get("request_body") is not None else None
     row.response_sample = sample(response)
     row.response_schema = infer_schema(response)

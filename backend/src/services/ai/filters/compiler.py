@@ -25,7 +25,7 @@ def compile_question(session, payload: dict[str, Any], *, principal) -> dict[str
         raise ValidationError(f"Keep the description under {MAX_QUESTION} characters.")
     ai.guard(session, principal, FEATURE)
 
-    requested = str(payload.get("resource_type") or "").strip()
+    requested = string_of(payload.get("resource_type"), field="resource_type").strip()
     choosing = requested in ("", "auto")
     allowed = [r for r in explorer.resources().values() if principal.can(r.permission)]
     if not allowed:

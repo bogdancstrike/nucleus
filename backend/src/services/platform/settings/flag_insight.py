@@ -12,6 +12,7 @@ from src.core.pagination import parse_uuid
 from src.core.repository import get_or_404
 from src.services.platform.settings.flag_list import _flag_row
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION
+from src.core.cleaners import string_of
 
 
 def flag_history(session, key: Any, args, *, principal) -> dict[str, Any]:
@@ -62,10 +63,10 @@ def preview(session, args, *, principal) -> dict[str, Any]:
 
     principal.require(FLAGS_PERMISSION)
     data = args or {}
-    role_code = str(data.get("role") or "").strip().upper() or None
+    role_code = string_of(data.get("role"), field="role").strip().upper() or None
     user_id = None
-    organization_id = str(data.get("organization_id") or "").strip() or None
-    groups = tuple(item for item in str(data.get("group") or "").split(",") if item.strip())
+    organization_id = string_of(data.get("organization_id"), field="organization_id").strip() or None
+    groups = tuple(item for item in string_of(data.get("group"), field="group").split(",") if item.strip())
     if data.get("user_id"):
         user = get_or_404(
             session,

@@ -12,6 +12,7 @@ from src.core.errors import ConflictError, ValidationError
 from src.core.repository import found_or_404
 from src.services.people.roles.serializers import _serialize, _state
 from src.services.people.roles.role_list import MANAGE_PERMISSION
+from src.core.cleaners import string_of
 
 
 #: Permissions that may never be taken from the caller's own role.
@@ -62,7 +63,7 @@ def update(session, code: Any, payload: dict[str, Any], *, principal) -> dict[st
             changed = True
 
     if "name" in payload:
-        name = str(payload["name"] or "").strip()
+        name = string_of(payload["name"], field="name").strip()
         if not name:
             raise ValidationError("A role needs a name.")
         if len(name) > MAX_NAME:
@@ -72,7 +73,7 @@ def update(session, code: Any, payload: dict[str, Any], *, principal) -> dict[st
             changed = True
 
     if "description" in payload:
-        description = str(payload["description"] or "").strip()[:MAX_DESCRIPTION]
+        description = string_of(payload["description"], field="description").strip()[:MAX_DESCRIPTION]
         if description != (role.description or ""):
             role.description = description
             changed = True

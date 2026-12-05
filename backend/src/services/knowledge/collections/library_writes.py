@@ -19,6 +19,7 @@ from src.services.knowledge.collections.access import (
 )
 from src.services.knowledge.collections.collection_rows import COLORS
 from src.services.knowledge.collections.library import detail
+from src.core.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -32,7 +33,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     count = session.scalar(select(func.count()).select_from(KnowledgeCollection)) or 0
     row = KnowledgeCollection(
         name=name,
-        description=str(payload.get("description") or "").strip()[:2000] or None,
+        description=string_of(payload.get("description"), field="description").strip()[:2000] or None,
         scope=scope,
         color=_color(payload.get("color"), default=COLORS[count % len(COLORS)]),
         owner_id=principal.user_id,
@@ -59,7 +60,7 @@ def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[s
     if "name" in payload:
         row.name = _name(payload.get("name"))
     if "description" in payload:
-        row.description = str(payload.get("description") or "").strip()[:2000] or None
+        row.description = string_of(payload.get("description"), field="description").strip()[:2000] or None
     if "color" in payload:
         row.color = _color(payload.get("color"), default=row.color or COLORS[0])
     if "scope" in payload:

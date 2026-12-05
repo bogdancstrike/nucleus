@@ -22,6 +22,7 @@ from src.core.auth import me, optional_json_object, requires
 from src.core.db import session_scope
 from src.core.pagination import parse_page
 from src.services.collaboration import mail as service
+from src.core.cleaners import string_of
 
 
 @requires("mail.access")
@@ -117,7 +118,7 @@ def mail_templates(call: Call):
             body = call.loose_body or {}
             return (
                 service.render_template(
-                    session, str(body.get("code") or ""), body.get("variables") or {},
+                    session, string_of(body.get("code"), field="code"), body.get("variables") or {},
                     principal=principal,
                 ),
                 200,

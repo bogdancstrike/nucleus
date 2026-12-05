@@ -9,6 +9,7 @@ from src.core.clock import now
 from src.services.collaboration.mail.rows import _recount, _thread_row
 from src.services.collaboration.mail.serializers import _thread
 from src.services.collaboration.mail.validation import _movable, _validated_labels
+from src.core.value_cleaners import flag_of
 
 
 def update_thread(session, thread_id: Any, payload: dict[str, Any], *, principal):
@@ -18,9 +19,9 @@ def update_thread(session, thread_id: Any, payload: dict[str, Any], *, principal
     before = {"folder": row.folder, "labels": list(row.labels or [])}
 
     if "is_starred" in data:
-        row.is_starred = bool(data["is_starred"])
+        row.is_starred = flag_of(data["is_starred"], field="is_starred")
     if "is_important" in data:
-        row.is_important = bool(data["is_important"])
+        row.is_important = flag_of(data["is_important"], field="is_important")
     if "labels" in data:
         row.labels = _validated_labels(data["labels"])
     if "folder" in data:
@@ -32,7 +33,7 @@ def update_thread(session, thread_id: Any, payload: dict[str, Any], *, principal
             message.folder = row.folder
     if "is_read" in data:
         stamp = now()
-        read = bool(data["is_read"])
+        read = flag_of(data["is_read"], field="is_read")
         for message in row.messages:
             message.is_read = read
             message.read_at = stamp if read else None

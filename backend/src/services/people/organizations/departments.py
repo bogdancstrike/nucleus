@@ -14,6 +14,7 @@ from src.services.people.organizations.common import (
     _checked_name,
 )
 from src.services.people.organizations.listing_view import _department
+from src.core.cleaners import string_of
 
 
 def move_department(
@@ -35,9 +36,9 @@ def move_department(
     if "code" in payload:
         row.code = _checked_code(payload.get("code"))
     if "description" in payload:
-        row.description = str(payload.get("description") or "").strip() or None
+        row.description = string_of(payload.get("description"), field="description").strip() or None
     if "cost_center" in payload:
-        row.cost_center = str(payload.get("cost_center") or "").strip() or None
+        row.cost_center = string_of(payload.get("cost_center"), field="cost_center").strip() or None
 
     if "parent_id" in payload:
         wanted = payload.get("parent_id")

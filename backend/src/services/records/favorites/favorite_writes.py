@@ -12,15 +12,16 @@ from src.models.personal import Favorite
 from src.services.records.favorites.favorite_state import bookmarkable
 from src.services.records.favorites.favorite_toggle import set_favorite
 from src.services.records.favorites.favorites_page import listing
+from src.core.cleaners import string_of
 
 
 def add(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Bookmark something. The generic path, for anything with an address."""
     body = payload if isinstance(payload, dict) else {}
-    resource_type = str(body.get("resource_type") or "").strip()
-    resource_id = str(body.get("resource_id") or "").strip()
-    label = str(body.get("label") or "").strip()
-    url = str(body.get("url") or "").strip()
+    resource_type = string_of(body.get("resource_type"), field="resource_type").strip()
+    resource_id = string_of(body.get("resource_id"), field="resource_id").strip()
+    label = string_of(body.get("label"), field="label").strip()
+    url = string_of(body.get("url"), field="url").strip()
 
     if resource_type not in bookmarkable():
         raise ValidationError(
@@ -57,7 +58,7 @@ def add(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         resource_id=resource_id,
         label=label,
         url=url,
-        icon=str(body.get("icon") or ""),
+        icon=string_of(body.get("icon"), field="icon"),
         wanted=True,
     )
     audit.record(

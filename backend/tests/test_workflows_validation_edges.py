@@ -25,7 +25,7 @@ def test_a_bad_field_is_refused_with_its_message(payload, partial, message):
 
 
 def test_a_partial_update_keeps_only_what_it_names():
-    values = _validated(None, {"description": "  watch  ", "enabled": 0, "severity": "info",
+    values = _validated(None, {"description": "  watch  ", "enabled": False, "severity": "info",
                                "schedule": "0  9 * * 1"}, principal=None, partial=True)
     assert values == {"description": "watch", "enabled": False, "severity": "INFO",
                       "schedule": "0 9 * * 1"}

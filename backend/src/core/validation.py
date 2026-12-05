@@ -32,6 +32,8 @@ class Context:
     principal: Any = None
     existing: Any = None
     extra: dict[str, Any] = dc_field(default_factory=dict)
+    #: The field being cleaned, so a shared cleaner can name it in its refusal.
+    field: str = ""
 
     def sent(self, name: str) -> bool:
         return name in self.payload
@@ -119,6 +121,7 @@ class Schema:
             applies = item.applies(ctx)
             if not (applies or item.always):
                 continue
+            ctx.field = item.name
             value = item.clean(ctx.value(item.name, item.default, inherit=item.inherit), ctx)
             if applies:
                 out[item.name] = value

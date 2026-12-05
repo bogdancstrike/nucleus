@@ -13,6 +13,8 @@ from src.services.analytics.dashboards.widget_catalogue import (
 )
 from src.services.analytics.dashboards.widget_config import _config
 from src.services.analytics.dashboards.widget_geometry import _geometry
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _validated(
@@ -24,7 +26,7 @@ def _validated(
     out: dict[str, Any] = {}
 
     if not partial or "name" in payload:
-        name = str(payload.get("name") or "").strip()
+        name = string_of(payload.get("name"), field="name").strip()
         if not name:
             raise ValidationError("A dashboard needs a name people will recognise.")
         out["name"] = name[:200]
@@ -46,7 +48,7 @@ def _validated(
         )
 
     if "is_home" in payload:
-        out["is_home"] = bool(payload.get("is_home"))
+        out["is_home"] = flag_of(payload.get("is_home"), field="is_home")
     elif not partial:
         out["is_home"] = False
 
@@ -76,7 +78,7 @@ def _validated_widget(
     out: dict[str, Any] = {}
 
     if not partial or "kind" in payload:
-        kind = str(payload.get("kind") or "").strip().upper()
+        kind = string_of(payload.get("kind"), field="kind").strip().upper()
         if kind not in WIDGET_KINDS:
             raise ValidationError(
                 "That is not a widget this platform can draw.",
@@ -87,7 +89,7 @@ def _validated_widget(
     kind = out.get("kind") or (existing.kind if existing else "")
 
     if not partial or "title" in payload:
-        title = str(payload.get("title") or "").strip()
+        title = string_of(payload.get("title"), field="title").strip()
         if not title:
             raise ValidationError("A widget needs a title, so a reader knows what it answers.")
         out["title"] = title[:200]

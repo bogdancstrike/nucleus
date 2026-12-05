@@ -9,6 +9,7 @@ from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.knowledge.files.browsing import MANAGE_PERMISSION
 from src.services.knowledge.files.serializers import _file, _folder_of, _serialize
+from src.core.cleaners import string_of
 
 
 def update(session, file_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,7 +24,7 @@ def update(session, file_id: Any, payload: dict[str, Any], *, principal) -> dict
     before = {"name": row.name, "folder_id": str(row.folder_id) if row.folder_id else None}
 
     if "name" in payload:
-        name = str(payload.get("name") or "").strip()
+        name = string_of(payload.get("name"), field="name").strip()
         if not name:
             raise ValidationError("A file needs a name.")
         storage.refuse_unacceptable(name, row.size_bytes or 0)

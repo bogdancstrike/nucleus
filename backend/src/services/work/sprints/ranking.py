@@ -13,6 +13,7 @@ from src.core.pagination import parse_uuid
 from src.services.work.sprints.metrics import _MIN_GAP, MANAGE, STEP, _sprint
 from src.services.work.sprints.sprint_summary import card
 from src.services.work.sprints.sprint_inputs import _body
+from src.core.cleaners import string_of
 
 
 def place(session, payload: Any, *, principal) -> dict[str, Any]:
@@ -27,7 +28,7 @@ def place(session, payload: Any, *, principal) -> dict[str, Any]:
         )
     ).unique().first()
     if task is None:
-        raise NotFoundError("No task with that id.", details={"task_id": str(body.get("task_id"))})
+        raise NotFoundError("No task with that id.", details={"task_id": string_of(body.get("task_id"), field="task_id")})
     sprint = _sprint(session, body["sprint_id"]) if body.get("sprint_id") else None
     if sprint is not None and sprint.state == "COMPLETED":
         raise ConflictError(f"{sprint.name} is finished; plan into a later sprint.", details={"state": sprint.state})

@@ -13,6 +13,7 @@ from src.core.repository import get_or_404
 from src.models.approvals import ApprovalRequest
 from src.services.decisions import approvals
 from src.services.decisions.approvals import Provider
+from src.core.cleaners import string_of
 
 ACCESS_DECIDER = "roles.manage"
 
@@ -84,13 +85,13 @@ def _describe_access(session, row: ApprovalRequest) -> dict[str, Any]:
 
 def request_access(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Ask for a permission from a page that needed it."""
-    permission = str(payload.get("permission") or "").strip()
+    permission = string_of(payload.get("permission"), field="permission").strip()
     if permission not in ALL_PERMISSIONS:
         raise ValidationError(f"{permission!r} is not a permission.", details={"field": "permission"})
     if principal.can(permission):
         raise ConflictError("You already have this permission.", details={"permission": permission})
-    reason = str(payload.get("reason") or "").strip()[:1000]
-    path = str(payload.get("path") or "").strip()[:300]
+    reason = string_of(payload.get("reason"), field="reason").strip()[:1000]
+    path = string_of(payload.get("path"), field="path").strip()[:300]
     existing = session.scalars(
         select(ApprovalRequest).where(
             ApprovalRequest.kind == "access",

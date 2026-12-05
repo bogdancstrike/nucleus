@@ -7,6 +7,7 @@ from typing import Any
 
 from src.core.errors import ValidationError
 from src.services.records import writes as record_writes
+from src.core.cleaners import string_of
 
 
 def _checklist(raw: Any) -> list[dict[str, Any]]:
@@ -27,24 +28,24 @@ def _apply_fields(row, body: dict[str, Any], *, creating: bool) -> None:
     from src.core import vocabulary
 
     if creating or "name" in body:
-        name = str(body.get("name") or "").strip()
+        name = string_of(body.get("name"), field="name").strip()
         if not name:
             raise ValidationError("A template needs a name.", details={"field": "name"})
         row.name = name[:120]
     if creating or "title" in body:
-        title = str(body.get("title") or body.get("name") or "").strip()
+        title = (string_of(body.get("title"), field="title") or body.get("name") or "").strip()
         if not title:
             raise ValidationError("A template needs the title its tasks get.", details={"field": "title"})
         row.title = title[:240]
     if "description" in body:
         row.description = body.get("description") or None
     if "kind" in body or creating:
-        kind = str(body.get("kind") or "TASK").upper()
+        kind = (string_of(body.get("kind"), field="kind") or "TASK").upper()
         if kind not in vocabulary.TASK_KIND:
             raise ValidationError(f"{kind} is not a kind of task.", details={"field": "kind"})
         row.kind = kind
     if "priority" in body or creating:
-        priority = str(body.get("priority") or "NORMAL").upper()
+        priority = (string_of(body.get("priority"), field="priority") or "NORMAL").upper()
         if priority not in vocabulary.PRIORITY:
             raise ValidationError(f"{priority} is not a priority.", details={"field": "priority"})
         row.priority = priority
@@ -69,7 +70,7 @@ def _apply_fields(row, body: dict[str, Any], *, creating: bool) -> None:
             raise ValidationError("Labels are a list.", details={"field": "labels"})
         row.labels = [str(item)[:48] for item in labels][:12] or None
     if "cover_color" in body:
-        row.cover_color = (str(body.get("cover_color") or "")[:16]) or None
+        row.cover_color = (string_of(body.get("cover_color"), field="cover_color")[:16]) or None
     if "due_in_days" in body:
         raw = body.get("due_in_days")
         if raw in (None, ""):

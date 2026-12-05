@@ -9,14 +9,16 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from src.core.errors import ValidationError
 from src.models.sla import BusinessCalendar
 from src.services.decisions.sla.business_hours import DAYS, _parse_hm
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def _checked_calendar(payload: dict[str, Any], row: BusinessCalendar) -> None:
-    name = str(payload.get("name", row.name or "")).strip()
+    name = string_of(payload.get("name", row.name or ""), field="name").strip()
     if not name:
         raise ValidationError("Give the calendar a name.", details={"field": "name"})
     row.name = name[:120]
-    zone = str(payload.get("timezone", row.timezone or "UTC"))
+    zone = string_of(payload.get("timezone", row.timezone or "UTC"), field="timezone")
     try:
         ZoneInfo(zone)
     except (ZoneInfoNotFoundError, ValueError) as exc:
@@ -47,4 +49,4 @@ def _checked_calendar(payload: dict[str, Any], row: BusinessCalendar) -> None:
         holidays.append({"date": day.isoformat(), "name": str((item or {}).get("name") or "Holiday")[:80]})
     row.holidays = sorted(holidays, key=lambda item: item["date"])
     if "is_default" in payload:
-        row.is_default = bool(payload.get("is_default"))
+        row.is_default = flag_of(payload.get("is_default"), field="is_default")

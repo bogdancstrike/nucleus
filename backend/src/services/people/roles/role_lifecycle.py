@@ -13,6 +13,7 @@ from src.core.repository import found_or_404
 from src.services.people.roles.role_list import _CODE, MANAGE_PERMISSION
 from src.services.people.roles.role_updates import MAX_DESCRIPTION, MAX_NAME, _clean_permissions
 from src.services.people.roles.serializers import _serialize, _state
+from src.core.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -34,7 +35,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValidationError("The role must be a JSON object.")
 
-    code = str(payload.get("code") or "").strip().upper()
+    code = string_of(payload.get("code"), field="code").strip().upper()
     if not code:
         raise ValidationError("A role needs a code.")
     if not _CODE.fullmatch(code):
@@ -50,7 +51,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     if session.scalars(select(Role).where(Role.code == code)).first() is not None:
         raise ConflictError("A role with that code already exists.", details={"code": code})
 
-    name = str(payload.get("name") or "").strip()
+    name = string_of(payload.get("name"), field="name").strip()
     if not name:
         raise ValidationError("A role needs a name.")
     if len(name) > MAX_NAME:
@@ -59,13 +60,13 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     role = Role(
         code=code,
         name=name,
-        description=str(payload.get("description") or "").strip()[:MAX_DESCRIPTION] or None,
+        description=string_of(payload.get("description"), field="description").strip()[:MAX_DESCRIPTION] or None,
         permissions=_clean_permissions(payload.get("permissions")),
         # Below every seeded role, so a custom one cannot outrank the
         # administrator by accident. `rank` orders the matrix and is read
         # nowhere else, which is why this is a presentation decision.
         rank=int(payload.get("rank") or 10),
-        color=str(payload.get("color") or "#64748b")[:16],
+        color=(string_of(payload.get("color"), field="color") or "#64748b")[:16],
         is_system=False,
         is_default=False,
     )

@@ -19,6 +19,7 @@ from src.services.transfer.imports.targets import (
     REFERENCE_PREFIX,
     _resource_for,
 )
+from src.core.cleaners import string_of
 
 
 def begin(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -33,7 +34,7 @@ def begin(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     body = payload if isinstance(payload, dict) else {}
 
     resource = _resource_for(body.get("target_entity"), principal=principal)
-    filename = str(body.get("filename") or "").strip() or "import.csv"
+    filename = string_of(body.get("filename"), field="filename").strip() or "import.csv"
     content = body.get("content")
     if not isinstance(content, str) or not content.strip():
         raise ValidationError(
@@ -50,7 +51,7 @@ def begin(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
             details={"open": open_runs, "maximum": MAX_OPEN_PER_PERSON},
         )
 
-    sheet = importer.read(content, delimiter=str(body.get("delimiter") or ""))
+    sheet = importer.read(content, delimiter=string_of(body.get("delimiter"), field="delimiter"))
     mapping = importer.suggest(
         sheet.columns,
         {

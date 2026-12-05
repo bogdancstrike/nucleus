@@ -28,6 +28,7 @@ from src.services.decisions.timekeeping.approval_hooks import (
     _describe_timesheet,
     _withdraw_timesheet,
 )
+from src.core.cleaners import string_of
 
 
 def submit_week(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -74,7 +75,7 @@ def submit_week(session, payload: dict[str, Any], *, principal) -> dict[str, Any
         requester_id=principal.user_id,
         requester_label=principal.full_name,
         title=f"Timesheet · week of {start.strftime('%d %b %Y')} · {hours:.1f} h",
-        summary=str(payload.get("note") or "").strip()
+        summary=string_of(payload.get("note"), field="note").strip()
         or f"{hours:.1f} hours, {sheet.billable_minutes / 60:.1f} billable.",
         subject_type="timesheet",
         subject_id=sheet.id,

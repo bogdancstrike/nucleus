@@ -17,6 +17,7 @@ from src.services.knowledge.files.serializers import (
     _serialize,
 )
 from src.services.knowledge.files.upload_checks import _refuse_oversized, _require_uploader
+from src.core.cleaners import string_of
 
 
 def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -30,7 +31,7 @@ def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, An
     if not isinstance(payload, dict):
         raise ValidationError("The upload must be a JSON object.")
 
-    name = str(payload.get("name") or "").strip()
+    name = string_of(payload.get("name"), field="name").strip()
     if not name:
         raise ValidationError("A file needs a name.")
     size = whole("size_bytes must be a whole number of bytes.", details={"field": "size_bytes"})(
@@ -39,7 +40,7 @@ def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, An
     storage.refuse_unacceptable(name, size)
 
     folder = _folder_of(session, payload.get("folder_id"))
-    content_type = storage.content_type_for(name, str(payload.get("mime_type") or ""))
+    content_type = storage.content_type_for(name, string_of(payload.get("mime_type"), field="mime_type"))
     extension = storage.extension_of(name)
 
     # The key is generated, never taken from the client. A key built from a

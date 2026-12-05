@@ -110,7 +110,7 @@ def test_validation_names_the_field(payload, field):
 
 
 def test_validation_fills_the_defaults():
-    values = service.validated({"name": "Tickets", "dataset": "ticket", "threshold": "", "enabled": 0,
+    values = service.validated({"name": "Tickets", "dataset": "ticket", "threshold": "", "enabled": False,
                                 "recipient_ids": [str(uuid4())], "description": " "})
     assert values["measure"] == "count" and values["granularity"] == "day"
     assert values["channels"] == ["in_app"]
@@ -122,3 +122,6 @@ def test_validation_fills_the_defaults():
 
     with pytest.raises(ValidationError):
         service.validated([])
+    for loose in (0, "false"):  # a switch is a JSON boolean; "false" used to read as on
+        with pytest.raises(ValidationError, match="enabled must be true or false"):
+            service.validated({"enabled": loose}, partial=True)

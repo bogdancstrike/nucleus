@@ -11,6 +11,7 @@ from src.models.content import EmailMessage, EmailThread
 from src.services.collaboration.mail.rows import MAX_SUBJECT, _me, _recount, _thread_row
 from src.services.collaboration.mail.serializers import _as_html, _next_ref, _thread
 from src.services.collaboration.mail.validation import _validated_message
+from src.core.value_cleaners import flag_of
 
 
 def compose(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,7 +24,7 @@ def compose(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     me = _me(principal)
     data = payload if isinstance(payload, dict) else {}
     values = _validated_message(session, data)
-    send = bool(data.get("send"))
+    send = flag_of(data.get("send"), field="send")
 
     parent = None
     if data.get("thread_id"):

@@ -10,6 +10,8 @@ from werkzeug.security import generate_password_hash
 
 from src.core.clock import now
 from src.core.errors import ValidationError
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 MAX_ORIGINS = 10
@@ -17,7 +19,7 @@ MAX_ORIGINS = 10
 
 def _apply(row, body: dict[str, Any], *, creating: bool) -> None:
     if "label" in body:
-        row.label = (str(body.get("label") or "").strip()[:120]) or None
+        row.label = (string_of(body.get("label"), field="label").strip()[:120]) or None
     if "expires_at" in body:
         raw = body.get("expires_at")
         if raw in (None, ""):
@@ -48,7 +50,7 @@ def _apply(row, body: dict[str, Any], *, creating: bool) -> None:
             row.password_hash = generate_password_hash(text)
             row.password_version = (row.password_version or 0) + 1
     if "allow_embed" in body:
-        row.allow_embed = bool(body.get("allow_embed"))
+        row.allow_embed = flag_of(body.get("allow_embed"), field="allow_embed")
     if "allowed_origins" in body:
         raw = body.get("allowed_origins") or []
         if not isinstance(raw, list):

@@ -15,6 +15,7 @@ from src.services.people.users.user_detail import detail
 from src.services.people.users.impersonation import _role_rank
 from src.services.people.users.serializers import _load, _state
 from src.services.people.users.grant_rules import _outranks, require_may_grant
+from src.core.cleaners import string_of
 
 
 def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -31,7 +32,7 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
     changed = False
 
     if "status" in payload:
-        status = str(payload["status"] or "").strip().upper()
+        status = string_of(payload["status"], field="status").strip().upper()
         if status not in STATUSES:
             raise ValidationError(
                 "Unknown account status.",
@@ -49,7 +50,7 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
             changed = True
 
     if "role_code" in payload:
-        code = str(payload["role_code"] or "").strip()
+        code = string_of(payload["role_code"], field="role_code").strip()
         role = found_or_404(
             session.scalars(select(Role).where(Role.code == code)).first(),
             "That role does not exist.",

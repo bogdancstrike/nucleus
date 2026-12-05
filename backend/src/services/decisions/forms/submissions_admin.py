@@ -17,6 +17,7 @@ from src.core.pagination import envelope, parse_page, parse_uuid
 from src.models.forms import FormSubmission, IntakeForm
 from src.services.decisions.forms.field_checks import MANAGE, VIEW
 from src.services.decisions.forms.forms_admin import _row
+from src.core.cleaners import string_of
 
 
 def submissions(session, ident: Any, args, *, principal) -> dict[str, Any]:
@@ -87,7 +88,7 @@ def _convert(session, form: IntakeForm, item: FormSubmission, *, principal) -> N
         extras = [f"{field['label']}: {answers[field['id']]}" for field in form.fields or []
                   if not field.get("map_to") and field["id"] in answers and field["type"] != "heading"]
         if extras:
-            payload["description"] = "\n".join(filter(None, [str(payload.get("description") or ""), *extras]))
+            payload["description"] = "\n".join(filter(None, [string_of(payload.get("description"), field="description"), *extras]))
         payload.setdefault("channel", "PORTAL")
     try:
         with session.begin_nested():

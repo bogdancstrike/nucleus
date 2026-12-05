@@ -9,6 +9,7 @@ from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.core.vocabulary import EVENT_FREQUENCY, EVENT_RESPONSE
 from src.services.work.calendar.series_rules import _WEEKDAY_INDEX, WEEKDAYS
+from src.core.cleaners import string_of
 
 
 def _validated_participants(raw: Any) -> list[dict[str, Any]] | None:
@@ -61,7 +62,7 @@ def _validated_recurrence(raw: Any) -> dict[str, Any] | None:
     if not isinstance(raw, dict):
         raise ValidationError("recurrence must be an object")
 
-    frequency = str(raw.get("freq") or "").upper()
+    frequency = string_of(raw.get("freq"), field="freq").upper()
     if frequency not in EVENT_FREQUENCY:
         raise ValidationError(
             "A repeat is daily, weekly or monthly.",

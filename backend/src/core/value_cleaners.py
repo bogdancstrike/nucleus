@@ -46,7 +46,8 @@ def choice(allowed: Iterable[str], *, error: Error, default: str = "",
 
 
 def flag(value: Any, ctx=None) -> bool:
-    return bool(value)
+    """A schema field's JSON boolean; null is false, and "false" is refused rather than true."""
+    return flag_of(value, field=getattr(ctx, "field", "") or "value")
 
 
 def optional_uuid(field: str):

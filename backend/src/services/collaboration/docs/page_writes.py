@@ -22,6 +22,7 @@ from src.services.collaboration.docs.links import _sync_mentions
 from src.services.collaboration.docs.page_templates import TEMPLATES, _template_blocks
 from src.services.collaboration.docs.page_view import _page, page
 from src.services.collaboration.docs.wiki_spaces import _space
+from src.core.cleaners import string_of
 
 
 def _next_position(session, space_id, parent_id) -> float:
@@ -48,7 +49,7 @@ def create_page(session, payload: dict[str, Any], *, principal, event_id: UUID |
         parent = _page(session, payload["parent_id"])
         if parent.space_id != space.id:
             raise ValidationError("A page's parent must be in the same space.", details={"field": "parent_id"})
-    template = str(payload.get("template") or "") or None
+    template = string_of(payload.get("template"), field="template") or None
     if template and template not in {item["key"] for item in TEMPLATES}:
         raise ValidationError("That template does not exist.", details={"field": "template"})
     blocks = clean_blocks(payload["blocks"]) if "blocks" in payload else clean_blocks(

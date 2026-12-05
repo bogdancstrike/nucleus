@@ -19,6 +19,7 @@ from src.services.people.groups.checks import (
 )
 from src.services.people.groups.group_catalogue import summarise
 from src.services.people.groups.listing_view import _group, _member_counts
+from src.core.cleaners import string_of
 
 
 def update(session, group_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -45,9 +46,9 @@ def update(session, group_id: str, payload: dict[str, Any], *, principal) -> dic
     if "kind" in payload:
         row.kind = _checked_kind(payload.get("kind"))
     if "description" in payload:
-        row.description = str(payload.get("description") or "").strip() or None
+        row.description = string_of(payload.get("description"), field="description").strip() or None
     if "color" in payload:
-        row.color = str(payload.get("color") or row.color)
+        row.color = string_of(payload.get("color"), field="color") or row.color
 
     # The slug follows the name, so the handle keeps matching what the group is
     # called — and a rename that collided would silently break whatever holds

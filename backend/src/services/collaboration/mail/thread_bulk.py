@@ -11,6 +11,7 @@ from src.core.pagination import parse_uuid
 from src.models.content import EmailThread
 from src.services.collaboration.mail.rows import _me, _owned, _recount
 from src.services.collaboration.mail.validation import _movable, _one_label
+from src.core.cleaners import string_of
 
 
 def bulk(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -28,7 +29,7 @@ def bulk(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     if len(ids) > 500:
         raise ValidationError("At most 500 threads at a time.")
 
-    action = str(data.get("action") or "").strip().upper()
+    action = string_of(data.get("action"), field="action").strip().upper()
     rows = session.scalars(_owned(me).where(EmailThread.id.in_(ids))).unique().all()
     # Silently ignoring the ones that are not this reader's would be the same
     # disclosure as saying which: the count is what comes back.

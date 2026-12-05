@@ -10,6 +10,7 @@ from src.models.personal import Report
 from src.services.analytics.reports.serializers import _stored_dimensions, _stored_measures
 from src.services.records import favorites
 from src.services.analytics.reports.access import KIND, MANAGE_PERMISSION
+from src.core.value_cleaners import flag_of
 
 
 def _apply_favorite(session, row: Report, payload: Any, *, principal) -> None:
@@ -32,7 +33,7 @@ def _apply_favorite(session, row: Report, payload: Any, *, principal) -> None:
         label=row.name,
         url=f"/reports/{row.id}",
         icon="bar-chart",
-        wanted=bool(body["is_favorite"]),
+        wanted=flag_of(body["is_favorite"], field="is_favorite"),
     )
 
 

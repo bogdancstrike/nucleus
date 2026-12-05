@@ -10,6 +10,7 @@ from src.services.records.contracts.fields import _base, _load, _value
 from src.services.records.contracts.vocabulary import MANAGE, STAGES
 from src.services.records.contracts.serializers import _detail
 from src.services.records.contracts.changes import _refuse_lost_race, apply
+from src.core.cleaners import string_of
 
 
 def move(session, contract_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -21,13 +22,13 @@ def move(session, contract_id: Any, payload: dict[str, Any], *, principal) -> di
         raise ValidationError("The move must be a JSON object.")
     row = _load(session, contract_id)
     _refuse_lost_race(row, payload.get("expected_updated_at"))
-    stage = str(payload.get("stage") or row.stage).upper()
+    stage = (string_of(payload.get("stage"), field="stage") or row.stage).upper()
     if stage not in STAGES:
         raise ValidationError("Unknown stage.", details={"stage": stage, "allowed": list(STAGES)})
     neighbours = session.scalars(
         _base().where(Contract.stage == stage, Contract.id != row.id).order_by(Contract.rank)
     ).all()
-    before_id = str(payload.get("before_id") or "")
+    before_id = string_of(payload.get("before_id"), field="before_id")
     index = next((i for i, n in enumerate(neighbours) if str(n.id) == before_id), len(neighbours))
     previous = neighbours[index - 1].rank if index > 0 else None
     following = neighbours[index].rank if index < len(neighbours) else None

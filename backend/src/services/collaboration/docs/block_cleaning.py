@@ -7,6 +7,8 @@ from uuid import uuid4
 
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 MAX_TEXT = 20_000
@@ -31,13 +33,13 @@ def _text(raw: Any, field: str, *, limit: int = MAX_TEXT) -> str:
 def _clean_block(raw: Any, index: int) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValidationError("Each block must be an object.", details={"block": index})
-    kind = str(raw.get("kind") or "").lower()
+    kind = string_of(raw.get("kind"), field="kind").lower()
     if kind not in BLOCK_KINDS:
         raise ValidationError(
             f"Block {index + 1} is not a kind the editor knows.",
             details={"block": index, "kind": kind, "allowed": list(BLOCK_KINDS)},
         )
-    block: dict[str, Any] = {"id": str(raw.get("id") or f"b{uuid4().hex[:10]}")[:40], "kind": kind}
+    block: dict[str, Any] = {"id": (string_of(raw.get("id"), field="id") or f"b{uuid4().hex[:10]}")[:40], "kind": kind}
     where = f"block {index + 1}"
     if kind in ("heading", "text", "quote", "callout", "code"):
         block["text"] = _text(raw.get("text"), where)
@@ -47,14 +49,14 @@ def _clean_block(raw: Any, index: int) -> dict[str, Any]:
     if kind == "code":
         block["language"] = _text(raw.get("language") or "", where, limit=24)
     if kind == "callout":
-        tone = str(raw.get("tone") or "info")
+        tone = string_of(raw.get("tone"), field="tone") or "info"
         block["tone"] = tone if tone in TONES else "info"
     if kind == "list":
         items = raw.get("items") or []
         if not isinstance(items, list):
             raise ValidationError(f"{where}: items must be a list.", details={"block": index})
         block["items"] = [_text(item, where, limit=2000) for item in items[:200]]
-        block["ordered"] = bool(raw.get("ordered"))
+        block["ordered"] = flag_of(raw.get("ordered"), field="ordered")
     if kind == "checklist":
         items = raw.get("items") or []
         if not isinstance(items, list):
@@ -69,7 +71,7 @@ def _clean_block(raw: Any, index: int) -> dict[str, Any]:
         if not isinstance(rows, list) or not all(isinstance(row, list) for row in rows):
             raise ValidationError(f"{where}: rows must be a list of lists.", details={"block": index})
         block["rows"] = [[_text(cell, where, limit=1000) for cell in row[:12]] for row in rows[:100]]
-        block["header"] = bool(raw.get("header", True))
+        block["header"] = flag_of(raw.get("header"), field="header", default=True)
     if kind == "image":
         block["file_id"] = str(parse_uuid(raw["file_id"], field="file_id")) if raw.get("file_id") else None
         block["caption"] = _text(raw.get("caption"), where, limit=400)
@@ -94,5 +96,5 @@ def _clean_block(raw: Any, index: int) -> dict[str, Any]:
         due = raw.get("due_date")
         block["due_date"] = str(due)[:10] if due else None
         block["task_id"] = str(parse_uuid(raw["task_id"], field="task_id")) if raw.get("task_id") else None
-        block["done"] = bool(raw.get("done"))
+        block["done"] = flag_of(raw.get("done"), field="done")
     return block

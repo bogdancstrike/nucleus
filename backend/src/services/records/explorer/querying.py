@@ -15,6 +15,7 @@ from src.core.query import apply_filters, apply_sort, count_of, facets_for
 from src.core.rules import compile_tree, describe_tree, rule_count
 from src.services.records.explorer.model import Resource
 from src.services.records.explorer.registry import resource_for
+from src.core.cleaners import string_of
 
 #: Reading a dataset and taking a copy of it away are different privileges.
 EXPORT_PERMISSION = "records.export"
@@ -62,7 +63,7 @@ def run(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         # for, not the one currently in the box: the two differ for as long as
         # the request is in flight, and highlighting the newer one marks
         # matches that are not there.
-        query_text=str(payload.get("query_text") or "").strip(),
+        query_text=string_of(payload.get("query_text"), field="query_text").strip(),
         searchable=[field.name for field in resource.fields.searchable],
     )
 

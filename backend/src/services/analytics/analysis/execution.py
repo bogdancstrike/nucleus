@@ -20,6 +20,7 @@ from src.services.records.explorer import (
     _json_value,
     resource_for,
 )
+from src.core.cleaners import string_of
 
 
 def run(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -144,4 +145,4 @@ def _within(statement, resource: Resource, payload: dict[str, Any], window: Wind
 def _period_field(resource: Resource, payload: dict[str, Any]) -> str:
     period = payload.get("period")
     named = period.get("field") if isinstance(period, dict) else None
-    return str(payload.get("date_field") or named or _default_date_field(resource))
+    return string_of(payload.get("date_field"), field="date_field") or named or _default_date_field(resource)

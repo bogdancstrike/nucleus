@@ -20,6 +20,7 @@ from src.services.knowledge.collections.access import (
 )
 from src.services.knowledge.collections.retrieval import search
 from src.services.knowledge.collections.citations import _extractive, _strip_markers, cite
+from src.core.cleaners import string_of
 
 SYSTEM_PROMPT = """You answer questions using ONLY the numbered sources provided from the user's documents.
 Rules:
@@ -37,7 +38,7 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 
     principal.require(USE_PERMISSION)
     payload = payload if isinstance(payload, dict) else {}
-    question = str(payload.get("question") or "").strip()
+    question = string_of(payload.get("question"), field="question").strip()
     if not question:
         raise ValidationError("Ask a question.", details={"field": "question"})
     if len(question) > MAX_QUESTION:

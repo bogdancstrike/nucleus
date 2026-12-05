@@ -67,7 +67,7 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         raise ValidationError("Ask a question about this page.", details={"field": "question"})
     if len(question) > MAX_QUESTION:
         raise ValidationError(f"Keep the question under {MAX_QUESTION} characters.")
-    path = str(payload.get("path") or "/")[:200]
+    path = (string_of(payload.get("path"), field="path") or "/")[:200]
     ai.guard(session, principal, FEATURE)
 
     stops = _items(payload.get("stops"), ("title", "description", "target"), 20)
@@ -125,11 +125,11 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 def confirm(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Record that the reader confirmed a proposed action and it ran."""
     principal.require(ai.AI_PERMISSION)
-    if not isinstance(payload, dict) or not str(payload.get("command_id") or "").strip():
+    if not isinstance(payload, dict) or not string_of(payload.get("command_id"), field="command_id").strip():
         raise ValidationError("Which command ran?", details={"field": "command_id"})
-    command = str(payload["command_id"])[:120]
-    label = str(payload.get("label") or command)[:200]
-    path = str(payload.get("path") or "")[:200]
+    command = string_of(payload["command_id"], field="command_id")[:120]
+    label = (string_of(payload.get("label"), field="label") or command)[:200]
+    path = string_of(payload.get("path"), field="path")[:200]
     ai.audit(session, principal, action="AI_ACTION", resource_type="page_help", resource_id=command,
              label=f"Ran “{label}” on {path or 'a page'}, as the assistant proposed",
              metadata={"command_id": command, "path": path})

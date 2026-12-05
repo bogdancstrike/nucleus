@@ -12,6 +12,8 @@ from src.models.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import TRACK, _day, _minutes, _refuse_if_locked
 from src.services.decisions.timekeeping.entry_rows import subject_info
 from src.services.decisions.timekeeping.weekly import week
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 
 
 def set_cell(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,7 +25,7 @@ def set_cell(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     answer says so and points at the entries.
     """
     principal.require(TRACK)
-    subject_type = str(payload.get("subject_type") or "")
+    subject_type = string_of(payload.get("subject_type"), field="subject_type")
     info = subject_info(session, subject_type, payload.get("subject_id"))
     subject_id = parse_uuid(payload.get("subject_id"), field="subject_id")
     day = _day(payload.get("date"), field="date")
@@ -58,7 +60,7 @@ def set_cell(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
             user_id=principal.user_id, subject_type=subject_type, subject_id=subject_id,
             subject_label=info["label"][:240], project_id=info["project_id"],
             customer_id=info["customer_id"], work_date=day, minutes=wanted,
-            billable=bool(payload.get("billable", True)), source="GRID",
+            billable=flag_of(payload.get("billable"), field="billable", default=True), source="GRID",
         ))
     session.flush()
     return week(session, {"week": day.isoformat()}, principal=principal)

@@ -10,6 +10,7 @@ from src.models.personal import ReportDocument
 from src.services.analytics.report_documents.block_cleaners import CLEANERS
 from src.services.analytics.report_documents.page_settings import _page
 from src.services.analytics.report_documents.vocabulary import BLOCK_KINDS, MAX_BLOCKS, SHARE_PERMISSION
+from src.core.cleaners import string_of
 
 
 def _validated(
@@ -21,7 +22,7 @@ def _validated(
     out: dict[str, Any] = {}
 
     if not partial or "name" in payload:
-        name = str(payload.get("name") or "").strip()
+        name = string_of(payload.get("name"), field="name").strip()
         if not name:
             raise ValidationError("A document needs a name people will recognise.")
         out["name"] = name[:200]

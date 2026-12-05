@@ -15,6 +15,7 @@ from src.services.platform.integrations.redaction import (
     missing_settings,
     summarise,
 )
+from src.core.value_cleaners import flag_of
 
 
 def configure(
@@ -89,7 +90,7 @@ def set_enabled(
     """
     principal.require(PERMISSION)
     row = _integration(session, integration_id)
-    wanted = bool(payload.get("enabled"))
+    wanted = flag_of(payload.get("enabled"), field="enabled")
 
     if wanted:
         absent = missing_settings(row)
