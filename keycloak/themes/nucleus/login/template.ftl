@@ -144,6 +144,11 @@
           <li><span class="nx-kc-tick"></span>${msg("nxAsidePoint2")}</li>
           <li><span class="nx-kc-tick"></span>${msg("nxAsidePoint3")}</li>
         </ul>
+        <ul class="nx-kc-aside-chips">
+          <#list msg("nxAsideFeatures")?split("|") as feature>
+            <li>${feature}</li>
+          </#list>
+        </ul>
       </div>
       <p class="nx-kc-aside-foot">${msg("nxAsideFoot")}</p>
     </aside>
