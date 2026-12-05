@@ -52,7 +52,7 @@ DEFAULT_SIZES: dict[str, tuple[int, int]] = {
     "FAVORITES": (3, 2),
     "CALENDAR": (4, 3),
     "AI_BRIEF": (6, 3),
-    "AI_CHART": (6, 3),
+    "AI_CHART": (6, 4),
     "AI_ASK": (6, 3),
 }
 

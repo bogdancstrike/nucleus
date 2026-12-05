@@ -45,7 +45,7 @@ export const PREVIEW_SIZES: Record<DashboardWidget["kind"], { w: number; h: numb
   FAVORITES: { w: 3, h: 2 },
   CALENDAR: { w: 4, h: 3 },
   AI_BRIEF: { w: 6, h: 3 },
-  AI_CHART: { w: 6, h: 3 },
+  AI_CHART: { w: 6, h: 4 },
   AI_ASK: { w: 6, h: 3 },
 };
 
