@@ -9,7 +9,7 @@ import pytest
 from sqlalchemy import select
 
 from src.core import llm
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.assistant_support import (  # noqa: F401
     BASE,
     _auth,
@@ -21,7 +21,7 @@ from tests.assistant_support import (  # noqa: F401
 
 @pytest.mark.database
 def test_tools_answer_through_the_callers_permissions():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.ai import tools as tools
 
     admin = _principal()
@@ -142,7 +142,7 @@ def test_auto_dataset_fallback_and_errors(client, monkeypatch):
 
 @pytest.mark.database
 def test_values_resolve_names_and_dates():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.ai import filters as f
     from src.services.records.explorer import resources
 

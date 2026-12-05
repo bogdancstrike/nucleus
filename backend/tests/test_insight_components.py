@@ -97,7 +97,7 @@ def test_a_map_takes_a_places_query_or_hand_written_points():
 
 @pytest.mark.database
 def test_every_template_binds_cleanly_and_saved_suggestions_follow_their_template(client, monkeypatch, fake_ai):  # noqa: F811
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.insights import Insight
     from src.seed import insights as seeded
     from src.services.analytics.insights.suggestions.catalogue import SUGGESTIONS

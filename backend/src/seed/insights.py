@@ -13,7 +13,7 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 #: (owner, suggestion key, scope, pinned, days ago)
 SAVED = (

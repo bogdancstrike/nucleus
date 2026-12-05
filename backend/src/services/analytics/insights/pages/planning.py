@@ -6,8 +6,8 @@ import json
 import re
 from typing import Any
 
-from src.core.clock import iso, now
-from src.core.repository import found_or_404
+from src.core.utils.clock import iso, now
+from src.core.data.repository import found_or_404
 from src.services.analytics.insights import spec as specs
 from src.services.analytics.insights import suggestions as suggestions
 from src.services.analytics.insights.pages.tools import USE_PERMISSION

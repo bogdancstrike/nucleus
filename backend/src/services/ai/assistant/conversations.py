@@ -6,12 +6,12 @@ from typing import Any
 
 from sqlalchemy import func, or_, select
 
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 from src.config import Config
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import envelope, parse_page, parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
 from src.services.ai import usage as ai
 from src.services.ai.assistant.serializers import (
     DEFAULT_TITLE,
@@ -65,7 +65,7 @@ def _listed(raw: Any, field: str) -> list:
 
 
 def _identifier(raw: Any, field: str) -> str:
-    from src.core.pagination import parse_uuid
+    from src.core.utils.pagination import parse_uuid
 
     if not isinstance(raw, str):
         raise ValidationError(f"{field} must hold ids.", details={"field": field})

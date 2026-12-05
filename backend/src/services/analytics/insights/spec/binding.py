@@ -6,7 +6,7 @@ import copy
 from datetime import timedelta
 from typing import Any
 
-from src.core.errors import ApiError
+from src.core.http.errors import ApiError
 from src.services.analytics import analysis
 from src.services.analytics.insights.spec import mapping, shaping
 from src.services.analytics.insights.spec.vocabulary import RANKINGS, SCALARS

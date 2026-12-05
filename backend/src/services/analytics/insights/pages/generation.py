@@ -6,8 +6,8 @@ import json
 from typing import Any
 
 from src.core import llm
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
 from src.services.ai import usage as ai
 from src.services.analytics.insights import spec as specs
 from src.services.analytics.insights.pages.planning import plan

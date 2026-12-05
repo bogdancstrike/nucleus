@@ -20,4 +20,3 @@ Design and rationale: [docs/architecture/backend](../../../docs/architecture/bac
 | [`platform/`](platform/docs.md) | Settings, flags, audit, jobs, alerts, notices, API clients, developer examples, automation graphs. |
 | [`records_analytics/`](records_analytics/docs.md) | Contracts, customer health, record links, metric watches. |
 | `assistant.py`, `insights.py` | The assistant's conversations, messages, briefs and usage; saved insights. |
-| `knowledge.py` | Old path of `content/knowledge.py`, kept as an alias while the assistant still imports it. |

@@ -8,9 +8,9 @@ from typing import Any
 
 from src.config import Config
 from src.core import llm
-from src.core.clock import now
-from src.core.db import session_scope
-from src.core.errors import ApiError
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
+from src.core.http.errors import ApiError
 from src.services.ai import tools as assistant_tools
 from src.services.ai import usage as ai
 from src.services.ai.assistant.prompting import _sse

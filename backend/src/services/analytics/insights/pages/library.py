@@ -7,10 +7,10 @@ from typing import Any
 from sqlalchemy import and_, or_, select
 
 from src.core import audit, sharing
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.services.analytics.insights import spec as specs
 from src.services.analytics.insights import suggestions as suggestions
 from src.services.analytics.insights.pages.tools import (

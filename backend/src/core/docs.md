@@ -19,12 +19,3 @@ about one domain belongs in `services`.
 | [`sharing/`](sharing/docs.md) | One sharing model for everything a person saves (private, members, organisation). |
 | [`llm/`](llm/docs.md) | The one way the backend reaches a language model. |
 | [`vocabulary/`](vocabulary/docs.md) | The closed value sets of the domain (statuses, priorities, channels). |
-
-## Old import paths
-
-Nine modules moved in the regrouping are still imported at their old paths
-(`src.core.errors`, `clock`, `db`, `pagination`, `facade`, `cleaners`,
-`value_cleaners`, `repository`, `background`) by the AI assistant, insights and
-widget packages, which are being changed elsewhere. Each old file is a
-`sys.modules` alias of the new module, not a copy, so state and monkeypatches are
-shared. Delete them once those packages import the new paths.

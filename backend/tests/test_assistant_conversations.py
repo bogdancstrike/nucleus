@@ -161,7 +161,7 @@ def test_a_model_failure_is_an_error_event_and_saved(client, monkeypatch):
 
 @pytest.mark.database
 def test_stopping_saves_what_was_written(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.assistant import AssistantMessage
     from src.services.ai import assistant as service
 
@@ -183,8 +183,8 @@ def test_stopping_saves_what_was_written(client, monkeypatch):
 
 @pytest.mark.database
 def test_rate_limit_and_permission(client, monkeypatch):
-    from src.core.db import session_scope
-    from src.core.errors import ForbiddenError, RateLimitedError
+    from src.core.data.db import session_scope
+    from src.core.http.errors import ForbiddenError, RateLimitedError
     from src.services.ai import assistant as service
     from src.services.ai import usage as ai
 
@@ -192,7 +192,7 @@ def test_rate_limit_and_permission(client, monkeypatch):
 
     from sqlalchemy import func, select
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.assistant import AiUsage
 
     h = _auth(monkeypatch)

@@ -58,8 +58,8 @@ def test_a_turn_is_sent_the_readers_style_and_reports_its_context(client, monkey
 
 def _fill(convo_id, count: int, size: int):
     """A long conversation, written straight to the table."""
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
     from src.models.assistant import AssistantMessage
 
     start = now() - timedelta(hours=1)

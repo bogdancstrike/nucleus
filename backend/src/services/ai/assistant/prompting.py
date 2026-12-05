@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from src.core.cleaners import string_of
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.cleaners import string_of
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.ai import tools as assistant_tools
 from src.services.ai import usage as ai
 from src.services.ai.assistant import compaction, harness
@@ -57,7 +57,7 @@ def _system(principal, mode: str, sources: dict[str, Any] | None = None, session
 
         text += DATA_PROMPT.format(schema=TREE_SCHEMA, catalogue=assistant_tools.catalogue_text(principal))
     if mode == "data" and sources.get("collections") and session is not None:
-        from src.models.knowledge import KnowledgeCollection
+        from src.models.content.knowledge import KnowledgeCollection
 
         names = [row.name for row in session.query(KnowledgeCollection)
                  .filter(KnowledgeCollection.id.in_(sources["collections"])).all()]

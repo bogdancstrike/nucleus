@@ -41,7 +41,7 @@ def _events(response):
 
 @pytest.fixture()
 def collection(client, monkeypatch):
-    from src.core import background
+    from src.core.runtime import background
 
     llm.set_client(llm.FakeClient())
     ingest.set_converter(stub_converter)

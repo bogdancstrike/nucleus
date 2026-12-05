@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy import select
 
 from src.core import llm
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.assistant_support import (  # noqa: F401
     BASE,
     PAGE,
@@ -24,7 +24,7 @@ from tests.assistant_support import (  # noqa: F401
 
 @pytest.mark.database
 def test_the_brief_falls_back_caches_and_refreshes_with_the_model(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.assistant import AssistantBrief
 
     h = _auth(monkeypatch)
@@ -64,7 +64,7 @@ def test_the_brief_falls_back_caches_and_refreshes_with_the_model(client, monkey
 
 @pytest.mark.database
 def test_the_brief_gathers_what_is_waiting():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.services.ai import brief as brief
 
@@ -119,7 +119,7 @@ def test_page_help_answers_highlights_and_proposes(client, monkeypatch):
 
 @pytest.mark.database
 def test_a_confirmed_action_is_audited(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     h = _auth(monkeypatch)
@@ -135,7 +135,7 @@ def test_a_confirmed_action_is_audited(client, monkeypatch):
 
 @pytest.mark.database
 def test_the_seed_is_idempotent_and_cites_real_records():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.assistant import AssistantConversation
     from src.seed import assistant as seed
 
