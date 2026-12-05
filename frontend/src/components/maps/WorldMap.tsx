@@ -62,6 +62,7 @@ export function WorldMap({
   onSelectCountry,
   onSelectCity,
   focus,
+  holdNoteLine = true,
 }: {
   points: MapPoint[];
   countries: MapBucket[];
@@ -76,6 +77,8 @@ export function WorldMap({
    * panning away still flies back.
    */
   focus?: { longitude: number; latitude: number; zoom?: number } | null;
+  /** Keep the clustering note's line even when empty — off in a fixed-size widget. */
+  holdNoteLine?: boolean;
 }) {
   const { mode } = useAppearance();
   const dark = mode === "dark";
@@ -242,13 +245,20 @@ export function WorldMap({
           "cannot be placed" sentence follows (§34). A map that quietly draws
           twelve cities as four bubbles has answered a different question from
           the table beside it, and the reader has no way to know. */}
-      {merged.length > 0 && (
+      {/* Its line is kept even when empty: the note appears only once the
+          chart has a projection to cluster against, and comes and goes with
+          the zoom — arriving, it pushed the page down. */}
+      {merged.length > 0 ? (
         <p className="nu-map-note" data-testid="map-clustered">
           {hidden} places are too close together to draw separately at this zoom, and are shown as{" "}
           {merged.length} {merged.length === 1 ? "bubble" : "bubbles"}. Zoom in, or click one, to
           separate them.
         </p>
-      )}
+      ) : holdNoteLine ? (
+        <p className="nu-map-note" aria-hidden>
+          {"\u00a0"}
+        </p>
+      ) : null}
     </>
   );
 }

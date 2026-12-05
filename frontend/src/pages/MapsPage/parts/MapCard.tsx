@@ -28,6 +28,10 @@ export function MapCard({ page }: { page: MapsPageData }) {
           <div style={{ height: MAP_HEIGHT, overflow: "hidden" }}>
             <Skeleton active paragraph={{ rows: 10 }} />
           </div>
+          {/* The map's note line (see `WorldMap`), then the caption. */}
+          <p className="nu-map-note" aria-hidden>
+            {"\u00a0"}
+          </p>
           {caption}
         </figure>
       ) : !answer || answer.points.length === 0 ? (

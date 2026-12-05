@@ -48,7 +48,7 @@ export function MapBody({ widget, period }: { widget: DashboardWidget; period: s
 
   return (
     <div className="nu-widget-map">
-      <WorldMap points={data.points} countries={data.countries} unit={data.metric.label} height={190} />
+      <WorldMap points={data.points} countries={data.countries} unit={data.metric.label} height={190} holdNoteLine={false} />
       <Text type="secondary" className="nu-widget-dim">
         {data.measured.toLocaleString()} of {data.total.toLocaleString()} placed
         {data.unplaced.rows > 0 ? ` · ${data.unplaced.rows.toLocaleString()} without a place` : ""}
