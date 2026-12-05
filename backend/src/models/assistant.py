@@ -50,6 +50,8 @@ class AssistantConversation(Base, TimestampMixin):
     #: "documents": [id]}` — the records, and/or document collections (§44), or
     #: only some files of them. Absent means records only, as before.
     sources: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    #: The project it belongs to, if any; deleting the project leaves it unfiled.
+    project_id: Mapped[UUID | None] = fk("assistant_projects.id", ondelete="SET NULL")
 
     messages = relationship(
         "AssistantMessage",

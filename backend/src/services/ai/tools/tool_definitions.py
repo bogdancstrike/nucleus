@@ -32,11 +32,12 @@ DOCUMENT_TOOL = {"type": "function", "function": {
 }}
 
 
-def definitions(principal, sources: dict[str, Any] | None = None) -> list[dict[str, Any]]:
-    """The tools a Data-mode turn may call, for the sources it was given."""
+def definitions(principal, sources: dict[str, Any] | None = None, off=()) -> list[dict[str, Any]]:
+    """The tools a Data-mode turn may call, for the sources it was given, less those the reader turned off."""
     sources = sources or {}
     records = record_definitions(principal) if sources.get("records", True) else []
-    return records + ([DOCUMENT_TOOL] if sources.get("collections") else [])
+    tools = records + ([DOCUMENT_TOOL] if sources.get("collections") else [])
+    return [tool for tool in tools if tool["function"]["name"] not in set(off or ())]
 
 
 def record_definitions(principal) -> list[dict[str, Any]]:

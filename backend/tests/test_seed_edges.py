@@ -24,6 +24,14 @@ def test_shuffling_keeps_every_item_and_a_spread_sums_exactly():
     assert rng.spread(5, 0) == []
 
 
+def test_time_draws_never_go_backwards_or_into_the_future():
+    from datetime import timedelta
+
+    rng = Rng(7, ANCHOR)
+    assert rng.between(ANCHOR, ANCHOR - timedelta(days=1)) == ANCHOR
+    assert rng.past_business_hour(ANCHOR + timedelta(days=2)) <= ANCHOR
+
+
 def test_a_resource_with_no_state_to_watch_derives_no_condition():
     fields = SimpleNamespace(by_name={})
     assert _derived_condition(SimpleNamespace(status_field="", fields=fields)) is None

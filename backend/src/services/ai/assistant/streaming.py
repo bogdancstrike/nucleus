@@ -31,7 +31,8 @@ def stream_turn(turn: dict[str, Any], *, principal) -> Iterator[str]:
     mode = turn["mode"]
     messages = list(turn["history"])
     sources = turn.get("sources") or {}
-    tools = (assistant_tools.definitions(principal, sources) or None) if mode == "data" else None
+    off = turn.get("tools_off") or ()
+    tools = (assistant_tools.definitions(principal, sources, off) or None) if mode == "data" else None
     text_parts: list[str] = []
     citations: dict[str, dict[str, str]] = {}
     steps: list[dict[str, Any]] = []

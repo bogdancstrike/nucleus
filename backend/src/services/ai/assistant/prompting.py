@@ -66,6 +66,14 @@ def _system(principal, mode: str, sources: dict[str, Any] | None = None, session
     return text
 
 
+def system_prompt(session, convo, settings: dict[str, Any], principal) -> str:
+    """Everything a turn of this conversation sends as its system message."""
+    from src.services.ai.assistant.projects import instructions_for
+
+    return harness.personalise(_system(principal, convo.mode, sources_of(convo), session), settings, convo.mode,
+                               instructions_for(session, convo.project_id))
+
+
 def _sse(event: str, data: Any) -> str:
     return f"event: {event}\ndata: {json.dumps(data, default=str)}\n\n"
 
@@ -115,6 +123,7 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
     settings = harness.settings_of(session, principal)
     messages = compaction.compact(session, convo, messages, settings, principal=principal)
     convo.last_message_at = now()
+    system = system_prompt(session, convo, settings, principal)
     ai.audit(session, principal, resource_type="assistant_conversation", resource_id=convo.id,
              label=f"Asked the assistant ({convo.mode})",
              metadata={"mode": convo.mode, "regenerate": bool(body.get("regenerate")),
@@ -125,9 +134,8 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
         "title": convo.title,
         "user_message": message_dict(user_message),
         "sources": sources_of(convo),
-        "history": [{"role": "system",
-                     "content": harness.personalise(_system(principal, convo.mode, sources_of(convo), session), settings,
-                                                    convo.mode)},
+        "history": [{"role": "system", "content": system},
                     *harness.history(messages, HISTORY_TURNS)],
-        "context": harness.context_of(messages, settings),
+        "context": harness.context_of(messages, settings, system),
+        "tools_off": list(settings.get("tools_off") or []),
     }

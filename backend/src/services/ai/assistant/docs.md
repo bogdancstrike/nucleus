@@ -4,7 +4,9 @@
 
 ## What it is for
 
-The assistant (§41): conversations with history, and one streamed turn.
+The assistant (§41): conversations with history, and one streamed turn; the reader's library around them —
+projects (conversations grouped under instructions of their own), saved prompts, and which Data-mode tools
+are switched on — and the context meter.
 
 Design and rationale: [docs/architecture/backend/assistant.md](../../../../../docs/architecture/backend/assistant.md).
 
@@ -12,11 +14,16 @@ Design and rationale: [docs/architecture/backend/assistant.md](../../../../../do
 
 - `compaction.py` — Autocompact: summarising a long conversation's older messages into one stored summary.
 - `conversation_fields.py` — Cleaning what a conversation is sent with: its mode, its knowledge sources and its title.
-- `conversations.py` — Conversations: list, create, read, change, delete, and usage.
+- `conversation_view.py` — One conversation as the page reads it: its messages and its context meter; compacting it on demand.
+- `conversations.py` — Conversations: list (by project, or `?project=none` for the unfiled), create, change, delete, and usage.
 - `harness.py` — The assistant's harness: the reader's settings, the system prompt they shape, and autocompact.
+- `library_fields.py` — Cleaning what projects and saved prompts are sent with, and finding the caller's own.
+- `projects.py` — Projects: a person's sets of conversations, each with instructions of its own; deleting one unfiles its conversations.
+- `prompts.py` — Saved prompts: text a person sends again, the most recently used first.
 - `prompting.py` — The system prompt per mode, the history, and beginning a turn.
 - `serializers.py` — Assistant limits, and conversations and messages as the API returns them.
-- `streaming.py` — Streaming one turn: tools, rounds and the time budget.
+- `streaming.py` — Streaming one turn: tools (less those switched off), rounds and the time budget.
+- `tool_switches.py` — Which Data-mode tools the reader has on (`assistant.tools_off`).
 
 ## Entry points
 
@@ -24,15 +31,26 @@ Imported as `src.services.ai.assistant` (a lazy facade); its public names, by mo
 
 - `serializers`: `FEATURE`, `MODES`, `DEFAULT_TITLE`, `MAX_MESSAGE`, `HISTORY_TURNS`, `MAX_ROUNDS`, `TIME_LIMIT_NOTE`, `conversation_dict`, `message_dict`, `sources_of`
 - `conversations`: `list_conversations`, `create_conversation`, `update_conversation`, `delete_conversation`, `usage`
-- `prompting`: `GENERAL_PROMPT`, `DATA_PROMPT`, `DOCUMENTS_PROMPT`, `begin_turn`
+- `prompting`: `GENERAL_PROMPT`, `DATA_PROMPT`, `DOCUMENTS_PROMPT`, `begin_turn`, `system_prompt`
 - `streaming`: `stream_turn`
-- `compaction`: `compact`, `SUMMARY_PROMPT`, `compact_now`
-- `harness`: `STYLES`, `KEEP_RECENT`, `settings_of`, `personalise`, `estimate_tokens`, `since_summary`, `history`, `context_of`, `get_conversation`
+- `compaction`: `compact`, `SUMMARY_PROMPT`
+- `conversation_view`: `get_conversation`, `conversation_context`, `compact_now`
+- `projects`: `list_projects`, `get_project`, `create_project`, `update_project`, `delete_project`, `instructions_for`
+- `prompts`: `list_prompts`, `create_prompt`, `update_prompt`, `delete_prompt`, `use_prompt`
+- `tool_switches`: `tools`
+- `harness`: `STYLES`, `KEEP_RECENT`, `settings_of`, `personalise`, `estimate_tokens`, `since_summary`, `history`, `context_of`
 
 ## Neighbours
 
 - Depends on: `src.core.utils`, `src.services.ai`, `src.models`, `src.core.http`, `src.core`, `src.core.llm`, `src.config`, `src.services.ai.tools`, `src.services.knowledge.collections`, `src.services.knowledge`, `src.core.data`, `src.models.identity`, `src.services.people.account`, `src.services.ai.filters`
 - Used by: `src.services.ai.widgets`, `src.api.ai`
+
+## The system prompt and the meter
+
+`prompting.system_prompt` is what every turn sends as its system message: the mode's rules, the response
+style, the reader's own instructions, then the conversation's project instructions (fenced the same way and
+ranked below the platform's rules), then the OpenUI catalogue. `harness.context_of` counts all of it beside
+the history, so the meter (`{used, budget, system, messages, compacted}`) reads full when the turn is.
 
 ## Prompt files
 

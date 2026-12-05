@@ -14,7 +14,7 @@ from typing import Any
 
 from src.core import llm
 from src.services.ai import usage as ai
-from src.services.ai.assistant.harness import KEEP_RECENT, estimate_tokens, get_conversation, settings_of, since_summary
+from src.services.ai.assistant.harness import KEEP_RECENT, estimate_tokens, since_summary
 
 SUMMARY_PROMPT = """Summarise the conversation below for the assistant's own memory, so it can continue without the
 original messages. Keep every fact, number, record reference, decision and open question; drop pleasantries.
@@ -55,14 +55,3 @@ def _summarise(session, lines: list[str], principal) -> str:
     except Exception:  # noqa: BLE001 - housekeeping must never fail the turn
         ai.record_usage(session, principal, "chat-compact", status="error")
     return "\n".join(f"- {line[:200]}" for line in lines[-20:])[:4000]
-
-
-def compact_now(session, conversation_id, *, principal) -> dict[str, Any]:
-    """Summarise the conversation's older messages now, whatever the budget says."""
-    from src.services.ai.assistant.conversations import _own
-
-    ai.guard(session, principal, "chat")
-    row = _own(session, conversation_id, principal)
-    compact(session, row, list(row.messages), settings_of(session, principal), principal=principal, force=True)
-    session.expire(row, ["messages"])
-    return get_conversation(session, conversation_id, principal=principal)

@@ -2686,6 +2686,109 @@
     },
     {
       "namespace": "platform",
+      "operation_name": "assistant_conversation_context",
+      "model_name": "Empty",
+      "request_method": [
+        "GET"
+      ],
+      "api_url": "/api/assistant/conversations/<uuid:conversation_id>/context",
+      "description": "How full a conversation's context is: the system prompt and the history, in estimated tokens, against the budget.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "context"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_projects",
+      "model_name": "Empty",
+      "request_method": [
+        "GET",
+        "POST"
+      ],
+      "api_url": "/api/assistant/projects",
+      "description": "The caller's assistant projects (sets of conversations with their own instructions), or a new one.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "projects"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_project",
+      "model_name": "Empty",
+      "request_method": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ],
+      "api_url": "/api/assistant/projects/<uuid:project_id>",
+      "description": "One assistant project; rename it or change its instructions; delete it, leaving its conversations unfiled.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "project"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_prompts",
+      "model_name": "Empty",
+      "request_method": [
+        "GET",
+        "POST"
+      ],
+      "api_url": "/api/assistant/prompts",
+      "description": "The caller's saved prompts, most recently used first, or a new one.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "prompts"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_prompt",
+      "model_name": "Empty",
+      "request_method": [
+        "PATCH",
+        "DELETE"
+      ],
+      "api_url": "/api/assistant/prompts/<uuid:prompt_id>",
+      "description": "Change a saved prompt, or delete it.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "prompt"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_prompt_use",
+      "model_name": "Empty",
+      "request_method": [
+        "POST"
+      ],
+      "api_url": "/api/assistant/prompts/<uuid:prompt_id>/use",
+      "description": "Stamp a saved prompt as used now, so it rises to the top of the list.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "prompt_use"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_tools",
+      "model_name": "Empty",
+      "request_method": [
+        "GET"
+      ],
+      "api_url": "/api/assistant/tools",
+      "description": "The Data-mode tools, labelled and described, and which the caller has switched on.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant_library",
+        "method_name": "tools"
+      }
+    },
+    {
+      "namespace": "platform",
       "operation_name": "assistant_filters",
       "model_name": "Empty",
       "request_method": [

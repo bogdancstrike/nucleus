@@ -38,6 +38,7 @@ def conversation_dict(row, *, messages: list | None = None) -> dict[str, Any]:
         "title": row.title,
         "mode": row.mode,
         "sources": sources_of(row),
+        "project_id": str(row.project_id) if row.project_id else None,
         "message_count": row.message_count,
         "last_message_at": iso(row.last_message_at),
         "created_at": iso(row.created_at),

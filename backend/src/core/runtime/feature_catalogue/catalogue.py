@@ -38,7 +38,8 @@ FEATURES: tuple[Feature, ...] = (
         "ai-assistant", "AI assistant", "Chat with the assistant about your data, with tools and history.", "ai",
         requires=("ai",), routes=("/assistant", "/assistant/:conversationId"), nav=("/assistant",),
         components=("Assistant launcher in the header", "⌘J shortcut", "Command-palette entry “Ask the assistant”"),
-        endpoints=("/api/assistant/conversations*", "/api/assistant/usage"),
+        endpoints=("/api/assistant/conversations*", "/api/assistant/usage", "/api/assistant/projects*",
+                   "/api/assistant/prompts*", "/api/assistant/tools"),
     ),
     Feature(
         "ai-page-help", "AI page help", "“Ask about this page” and explain-this answers grounded in the page.", "ai",

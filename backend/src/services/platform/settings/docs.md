@@ -16,6 +16,7 @@ Design and rationale: [docs/architecture/backend/settings.md](../../../../../doc
 - `flag_rows.py` — A flag as the admin list shows it: its controls, state and targeting.
 - `flag_state.py` — Whether a flag is on for a caller.
 - `system_settings.py` — System settings: list and change.
+- `public_settings.py` — Settings the SPA reads before anything else, served with `/meta/app` (`ai.external_media` → `features.external_media`).
 - `values.py` — Setting values: coerced, redacted, compared with their defaults.
 
 ## Entry points
@@ -28,6 +29,7 @@ Imported as `src.services.platform.settings` (a lazy facade); its public names, 
 - `flag_lifecycle`: `create_flag`, `remove_flag`
 - `flag_insight`: `flag_history`, `preview`
 - `flag_state`: `enabled_for`, `is_on`
+- `public_settings`: `EXTERNAL_MEDIA`, `flag`, `public_settings`
 
 ## Neighbours
 

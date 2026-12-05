@@ -12,6 +12,7 @@ from src.models.assistant import (  # noqa: F401
     AssistantConversation,
     AssistantMessage,
 )
+from src.models.assistant_library import AssistantProject, AssistantPrompt  # noqa: F401
 from src.models.platform.automation_graphs import (  # noqa: F401
     AutomationGraph,
     AutomationVersion,

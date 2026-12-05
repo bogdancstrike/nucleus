@@ -72,4 +72,6 @@ SYSTEM_SETTINGS: tuple[tuple[str, str, str, str, object, str, dict], ...] = (
      "Send notifications by email.", {}),
     ("features.self_service_signup", "features", "Self-service sign-up", "boolean", False,
      "Allow registration without an invite.", {}),
+    ("ai.external_media", "ai", "External media in answers", "boolean", True,
+     "Let answers show OpenStreetMap tiles and Wikipedia photos. Turn off on an offline installation.", {}),
 )

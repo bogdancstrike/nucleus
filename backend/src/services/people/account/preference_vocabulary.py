@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import vocabulary
+from src.services.ai.tools.tool_names import TOOL_NAMES
 
 PREFERENCE_DEFAULTS: dict[str, dict[str, Any]] = {
     "appearance": {
@@ -71,6 +72,8 @@ PREFERENCE_DEFAULTS: dict[str, dict[str, Any]] = {
         "autocompact": True,
         # The history's budget, in estimated tokens, before autocompact runs.
         "context_budget": 8000,
+        # Data-mode tools the reader switched off (`services/ai/tools/tool_names.py`).
+        "tools_off": [],
     },
 }
 
@@ -130,6 +133,7 @@ _FLAGS: set[tuple[str, str]] = {
 #: state to reason about.
 _SETS: dict[tuple[str, str], set[Any]] = {
     ("notifications", "popup_categories"): set(vocabulary.NOTIFICATION_CATEGORY),
+    ("assistant", "tools_off"): set(TOOL_NAMES),
 }
 
 

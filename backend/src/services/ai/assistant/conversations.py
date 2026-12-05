@@ -13,6 +13,7 @@ from src.core.utils.pagination import envelope, parse_page, parse_uuid
 from src.services.ai import usage as ai
 from src.services.ai.assistant.serializers import DEFAULT_TITLE, conversation_dict
 from src.services.ai.assistant.conversation_fields import _mode, _sources, _title
+from src.services.ai.assistant.library_fields import project_id_of
 
 
 def _own(session, conversation_id: Any, principal):
@@ -32,6 +33,12 @@ def list_conversations(session, args, *, principal) -> dict[str, Any]:
     principal.require(ai.AI_PERMISSION)
     page = parse_page(args, default_sort="last_message_at")
     statement = select(AssistantConversation).where(AssistantConversation.user_id == principal.user_id)
+    project = str(args.get("project") or "").strip()
+    if project:
+        # `none` is the unfiled ones; an id that is not the caller's project is a 404, not an empty list.
+        wanted = None if project.lower() == "none" else project_id_of(session, project, principal)
+        statement = statement.where(AssistantConversation.project_id.is_(None) if wanted is None
+                                    else AssistantConversation.project_id == wanted)
     term = str(args.get("q") or "").strip()[:200]
     if term:
         # The title, or anything said in it — "the one where I asked about refunds".
@@ -57,6 +64,7 @@ def create_conversation(session, body: dict[str, Any] | None, *, principal) -> d
         title=_title(body.get("title")) if body.get("title") else DEFAULT_TITLE,
         mode=_mode(body.get("mode")),
         sources=_sources(session, body["sources"], principal=principal) if body.get("sources") else None,
+        project_id=project_id_of(session, body.get("project_id"), principal),
         message_count=0,
     )
     session.add(row)
@@ -74,6 +82,8 @@ def update_conversation(session, conversation_id, body: dict[str, Any] | None, *
         row.mode = _mode(body.get("mode"))
     if "sources" in body:
         row.sources = _sources(session, body.get("sources") or {}, principal=principal)
+    if "project_id" in body:
+        row.project_id = project_id_of(session, body.get("project_id"), principal)
     row.updated_at = now()
     session.flush()
     return conversation_dict(row)

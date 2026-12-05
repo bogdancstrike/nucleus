@@ -30,6 +30,7 @@ from src.core.auth import (
     authenticated,
 )
 from src.core.utils.clock import iso, now
+from src.services.platform.settings.public_settings import public_settings
 
 
 def application(app=None, operation: str = "", request=None, **_: Any):
@@ -55,6 +56,8 @@ def application(app=None, operation: str = "", request=None, **_: Any):
             "cache": Config.CACHE_ENABLED,
             "tracing": Config.ENABLE_TRACING,
             "auto_provision_users": Config.AUTO_PROVISION_USERS,
+            # `ai.external_media` (admin settings): false means no map tiles or Wikipedia photos.
+            **public_settings(),
         },
         "limits": {"max_upload_mb": Config.MAX_UPLOAD_MB},
     }, 200

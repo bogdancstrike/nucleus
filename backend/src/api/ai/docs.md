@@ -13,6 +13,7 @@ Permission guards sit on the handlers; queries and rules live in the services.
 ## Modules
 
 - `assistant.py` — The AI assistant's endpoints (§41–46). Every one needs `ai.use`.
+- `assistant_library.py` — The assistant's library endpoints: projects, saved prompts, tool switches and the context meter.
 
 ## Entry points
 
@@ -25,6 +26,13 @@ Endpoints (from `maps/endpoint.json`):
 - `GET/PATCH/DELETE /api/assistant/conversations/<uuid:conversation_id>` → `assistant.conversation`
 - `POST /api/assistant/conversations/<uuid:conversation_id>/messages` → `assistant.messages`
 - `POST /api/assistant/conversations/<uuid:conversation_id>/compact` → `assistant.compact`
+- `GET /api/assistant/conversations/<uuid:conversation_id>/context` → `assistant_library.context`
+- `GET/POST /api/assistant/projects` → `assistant_library.projects`
+- `GET/PATCH/DELETE /api/assistant/projects/<uuid:project_id>` → `assistant_library.project`
+- `GET/POST /api/assistant/prompts` → `assistant_library.prompts`
+- `PATCH/DELETE /api/assistant/prompts/<uuid:prompt_id>` → `assistant_library.prompt`
+- `POST /api/assistant/prompts/<uuid:prompt_id>/use` → `assistant_library.prompt_use`
+- `GET /api/assistant/tools` → `assistant_library.tools`
 - `POST /api/assistant/filters` → `assistant.filters`
 - `POST /api/assistant/page-help` → `assistant.page_question`
 - `POST /api/assistant/page-help/actions` → `assistant.page_action`

@@ -11,7 +11,8 @@ Design and rationale: [docs/architecture/backend/tools.md](../../../../../docs/a
 ## Modules
 
 - `execution.py` — Running a tool call: counts, one record, global and document search.
-- `tool_definitions.py` — The tools the assistant may call, and searching records.
+- `tool_definitions.py` — The tools the assistant may call (less those the reader switched off), and searching records.
+- `tool_names.py` — The tools by name, with their labels; import-free, so the preference vocabulary validates `assistant.tools_off` against it.
 
 ## Entry points
 
