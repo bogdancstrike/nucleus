@@ -14,6 +14,7 @@
 import { Button, Card, Segmented, Space, Switch, Typography } from "antd";
 import { useCallback, useRef, useState } from "react";
 
+import { usePageCommands } from "@/commands/CommandContext";
 import { PageHeader } from "@/components/PageHeader";
 import { PROBLEMS, ProblemPage, type ProblemKind } from "@/components/ProblemPage";
 
@@ -51,7 +52,7 @@ function SidePanel({ kind, apiUp, setApiUp, restart }: {
           <Typography.Paragraph type="secondary" className="nx-mt-note">
             The preview pings a pretend API; the real one is not touched.
           </Typography.Paragraph>
-          <Button size="small" onClick={restart} data-testid="maintenance-restart">Restart the preview</Button>
+          <Button onClick={restart} data-testid="maintenance-restart">Restart the preview</Button>
         </Card>
       )}
       <Card size="small" title="How it behaves">
@@ -82,6 +83,15 @@ export default function MaintenancePage() {
     setReloaded(false);
     setRun((n) => n + 1);
   };
+  usePageCommands("maintenance-preview", [
+    { id: "maintenance.restart", label: "Restart the maintenance preview", keywords: "outage simulate again", run: restart },
+    {
+      id: "maintenance.api",
+      label: apiUp ? "Take the pretend API down" : "Bring the pretend API back",
+      keywords: "outage simulate recover reconnect",
+      run: () => setApiUp(!apiUp),
+    },
+  ]);
 
   return (
     <div className="nu-page nx-mt" data-testid="maintenance-page">

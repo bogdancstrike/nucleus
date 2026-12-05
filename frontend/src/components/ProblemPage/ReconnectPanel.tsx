@@ -34,7 +34,7 @@ export function ReconnectPanel({ onBack, probe }: { onBack: () => void; probe?: 
             {attempts > 0 && phase !== "back" ? ` · ${attempts} attempt${attempts === 1 ? "" : "s"}` : ""}
           </span>
         </div>
-        <Button size="small" type="text" onClick={checkNow} disabled={phase !== "waiting"} data-testid="problem-check-now">
+        <Button type="text" onClick={checkNow} disabled={phase !== "waiting"} data-testid="problem-check-now">
           Check now
         </Button>
       </div>

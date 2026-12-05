@@ -50,7 +50,7 @@ export function GuidedTour({ guide }: { guide: ReturnType<typeof useGuide> }) {
         <Progress percent={percent} size="small" strokeColor="var(--nu-accent)" className="nx-ob-bar" aria-label={`${seen.size} of ${available.length} stops seen`} />
         <Text type="secondary">{seen.size} of {available.length} seen</Text>
       </span>}
-      extra={seen.size > 0 && <Button type="text" size="small" onClick={reset} data-testid="guide-restart">Start over</Button>}
+      extra={seen.size > 0 && <Button type="text" onClick={reset} data-testid="guide-restart">Start over</Button>}
     >
       <div className="nx-ob-guide-body">
         <nav className="nx-ob-rail" aria-label="Tour stops">
