@@ -25,12 +25,22 @@ export type ReconnectState = { phase: "waiting" | "checking" | "back"; attempts:
 /** Whether the API answers. Injectable, so the admin preview can simulate an outage. */
 export type Probe = (signal: AbortSignal) => Promise<boolean>;
 
+/** A ping that has not answered by then is a failure: a hung proxy must not stop the checks for good. */
+export const PING_TIMEOUT_MS = 8_000;
+
 async function ping(signal: AbortSignal): Promise<boolean> {
+  const timeout = new AbortController();
+  const stop = () => timeout.abort();
+  const timer = window.setTimeout(stop, PING_TIMEOUT_MS);
+  signal.addEventListener("abort", stop);
   try {
-    const response = await fetch(`${API_PREFIX}${PING_PATH}`, { signal, cache: "no-store", credentials: "omit" });
+    const response = await fetch(`${API_PREFIX}${PING_PATH}`, { signal: timeout.signal, cache: "no-store", credentials: "omit" });
     return response.ok;
   } catch {
     return false;
+  } finally {
+    window.clearTimeout(timer);
+    signal.removeEventListener("abort", stop);
   }
 }
 

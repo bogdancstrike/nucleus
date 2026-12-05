@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -88,6 +88,20 @@ describe("the reconnect panel", () => {
       await vi.advanceTimersByTimeAsync(50);
     });
     expect(pings).toBe(3);
+  });
+
+  it("gives up on a ping that never answers, so a hung proxy does not stop the checks", async () => {
+    let pings = 0;
+    server.use(http.get("/platform/meta/app", async () => {
+      pings += 1;
+      if (pings === 1) await delay("infinite");
+      return new HttpResponse(null, { status: 503 });
+    }));
+    render(<ProblemPage standalone kind="maintenance" onRetry={() => {}} />);
+    await act(() => vi.advanceTimersByTimeAsync(5_300)); // the first quiet ping hangs
+    expect(pings).toBe(1);
+    await act(() => vi.advanceTimersByTimeAsync(15_000)); // timed out at 13 s, the next ping at 18 s
+    expect(pings).toBe(2);
   });
 
   it("is not on the in-app gallery page, where the API is plainly up", () => {
