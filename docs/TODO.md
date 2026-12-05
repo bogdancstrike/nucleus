@@ -189,9 +189,9 @@ helper agents). Updated as work lands.
 
 | Status | Task | Owner | Notes |
 | --- | --- | --- | --- |
-| [~] | Python files ≤ 150 lines, good package/class/method names | backend | ratchet in `tests/structure_ratchet.json`, shrinking |
-| [~] | Audit and refactor: layering, duplication, an import-layer test | backend | |
-| [~] | More flow tests; ≥ 97 % total, no module under 90 % | backend | |
+| [~] | Python files ≤ 150 lines, good package/class/method names | backend | src: 181 → 38 files over 150 (all left are `seed/` data and the held insights/assistant packages); tests: 123 over, next. Ratchet in `tests/structure_ratchet.json` |
+| [~] | Audit and refactor: layering, duplication, an import-layer test | backend | socket validity moved out of the API layer; brief sources and report-block cleaners made pluggable; a non-numeric block level/limit 500 fixed; a test-pollution flake in `patch_package` fixed |
+| [~] | More flow tests; ≥ 97 % total, no module under 90 % | backend | 3030 tests, 96.1–96.5 % at the last full runs |
 | [ ] | `docs.md` in every backend package (and `backend/`), enforced by a test | backend | after the splits settle |
 | [ ] | `docs.md` in every frontend folder (and `frontend/`), enforced by a test | frontend | |
 
