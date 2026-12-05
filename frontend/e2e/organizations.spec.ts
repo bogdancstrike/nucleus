@@ -153,19 +153,22 @@ test("a department is added, moved and retired through the page", async ({ page 
       (item) => item.code !== code,
     );
     if (destination) {
-      await page.getByTestId(`move-${code}`).click();
-      // Through the list's own scroller: it is virtual and can open scrolled
-      // anywhere, and an option outside its window is not in the DOM to click.
-      // From the top, a step at a time, until the option is drawn.
-      const dropdown = page.locator(".ant-select-dropdown:visible");
-      const holder = dropdown.locator(".rc-virtual-list-holder");
-      const option = dropdown.locator(".ant-select-item-option").filter({ has: page.locator(`[title="${destination.name}"]`) })
-        .or(dropdown.locator(`.ant-select-item-option[title="${destination.name}"]`)).first();
-      await holder.evaluate((element) => { element.scrollTop = 0; });
-      for (let step = 0; step < 30 && !(await option.isVisible()); step += 1) {
-        await holder.evaluate((element) => { element.scrollTop += 96; });
-      }
-      await option.click();
+      // Opened, scrolled and picked as one step, retried whole: the list is
+      // virtual (an option outside its window is not in the DOM), and the
+      // tree refetches when the specs beside this one change departments —
+      // which remounts the select and drops an open list mid-pick.
+      await expect(async () => {
+        await page.keyboard.press("Escape");
+        await page.getByTestId(`move-${code}`).click({ timeout: 5_000 });
+        const dropdown = page.locator(".ant-select-dropdown:visible");
+        const holder = dropdown.locator(".rc-virtual-list-holder");
+        const option = dropdown.locator(`.ant-select-item-option[title="${destination.name}"]`);
+        await holder.evaluate((element) => { element.scrollTop = 0; }, undefined, { timeout: 5_000 });
+        for (let step = 0; step < 30 && !(await option.isVisible()); step += 1) {
+          await holder.evaluate((element) => { element.scrollTop += 96; });
+        }
+        await option.click({ timeout: 5_000 });
+      }).toPass({ timeout: 45_000 });
       await expect(page.getByText("Moved.")).toBeVisible();
     }
 
