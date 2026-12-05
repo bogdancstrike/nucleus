@@ -1382,6 +1382,34 @@
     },
     {
       "namespace": "platform",
+      "operation_name": "relationships_expand",
+      "model_name": "Empty",
+      "request_method": [
+        "GET"
+      ],
+      "api_url": "/api/relationships/expand",
+      "description": "A record's one-hop neighbours (?key=<entity>:<id>&limit=40) in the network's node and edge shapes.",
+      "exec_method": {
+        "module_name": "src.api.records.relationships",
+        "method_name": "expand"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "relationships_path",
+      "model_name": "Empty",
+      "request_method": [
+        "GET"
+      ],
+      "api_url": "/api/relationships/path",
+      "description": "The shortest chain of links between two records (?from=&to=&max_depth=4), ordered from \u2192 to.",
+      "exec_method": {
+        "module_name": "src.api.records.relationships",
+        "method_name": "path"
+      }
+    },
+    {
+      "namespace": "platform",
       "operation_name": "relationships",
       "model_name": "Empty",
       "request_method": [

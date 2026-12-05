@@ -45,6 +45,8 @@ Endpoints (from `maps/endpoint.json`):
 - `GET /api/catalog/datasets/<string:resource_type>` → `catalog.item`
 - `GET /api/relationships/overview` → `relationships.overview`
 - `GET /api/relationships/network` → `relationships.network`
+- `GET /api/relationships/expand` → `relationships.expand`
+- `GET /api/relationships/path` → `relationships.path`
 - `GET /api/relationships/<string:resource_type>/<uuid:record_id>` → `relationships.item`
 - `GET/POST /api/contracts` → `contracts.collection`
 - `GET /api/contracts/board` → `contracts.board`

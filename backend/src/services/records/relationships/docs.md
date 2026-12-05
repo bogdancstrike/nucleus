@@ -14,8 +14,10 @@ Design and rationale: [docs/architecture/backend/relationships.md](../../../../.
 - `communities.py` — Clustering the network into communities, and naming them.
 - `hubs.py` — The most-connected records along each kind of relationship.
 - `linkables.py` — The datasets that link to each other, and how a node is labelled.
+- `neighbourhood.py` — One record's neighbours, for the graph workbench's *expand*; and the `entity:id` keys both menus send.
 - `network_walk.py` — Walking outward from one record: hops, the edges among the nodes found, node labels.
 - `record_links.py` — One record's outbound and inbound links.
+- `path_search.py` — The shortest chain of foreign keys between two records (bidirectional BFS, capped by depth and a node budget).
 - `record_network.py` — The record network around a set of anchors.
 - `relation_map.py` — The map of relations with no record chosen, and its hubs.
 
@@ -28,6 +30,8 @@ Imported as `src.services.records.relationships` (a lazy facade); its public nam
 - `relation_map`: `overview`
 - `hubs`: `PROFILED_EDGES`, `HUBS_PER_EDGE`
 - `record_network`: `network`
+- `neighbourhood`: `EXPAND_LIMIT`, `MAX_EXPAND`, `resolve`, `shaped`, `expand`
+- `path_search`: `MAX_DEPTH`, `NODE_BUDGET`, `shortest_path`
 
 ## Neighbours
 

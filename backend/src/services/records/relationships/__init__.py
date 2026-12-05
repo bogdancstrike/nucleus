@@ -20,4 +20,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_anchor_records", "_anchors_by_shared_parent", "_SelfLinkable", "_rows_per_anchor",
     ),
     "communities": ("_cluster", "_describe_communities"),
+    "neighbourhood": ("EXPAND_LIMIT", "MAX_EXPAND", "resolve", "shaped", "expand"),
+    "path_search": ("MAX_DEPTH", "NODE_BUDGET", "shortest_path"),
 })

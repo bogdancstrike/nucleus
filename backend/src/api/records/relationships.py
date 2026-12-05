@@ -54,3 +54,33 @@ def network(app=None, operation: str = "", request=None, **_: Any):
                 if str(args.get(key) or "").isdigit()
             },
         ), 200
+
+
+def _whole(args, name: str) -> dict[str, int]:
+    """`?limit=40` as an int when sent; anything but digits is a 400 naming it."""
+    from src.core.http.errors import ValidationError
+
+    raw = str(args.get(name) or "").strip()
+    if not raw:
+        return {}
+    if not raw.isdigit():
+        raise ValidationError(f"{name} must be a whole number.", details={"field": name})
+    return {name: int(raw)}
+
+
+@requires("records.view")
+@endpoint
+def expand(call: Call):
+    """A record's one-hop neighbours, in `/network`'s node and edge shapes."""
+    with session_scope() as session:
+        return service.expand(session, call.args.get("key"), principal=me(), **_whole(call.args, "limit")), 200
+
+
+@requires("records.view")
+@endpoint
+def path(call: Call):
+    """The shortest chain of links between two records, from → to."""
+    args = call.args
+    with session_scope() as session:
+        return service.shortest_path(session, args.get("from"), args.get("to"), principal=me(),
+                                     **_whole(args, "max_depth")), 200
