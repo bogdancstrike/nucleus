@@ -13,6 +13,6 @@
 
 export { EntityHeader } from "./EntityHeader";
 export { EntityFilters } from "./EntityFilters";
-export { MetricStrip } from "./MetricStrip";
+export { MetricStrip, MetricStripPlaceholder } from "./MetricStrip";
 export { formatMetric } from "./formatMetric";
 export { EntityEmpty, EntityError } from "./EntityStates";

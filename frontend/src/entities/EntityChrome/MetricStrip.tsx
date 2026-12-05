@@ -1,3 +1,5 @@
+import { Card, Skeleton } from "antd";
+
 import { StatCard } from "@/components/StatCard";
 import type { EntityView } from "@/entities/useEntityView";
 
@@ -18,6 +20,11 @@ export function MetricStrip({
   accents?: string[];
 }) {
   const metrics = view.insights.data?.metrics ?? [];
+  if (view.insights.isLoading) {
+    // The strip's place while the numbers are counted: arriving from nothing,
+    // it pushed the filters and the board down by a row of cards.
+    return <MetricStripPlaceholder count={Math.max(accents.length, 4)} testId="entity-metrics-loading" />;
+  }
   if (metrics.length === 0) return null;
 
   return (
@@ -44,6 +51,22 @@ export function MetricStrip({
           />
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * A strip of tiles held while their numbers are counted, each as tall as a
+ * real one — a strip arriving from nothing pushes everything under it down.
+ */
+export function MetricStripPlaceholder({ count, testId }: { count: number; testId?: string }) {
+  return (
+    <div className="nu-metric-strip" aria-hidden data-testid={testId}>
+      {Array.from({ length: count }).map((_, index) => (
+        <Card key={index} className="nu-statcard nu-statcard--placeholder">
+          <Skeleton active title={{ width: "45%" }} paragraph={{ rows: 1, width: "30%" }} />
+        </Card>
+      ))}
     </div>
   );
 }

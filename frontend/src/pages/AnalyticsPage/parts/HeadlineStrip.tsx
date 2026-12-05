@@ -1,4 +1,5 @@
 import { StatCard } from "@/components/StatCard";
+import { MetricStripPlaceholder } from "@/entities/EntityChrome";
 
 import { periodLabel, formatMeasure, capitalise } from "../model";
 import type { AnalyticsPageData } from "../useAnalyticsPage";
@@ -6,6 +7,7 @@ import type { AnalyticsPageData } from "../useAnalyticsPage";
 /** The dataset's headline numbers. */
 export function HeadlineStrip({ page }: { page: AnalyticsPageData }) {
   const { period, headline, breakdown } = page;
+  if (headline.isLoading) return <MetricStripPlaceholder count={4} testId="analysis-headline-loading" />;
   return (
     <div className="nu-metric-strip" data-testid="analysis-headline">
       {(headline.data?.measures ?? []).map((measure, index) => (

@@ -398,6 +398,9 @@
 .nu-statcard.ant-card { border-radius: 26px; min-height: 0; }
 .nu-statcard.ant-card:hover { transform: translateY(-2px); border-color: var(--nu-glass-border) !important; box-shadow: 0 18px 40px rgba(40, 35, 60, 0.14); }
 .nu-statcard .ant-card-body { padding: 16px 18px !important; }
+/* A tile held while its number is counted: the label and the figure's two
+   lines, at the height a real tile has, so nothing moves when it lands. */
+.nu-statcard--placeholder .ant-skeleton-content .ant-skeleton-title + .ant-skeleton-paragraph { margin-block-start: 17px; }
 .nu-statcard-icon { width: 40px; height: 40px; border-radius: 13px; font-size: 17px; }
 .nu-statcard-label { text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 600; color: var(--nu-text); margin-bottom: 2px; }
 .nu-statcard-number { font-size: 32px; line-height: 1.05; letter-spacing: -0.035em; }
