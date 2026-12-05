@@ -56,25 +56,34 @@
             }
         }
     </script>
-    <#if darkMode>
-      <script type="module" async blocking="render">
-          const DARK_MODE_CLASS = "${properties.kcDarkModeClass}";
-          const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-          updateDarkMode(mediaQuery.matches);
-          mediaQuery.addEventListener("change", (event) => updateDarkMode(event.matches));
-
-          function updateDarkMode(isEnabled) {
-            const { classList } = document.documentElement;
-
-            if (isEnabled) {
-              classList.add(DARK_MODE_CLASS);
-            } else {
-              classList.remove(DARK_MODE_CLASS);
-            }
-          }
-      </script>
-    </#if>
+    <#-- Nucleus: light or dark before first paint. The app writes its choice
+         to the host-wide nu_theme cookie (light | dark | system); the toggle
+         below writes the same cookie, so the two stay in step. -->
+    <script>
+      (function () {
+        var DARK = "${properties.kcDarkModeClass}";
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        function stored() {
+          var m = document.cookie.match(/(?:^|;\s*)nu_theme=(light|dark|system)/);
+          return m ? m[1] : "system";
+        }
+        function apply() {
+          var choice = stored();
+          var dark = choice === "dark" || (choice === "system" && media.matches);
+          var root = document.documentElement;
+          root.setAttribute("data-theme", dark ? "dark" : "light");
+          root.style.colorScheme = dark ? "dark" : "light";
+          root.classList.toggle(DARK, dark);
+        }
+        apply();
+        media.addEventListener("change", apply);
+        window.nxToggleTheme = function () {
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.cookie = "nu_theme=" + next + "; path=/; max-age=31536000; SameSite=Lax";
+          apply();
+        };
+      })();
+    </script>
     <#if properties.scripts?has_content>
         <#list properties.scripts?split(' ') as script>
             <script src="${url.resourcesPath}/${script}" type="text/javascript"></script>
@@ -109,6 +118,10 @@
 </head>
 
 <body id="keycloak-bg" class="${properties.kcBodyClass!}">
+<button type="button" class="nx-kc-theme" onclick="window.nxToggleTheme()" aria-label="${msg("nxToggleTheme")}" title="${msg("nxToggleTheme")}">
+  <svg class="nx-kc-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <svg class="nx-kc-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
 <div class="${properties.kcLogin!}">
   <div class="${properties.kcLoginContainer!} nx-kc-shell">
     <#-- Nucleus: on a wide screen, the product beside the form — what the

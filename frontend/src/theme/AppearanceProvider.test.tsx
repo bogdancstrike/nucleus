@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { STORAGE_KEYS } from "@/config";
 import { renderWithProviders } from "@/test/render";
-import { useAppearance } from "@/theme/AppearanceProvider";
+import { THEME_COOKIE, useAppearance } from "@/theme/AppearanceProvider";
 import { ACCENT, DENSITY } from "@/theme/tokens";
 
 function Probe() {
@@ -42,6 +42,8 @@ describe("appearance and density", () => {
     // Without this the browser paints form controls and scrollbars light on a
     // dark page — the classic tell that dark mode was added afterwards.
     expect(document.documentElement.style.colorScheme).toBe("dark");
+    // …and the sign-in page, on Keycloak's origin, reads the host-wide cookie.
+    expect(document.cookie).toContain(`${THEME_COOKIE}=dark`);
   });
 
   it("remembers the density", async () => {

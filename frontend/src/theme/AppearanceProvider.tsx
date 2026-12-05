@@ -59,6 +59,23 @@ function write(key: string, value: string): void {
   }
 }
 
+/**
+ * The sign-in page is Keycloak's, on another origin, so it cannot read this
+ * app's localStorage — but cookies are scoped to the host, not the port, so a
+ * cookie is what carries the reader's light/dark choice to it (and its own
+ * toggle writes the same cookie back). Behind one domain in production the
+ * same holds; on unrelated domains the sign-in page falls back to the system.
+ */
+export const THEME_COOKIE = "nu_theme";
+
+export function shareAppearance(value: Appearance): void {
+  try {
+    document.cookie = `${THEME_COOKIE}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {
+    /* a sandboxed document; the sign-in page then follows the system */
+  }
+}
+
 /** Below this the app is being held, not pointed at (§56). */
 const HANDHELD = `(max-width: ${LAYOUT.breakpoints.mobile - 1}px)`;
 
@@ -105,6 +122,10 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const mode = appearance === "system" ? systemMode : appearance;
+
+  // Whatever set it — the header button, the preferences page, or the profile
+  // arriving from the server — the sign-in page should open the same way.
+  useEffect(() => shareAppearance(appearance), [appearance]);
 
   /**
    * The density actually rendered, which on a phone is not always the one the

@@ -4,8 +4,9 @@
  *
  * The values are copied from the app's tokens, so the hand-off from this page
  * to the first screen of the product is seamless: same ground, same frosted
- * card, same Inter, same pill controls. Dark follows prefers-color-scheme
- * (keycloak.v2 also adds .pf-v5-theme-dark to <html> for PatternFly itself).
+ * card, same Inter, same pill controls. Light or dark comes from the nu_theme
+ * cookie the app shares (or the toggle), else the system; keycloak.v2 also
+ * adds .pf-v5-theme-dark to <html> for PatternFly itself.
  */
 
 @font-face {
@@ -56,34 +57,34 @@
 }
 
 /* ── tokens (dark: plum ground, cream ink, lavender accent) ─────────── */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --nx-text: #f3e7d2;
-    --nx-muted: #b9afbe;
-    --nx-faint: #a398a8;
-    --nx-ink-rgb: 243, 231, 210;
-    --nx-accent: #c4b5fd;
-    --nx-accent-ink: #c4b5fd;
-    --nx-accent-hover: #d4c8fe;
-    --nx-on-accent: #1b1230;
-    --nx-glow-rgb: 196, 181, 253;
-    --nx-field: rgba(34, 26, 38, 0.8);
-    --nx-glass: linear-gradient(140deg, rgba(255, 255, 255, 0.138) 0%, rgba(255, 255, 255, 0.042) 100%), rgba(20, 14, 26, 0.475);
-    --nx-glass-border: rgba(255, 255, 255, 0.16);
-    --nx-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    --nx-bad: #f5a5a0;
-    --nx-bad-bg: rgba(245, 165, 160, 0.14);
-    --nx-ok: #abd7bc;
-    --nx-ok-bg: rgba(171, 215, 188, 0.15);
-    --nx-warn: #f0c698;
-    --nx-warn-bg: rgba(240, 198, 152, 0.14);
-    --nx-info-bg: rgba(196, 181, 253, 0.14);
-    --nx-page-bg:
-      radial-gradient(ellipse 55% 45% at 88% 0%, rgba(196, 181, 253, 0.32) 0%, rgba(196, 181, 253, 0) 70%),
-      radial-gradient(ellipse 45% 50% at 6% 100%, rgba(36, 87, 214, 0.3) 0%, rgba(36, 87, 214, 0) 70%),
-      #120e14;
-  }
+/* data-theme is set before paint by the head script: the shared nu_theme
+   cookie (the app's choice, or this page's toggle), else the system. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nx-text: #f3e7d2;
+  --nx-muted: #b9afbe;
+  --nx-faint: #a398a8;
+  --nx-ink-rgb: 243, 231, 210;
+  --nx-accent: #c4b5fd;
+  --nx-accent-ink: #c4b5fd;
+  --nx-accent-hover: #d4c8fe;
+  --nx-on-accent: #1b1230;
+  --nx-glow-rgb: 196, 181, 253;
+  --nx-field: rgba(34, 26, 38, 0.8);
+  --nx-glass: linear-gradient(140deg, rgba(255, 255, 255, 0.138) 0%, rgba(255, 255, 255, 0.042) 100%), rgba(20, 14, 26, 0.475);
+  --nx-glass-border: rgba(255, 255, 255, 0.16);
+  --nx-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --nx-bad: #f5a5a0;
+  --nx-bad-bg: rgba(245, 165, 160, 0.14);
+  --nx-ok: #abd7bc;
+  --nx-ok-bg: rgba(171, 215, 188, 0.15);
+  --nx-warn: #f0c698;
+  --nx-warn-bg: rgba(240, 198, 152, 0.14);
+  --nx-info-bg: rgba(196, 181, 253, 0.14);
+  --nx-page-bg:
+    radial-gradient(ellipse 55% 45% at 88% 0%, rgba(196, 181, 253, 0.32) 0%, rgba(196, 181, 253, 0) 70%),
+    radial-gradient(ellipse 45% 50% at 6% 100%, rgba(36, 87, 214, 0.3) 0%, rgba(36, 87, 214, 0) 70%),
+    #120e14;
 }
 
 /* PatternFly reads its own variables; point the ones the login uses at ours. */
@@ -486,7 +487,7 @@ body#keycloak-bg {
   .nx-kc-aside-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
   .nx-kc-aside-brand .nx-kc-logo { color: #ffffff; width: 32px; height: 32px; }
   .nx-kc-aside-realm { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
-  .nx-kc-aside-title { margin: 0 0 22px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: #ffffff; max-width: 400px; }
+  .nx-kc-aside-title { margin: 0 0 22px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: #ffffff; max-width: 470px; text-wrap: balance; }
   .nx-kc-aside-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .nx-kc-aside-points li { display: flex; align-items: center; gap: 10px; font-size: 14px; opacity: 0.92; }
   .nx-kc-tick {
@@ -497,8 +498,8 @@ body#keycloak-bg {
   /* The footer line repeats the aside's; on a wide screen the aside says it. */
   .nx-kc-shell > .nx-kc-foot { display: none; }
 }
-@media (min-width: 980px) and (prefers-color-scheme: dark) {
-  .nx-kc-aside {
+@media (min-width: 980px) {
+  :root[data-theme="dark"] .nx-kc-aside {
     background:
       radial-gradient(ellipse 80% 60% at 0% 0%, rgba(196, 181, 253, 0.22) 0%, rgba(196, 181, 253, 0) 60%),
       radial-gradient(ellipse 70% 70% at 100% 100%, rgba(36, 87, 214, 0.45) 0%, rgba(36, 87, 214, 0) 70%),
@@ -516,6 +517,33 @@ body#keycloak-bg {
   #kc-page-title,
   .pf-v5-c-login__main-header .pf-v5-c-title { font-size: 24px; }
 }
+
+/* ── the light/dark toggle, top right ─────────────────────────────── */
+.nx-kc-theme {
+  position: fixed;
+  top: 18px;
+  inset-inline-end: 18px;
+  z-index: 10;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--nx-glass-border);
+  background: var(--nx-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--nx-glass-shadow);
+  color: var(--nx-text);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.nx-kc-theme:hover { transform: translateY(-1px); }
+.nx-kc-theme:focus-visible { outline: 3px solid rgba(var(--nx-glow-rgb), 0.35); outline-offset: 2px; }
+.nx-kc-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nx-kc-theme .nx-kc-moon { display: none; }
+:root[data-theme="dark"] .nx-kc-theme .nx-kc-sun { display: none; }
+:root[data-theme="dark"] .nx-kc-theme .nx-kc-moon { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .pf-v5-c-login__header,
