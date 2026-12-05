@@ -112,6 +112,8 @@ def test_compact_now_and_a_model_that_cannot_summarise(client, monkeypatch):
 
 def test_the_extractive_fallback_when_the_model_raises(monkeypatch):
     class Broken:
+        model = "m"
+
         def chat(self, *_a, **_k):
             raise RuntimeError("gateway down")
 
@@ -120,4 +122,13 @@ def test_the_extractive_fallback_when_the_model_raises(monkeypatch):
     class P:
         user_id = "u"
 
-    assert harness._summarise(["user: a", "assistant: b"], P()) == "- user: a\n- assistant: b"
+    class Session:
+        added: list = []
+
+        def add(self, row):
+            self.added.append(row)
+
+    session = Session()
+    assert harness._summarise(session, ["user: a", "assistant: b"], P()) == "- user: a\n- assistant: b"
+    # A failed summary is still a model call: it is metered, as an error.
+    assert [(r.feature, r.status) for r in session.added] == [("chat-compact", "error")]

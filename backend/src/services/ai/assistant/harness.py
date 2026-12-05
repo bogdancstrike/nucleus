@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from src.core import llm
+from src.services.ai import usage as ai
 
 #: Length and tone presets — what each adds to the system prompt.
 STYLES: dict[str, str] = {
@@ -111,7 +112,7 @@ def compact(session, convo, messages: list, settings: dict[str, Any], *, princip
     older = [m for m in recent[:-KEEP_RECENT] if m.role in ("user", "assistant")]
     if not older:
         return messages
-    text = _summarise(([f"(earlier summary) {summary.content}"] if summary is not None else [])
+    text = _summarise(session, ([f"(earlier summary) {summary.content}"] if summary is not None else [])
                       + [f"{m.role}: {m.content}" for m in older], principal)
     row = AssistantMessage(conversation_id=convo.id, role="summary", content=text, mode=convo.mode, status="complete",
                            steps=[{"name": "compact", "arguments": {"messages": len(older)},
@@ -122,21 +123,21 @@ def compact(session, convo, messages: list, settings: dict[str, Any], *, princip
     return sorted([*messages, row], key=lambda m: m.created_at)
 
 
-def _summarise(lines: list[str], principal) -> str:
+def _summarise(session, lines: list[str], principal) -> str:
     transcript = "\n\n".join(lines)[-24000:]
     try:
         result = llm.get_client().chat([{"role": "system", "content": SUMMARY_PROMPT},
                                         {"role": "user", "content": transcript}], user=str(principal.user_id))
+        ai.record_usage(session, principal, "chat-compact", result.usage, model=result.model)
         if (result.text or "").strip():
             return result.text.strip()[:4000]
     except Exception:  # noqa: BLE001 - housekeeping must never fail the turn
-        pass
+        ai.record_usage(session, principal, "chat-compact", status="error")
     return "\n".join(f"- {line[:200]}" for line in lines[-20:])[:4000]
 
 
 def get_conversation(session, conversation_id, *, principal) -> dict[str, Any]:
     """One conversation with its messages, and how full its context is."""
-    from src.services.ai import usage as ai
     from src.services.ai.assistant.conversations import _own
     from src.services.ai.assistant.serializers import conversation_dict
 
@@ -148,7 +149,6 @@ def get_conversation(session, conversation_id, *, principal) -> dict[str, Any]:
 
 def compact_now(session, conversation_id, *, principal) -> dict[str, Any]:
     """Summarise the conversation's older messages now, whatever the budget says."""
-    from src.services.ai import usage as ai
     from src.services.ai.assistant.conversations import _own
 
     ai.guard(session, principal, "chat")
