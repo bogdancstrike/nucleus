@@ -26,7 +26,7 @@ export function KpiGrid({ page }: { page: DashboardPageData }) {
             // height a tile settles at, so the grid does not reflow under the
             // reader when the numbers arrive (audit A, CLS).
             Array.from({ length: 12 }).map((_, index) => (
-              <Card className="nu-statcard" key={index} style={{ minHeight: 105 }}>
+              <Card className="nu-statcard" key={index} style={{ minHeight: 120 }}>
                 <Skeleton active paragraph={{ rows: 1 }} />
               </Card>
             ))

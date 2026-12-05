@@ -1,4 +1,4 @@
-import { Segmented, Select } from "antd";
+import { Segmented, Select, Skeleton } from "antd";
 
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { PageHeader } from "@/components/PageHeader";
@@ -22,7 +22,9 @@ export function DashboardHeader({ page }: { page: DashboardPageData }) {
             ? `${new Date(data.period.from).toLocaleDateString()} — ${new Date(
                 data.period.to,
               ).toLocaleDateString()} · compared with the previous period of equal length`
-            : "Loading the overview…"
+            : // As long as the real line, so it wraps the same way on a
+              // phone and the toolbar beneath does not jump when it lands.
+              "Loading the period… · compared with the previous period of equal length"
         }
       />
 
@@ -39,6 +41,16 @@ export function DashboardHeader({ page }: { page: DashboardPageData }) {
           busy={isFetching}
           refresh={() => void refetch()}
         />
+        {periodOptions.length === 0 && !data && (
+          // The period picker's place, held while the options load: on a
+          // phone it wraps onto a row of its own, and arriving late it pushed
+          // the whole page down by that row.
+          <Skeleton.Input
+            active
+            aria-hidden
+            style={{ width: screens.md !== false ? 745 : 170, maxWidth: "100%", height: 40 }}
+          />
+        )}
         {periodOptions.length > 0 &&
           (screens.md !== false ? (
             <Segmented

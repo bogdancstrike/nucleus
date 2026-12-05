@@ -51,6 +51,12 @@ export function AutoRefresh({
         <Text type="secondary" className="nu-refresh-age" data-testid="refreshed-at">
           {busy ? "Refreshing…" : `Refreshed ${relativeTime(new Date(updatedAt).toISOString())}`}
         </Text>
+      ) : busy ? (
+        // The first read: the age's place, held, so the control does not jump
+        // sideways — and wrap what follows it onto a new row — when it lands.
+        <Text type="secondary" className="nu-refresh-age">
+          Loading…
+        </Text>
       ) : null}
       {/* A split control, because the two things a reader wants here are
           different sizes: "reload it now" is one press, and "keep reloading it

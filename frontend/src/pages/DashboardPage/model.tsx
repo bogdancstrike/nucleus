@@ -1,6 +1,6 @@
 /** The organisation dashboard's vocabulary: icons, chart shapes, drill-downs, severities, and the width hook. */
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ApiOutlined,
   CheckSquareOutlined,
@@ -101,13 +101,22 @@ export function isEmptyPanel(panel: ChartPanel): boolean {
   );
 }
 
-/** Watch an element's width. */
+/**
+ * Watch an element's width.
+ *
+ * Measured once before the first paint, then followed. Waiting for the
+ * observer's first callback painted the grid at a guessed column count and
+ * re-laid it a frame later — on a phone, four squeezed columns that became one,
+ * which moved everything beneath it (layout shift 0.8 on the dashboard).
+ */
 export function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current;
-    if (!node || typeof ResizeObserver === "undefined") return;
+    if (!node) return;
+    setWidth(node.getBoundingClientRect().width);
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => setWidth(entry?.contentRect.width ?? 0));
     observer.observe(node);
     return () => observer.disconnect();

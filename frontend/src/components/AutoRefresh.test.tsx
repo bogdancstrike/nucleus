@@ -143,6 +143,13 @@ describe("how often a page re-asks", () => {
 
     expect(screen.getByTestId("refreshed-at")).toHaveTextContent("Refreshing…");
   });
+
+  it("holds the age's place through the first read, so the control does not jump when it lands", () => {
+    render({ busy: true });
+
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.queryByTestId("refreshed-at")).not.toBeInTheDocument();
+  });
 });
 
 describe("how an interval reads", () => {
