@@ -7,7 +7,7 @@ import { assistantState, meWithAi, resetAssistant } from "@/test/handlers/assist
 import { renderWithProviders } from "@/test/render";
 import { server } from "@/test/server";
 
-import AssistantPage from "./AssistantPage";
+import AssistantPage from ".";
 
 function Where() {
   return <span data-testid="where">{useLocation().pathname}</span>;

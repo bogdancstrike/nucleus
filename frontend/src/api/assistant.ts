@@ -62,6 +62,10 @@ export interface Conversation {
   created_at: string;
   updated_at: string;
   messages?: AssistantMessage[];
+  /** How full the context is (`assistantHarness.ts`); on a conversation read alone. */
+  context?: import("./assistantHarness").ContextUse;
+  /** The project it belongs to, if any. */
+  project_id?: string | null;
 }
 
 export interface ConversationPage {

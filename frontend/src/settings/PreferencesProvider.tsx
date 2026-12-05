@@ -26,6 +26,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 
+import { ASSISTANT_DEFAULTS } from "@/api/assistantHarness";
 import { meApi, type CurrentUser, type PreferencePatch, type UserPreferences } from "@/api/me";
 import { useAuth } from "@/auth/AuthProvider";
 import { applyFormats } from "@/lib/formats";
@@ -45,6 +46,7 @@ export const PREFERENCE_DEFAULTS: UserPreferences = {
     popup_style: "full",
   },
   mail: { default_folder: "INBOX", preview: "right", mark_read_on_open: true, signature: "" },
+  assistant: ASSISTANT_DEFAULTS,
 };
 
 interface PreferencesContextValue {

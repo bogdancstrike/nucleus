@@ -187,3 +187,8 @@
 .nx-ai-summary > summary::before, .nx-ai-summary > summary::after { content: ""; flex: 1; border-top: 1px dashed var(--nu-border); }
 .nx-ai-summary[open] > summary { margin-bottom: 8px; }
 .nx-ai-summary > :not(summary) { padding: 10px 12px; border-radius: 10px; background: rgba(var(--nu-ink-rgb), 0.03); color: var(--nu-text-secondary); }
+.nx-ai-ctx { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 12px; color: var(--nu-text-secondary); padding: 4px 8px; border-radius: 999px; }
+.nx-ai-ctx:hover { background: var(--nu-hover); }
+.nx-ai-ctx-detail { max-width: 300px; font-size: 13px; }
+.nx-ai-ctx-detail p { margin: 0 0 8px; }

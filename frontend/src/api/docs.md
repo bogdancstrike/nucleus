@@ -12,6 +12,7 @@ One module per backend area: the request and response types and a small object o
 | `announcements.ts` | Announcements — the platform talking to the people using it (§17, §34) |
 | `apiClients.ts` | API clients and their credentials (§25) |
 | `approvals.ts` | The approvals inbox (Time & decisions) |
+| `assistantHarness.ts` | The assistant harness (§41): context use, compact now, the `assistant` settings section and its defaults |
 | `assistant.ts` | The AI assistant (§41–46): conversations, a streamed turn, described filters, the daily brief and page help |
 | `audit.ts` | How a field moved |
 | `automations.ts` | Automations — condition → action, on the same tree the search builds (§49) |
@@ -78,6 +79,7 @@ One module per backend area: the request and response types and a small object o
 
 - `activity.ts` — `activityApi`
 - `aiWidgets.ts` — `aiWidgetsApi`
+- `assistantHarness.ts` — `harnessApi`, `contextUsed`, `ASSISTANT_DEFAULTS`, `STYLE_LABELS`
 - `analysis.ts` — `analysisApi`, `panelFor`
 - `announcements.ts` — `announcementsApi`
 - `apiClients.ts` — `apiClientsApi`

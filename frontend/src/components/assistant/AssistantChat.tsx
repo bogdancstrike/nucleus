@@ -18,6 +18,7 @@ import type { AssistantMode } from "@/api/assistant";
 import { AstIcon as AiIcon } from "@/components/icons/AstIcon";
 import "@/styles/assistant.css";
 
+import { ContextMeter } from "./chat/ContextMeter";
 import { EmptyThread } from "./chat/EmptyThread";
 import { LiveAnswer } from "./chat/LiveAnswer";
 import { MessageBubble } from "./chat/MessageBubble";
@@ -86,6 +87,9 @@ export function AssistantChat({ conversationId, onConversationChange, compact, o
           <SourcePicker value={sources} onChange={(next) => void changeSources(next)} disabled={streaming} compact={compact} />
         ) : (
           <span className="nx-ai-chat-hint">A general assistant — no access to your records</span>
+        )}
+        {conversationId && conversation.data?.context && (
+          <ContextMeter conversationId={conversationId} context={conversation.data.context} disabled={streaming} />
         )}
       </div>
 

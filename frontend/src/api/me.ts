@@ -4,6 +4,8 @@ export type AppearancePreference = "light" | "dark" | "system";
 export type DensityPreference = "compact" | "middle" | "comfortable";
 
 export interface UserPreferences {
+  /** How the assistant answers (§41) — the harness settings. */
+  assistant: import("./assistantHarness").AssistantSettings;
   appearance: {
     theme: AppearancePreference;
     density: DensityPreference;

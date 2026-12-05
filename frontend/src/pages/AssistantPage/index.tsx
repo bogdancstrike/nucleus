@@ -11,7 +11,8 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Button, Dropdown, Grid, Input, Skeleton } from "antd";
-import { useNavigate, useParams } from "react-router-dom";
+import { SettingOutlined } from "@ant-design/icons";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { assistantApi, type Conversation } from "@/api/assistant";
 import { useSmartBack } from "@/app/history";
@@ -24,6 +25,8 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { relativeTime } from "@/lib/time";
 import { queryKeys } from "@/lib/queryKeys";
 
+import { SettingsDrawer } from "./SettingsDrawer";
+
 export default function AssistantPage() {
   const { conversationId = null } = useParams();
   const navigate = useNavigate();
@@ -32,6 +35,16 @@ export default function AssistantPage() {
   const { modal, message } = App.useApp();
   const screens = Grid.useBreakpoint();
   const phone = !screens.md;
+  const [params, setParams] = useSearchParams();
+  const panel = params.get("panel");
+  const location = useLocation();
+  // Opened here: pushed, so Back closes it. Landed on with it open: closing just drops it.
+  const showPanel = (name: string) =>
+    setParams((current) => { const next = new URLSearchParams(current); next.set("panel", name); return next; }, { state: { panel: true } });
+  const closePanel = () => {
+    if ((location.state as { panel?: boolean } | null)?.panel) navigate(-1);
+    else setParams((current) => { const next = new URLSearchParams(current); next.delete("panel"); return next; }, { replace: true });
+  };
   const [search, setSearch] = useState("");
   const [renaming, setRenaming] = useState<Conversation | null>(null);
   const q = useDebouncedValue(search.trim(), 250);
@@ -140,6 +153,11 @@ export default function AssistantPage() {
         title={<span>Ask <em>Nucleus</em></span>}
         subtitle="A general assistant, or — in Data mode — one that reads your records and cites them."
         onBack={phone && conversationId ? () => back("/assistant") : undefined}
+        actions={
+          <Button icon={<SettingOutlined />} onClick={() => showPanel("settings")} data-testid="assistant-settings-open">
+            Settings
+          </Button>
+        }
       />
       <div className="nx-ai-layout">
         {showRail && rail}
@@ -153,6 +171,7 @@ export default function AssistantPage() {
           </section>
         )}
       </div>
+      <SettingsDrawer open={panel === "settings"} onClose={closePanel} />
       <NameModal
         open={Boolean(renaming)}
         title="Rename conversation"
