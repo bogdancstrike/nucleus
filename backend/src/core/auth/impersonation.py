@@ -8,7 +8,6 @@ from sqlalchemy import select
 
 from src.core.auth.principal import Principal
 from src.core.auth.roles import DEFAULT_ROLE_CODE
-from src.core.errors import ForbiddenError
 from src.core.auth.users import permissions_for
 
 IMPERSONATE_PERMISSION = "users.impersonate"

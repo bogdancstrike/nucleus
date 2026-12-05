@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.api.endpoint_routes import load, namespaces, routes
+from src.api.endpoint_routes import load, routes
 
 
 def verify(path: str | Path | None = None) -> None:

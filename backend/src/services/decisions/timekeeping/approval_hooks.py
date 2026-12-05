@@ -12,7 +12,7 @@ from src.core.clock import now
 from src.core.pagination import parse_uuid
 from src.core.repository import get_or_404
 from src.models.timekeeping import TimeEntry, Timesheet
-from src.services.decisions.timekeeping.common import _day, week_start
+from src.services.decisions.timekeeping.common import _day
 
 
 def _apply_timesheet(session, row, *, approved: bool, principal, comment: str) -> None:

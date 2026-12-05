@@ -5,8 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from src.core.clock import now
-from src.core.db import session_scope
-from src.models.platform import ApiClient, ApiRequestLog
 
 
 def _caller_address() -> str:

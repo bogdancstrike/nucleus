@@ -7,7 +7,6 @@ from uuid import UUID
 
 from sqlalchemy import and_, func, select
 
-from src.services.records.customer_health.scoring import score
 from src.services.records.customer_health.scoring_model import BAND_LABELS, CONFIGURE
 
 

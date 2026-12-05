@@ -7,7 +7,6 @@ import hashlib
 import re
 from typing import Any
 
-from sqlalchemy import select
 
 from src.core.errors import ValidationError
 from src.models.forms import IntakeForm

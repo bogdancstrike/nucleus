@@ -8,7 +8,7 @@ from sqlalchemy import and_, func, or_, select
 
 from src.core.clock import iso
 from src.services.collaboration.chat.access import RESOURCE, USE, _member
-from src.services.collaboration.chat.unread_counts import _unread, unread_total
+from src.services.collaboration.chat.unread_counts import _unread
 
 
 def channels(session, args, *, principal) -> dict[str, Any]:

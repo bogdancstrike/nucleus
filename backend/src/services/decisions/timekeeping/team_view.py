@@ -11,7 +11,6 @@ from sqlalchemy import func, select
 from src.core.clock import iso, now
 from src.models.timekeeping import TimeEntry, Timesheet
 from src.services.decisions.timekeeping.common import APPROVE, _day, week_start
-from src.services.decisions.timekeeping.weekly import week
 
 
 def team(session, args, *, principal) -> dict[str, Any]:

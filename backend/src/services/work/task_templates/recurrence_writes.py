@@ -12,7 +12,7 @@ from src.core.errors import ValidationError
 from src.services.work.sprints import MANAGE
 from src.services.work.task_templates.template_store import FREQUENCIES, UNITS
 from src.services.work.timeline import _task, as_day
-from src.services.work.task_templates.recurrence_rules import describe_rule, next_after, recurrence
+from src.services.work.task_templates.recurrence_rules import describe_rule, next_after
 
 
 def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[str, Any]:
