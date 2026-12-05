@@ -6,15 +6,12 @@ from typing import Any
 
 from src.core import audit
 from src.core.clock import now
-from src.core.errors import ForbiddenError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.core.vocabulary import EVENT_RESPONSE
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, VIEW
 from src.services.work.calendar.serializers import _audit_state, _serialize
 from src.services.work.calendar.participants import _answers_kept
 from src.services.work.calendar.validation import _validated
+from src.services.work.calendar.event_access import _event, _require_organiser
 
 
 def get(session, event_id: Any, *, principal) -> dict[str, Any]:
@@ -101,83 +98,6 @@ def remove(session, event_id: Any, *, principal) -> dict[str, Any]:
         before=_audit_state(row),
     )
     return {"deleted": True, "id": str(row.id)}
-
-
-def respond(session, event_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    """Say whether *you* are coming.
-
-    Needs `calendar.view` and not `calendar.manage`: answering an invitation is
-    not editing a calendar. And it writes only the caller's own entry — an
-    organiser accepting on somebody's behalf turns an attendance list into a
-    guess, which is worse than an empty one.
-    """
-    principal.require(VIEW)
-    row = _event(session, event_id)
-    me = getattr(principal, "user_id", None)
-    if me is None:
-        raise ForbiddenError("Only a signed-in person can answer an invitation.")
-
-    answer = str((payload or {}).get("response") or "").strip().upper()
-    if answer not in EVENT_RESPONSE:
-        raise ValidationError(
-            "Unknown response.",
-            details={"response": answer, "allowed": list(EVENT_RESPONSE)},
-        )
-
-    entries = [dict(entry) for entry in (row.participants or []) if isinstance(entry, dict)]
-    for entry in entries:
-        if str(entry.get("user_id")) == str(me):
-            entry["response"] = answer
-            break
-    else:
-        raise ForbiddenError("You were not invited to this event.")
-
-    # Reassigned rather than mutated: a JSONB column changed in place is not
-    # seen as dirty by SQLAlchemy and the UPDATE never happens.
-    row.participants = entries
-    session.flush()
-    audit.record(
-        session,
-        action="calendar.respond",
-        resource_type="calendar_event",
-        resource_id=row.id,
-        resource_label=row.title,
-        principal=principal,
-        metadata={"response": answer},
-        message=f"answered {answer.lower().replace('_', ' ')}",
-    )
-    return _serialize(row, principal)
-
-
-def _event(session, event_id: Any) -> CalendarEvent:
-    """One event by id, accepting an occurrence id for the series it belongs to.
-
-    Deliberately tolerant: the grid hands back the id it was given, and making
-    every caller remember to split on the colon is a bug waiting for the one
-    call site that forgets.
-    """
-    raw = str(event_id or "").split(":", 1)[0]
-    row = get_or_404(
-        session,
-        CalendarEvent,
-        parse_uuid(raw, field="event_id"),
-        "That event does not exist.",
-        live=True,
-    )
-    return row
-
-
-def _require_organiser(row: CalendarEvent, principal) -> None:
-    """Only the organiser changes an event — or an administrator.
-
-    An event sits in other people's weeks, so "anybody who may write to the
-    calendar may rewrite yours" is the wrong default. `admin.access` is the
-    exception because somebody has to be able to cancel a meeting whose
-    organiser has left.
-    """
-    if row.organizer_id and row.organizer_id != getattr(principal, "user_id", None):
-        if not principal.can("admin.access"):
-            raise ForbiddenError("Only the organiser of an event can change it.")
 
 
 def _with_organiser(participants: Any, principal) -> list[dict[str, Any]] | None:

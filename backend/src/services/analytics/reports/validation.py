@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.cleaners import bounded_name, json_object, object_or_null, text
+from src.core.cleaners import bounded_name, text
+from src.core.value_cleaners import json_object, object_or_null
 from src.core.errors import ValidationError
 from src.core.shared_fields import members_step, scope_step
 from src.core.validation import Field, Schema

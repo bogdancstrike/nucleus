@@ -68,7 +68,7 @@ def _task(client, headers, title):
 def test_the_recurrence_runner_handles_gone_far_overdue_and_finished_rules(client, monkeypatch):
     from src.core.db import session_scope
     from src.models.business import Task
-    from src.models.planning import TaskRecurrence
+    from src.models.planning_templates import TaskRecurrence
 
     headers = sign_in(monkeypatch, "admin")
     gone, overdue, finished = (_task(client, headers, f"Recurrence probe {n}") for n in range(3))

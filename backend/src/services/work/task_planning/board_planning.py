@@ -33,7 +33,8 @@ def _brief(task) -> dict[str, Any]:
 def planning(session, task_id: Any, *, principal) -> dict[str, Any]:
     from src.models.business import Task
     from src.models.identity import User
-    from src.models.planning import Sprint, TaskDependency, TaskRecurrence, TaskWatcher
+    from src.models.planning import Sprint, TaskDependency, TaskWatcher
+    from src.models.planning_templates import TaskRecurrence
 
     principal.require(READ)
     task = _task(session, task_id)
@@ -118,7 +119,7 @@ def watch(session, task_id: Any, payload: Any, *, principal, on: bool) -> dict[s
 
 def lanes(session, *, principal) -> dict[str, Any]:
     from src.models.business import Task
-    from src.models.planning import TaskLaneSetting
+    from src.models.planning_templates import TaskLaneSetting
 
     principal.require(READ)
     limits = {row.status: row.wip_limit for row in session.scalars(select(TaskLaneSetting)).all()}

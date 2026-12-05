@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from src.core.cleaners import choice, flag, optional_uuid, text, unknown_named
+from src.core.cleaners import text
+from src.core.value_cleaners import choice, flag, optional_uuid, unknown_named
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.core.validation import Field, Schema
@@ -15,7 +16,7 @@ from src.core.vocabulary import (
     EVENT_RESPONSE,
     EVENT_STATUS,
 )
-from src.services.work.calendar.recurrence import _WEEKDAY_INDEX, WEEKDAYS
+from src.services.work.calendar.series_rules import _WEEKDAY_INDEX, WEEKDAYS
 
 
 def _times(out: dict[str, Any], ctx) -> None:

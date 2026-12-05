@@ -95,7 +95,7 @@ def describe_rule(rule) -> dict[str, Any]:
 
 
 def recurrence(session, task_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskRecurrence
+    from src.models.planning_templates import TaskRecurrence
 
     principal.require(READ)
     task = _task(session, task_id)
@@ -104,7 +104,7 @@ def recurrence(session, task_id: Any, *, principal) -> dict[str, Any]:
 
 
 def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskRecurrence
+    from src.models.planning_templates import TaskRecurrence
 
     principal.require(MANAGE)
     task = _task(session, task_id)
@@ -160,7 +160,7 @@ def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[st
 
 
 def clear_recurrence(session, task_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskRecurrence
+    from src.models.planning_templates import TaskRecurrence
 
     principal.require(MANAGE)
     task = _task(session, task_id)

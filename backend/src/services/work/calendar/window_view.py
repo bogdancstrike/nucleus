@@ -17,12 +17,11 @@ from src.services.work.calendar.recurrence import (
     MANAGE,
     MAX_WINDOW_DAYS,
     VIEW,
-    Occurrence,
-    _expand,
     _involves,
     _moment,
     _response_of,
 )
+from src.services.work.calendar.expansion import Occurrence, _expand
 from src.services.work.calendar.serializers import _occurrence
 
 

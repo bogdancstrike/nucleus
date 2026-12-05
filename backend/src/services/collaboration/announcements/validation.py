@@ -7,7 +7,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.cleaners import choice, flag, not_a, safe_link, text
+from src.core.cleaners import safe_link, text
+from src.core.value_cleaners import choice, flag, not_a
 from src.core.clock import iso
 from src.core.errors import NotFoundError, ValidationError
 from src.core.pagination import parse_uuid

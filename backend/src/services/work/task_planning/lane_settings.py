@@ -16,7 +16,7 @@ from src.services.work.task_planning.board_planning import lanes
 
 def set_lanes(session, payload: Any, *, principal) -> dict[str, Any]:
     """`{"IN_PROGRESS": 8, "IN_REVIEW": null}` — a limit per lane; null is none."""
-    from src.models.planning import TaskLaneSetting
+    from src.models.planning_templates import TaskLaneSetting
 
     principal.require(MANAGE)
     body = payload if isinstance(payload, dict) else {}

@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import and_, func, or_, select
 
-from src.core.cleaners import whole
+from src.core.value_cleaners import whole
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid

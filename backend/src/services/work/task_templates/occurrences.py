@@ -67,7 +67,7 @@ def occurrence(session, rule, source, when: datetime):
 def run_recurrences(session, moment: datetime | None = None) -> dict[str, Any]:
     """Make every occurrence that has come due; move each rule on."""
     from src.models.business import Task
-    from src.models.planning import TaskRecurrence
+    from src.models.planning_templates import TaskRecurrence
 
     moment = moment or now()
     rules = session.scalars(

@@ -6,13 +6,8 @@ from src.core import vocabulary
 from src.core.query import Field, FieldSet
 from src.models.business import Customer
 from src.services.records.explorer.common import common_fields as _common
-from src.services.records.explorer.model import (
-    Identity,
-    Insight,
-    Metric,
-    Resource,
-    Writable,
-)
+from src.services.records.explorer.model import Identity, Resource, Writable
+from src.services.records.explorer.insight_model import Insight, Metric
 
 
 def declare() -> Resource:

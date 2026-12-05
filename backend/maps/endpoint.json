@@ -422,7 +422,7 @@
       "api_url": "/api/work/backlog",
       "description": "Open work in no sprint, in the backlog's hand-made order.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "backlog"
       }
     },
@@ -436,7 +436,7 @@
       "api_url": "/api/work/backlog/place",
       "description": "Drop a task into a sprint or the backlog, between two neighbours.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "backlog_place"
       }
     },
@@ -478,7 +478,7 @@
       "api_url": "/api/work/epics",
       "description": "Every epic, with its progress.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "epics"
       }
     },
@@ -493,7 +493,7 @@
       "api_url": "/api/work/lanes",
       "description": "The task board's work-in-progress limits per lane.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.task_templates",
         "method_name": "lanes"
       }
     },
@@ -522,7 +522,7 @@
       "api_url": "/api/work/sprints",
       "description": "Every sprint, or a new one.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "sprint_collection"
       }
     },
@@ -538,7 +538,7 @@
       "api_url": "/api/work/sprints/<uuid:sprint_id>",
       "description": "One sprint with its scope and burndown, or a change to it.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "sprint_item"
       }
     },
@@ -552,7 +552,7 @@
       "api_url": "/api/work/sprints/<uuid:sprint_id>/complete",
       "description": "Complete a sprint and carry unfinished work over.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "sprint_complete"
       }
     },
@@ -566,7 +566,7 @@
       "api_url": "/api/work/sprints/<uuid:sprint_id>/start",
       "description": "Start a planned sprint, freezing its commitment.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "sprint_start"
       }
     },
@@ -581,7 +581,7 @@
       "api_url": "/api/work/templates",
       "description": "Task templates, or a new one.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.task_templates",
         "method_name": "template_collection"
       }
     },
@@ -597,7 +597,7 @@
       "api_url": "/api/work/templates/<uuid:template_id>",
       "description": "One task template, or a change to it.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.task_templates",
         "method_name": "template_item"
       }
     },
@@ -611,7 +611,7 @@
       "api_url": "/api/work/templates/<uuid:template_id>/use",
       "description": "Create a task from a template.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.task_templates",
         "method_name": "template_use"
       }
     },
@@ -639,7 +639,7 @@
       "api_url": "/api/work/velocity",
       "description": "Committed against completed points for recent sprints.",
       "exec_method": {
-        "module_name": "src.api.work.planning",
+        "module_name": "src.api.work.sprint_planning",
         "method_name": "velocity"
       }
     },
@@ -3532,7 +3532,7 @@
       "api_url": "/api/automations/rules/<uuid:rule_id>/graph",
       "description": "A workflow's canvas: draft, published version, versions and per-node run counts; or save the draft.",
       "exec_method": {
-        "module_name": "src.api.automation.workflows",
+        "module_name": "src.api.automation.workflow_graph",
         "method_name": "graph"
       }
     },
@@ -3546,7 +3546,7 @@
       "api_url": "/api/automations/rules/<uuid:rule_id>/publish",
       "description": "Publish the draft as the next version; refused per node if it cannot run.",
       "exec_method": {
-        "module_name": "src.api.automation.workflows",
+        "module_name": "src.api.automation.workflow_graph",
         "method_name": "publish"
       }
     },
@@ -3560,7 +3560,7 @@
       "api_url": "/api/automations/rules/<uuid:rule_id>/restore",
       "description": "Copy an earlier version into the draft.",
       "exec_method": {
-        "module_name": "src.api.automation.workflows",
+        "module_name": "src.api.automation.workflow_graph",
         "method_name": "restore"
       }
     },
@@ -3602,7 +3602,7 @@
       "api_url": "/api/automations/rules/<uuid:rule_id>/samples",
       "description": "Records from the trigger's dataset to test the workflow with.",
       "exec_method": {
-        "module_name": "src.api.automation.workflows",
+        "module_name": "src.api.automation.workflow_graph",
         "method_name": "samples"
       }
     },
@@ -3616,7 +3616,7 @@
       "api_url": "/api/automations/rules/<uuid:rule_id>/test",
       "description": "Walk one sample record through the draft and report the path, writing nothing.",
       "exec_method": {
-        "module_name": "src.api.automation.workflows",
+        "module_name": "src.api.automation.workflow_graph",
         "method_name": "test"
       }
     },

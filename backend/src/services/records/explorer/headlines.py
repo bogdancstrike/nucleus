@@ -11,7 +11,8 @@ from src.core import cache
 from src.core.errors import ValidationError
 from src.core.query import apply_filters, count_of
 from src.core.rules import compile_tree
-from src.services.records.explorer.model import Metric, Resource
+from src.services.records.explorer.model import Resource
+from src.services.records.explorer.insight_model import Metric
 from src.services.records.explorer.querying import _base_statement, _query_args
 from src.services.records.explorer.registry import resource_for
 from src.services.records.explorer.trends import _column_of, _trend

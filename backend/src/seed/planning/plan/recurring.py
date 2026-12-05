@@ -12,12 +12,8 @@ from sqlalchemy import func, select
 from src.core.clock import now
 from src.models.business import Project, Task
 from src.models.identity import User
-from src.models.planning import (
-    TaskLaneSetting,
-    TaskRecurrence,
-    TaskTemplate,
-    TaskWatcher,
-)
+from src.models.planning import TaskWatcher
+from src.models.planning_templates import TaskLaneSetting, TaskRecurrence, TaskTemplate
 from src.seed.planning.history import _Maker, _recount
 from src.seed.planning.plan.sprints import _backlog_and_timeline, _sprints
 from src.seed.planning.plan.work import _team_and_epics, _work

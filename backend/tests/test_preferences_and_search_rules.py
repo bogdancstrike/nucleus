@@ -14,7 +14,7 @@ import pytest
 
 from src.core.errors import NotFoundError, ValidationError
 from src.services.people import account as me
-from src.services.records import search
+from src.services.records import search, search_results
 
 
 @pytest.mark.parametrize(("patch", "field"), [
@@ -79,21 +79,21 @@ def test_a_person_edits_only_their_own_details(app):
 
 def test_the_search_arguments_are_checked():
     with pytest.raises(ValidationError):
-        search._per_resource({"per_resource": "many"})
+        search_results._per_resource({"per_resource": "many"})
     with pytest.raises(ValidationError):
-        search._per_resource({"per_resource": 0})
+        search_results._per_resource({"per_resource": 0})
     with pytest.raises(ValidationError):
-        search._per_resource({"per_resource": search.MAX_PER_RESOURCE + 1})
-    assert search._per_resource({}) == search.DEFAULT_PER_RESOURCE
+        search_results._per_resource({"per_resource": search_results.MAX_PER_RESOURCE + 1})
+    assert search_results._per_resource({}) == search_results.DEFAULT_PER_RESOURCE
 
 
 def test_a_long_match_is_cut_around_the_term():
     text = "lorem ipsum " * 40 + "NEEDLE in the middle " + "dolor sit " * 40
-    snippet = search._snippet(text, "needle")
+    snippet = search_results._snippet(text, "needle")
     assert "NEEDLE" in snippet and snippet.startswith("…") and snippet.endswith("…")
-    assert len(snippet) <= search.SNIPPET_WIDTH + 2
-    assert search._snippet("short", "x") == "short"
-    assert search._snippet("y" * 400, "absent").endswith("…")
+    assert len(snippet) <= search_results.SNIPPET_WIDTH + 2
+    assert search_results._snippet("short", "x") == "short"
+    assert search_results._snippet("y" * 400, "absent").endswith("…")
 
 
 @pytest.mark.database

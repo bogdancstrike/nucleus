@@ -82,15 +82,8 @@ from src.models.personal import (  # noqa: F401
     ResourceShare,
     SavedSearch,
 )
-from src.models.planning import (  # noqa: F401
-    Sprint,
-    SprintSnapshot,
-    TaskDependency,
-    TaskLaneSetting,
-    TaskRecurrence,
-    TaskTemplate,
-    TaskWatcher,
-)
+from src.models.planning import Sprint, SprintSnapshot, TaskDependency, TaskWatcher
+from src.models.planning_templates import TaskLaneSetting, TaskRecurrence, TaskTemplate
 from src.models.platform import (  # noqa: F401
     ActivityEntry,
     AlertRule,

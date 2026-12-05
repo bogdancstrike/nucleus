@@ -63,7 +63,8 @@ def test_a_message_that_is_not_text_is_refused_before_the_model(client, monkeypa
 
 
 def test_the_text_and_flag_cleaners():
-    from src.core.cleaners import flag_of, string_of
+    from src.core.cleaners import string_of
+    from src.core.value_cleaners import flag_of
     from src.core.errors import ValidationError
 
     assert string_of(None, field="f") == "" and string_of("a", field="f") == "a"

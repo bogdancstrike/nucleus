@@ -16,10 +16,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "listing", "detail", "create", "update", "remove", "_name", "_color", "_folder_for",
         "overview",
     ),
-    "document_store": (
-        "_stalled", "serialize_document", "documents", "add_documents", "storage_extension",
-        "start_pending", "_document", "document_detail", "reprocess", "remove_document",
-    ),
+    "document_store": ("documents", "_document", "document_detail", "reprocess", "remove_document"),
+    "document_intake": ("add_documents", "storage_extension", "start_pending"),
+    "document_views": ("_stalled", "serialize_document"),
     "retrieval": ("passage", "search", "_STOP", "_terms", "_source"),
     "asking": (
         "SYSTEM_PROMPT", "ask", "_thread", "_prompt", "_MARKER", "cite", "_citation",

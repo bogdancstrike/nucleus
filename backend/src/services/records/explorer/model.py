@@ -3,53 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
-from src.core.query import Field, FieldSet
-
-
-@dataclass(frozen=True, slots=True)
-class Metric:
-    """One headline number a dataset can answer about itself.
-
-    Declared beside the fields rather than computed in a page, for the same
-    reason the field catalogue is: a number a screen works out for itself is a
-    second definition of it, and the two disagree the first time somebody
-    changes what "open" means.
-    """
-
-    key: str
-    label: str
-    #: `count` · `sum` · `avg` · `share` — `share` is the percentage of rows
-    #: matching `equals`, which is how "SLA breached" and "overdue" are asked.
-    kind: str = "count"
-    #: The field aggregated. Required for `sum` and `avg`.
-    field: str = ""
-    #: For `count` and `share`: restrict to rows whose `field` is one of these.
-    equals: tuple[str, ...] = ()
-    #: How the client should render it: `number` · `currency` · `percent` ·
-    #: `hours`. A formatting hint, not a unit conversion.
-    format: str = "number"
-    hint: str = ""
-
-
-@dataclass(frozen=True, slots=True)
-class Insight:
-    """What a dataset can say about the rows currently in view.
-
-    Three shapes, because three questions are worth answering above a list:
-    *how much* (metrics), *of what kinds* (breakdowns) and *going which way*
-    (a trend). Anything more specific belongs on a report.
-    """
-
-    metrics: tuple[Metric, ...] = ()
-    #: Faceted fields worth charting rather than only filtering by.
-    breakdowns: tuple[str, ...] = ()
-    #: The date field a time series is drawn over, when one makes sense.
-    trend: str = ""
-    #: Aggregated alongside the trend, when the dataset has money or effort in
-    #: it. Empty means the trend counts rows.
-    trend_value: str = ""
+from src.core.query import FieldSet
+from src.services.records.explorer.references import references_of
+from src.services.records.explorer.insight_model import Insight
 
 
 @dataclass(frozen=True, slots=True)
@@ -164,37 +122,3 @@ class Resource:
             if value:
                 return str(value)
         return str(getattr(row, "id", ""))
-
-
-#: Datasets that are pickable but not explorable. People have a directory of
-#: their own (`/api/directory/people`), which is the business card a viewer is
-#: allowed to see rather than the user administration record.
-_PICKABLE_TABLES = {"users": "user"}
-
-
-#: The dataset registry, bound by `explorer.registry` when it loads: a field
-#: names the dataset its foreign key points at without the model importing the
-#: registry that is built from it.
-_registry: Callable[[], dict[str, Any]] = dict
-
-
-def bind_registry(provider: Callable[[], dict[str, Any]]) -> None:
-    global _registry
-    _registry = provider
-
-
-def references_of(field: Field) -> str:
-    """Which dataset a foreign-key column points at, named as a picker wants it.
-
-    Derived from the schema, never listed here: the column already carries its
-    `ForeignKey`, and a second table-to-dataset mapping kept by hand is wrong
-    the first time anybody adds a relation.
-    """
-    for key in getattr(field.column, "foreign_keys", set()) or set():
-        table = key.column.table.name
-        if table in _PICKABLE_TABLES:
-            return _PICKABLE_TABLES[table]
-        for resource in _registry().values():
-            if getattr(resource.model, "__tablename__", "") == table:
-                return resource.key
-    return ""

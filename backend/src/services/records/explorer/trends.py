@@ -8,7 +8,8 @@ from sqlalchemy import Numeric, func, select
 from sqlalchemy import cast as sql_cast
 
 from src.core.errors import ValidationError
-from src.services.records.explorer.model import Insight, Resource
+from src.services.records.explorer.model import Resource
+from src.services.records.explorer.insight_model import Insight
 
 #: Buckets in a trend. Enough to see a shape, few enough to read the axis.
 TREND_BUCKETS = 30

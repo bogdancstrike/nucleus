@@ -6,7 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, or_, select
 
-from src.core.cleaners import flag_of, string_of
+from src.core.cleaners import string_of
+from src.core.value_cleaners import flag_of
 from src.config import Config
 from src.core.clock import now
 from src.core.errors import NotFoundError, ValidationError

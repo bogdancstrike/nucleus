@@ -1,6 +1,6 @@
 """Size and shape guards: files stay small, and imports form a tree.
 
-The backend refactor brought every service and API module under 200 lines;
+Every module is held to 150 lines (tests too);
 this keeps it there. A file over the limit is either a justified permanent
 exception (data tables) or listed in a *ratchet*: its current size is its
 ceiling, it may only shrink, and it leaves the list once it is under the
@@ -10,27 +10,25 @@ limit. See docs/architecture/backend/structure.md.
 from __future__ import annotations
 
 import ast
+import json
 import pathlib
 
 import pytest
 
 BACKEND = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_LIMIT = 200
-TEST_LIMIT = 400
+SOURCE_LIMIT = 150
+TEST_LIMIT = 150
 
 #: Over the limit by nature: data, not logic.
 PERMANENT: dict[str, str] = {
     "src/core/feature_catalogue/catalogue.py": "the feature catalogue: one declarative table of 55 features, data not logic",
 }
 
-#: Still to be split (seed, models, a few core modules). Ceiling = today's size.
-SOURCE_RATCHET: dict[str, int] = {
-    "src/api/work/planning.py": 206,
-}
-
-TEST_RATCHET: dict[str, int] = {
-
-}
+#: Still to be split, each at its current size: a file may only shrink, and
+#: leaves the list once it is under the limit (`structure_ratchet.json`).
+_RATCHET = json.loads((pathlib.Path(__file__).with_name("structure_ratchet.json")).read_text())
+SOURCE_RATCHET: dict[str, int] = _RATCHET["src"]
+TEST_RATCHET: dict[str, int] = _RATCHET["tests"]
 
 
 def _lines(path: pathlib.Path) -> int:

@@ -5,10 +5,9 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "model": (
-        "Metric", "Insight", "Writable", "Identity", "Resource", "_PICKABLE_TABLES",
-        "references_of",
-    ),
+    "model": ("Writable", "Identity", "Resource"),
+    "insight_model": ("Metric", "Insight"),
+    "references": ("_PICKABLE_TABLES", "references_of"),
     "common": ("common_fields",),
     "registry": ("_resources", "resources", "resource_for"),
     "offering": ("catalogue",),

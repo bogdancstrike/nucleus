@@ -9,12 +9,8 @@ from src.core.clock import iso
 from src.core.naming import initials
 from src.core.vocabulary import EVENT_FREQUENCY
 from src.models.business import CalendarEvent
-from src.services.work.calendar.recurrence import (
-    MANAGE,
-    Occurrence,
-    _involves,
-    _response_of,
-)
+from src.services.work.calendar.recurrence import MANAGE, _involves, _response_of
+from src.services.work.calendar.expansion import Occurrence
 
 
 def _occurrence(

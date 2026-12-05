@@ -35,7 +35,7 @@ JOBS = {
 
 
 def _template(session, template_id: Any):
-    from src.models.planning import TaskTemplate
+    from src.models.planning_templates import TaskTemplate
 
     identifier = parse_uuid(template_id, field="template_id")
     row = session.scalars(
@@ -80,7 +80,7 @@ def serialize_template(row) -> dict[str, Any]:
 
 
 def templates(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskTemplate
+    from src.models.planning_templates import TaskTemplate
 
     principal.require(READ)
     statement = select(TaskTemplate).where(TaskTemplate.deleted_at.is_(None))
@@ -156,7 +156,7 @@ def _apply_fields(row, body: dict[str, Any], *, creating: bool) -> None:
 
 
 def create_template(session, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskTemplate
+    from src.models.planning_templates import TaskTemplate
 
     principal.require(MANAGE)
     body = payload if isinstance(payload, dict) else {}

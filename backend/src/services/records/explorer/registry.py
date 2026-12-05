@@ -14,10 +14,8 @@ from src.services.records.explorer.datasets import (
     task,
     ticket,
 )
-from src.services.records.explorer.model import (
-    Resource,
-    bind_registry,
-)
+from src.services.records.explorer.model import Resource
+from src.services.records.explorer.references import bind_registry
 
 
 @functools.lru_cache(maxsize=1)

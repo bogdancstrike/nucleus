@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.cleaners import bounded_name, flag, json_object, text
+from src.core.cleaners import bounded_name, text
+from src.core.value_cleaners import flag, json_object
 from src.core.errors import ValidationError
 from src.core.pagination import PAGE_SIZE_CHOICES
 from src.core.rules import compile_tree, describe_tree, rule_count

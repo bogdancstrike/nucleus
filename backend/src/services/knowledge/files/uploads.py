@@ -6,7 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 from src.core import audit, storage
-from src.core.cleaners import whole
+from src.core.value_cleaners import whole
 from src.core.clock import now
 from src.core.errors import ConflictError, NotFoundError, ValidationError
 from src.models.content import FileObject
