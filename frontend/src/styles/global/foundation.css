@@ -159,10 +159,28 @@ body {
   flex: 1 1 auto; min-height: 0; overflow: auto;
   display: flex; flex-direction: column;
 }
+/* A pane that is a plain block rather than an AntD card has no body to do
+   the scrolling, so it scrolls itself. Without this, `min-height: 0` let the
+   fill region squeeze it to the window while its rows spilled out below the
+   glass onto the bare background — the jobs list at 2560×907 ended its card
+   after ten rows (every `ListPanel`, and the other div panes, alike). */
+.nu-pane:not(.ant-card) { overflow: auto; }
 /* A pane whose body is a table: the table takes the height and the rows
    scroll under a header that stays. */
 .nu-pane--table > .ant-card-body { padding: 0; }
 .nu-pane--table .ant-table-wrapper { flex: 1 1 auto; min-height: 0; }
+/* In a div pane the pane itself is the scroller — both ways — so the table's
+   own wrappers must not be (the admin lists make them scroll sideways for
+   narrow screens), or the header could not stick to the pane's top. */
+@media (min-width: 1101px) {
+  .nu-pane--table:not(.ant-card) .ant-table-container,
+  .nu-pane--table:not(.ant-card) .ant-table-content { overflow: visible !important; }
+  .nu-pane--table:not(.ant-card) .ant-table-thead > tr > th {
+    position: sticky; top: calc(-1 * var(--nu-pane-pad, 0px)); z-index: 3;
+    background: var(--nu-surface-raised) !important; /* over the skin's transparent header */
+    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  }
+}
 /* rc-table measures column widths (sticky, scroll or fixed) in an aria-hidden
    row that clones each header title — the selection column's "Select all"
    checkbox included, so a keyboard could reach an input a screen reader is
@@ -178,7 +196,7 @@ body {
   #nu-main { display: block; }
   .nu-fill { display: block; }
   .nu-pane { height: auto; }
-  .nu-pane > .ant-card-body { overflow: visible; }
+  .nu-pane > .ant-card-body, .nu-pane:not(.ant-card) { overflow: visible; }
 }
 
 /* ── page furniture ─────────────────────────────────────────────────── */
