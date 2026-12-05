@@ -17,7 +17,22 @@ export function WaitingStrip({ page }: { page: HomePageData }) {
       data-settled={settling ? "no" : "yes"}
     >
       {settling ? (
-        <Skeleton active paragraph={{ rows: 1 }} title={false} />
+        // Cards in the strip's own grid while the counts settle — on a phone
+        // two rows of them — rather than one skeleton line the strip then
+        // grew out of, pushing the brief and the cards beneath it down.
+        <div className="nu-home-waiting" aria-hidden>
+          {[0, 1, 2, 3].map((index) => (
+            <span key={index} className="nu-waitcard nu-waitcard--pending">
+              <Skeleton.Avatar active shape="square" className="nu-waitcard-icon" />
+              <span className="nu-waitcard-count">{"\u00a0"}</span>
+              <span className="nu-waitcard-label">
+                {"\u00a0"}
+                <br />
+                {"\u00a0"}
+              </span>
+            </span>
+          ))}
+        </div>
       ) : waiting.length === 0 ? (
         <Alert
           type="success"

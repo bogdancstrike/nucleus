@@ -64,6 +64,8 @@
   box-shadow: var(--nu-glass-shadow);
   animation: nxRise 0.7s var(--nx-ease) both;
 }
+.nx-ov-home .nu-waitcard--pending { animation: none; border-left-color: var(--nu-glass-border); }
+.nx-ov-home .nu-waitcard--pending .nu-waitcard-icon { background: none; }
 .nx-ov-home .nu-waitcard:hover { background: var(--nu-glass-strong); border-color: var(--nu-glass-border); border-left-color: var(--nu-accent); }
 .nx-ov-home .nu-waitcard-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--nu-tint); color: var(--nu-accent-ink); flex-shrink: 0; }
 /* Count and label stack beside the chip. */
