@@ -13,6 +13,7 @@ One module per backend area: the request and response types and a small object o
 | `apiClients.ts` | API clients and their credentials (§25) |
 | `approvals.ts` | The approvals inbox (Time & decisions) |
 | `assistant.ts` | The AI assistant (§41–46): conversations, a streamed turn, described filters, the daily brief and page help |
+| `assistantLibrary.ts` | The assistant's library (§41): projects that group conversations under their own instructions, saved prompts, and the Data-mode tools a reader can switch off |
 | `assistantHarness.ts` | The assistant as a small harness (§41): how full a conversation's context is, compacting it now, and the reader's assistant settings (kept in the `assistant` preference section, saved through `/api/me`) |
 | `audit.ts` | How a field moved |
 | `automations.ts` | Automations — condition → action, on the same tree the search builds (§49) |
@@ -84,6 +85,7 @@ One module per backend area: the request and response types and a small object o
 - `apiClients.ts` — `apiClientsApi`
 - `approvals.ts` — `approvalsApi`, `age`
 - `assistant.ts` — `assistantApi`, `parseEvents`, `streamTurn`
+- `assistantLibrary.ts` — `libraryApi`, `LIBRARY_LIMITS`
 - `assistantHarness.ts` — `contextUsed`, `ASSISTANT_DEFAULTS`, `STYLE_LABELS`, `harnessApi`
 - `audit.ts` — `auditApi`
 - `automations.ts` — `automationsApi`

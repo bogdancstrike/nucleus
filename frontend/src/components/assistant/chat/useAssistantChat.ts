@@ -29,6 +29,8 @@ export function useAssistantChat(
   conversationId: string | null,
   initialMode: AssistantMode,
   onConversationChange?: (id: string) => void,
+  /** A new conversation is filed in this project. */
+  projectId?: string | null,
 ) {
   const { message } = App.useApp();
   const queryClient = useQueryClient();
@@ -54,6 +56,7 @@ export function useAssistantChat(
   const refresh = async (id: string) => {
     await queryClient.invalidateQueries({ queryKey: queryKeys.assistantConversation(id) });
     await queryClient.invalidateQueries({ queryKey: queryKeys.assistantConversations() });
+    if (projectId) await queryClient.invalidateQueries({ queryKey: queryKeys.assistantProjects() });
   };
 
   const changeMode = async (next: AssistantMode) => {
@@ -95,7 +98,8 @@ export function useAssistantChat(
     let createdId: string | null = null;
     try {
       if (!id) {
-        const created = await assistantApi.create(mode === "data" ? { mode, sources } : { mode });
+        const project = projectId ? { project_id: projectId } : {};
+        const created = await assistantApi.create(mode === "data" ? { mode, sources, ...project } : { mode, ...project });
         id = created.id;
         queryClient.setQueryData(queryKeys.assistantConversation(id), created);
         createdId = id;

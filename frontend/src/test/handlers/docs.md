@@ -7,6 +7,7 @@ The MSW handlers for the larger areas, each with a little in-memory state so a t
 | File | What it is |
 | --- | --- |
 | `assistant.ts` | The assistant's API (§41–46), mocked with a little in-memory state so a test can create, rename, delete and talk to a conversation and see the history change |
+| `assistantLibrary.ts` | The assistant's library — projects, saved prompts and the Data-mode tools — mocked with in-memory state a test can read back |
 | `collab.ts` | Collaboration's API (§47–49), mocked with a little in-memory state: chat channels whose messages are comments, presence, the wiki's spaces, pages, history, links and meeting notes |
 | `collabChatRoutes.ts` | Mocked API: chat channels and conversations |
 | `collabFixtures.ts` | Chat channels and messages, and wiki spaces and pages, that the collaboration handlers serve and tests reset |
@@ -36,6 +37,7 @@ The MSW handlers for the larger areas, each with a little in-memory state so a t
 ## Entry points and exports
 
 - `assistant.ts` — `assistantState`, `resetAssistant`, `brief`, `filterSuggestion`, `assistantHandlers`, `meWithAi`
+- `assistantLibrary.ts` — `libraryState`, `resetLibrary`, `LIBRARY_TOOLS`, `assistantLibraryHandlers`
 - `collab.ts` — `collabHandlers`, `ME`, `MARA`, `OTTO`, `collabCalls`, `resetCollab`
 - `collabChatRoutes.ts` — `collabChatHandlers`
 - `collabFixtures.ts` — `NOW`, `ME`, `MARA`, `OTTO`, `people`, `channel`, `msg`, `channels`…

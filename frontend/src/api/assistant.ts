@@ -141,12 +141,14 @@ export type TurnEvent =
 const BASE = "/api/assistant";
 
 export const assistantApi = {
-  conversations: (q = "", signal?: AbortSignal) =>
-    request<ConversationPage>(`${BASE}/conversations`, { params: { q, page_size: 100 }, signal }),
-  create: (body: { mode?: AssistantMode; title?: string; sources?: AssistantSources } = {}) =>
+  /** `project`: a project's id, `none` for the unfiled ones, or nothing for all. */
+  conversations: (q = "", signal?: AbortSignal, project?: string | null) =>
+    request<ConversationPage>(`${BASE}/conversations`, { params: { q, page_size: 100, ...(project ? { project } : {}) }, signal }),
+  create: (body: { mode?: AssistantMode; title?: string; sources?: AssistantSources; project_id?: string | null } = {}) =>
     request<Conversation>(`${BASE}/conversations`, { method: "POST", body }),
   get: (id: string, signal?: AbortSignal) => request<Conversation>(`${BASE}/conversations/${id}`, { signal }),
-  update: (id: string, body: { title?: string; mode?: AssistantMode; sources?: AssistantSources }) =>
+  /** `project_id: null` takes it out of its project. */
+  update: (id: string, body: { title?: string; mode?: AssistantMode; sources?: AssistantSources; project_id?: string | null }) =>
     request<Conversation>(`${BASE}/conversations/${id}`, { method: "PATCH", body }),
   remove: (id: string) => request<{ id: string; deleted: boolean }>(`${BASE}/conversations/${id}`, { method: "DELETE" }),
   usage: (signal?: AbortSignal) => request<AiUsage>(`${BASE}/usage`, { signal }),

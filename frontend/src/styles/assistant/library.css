@@ -1,0 +1,27 @@
+/* The assistant's library (§41): the project switcher in the rail, the saved
+   prompts in the composer, and their sections in the settings drawer. */
+
+/* ── Projects in the rail ─────────────────────────────────────────────── */
+.nx-ai-projects { display: flex; align-items: center; gap: 6px; }
+.nx-ai-projects .ant-select { flex: 1; min-width: 0; }
+.nx-ai-project-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nx-ai-project-count { font-size: 11.5px; color: var(--nu-text-tertiary); }
+.nx-ai-projects-wrap { display: flex; flex-direction: column; gap: 4px; }
+.nx-ai-project-note { margin: 0; border: 0; background: none; padding: 2px 4px; text-align: left; cursor: pointer; font: inherit; border-radius: 8px; font-size: 12px; color: var(--nu-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nx-ai-project-note:hover, .nx-ai-project-note:focus-visible { color: var(--nu-text); background: rgba(var(--nu-ink-rgb), .05); }
+
+/* ── Saved prompts ────────────────────────────────────────────────────── */
+.nx-ai-prompts { width: min(360px, 80vw); display: flex; flex-direction: column; gap: 8px; }
+.nx-ai-prompts-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.nx-ai-prompt { text-align: left; border: 0; background: none; border-radius: 12px; padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; color: var(--nu-text); font: inherit; }
+.nx-ai-prompt:hover, .nx-ai-prompt:focus-visible { background: var(--nu-tint); }
+.nx-ai-prompt-title { font-weight: 600; font-size: 13px; }
+.nx-ai-prompt-text { font-size: 12px; color: var(--nu-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Settings drawer sections ─────────────────────────────────────────── */
+.nx-ai-settings-section { margin: 18px 0 6px; font-size: 13px; font-weight: 700; color: var(--nu-text); }
+.nx-ai-settings-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--nu-glass-border); }
+.nx-ai-settings-row:first-of-type { border-top: 0; }
+.nx-ai-settings-row > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-ai-settings-row small { color: var(--nu-text-secondary); font-size: 12px; }
+.nx-ai-settings-actions { display: flex; gap: 2px; flex-shrink: 0; }

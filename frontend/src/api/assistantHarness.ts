@@ -7,10 +7,8 @@ import { request } from "./client";
 
 /** How full a conversation's context is, in estimated tokens. */
 export interface ContextUse {
-  /** Everything sent: the system prompt and the messages (newer servers). */
-  used?: number;
-  /** The messages only (older servers say only this). */
-  tokens?: number;
+  /** Everything sent each turn: the system prompt and the messages. */
+  used: number;
   system?: number;
   messages?: number;
   budget: number;
@@ -18,8 +16,8 @@ export interface ContextUse {
   compacted: boolean;
 }
 
-/** Tokens in use, whichever shape the server answered with. */
-export const contextUsed = (context: ContextUse): number => context.used ?? context.tokens ?? 0;
+/** Tokens in use. */
+export const contextUsed = (context: ContextUse): number => context.used;
 
 export type AssistantStyle = "concise" | "balanced" | "detailed" | "bullets" | "formal" | "friendly";
 
@@ -33,10 +31,12 @@ export interface AssistantSettings {
   /** Summarise older messages once the budget is three quarters full. */
   autocompact: boolean;
   context_budget: 4000 | 8000 | 16000 | 32000;
+  /** Data-mode tools left out of every turn (names from `GET /api/assistant/tools`). */
+  tools_off: string[];
 }
 
 export const ASSISTANT_DEFAULTS: AssistantSettings = {
-  style: "balanced", instructions: "", rich_ui: true, autocompact: true, context_budget: 8000,
+  style: "balanced", instructions: "", rich_ui: true, autocompact: true, context_budget: 8000, tools_off: [],
 };
 
 export const STYLE_LABELS: Record<AssistantStyle, string> = {

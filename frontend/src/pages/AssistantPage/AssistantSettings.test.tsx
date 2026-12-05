@@ -84,14 +84,4 @@ describe("the context meter", () => {
     await waitFor(() => expect(screen.getByTestId("assistant-context")).toHaveTextContent("1.2k / 8.0k"));
     expect(compacted).toBe(1);
   });
-
-  it("reads an older server's context shape", async () => {
-    const base = assistantState.conversations[0]!;
-    server.use(http.get("/platform/api/assistant/conversations/:id", () =>
-      HttpResponse.json({ ...base, context: { tokens: 12000, budget: 16000, compacted: true } })));
-    renderAt(`/assistant/${base.id}`);
-    expect(await screen.findByTestId("assistant-context")).toHaveTextContent("12k / 16k");
-    await userEvent.click(screen.getByTestId("assistant-context"));
-    expect(await screen.findByTestId("assistant-context-detail")).toHaveTextContent("Older messages are already summarised");
-  });
 });

@@ -10,6 +10,8 @@ The parts of a conversation: its data hook (`useAssistantChat`), the empty threa
 | `EmptyThread.tsx` | A conversation with nothing in it yet: what to ask, by mode |
 | `LiveAnswer.tsx` | The answer being written: the question, the tools it is using, the text so far |
 | `MessageBubble.tsx` | Exports `MessageBubble`. |
+| `PromptLibrary.tsx` | The saved prompts, from the composer: a button that opens them with a search; choosing one puts its text in the box and stamps it as used; "Save as prompt" keeps what was typed |
+| `PromptModal.tsx` | Saving a prompt, or changing one: a title and the text; asks before discarding |
 | `useAssistantChat.ts` | One conversation as data: its messages, its mode and sources (held locally until the first message creates it), the answer streaming in, and the actions — send a turn, regenerate, stop, change mode or sources |
 
 ## Tests
@@ -22,6 +24,8 @@ The parts of a conversation: its data hook (`useAssistantChat`), the empty threa
 - `EmptyThread.tsx` — `EmptyThread`
 - `LiveAnswer.tsx` — `LiveAnswer`
 - `MessageBubble.tsx` — `MessageBubble`
+- `PromptLibrary.tsx` — `PromptLibrary`
+- `PromptModal.tsx` — `PromptModal`, `titleFrom`
 - `useAssistantChat.ts` — `useAssistantChat`
 
 ## Neighbours

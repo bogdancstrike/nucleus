@@ -33,6 +33,7 @@
 ## Folders
 
 - [`src/styles/admin`](admin/docs.md) — admin.css parts
+- [`src/styles/assistant`](assistant/docs.md) — assistant.css parts
 - [`src/styles/decisions`](decisions/docs.md) — decisions.css parts
 - [`src/styles/find`](find/docs.md) — find.css parts
 - [`src/styles/glass`](glass/docs.md) — The glass skin

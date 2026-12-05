@@ -112,18 +112,21 @@ const find = (id: unknown) => assistantState.conversations.find((c) => c.id === 
 
 export const assistantHandlers = [
   http.get("/platform/api/assistant/conversations", ({ request }) => {
-    const q = new URL(request.url).searchParams.get("q")?.toLowerCase() ?? "";
+    const url = new URL(request.url);
+    const q = url.searchParams.get("q")?.toLowerCase() ?? "";
+    const project = url.searchParams.get("project");
     const items = assistantState.conversations
       .filter((c) => !q || c.title.toLowerCase().includes(q))
+      .filter((c) => !project || (project === "none" ? !c.project_id : c.project_id === project))
       .map(({ messages: _messages, ...rest }) => rest);
     return HttpResponse.json({ items, total: items.length, page: 1, page_size: 100, pages: 1 });
   }),
   http.post("/platform/api/assistant/conversations", async ({ request }) => {
-    const body = (await request.json()) as { mode?: "general" | "data" };
+    const body = (await request.json()) as { mode?: "general" | "data"; project_id?: string | null };
     const created: Conversation = {
       id: `c-${assistantState.conversations.length + 1}-${Math.random().toString(16).slice(2, 6)}`,
       title: "New conversation", mode: body.mode ?? "general", message_count: 0, last_message_at: null,
-      created_at: at, updated_at: at, messages: [],
+      created_at: at, updated_at: at, messages: [], project_id: body.project_id ?? null,
     };
     assistantState.conversations.unshift(created);
     return HttpResponse.json(created, { status: 201 });

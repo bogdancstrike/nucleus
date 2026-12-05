@@ -1,5 +1,6 @@
 /* The AI assistant (§41–46): chat, rail, launcher, brief, described filters,
    page help. Every colour is a theme token, so light and dark follow. */
+@import "./assistant/library.css";
 
 /* ── Page ─────────────────────────────────────────────────────────────── */
 .nx-ai-page { display: flex; flex-direction: column; gap: 16px; min-height: 0; }

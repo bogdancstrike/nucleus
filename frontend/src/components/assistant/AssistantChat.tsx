@@ -25,6 +25,7 @@ import { MessageBubble } from "./chat/MessageBubble";
 import { AskContext } from "@/components/genui/RichAnswer";
 import { plainText } from "@/components/genui/segments";
 import { useAssistantChat } from "./chat/useAssistantChat";
+import { PromptLibrary } from "./chat/PromptLibrary";
 import { SourcePicker } from "./SourcePicker";
 
 export interface AssistantChatProps {
@@ -36,14 +37,16 @@ export interface AssistantChatProps {
   onNavigate?: () => void;
   /** The mode a brand-new conversation starts in. */
   initialMode?: AssistantMode;
+  /** A new conversation is filed in this project. */
+  projectId?: string | null;
 }
 
-export function AssistantChat({ conversationId, onConversationChange, compact, onNavigate, initialMode = "general" }: AssistantChatProps) {
+export function AssistantChat({ conversationId, onConversationChange, compact, onNavigate, initialMode = "general", projectId }: AssistantChatProps) {
   const { message } = App.useApp();
   const [draft, setDraft] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
   const { conversation, mode, sources, messages, streaming, live, failure, changeMode, changeSources, run, stop } =
-    useAssistantChat(conversationId, initialMode, onConversationChange);
+    useAssistantChat(conversationId, initialMode, onConversationChange, projectId);
 
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- jsdom has no scrollIntoView
@@ -123,6 +126,7 @@ export function AssistantChat({ conversationId, onConversationChange, compact, o
           send();
         }}
       >
+        {!compact && <PromptLibrary draft={draft} onInsert={setDraft} disabled={streaming} />}
         <Input.TextArea
           value={draft}
           onChange={(event) => setDraft(event.target.value)}

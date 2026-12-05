@@ -3,6 +3,18 @@ import type { GuardedLayer } from "./types";
 /** Dialogs that ask before discarding: what they hold costs something to retype. */
 export const GUARDED_DIALOGS: readonly GuardedLayer[] = [
   {
+    module: "components/assistant/chat/PromptModal.tsx",
+    what: "prompt",
+    guarded: true,
+    because: "A saved prompt is usually a paragraph worth keeping (that is why it is being saved); a click outside the modal would throw the typing away.",
+  },
+  {
+    module: "pages/AssistantPage/ProjectDrawer.tsx",
+    what: "project",
+    guarded: true,
+    because: "A project's instructions are prose added to every conversation in it, written in one sitting; closing the drawer by accident would lose all of it.",
+  },
+  {
     module: "components/records/RecordForm/index.tsx",
     what: "record",
     guarded: true,

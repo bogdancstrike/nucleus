@@ -1,6 +1,7 @@
 /** Mocked API: the area handler sets, then integrations. */
 
 import { assistantHandlers } from "@/test/handlers/assistant";
+import { assistantLibraryHandlers } from "@/test/handlers/assistantLibrary";
 import { collabHandlers } from "@/test/handlers/collab";
 import { decisionHandlers } from "@/test/handlers/decisions";
 import { developerHandlers } from "@/test/handlers/developers";
@@ -19,6 +20,7 @@ export const integrationHandlers = [
   ...recordsAnalyticsHandlers,
   ...collabHandlers,
   ...assistantHandlers,
+  ...assistantLibraryHandlers,
   ...knowledgeHandlers,
   ...decisionHandlers,
   ...insightsHandlers,

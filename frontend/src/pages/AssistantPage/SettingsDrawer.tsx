@@ -3,13 +3,17 @@
  * instructions, rich answers, and how much history it keeps before
  * summarising. Saved as each changes, to the `assistant` preference section,
  * so they apply to every conversation — here, in the side panel and in Ask
- * your documents.
+ * your documents. Below them: the Data-mode tools to switch off, and the saved
+ * prompts to change or delete.
  */
 import { Drawer, Form, Input, Segmented, Select, Switch, Typography } from "antd";
 import { useEffect, useState } from "react";
 
 import { STYLE_LABELS, type AssistantSettings } from "@/api/assistantHarness";
 import { usePreferences } from "@/settings/PreferencesProvider";
+
+import { SavedPrompts } from "./SavedPrompts";
+import { ToolSwitches } from "./ToolSwitches";
 
 const BUDGETS = [4000, 8000, 16000, 32000] as const;
 
@@ -46,6 +50,8 @@ export function SettingsDrawer({ open, onClose, extra }: { open: boolean; onClos
             options={BUDGETS.map((value) => ({ value, label: `${value / 1000}k` }))} />
         </Form.Item>
       </Form>
+      <ToolSwitches />
+      <SavedPrompts />
       {extra}
       <Typography.Paragraph className="nx-ai-muted">
         These apply to every conversation. A project can add its own instructions on top.
