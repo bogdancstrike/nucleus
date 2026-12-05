@@ -56,9 +56,11 @@ def seed(session) -> dict[str, int]:
         if existing is not None:
             first_admin = first_admin or (existing if username == "admin" else None)
             # A saved suggestion follows its template: when the template gains
-            # components, the saved page is rebuilt (never one the owner edited).
-            if existing.source == "suggested" and existing.spec != spec:
-                existing.spec, existing.title, existing.summary = spec, spec["title"], spec["summary"] or None
+            # components, the saved page is rebuilt — keeping its title, the
+            # one thing its owner can edit (a rename is not a template change).
+            if existing.source == "suggested" and {**existing.spec, "title": spec["title"]} != spec:
+                spec = {**spec, "title": existing.title}
+                existing.spec, existing.summary = spec, spec["summary"] or None
                 existing.rendered, errors = specs.bind(session, spec, principal=_principal(user))
                 existing.warnings, existing.datasets = errors or None, specs.queries_of(spec)
                 existing.refreshed_at = now()

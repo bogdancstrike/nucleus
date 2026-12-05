@@ -114,11 +114,17 @@ def test_every_template_binds_cleanly_and_saved_suggestions_follow_their_templat
         row = session.query(Insight).filter(Insight.source == "suggested", Insight.question ==
                                             SUGGESTIONS["order"][0]["question"], Insight.deleted_at.is_(None)).first()
         assert row is not None
+        # The owner's rename alone is not a template change, and survives one.
+        row.title, row.spec = "Renamed", {**row.spec, "title": "Renamed"}
+        session.flush()
+        seeded.seed(session)
+        assert row.title == "Renamed" and row.spec["title"] == "Renamed"
         row.spec = {**row.spec, "blocks": row.spec["blocks"][:1]}
         session.flush()
         assert seeded.seed(session)["insights"] >= 1
         assert len(row.spec["blocks"]) == len(SUGGESTIONS["order"][0]["spec"]["blocks"])
         assert any(b["type"] == "map" for b in row.rendered["blocks"])
+        assert row.title == "Renamed" and row.spec["title"] == "Renamed"
 
 
 @pytest.mark.database
