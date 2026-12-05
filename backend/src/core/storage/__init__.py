@@ -15,5 +15,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "INLINE_SAFE_TYPES", "presentation",
     ),
     "object_storage": ("ObjectStorage",),
-    "local": ("LocalStorage", "_store", "for_config"),
+    "local": ("LocalStorage",),
+    "configured": ("_store", "for_config"),
 })

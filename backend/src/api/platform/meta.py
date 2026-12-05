@@ -117,12 +117,12 @@ def routes(call: Call):
     Published rather than derived in the browser: a generated API client that
     guesses at the surface is a client that drifts from it.
     """
-    from src.api import endpoint_map
+    from src.api import endpoint_routes
 
-    surface = endpoint_map.routes()
+    surface = endpoint_routes.routes()
     return {
         "prefix": Config.API_PREFIX,
-        "namespaces": endpoint_map.namespaces(),
+        "namespaces": endpoint_routes.namespaces(),
         "items": surface,
         "total": len(surface),
     }, 200

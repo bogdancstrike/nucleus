@@ -7,7 +7,7 @@ import uuid
 
 import pytest
 
-from src.api.collaboration.websocket import still_valid
+from src.core.auth.socket_validity import still_valid
 
 
 def test_an_expired_token_ends_the_socket():

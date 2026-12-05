@@ -19,6 +19,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "tables": ("_resolve_table", "_resolve_metrics", "_metric", "_cell"),
     "page_settings": ("_page", "_is_hex"),
     "validation": ("_validated", "_blocks"),
+    "block_cleaners": ("CLEANERS",),
     "serializers": (
         "_visible", "_owned", "_period_label", "_copy_name", "_slug", "_serialize", "_state",
     ),

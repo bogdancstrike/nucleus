@@ -14,11 +14,11 @@ from src.core.repository import get_or_404
 from src.models.forms import FormSubmission, IntakeForm
 from src.services.decisions.forms.field_checks import (
     DEFAULT_SETTINGS,
-    FIELD_TYPES,
     MANAGE,
     VIEW,
     targets_catalogue,
 )
+from src.services.decisions.forms.field_checker import FIELD_TYPES
 
 
 def _body(row: IntakeForm, *, full: bool = True) -> dict[str, Any]:

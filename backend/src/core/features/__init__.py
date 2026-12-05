@@ -14,10 +14,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "FlagState", "_lock", "_snapshot", "_snapshot_generation", "_snapshot_at", "_read_rows",
         "snapshot", "invalidate",
     ),
-    "evaluation": (
-        "_group_ids", "evaluate", "state_on", "_principal_context", "enabled_map", "is_enabled",
-        "globally_enabled",
-    ),
+    "evaluation": ("evaluate", "state_on"),
+    "principal_flags": ("_group_ids", "_principal_context", "enabled_map", "is_enabled", "globally_enabled"),
     "gate": (
         "require", "job_allowed", "live_allowed", "_rule_owner", "_public_rules", "install",
         "_refusal", "_caller",

@@ -20,7 +20,11 @@ def patch_package(monkeypatch, package: ModuleType, name: str, value: Any) -> No
     modules = [importlib.import_module(info.name)
                for info in pkgutil.walk_packages(package.__path__, package.__name__ + ".")]
     hits = 0
-    for module in modules:
+    # The package itself too: a test that patched `package.name` directly
+    # leaves, once monkeypatch undoes it, a concrete attribute on the package
+    # that shadows the facade, and every later patch of the submodules would
+    # then be invisible to code calling `package.name()`.
+    for module in [package, *modules]:
         if name in vars(module):
             monkeypatch.setattr(module, name, value)
             hits += 1

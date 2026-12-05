@@ -14,11 +14,10 @@ from src.services.knowledge.collections.access import (
     MAX_DOCUMENT_BYTES,
     USE_PERMISSION,
     _collection,
-    _counts,
-    _serialize_collection,
     _visible,
     visible_ids,
 )
+from src.services.knowledge.collections.collection_rows import _counts, _serialize_collection
 from src.services.knowledge.collections.document_store import documents
 
 

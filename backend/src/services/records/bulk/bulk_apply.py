@@ -7,7 +7,8 @@ from typing import Any
 from src.core.errors import ApiError, ValidationError
 from src.services.records import writes as writes
 from src.services.records.bulk.outcomes import SAMPLE, _outcome, apply_rows
-from src.services.records.bulk.resolution import MAX_ROWS, _action, _changes, _object, _rows
+from src.services.records.bulk.resolution import MAX_ROWS, _rows
+from src.services.records.bulk.change_rules import _action, _changes, _object
 from src.services.records.explorer import resource_for
 from src.services.records.bulk.selection import BULK_PERMISSION, parse_selection
 

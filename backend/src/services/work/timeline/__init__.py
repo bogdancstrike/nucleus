@@ -9,6 +9,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "spans": ("MAX_BARS", "GROUPINGS", "CLOSED", "as_day", "at_midnight", "span_of", "violates"),
     "paths": ("_name", "_person", "_link", "critical_path", "_topological"),
     "unlinking": ("link", "unlink"),
-    "scheduling": ("_task", "schedule", "_violation", "_shift_downstream", "_reaches"),
+    "scheduling": ("schedule", "_violation"),
+    "downstream": ("_task", "_shift_downstream", "_reaches"),
     "reading": ("timeline", "_many"),
+    "grouping": ("grouped", "bar"),
 })

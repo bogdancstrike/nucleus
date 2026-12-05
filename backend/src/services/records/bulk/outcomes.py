@@ -5,10 +5,12 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ApiError, ValidationError
+from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.services.records import writes as writes
-from src.services.records.bulk.resolution import MAX_ROWS, Selection, _object
+from src.services.records.bulk.resolution import MAX_ROWS, Selection
+from src.services.records.bulk.change_rules import _object
+from src.services.records.bulk.row_saves import _save_row
 from src.services.records.detail import _lookup
 from src.services.records.explorer import Resource, resource_for
 
@@ -86,56 +88,12 @@ def apply_rows(session, resource_type: Any, payload: dict[str, Any], *, principa
         wanted[parse_uuid(item.get("id"), field=f"rows[{index}].id")] = item
     found = {row.id: row for row in session.scalars(_lookup(resource, list(wanted)))}
 
-    results: list[dict[str, Any]] = []
-    applied = unchanged = held = 0
-    failed: list[dict[str, Any]] = []
-    for identifier, item in wanted.items():
-        row = found.get(identifier)
-        if row is None:
-            entry = {"id": str(identifier), "status": "failed", "title": "", "error": "not_found",
-                     "message": "This record no longer exists.", "problems": []}
-            results.append(entry)
-            failed.append(entry)
-            continue
-        entry: dict[str, Any] = {"id": str(row.id), "title": resource.label_for(row)}
-        values, problems = writes.coerce(session, resource, item["changes"], creating=False)
-        if problems:
-            entry.update(status="failed", error="validation_failed",
-                         message=f"{len(problems)} value{'s' if len(problems) != 1 else ''} refused.",
-                         problems=[{"field": p["field"], "message": p["message"]} for p in problems])
-            results.append(entry)
-            failed.append(entry)
-            continue
-        nested = session.begin_nested()
-        try:
-            writes._refuse_a_lost_race(resource, row, item.get("expected_updated_at"))
-            # A grid save is as subject to approval rules as a form save.
-            held_request = writes.update_requested.first(
-                session, resource, row, values, item["changes"], principal=principal
-            )
-            if held_request is not None:
-                nested.commit()
-                entry.update(status="held", pending_approval=held_request, problems=[],
-                             message="Held for approval.")
-                results.append(entry)
-                held += 1
-                continue
-            moved = writes.apply_values(session, resource, row, values, principal=principal)
-            nested.commit()
-        except ApiError as error:
-            nested.rollback()
-            entry.update(status="failed", error=error.code, message=str(error.message), problems=[])
-            results.append(entry)
-            failed.append(entry)
-            continue
-        updated = getattr(row, "updated_at", None)
-        entry.update(status="applied" if moved else "unchanged", changed=sorted(moved), problems=[],
-                     updated_at=updated.isoformat() if updated else None)
-        if moved:
-            applied += 1
-        else:
-            unchanged += 1
-        results.append(entry)
+    results = [_save_row(session, resource, found.get(identifier), identifier, item, principal=principal)
+               for identifier, item in wanted.items()]
+    failed = [entry for entry in results if entry["status"] == "failed"]
+    applied = sum(entry["status"] == "applied" for entry in results)
+    unchanged = sum(entry["status"] == "unchanged" for entry in results)
+    held = sum(entry["status"] == "held" for entry in results)
 
     return {
         "resource_type": resource.key,

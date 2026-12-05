@@ -14,6 +14,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "runs": ("_fields", "_mine", "listing", "_row_for", "entry"),
     "wizard": ("begin", "_reference"),
     "mapping": ("map_columns", "_checked_mapping", "_validate"),
-    "execution": ("execute", "_why_not", "run"),
+    "execution": ("execute", "_why_not"),
+    "import_run": ("run",),
     "outcomes": ("discard", "problems"),
 })

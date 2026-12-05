@@ -13,12 +13,12 @@ from datetime import timedelta
 
 import pytest
 from sqlalchemy import select
+from tests.conftest import persona_claims
 
 from src.config import Config
 from src.core.clock import now
 from src.core.db import session_scope
 from src.services.platform import developer_portal as portal
-from tests.conftest import persona_claims
 
 PREFIX = Config.API_PREFIX
 CLIENTS = f"{PREFIX}/admin/api-clients"
@@ -81,11 +81,11 @@ def test_the_guard_is_read_off_the_handler():
 
 @pytest.mark.database
 def test_the_reference_lists_every_mapped_route_with_its_guard(client, monkeypatch):
-    from src.api import endpoint_map
+    from src.api import endpoint_routes
 
     headers = _auth(monkeypatch, "user", "user")
     body = client.get(f"{DEV}/reference", headers=headers).get_json()
-    expected = sum(len(e.get("request_method") or ["GET"]) for e in endpoint_map.load()["endpoints"])
+    expected = sum(len(e.get("request_method") or ["GET"]) for e in endpoint_routes.load()["endpoints"])
     assert body["total"] == expected
     groups = {group["key"]: group for group in body["groups"]}
     rules = next(e for e in groups["automations"]["endpoints"] if e["id"] == "GET /api/automations/rules")

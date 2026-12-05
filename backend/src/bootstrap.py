@@ -42,6 +42,7 @@ def create_application() -> Flask:
     from framework.config.settings import FrameworkSettings
 
     from src.api import endpoint_map
+    from src.api import endpoint_routes
     from src.core.correlation import install_flask_hooks
     from src.core.logsink import install as install_request_log
     from src.core.error_handlers import install_flask_error_handlers, install_restx_error_handlers
@@ -59,7 +60,7 @@ def create_application() -> Flask:
         enable_etl=False,
         enable_api=True,
         enable_dynamic_endpoints=True,
-        endpoint_json_path=endpoint_map.ENDPOINT_MAP_RELATIVE,
+        endpoint_json_path=endpoint_routes.ENDPOINT_MAP_RELATIVE,
         api_host="0.0.0.0",
         api_port=Config.API_PORT,
         api_version=Config.APP_VERSION,
@@ -96,7 +97,7 @@ def create_application() -> Flask:
 
     log.info(
         f"{Config.APP_NAME} {Config.APP_VERSION} ready: "
-        f"{len(endpoint_map.routes())} endpoints under {Config.API_PREFIX} "
+        f"{len(endpoint_routes.routes())} endpoints under {Config.API_PREFIX} "
         f"[{Config.ENVIRONMENT}]",
         "green",
     )

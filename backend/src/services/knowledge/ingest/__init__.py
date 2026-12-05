@@ -16,5 +16,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "chunking": ("chunk", "_passage", "_split_long", "_split_table"),
     "embedding": ("embed", "embed_query", "store", "_embedding_text"),
-    "queueing": ("_line", "queue", "_reference", "start", "run"),
+    "queueing": ("_line", "queue", "_reference"),
+    "ingest_run": ("start", "run"),
 })

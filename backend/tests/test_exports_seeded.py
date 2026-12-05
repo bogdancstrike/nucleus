@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from sqlalchemy import select
+from tests.exports_support import (  # noqa: F401
+    pytestmark,
+)
 
 from src.core import storage
 from src.core.db import session_scope
 from src.services.transfer import exports as service
-from tests.exports_support import (  # noqa: F401
-    pytestmark,
-)
 
 
 def test_no_seeded_export_claims_a_file_it_does_not_have():

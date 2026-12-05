@@ -15,12 +15,11 @@ from src.services.transfer.exports.policy import (
     MAX_PENDING_PER_PERSON,
     PERMISSION,
     QUEUE,
-    _line,
-    _reference,
     max_rows,
     retention_days,
     stalled,
 )
+from src.services.transfer.exports.references import _line, _reference
 from src.services.transfer.exports.producing import run
 from src.services.transfer.exports.reading import _mine, _row_for
 from src.services.transfer.exports.export_rows import _serialise

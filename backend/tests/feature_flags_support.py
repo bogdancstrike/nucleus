@@ -8,15 +8,15 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from tests.patching import patch_package
 
-from src.api import endpoint_map
+from src.api import endpoint_routes
 from src.config import Config
 from src.core import features
 from src.core.feature_catalogue import (
     FEATURES,
 )
 from src.core.features import FlagState
-from tests.patching import patch_package
 
 PREFIX = Config.API_PREFIX
 
@@ -54,7 +54,7 @@ def flags(monkeypatch):
     return SimpleNamespace(off=set_off, set=set_states, current=current)
 
 
-ENTRIES = endpoint_map.load()["endpoints"]
+ENTRIES = endpoint_routes.load()["endpoints"]
 
 
 FLAGGED = [entry for entry in ENTRIES if features.owner_of(entry["api_url"])[0]]

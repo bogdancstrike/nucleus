@@ -10,7 +10,7 @@ from src.core import audit
 from src.core.errors import ConflictError, ValidationError
 from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_list import _flag_row
-from src.services.platform.settings.flag_state import _flag, _flag_state
+from src.services.platform.settings.flag_rows import _flag, _flag_state
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION, MAX_KEY
 
 

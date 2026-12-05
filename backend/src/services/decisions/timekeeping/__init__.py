@@ -6,14 +6,13 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "common": (
-        "TRACK", "APPROVE", "SUBJECT_TYPES", "LOCKED", "MAX_ENTRY_MINUTES", "week_start", "_day",
-        "_moment", "_minutes", "_person_for", "subject_info", "_link", "_sheet",
-        "_refuse_if_locked", "serialize",
-    ),
+    "common": ("TRACK", "APPROVE", "LOCKED", "MAX_ENTRY_MINUTES", "week_start", "_day", "_moment", "_minutes", "_person_for", "_sheet", "_refuse_if_locked"),
+    "entry_rows": ("SUBJECT_TYPES", "subject_info", "_link", "serialize"),
     "timer": ("_running", "current", "_close", "start", "stop"),
-    "entries": ("_load", "_owned", "listing", "_apply_times", "create", "update", "delete"),
-    "weekly": ("_sheet_body", "week", "set_cell"),
+    "entries": ("listing",),
+    "entry_writes": ("_load", "_owned", "_apply_times", "create", "update", "delete"),
+    "weekly": ("_sheet_body", "week"),
+    "cell_writes": ("set_cell",),
     "timesheets": ("submit_week",),
     "approval_hooks": ("_apply_timesheet", "_withdraw_timesheet", "_describe_timesheet"),
     "team_view": ("team",),

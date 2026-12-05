@@ -28,12 +28,13 @@ from typing import Any
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
 from jose import jwt
+from tests.patching import patch_package
 
 from src.config import Config
 from src.core import auth, cache
 from src.core.auth import tokens
+from src.core.auth import jwks
 from src.core.errors import UnauthorizedError
-from tests.patching import patch_package
 
 
 def _b64(value: int) -> str:
@@ -109,10 +110,12 @@ def realm(monkeypatch):
             raise RuntimeError("keycloak is unreachable")
         return Response()
 
-    monkeypatch.setattr(tokens.requests, "get", fetch)
+    monkeypatch.setattr(jwks.requests, "get", fetch)
     # A fresh cache per test: the module-level one carries whatever the last
     # test taught it, and a "rotation" that was really a stale hit would pass.
-    monkeypatch.setattr(tokens, "_jwks", tokens._JwksCache())
+    keys = jwks._JwksCache()
+    monkeypatch.setattr(tokens, "_jwks", keys)
+    monkeypatch.setattr(jwks, "_jwks", keys)
     # And no Redis: this file is about the verification, not the cache around
     # it, and a hit would skip the whole path under test.
     patch_package(monkeypatch, cache, "get_json", lambda _key: None)

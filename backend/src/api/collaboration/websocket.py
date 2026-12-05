@@ -24,6 +24,7 @@ import json
 from typing import Any
 
 from src.core.clock import iso, now
+from src.core.auth.socket_validity import still_valid
 
 #: How long to wait for a client frame before sending a heartbeat. Proxies drop
 #: idle connections at around 60s, so this has to be comfortably under that.
@@ -38,43 +39,6 @@ def _token_from(request) -> str | None:
         if part and part.lower() not in ("bearer", "authorization"):
             return part
     return request.args.get("token")
-
-
-def still_valid(claims: dict[str, Any], *, at: float | None = None) -> bool:
-    """Whether the credential a socket opened with is still good.
-
-    Checked at every heartbeat, not only at connect: the token expires and a
-    session can be signed out from `/settings/security`, and a socket that
-    outlived both kept receiving the person's notifications. The client
-    reconnects with a fresh token when the server closes it.
-    """
-    import time
-
-    from src.config import Config
-
-    moment = time.time() if at is None else at
-    try:
-        expires = float(claims.get("exp") or 0)
-    except (TypeError, ValueError):
-        expires = 0.0
-    if expires and expires + Config.JWT_LEEWAY_SECONDS < moment:
-        return False
-    sid = str(claims.get("sid") or "")
-    if not sid:
-        return True
-    from sqlalchemy import select
-
-    from src.core.db import session_scope
-    from src.models.identity import UserSession
-
-    try:
-        with session_scope() as session:
-            revoked = session.scalar(
-                select(UserSession.revoked_at).where(UserSession.token_id == sid)
-            )
-    except Exception:  # noqa: BLE001 - a database blip must not drop every socket
-        return True
-    return revoked is None
 
 
 def register(app, sock) -> None:

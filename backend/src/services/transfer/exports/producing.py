@@ -11,7 +11,8 @@ from src.core.db import session_scope
 from src.core.export import CONTENT_TYPES
 from src.models.platform import BackgroundJob
 from src.services.records import explorer
-from src.services.transfer.exports.policy import _PENDING, _line, max_rows
+from src.services.transfer.exports.policy import _PENDING, max_rows
+from src.services.transfer.exports.references import _line
 
 
 def produce(session, row: BackgroundJob, *, store=None) -> dict[str, Any]:

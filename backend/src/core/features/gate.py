@@ -8,7 +8,7 @@ from src.core.features.endpoints import (
     _endpoint_entries,
     owner_of,
 )
-from src.core.features.evaluation import globally_enabled, is_enabled
+from src.core.features.principal_flags import globally_enabled, is_enabled
 
 
 def require(key: str, principal=None) -> None:

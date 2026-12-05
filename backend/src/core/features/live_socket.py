@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.features.evaluation import enabled_map, is_enabled
+from src.core.features.principal_flags import enabled_map, is_enabled
 from src.core.features.gate import live_allowed
 
 

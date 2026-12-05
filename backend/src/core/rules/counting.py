@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import false, true
 
-from src.core.rules.compiling import _children
+from src.core.rules.rule_parts import _children
 
 
 def rule_count(tree: dict[str, Any] | None) -> int:

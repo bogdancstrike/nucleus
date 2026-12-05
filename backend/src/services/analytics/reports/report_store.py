@@ -15,12 +15,10 @@ from src.services.analytics.reports.access import (
     SHARE_PERMISSION,
     VIEW_PERMISSION,
     VISUALIZATIONS,
-    _apply_favorite,
     _owned,
-    _serialize,
-    _state,
     _visible,
 )
+from src.services.analytics.reports.report_rows import _apply_favorite, _serialize, _state
 from src.services.analytics.reports.validation import _validated
 from src.services.records import favorites
 from src.services.records.explorer import resource_for

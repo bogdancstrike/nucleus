@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import time
 
+from tests.patching import patch_package
+
 from src.core import auth, cache
 from src.core.auth import tokens
-from tests.patching import patch_package
+from src.core.auth import jwks
 
 
 def _install_verifier(monkeypatch, claims):
     monkeypatch.setattr(tokens.jwt, "get_unverified_header", lambda _token: {"kid": "key-1"})
-    monkeypatch.setattr(tokens._jwks, "get", lambda _kid: {"kid": "key-1", "alg": "RS256"})
+    monkeypatch.setattr(jwks._jwks, "get", lambda _kid: {"kid": "key-1", "alg": "RS256"})
     calls = []
 
     def decode(token, *_args, **_kwargs):

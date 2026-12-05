@@ -13,11 +13,11 @@ from src.core.errors import ConflictError, ValidationError
 from src.services.collaboration.docs.blocks import (
     COALESCE_MINUTES,
     EDIT,
-    _text,
     _title,
     clean_blocks,
     plain_text,
 )
+from src.services.collaboration.docs.block_cleaning import _text
 from src.services.collaboration.docs.links import _sync_mentions
 from src.services.collaboration.docs.page_templates import TEMPLATES, _template_blocks
 from src.services.collaboration.docs.page_view import _page, page

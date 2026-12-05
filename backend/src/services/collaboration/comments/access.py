@@ -10,12 +10,8 @@ from sqlalchemy.orm import selectinload
 from src.core.errors import ForbiddenError, NotFoundError
 from src.core.pagination import parse_uuid
 from src.models.content import Comment
-from src.services.collaboration.comments.targets import (
-    _RECORD_PATHS,
-    COMMENTABLE,
-    WRITE_PERMISSION,
-    Commentable,
-)
+from src.services.collaboration.comments.targets import _RECORD_PATHS, COMMENTABLE
+from src.services.collaboration.comments.commentable import WRITE_PERMISSION, Commentable
 from src.services.records.explorer import resource_for
 
 

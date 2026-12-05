@@ -157,10 +157,10 @@ def test_a_handler_names_a_permission_and_calls_a_service():
 
     for path in modules("api"):
         text = path.read_text()
-        # `handler.py` is the adapter,
-        # `endpoint_map.py` validates the map and `__init__.py` is empty; none
-        # is a handler module.
-        if path.name in {"endpoint_map.py", "handler.py", "__init__.py"}:
+        # `handler.py` is the adapter, `endpoint_routes.py` reads the map,
+        # `endpoint_map.py` validates it and `__init__.py` is empty; none is a
+        # handler module.
+        if path.name in {"endpoint_map.py", "endpoint_routes.py", "handler.py", "__init__.py"}:
             continue
         if path.stem in public:
             continue

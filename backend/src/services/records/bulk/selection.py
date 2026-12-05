@@ -6,16 +6,8 @@ from typing import Any
 
 from src.core.errors import ValidationError
 from src.services.records.bulk.outcomes import SAMPLE, _describes, _plain
-from src.services.records.bulk.resolution import (
-    MAX_ROWS,
-    Selection,
-    _action,
-    _changes,
-    _object,
-    _refusals,
-    _rows,
-    _uuids,
-)
+from src.services.records.bulk.resolution import MAX_ROWS, Selection, _rows
+from src.services.records.bulk.change_rules import _action, _changes, _object, _refusals, _uuids
 from src.services.records.explorer import resource_for
 
 

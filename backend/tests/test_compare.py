@@ -24,10 +24,10 @@ from __future__ import annotations
 from uuid import uuid4
 
 import pytest
+from tests.conftest import persona_claims
 
 from src.config import Config
-from src.services.records import compare as service
-from tests.conftest import persona_claims
+from src.services.records import compare_inputs
 
 PREFIX = Config.API_PREFIX
 TASKS = f"{PREFIX}/api/records/task"
@@ -139,20 +139,20 @@ def test_fewer_than_two_is_refused_by_name(client, monkeypatch, pair):
         assert response.status_code == 400, query
         # One record compared with nothing is the detail page, and answering it
         # here would be a second, worse detail page.
-        assert response.get_json()["details"]["minimum"] == service.MIN_RECORDS
+        assert response.get_json()["details"]["minimum"] == compare_inputs.MIN_RECORDS
 
 
 @pytest.mark.database
 def test_more_than_the_cap_is_refused_with_both_numbers(client, monkeypatch):
     headers = _authenticate(monkeypatch)
-    ids = ",".join(str(uuid4()) for _ in range(service.MAX_RECORDS + 2))
+    ids = ",".join(str(uuid4()) for _ in range(compare_inputs.MAX_RECORDS + 2))
     response = client.get(f"{COMPARE}?ids={ids}", headers=headers)
 
     assert response.status_code == 400
     # Both numbers, so the reader can narrow rather than guess.
     assert response.get_json()["details"] == {
-        "ids": service.MAX_RECORDS + 2,
-        "limit": service.MAX_RECORDS,
+        "ids": compare_inputs.MAX_RECORDS + 2,
+        "limit": compare_inputs.MAX_RECORDS,
     }
 
 
@@ -186,6 +186,6 @@ def test_two_values_that_read_the_same_are_the_same():
     contents have to count as equal or every record with tags would differ from
     every other one.
     """
-    assert service._comparable(["a", "b"]) == service._comparable(["a", "b"])
-    assert service._comparable({"x": 1}) == service._comparable({"x": 1})
-    assert service._comparable(["a"]) != service._comparable(["b"])
+    assert compare_inputs._comparable(["a", "b"]) == compare_inputs._comparable(["a", "b"])
+    assert compare_inputs._comparable({"x": 1}) == compare_inputs._comparable({"x": 1})
+    assert compare_inputs._comparable(["a"]) != compare_inputs._comparable(["b"])

@@ -12,12 +12,7 @@ from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
 from src.models.platform import FeatureFlag
-from src.services.platform.settings.flag_state import (
-    _codes,
-    _flag,
-    _flag_state,
-    _strings,
-)
+from src.services.platform.settings.flag_rows import _codes, _flag, _flag_state, _strings
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION
 
 

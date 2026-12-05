@@ -11,5 +11,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "parse_format", "limit_for", "filename", "cell", "defuse", "_row_values",
     ),
     "writers": ("csv_lines", "json_lines", "xlsx_bytes"),
-    "delivery": ("write_to", "CONTENT_TYPES", "response", "refuse_if_truncated", "stream_rows"),
+    "delivery": ("write_to", "CONTENT_TYPES", "response"),
+    "streaming": ("refuse_if_truncated", "stream_rows"),
 })

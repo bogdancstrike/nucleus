@@ -9,12 +9,10 @@ from src.core.errors import ConflictError, ForbiddenError
 from src.services.collaboration.chat.access import (
     _channel,
     _member,
-    _slug,
-    _taken,
-    _topic,
     authorise_read,
     authorise_write,
 )
+from src.services.collaboration.chat.channel_names import _slug, _taken, _topic
 from src.services.collaboration.chat.channel_admin import _changed, _may_manage, detail
 
 

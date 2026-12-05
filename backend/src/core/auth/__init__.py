@@ -19,7 +19,8 @@ from src.core.auth.principal import Principal, role_from_claims
 from src.core.auth.roles import DEFAULT_ROLE_CODE, REALM_ROLE_MAP, ROLE_DEFAULTS
 from src.core.auth.sessions import SESSION_TOUCH_SECONDS
 from src.core.auth.fingerprint import device_of, session_fingerprint
-from src.core.auth.tokens import auth_health, verify_token
+from src.core.auth.tokens import verify_token
+from src.core.auth.jwks import auth_health
 
 __all__ = [
     "ADMIN_AREA_PERMISSION",

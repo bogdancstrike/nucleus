@@ -16,11 +16,10 @@ from src.services.collaboration.notifications.counting import (
     CATEGORIES,
     SEVERITIES,
     _base_query,
-    _clauses,
-    _group_key,
     counts,
     serialize,
 )
+from src.services.collaboration.notifications.notification_filters import _clauses, _group_key
 
 
 def listing(session, user_id: UUID, args, page: Page) -> dict[str, Any]:

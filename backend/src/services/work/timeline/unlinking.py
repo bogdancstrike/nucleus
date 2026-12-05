@@ -12,7 +12,7 @@ from src.core.pagination import parse_uuid
 from src.core.repository import get_or_404
 from src.services.records import writes as record_writes
 from src.services.work.timeline.paths import _link
-from src.services.work.timeline.scheduling import _reaches, _task
+from src.services.work.timeline.downstream import _reaches, _task
 from src.services.work.timeline.spans import span_of
 
 

@@ -11,13 +11,13 @@ from src.core import audit, sharing
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.knowledge.collections.access import (
-    COLORS,
     KIND,
     MANAGE_PERMISSION,
     ROOT_FOLDER,
     USE_PERMISSION,
     _owned,
 )
+from src.services.knowledge.collections.collection_rows import COLORS
 from src.services.knowledge.collections.library import detail
 
 

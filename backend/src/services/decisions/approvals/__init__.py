@@ -16,5 +16,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "pending_count", "SCOPES", "SORTS",
     ),
     "listing_view": ("listing", "_requester_facet", "_load", "entry"),
-    "deciding": ("_decide_row", "decide", "decide_many", "withdraw", "find_pending", "as_uuid"),
+    "deciding": ("_decide_row", "decide", "decide_many"),
+    "withdrawal": ("withdraw", "find_pending", "as_uuid"),
 })

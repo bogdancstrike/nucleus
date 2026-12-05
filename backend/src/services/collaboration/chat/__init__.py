@@ -6,11 +6,8 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "access": (
-        "RESOURCE", "USE", "VISIBILITIES", "MAX_NAME", "MAX_TOPIC", "_NAME", "_channel", "_member",
-        "authorise_read", "authorise_write", "label", "audience", "_slug", "_topic", "_users",
-        "_taken",
-    ),
+    "access": ("RESOURCE", "USE", "VISIBILITIES", "_channel", "_member", "authorise_read", "authorise_write", "label", "audience"),
+    "channel_names": ("MAX_NAME", "MAX_TOPIC", "_NAME", "_slug", "_topic", "_users", "_taken"),
     "channel_admin": ("detail", "create", "direct", "_may_manage", "_changed"),
     "channel_changes": ("update", "archive", "join"),
     "channel_list": ("channels", "_last_lines", "_people", "_summary"),

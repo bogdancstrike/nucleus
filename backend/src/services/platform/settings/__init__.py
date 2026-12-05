@@ -14,7 +14,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "flag_list": ("flags", "_flag_row", "update_flag"),
     "flag_lifecycle": ("create_flag", "remove_flag"),
     "flag_insight": ("flag_history", "preview"),
-    "flag_state": (
-        "enabled_for", "is_on", "_flag", "_controls", "_flag_state", "_strings", "_codes",
-    ),
+    "flag_state": ("enabled_for", "is_on"),
+    "flag_rows": ("_flag", "_controls", "_flag_state", "_strings", "_codes"),
 })

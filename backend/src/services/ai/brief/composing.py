@@ -9,7 +9,8 @@ from sqlalchemy import select
 from src.core import llm
 from src.core.clock import iso, now
 from src.services.ai import usage as ai
-from src.services.ai.brief.gathering import FEATURE, MAX_ITEMS, gather
+from src.services.ai.brief.brief_items import FEATURE, MAX_ITEMS
+from src.services.ai.brief.gathering import gather
 
 PROMPT = """You write a short daily brief for {name}, who works in Nucleus (an enterprise platform).
 Today is {today}. Below, as JSON, is everything waiting on them, and how they usually work.

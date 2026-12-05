@@ -11,7 +11,8 @@ from src.core.clock import iso, now
 from src.core.errors import ConflictError, ForbiddenError, ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import get_or_404
-from src.services.collaboration.docs.blocks import EDIT, VIEW, _text
+from src.services.collaboration.docs.blocks import EDIT, VIEW
+from src.services.collaboration.docs.block_cleaning import _text
 
 
 def _space(session, space_id: Any):

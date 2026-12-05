@@ -6,10 +6,8 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "resolution": (
-        "ACTIONS", "MAX_ROWS", "Selection", "_rows", "_refusals", "_missing_permission", "_object",
-        "_uuids", "_action", "_changes",
-    ),
+    "resolution": ("ACTIONS", "MAX_ROWS", "Selection", "_rows"),
+    "change_rules": ("_refusals", "_missing_permission", "_object", "_uuids", "_action", "_changes"),
     "outcomes": ("SAMPLE", "_plain", "_describes", "_outcome", "apply_rows"),
     "selection": ("parse_selection", "preview"),
     "bulk_apply": ("apply",),

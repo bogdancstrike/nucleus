@@ -12,8 +12,5 @@ from src.models.business.crm import (  # noqa: F401
 from src.models.business.devices import (  # noqa: F401
     Device,
 )
-from src.models.business.work import (  # noqa: F401
-    CalendarEvent,
-    Project,
-    Task,
-)
+from src.models.business.work import Project, Task
+from src.models.business.calendar_events import CalendarEvent

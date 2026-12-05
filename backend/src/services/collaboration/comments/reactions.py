@@ -8,7 +8,7 @@ from src.core import audit
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.collaboration.comments.access import _own, _readable, _resource_of
-from src.services.collaboration.comments.reading import _serialize
+from src.services.collaboration.comments.comment_rows import _serialize
 from src.services.collaboration.comments.signals import _announce, _audited
 from src.services.collaboration.comments.targets import REACTIONS
 from src.services.collaboration.comments.thread_facts import _names

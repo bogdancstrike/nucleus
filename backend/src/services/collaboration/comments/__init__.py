@@ -6,16 +6,14 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "targets": (
-        "WRITE_PERMISSION", "MAX_BODY", "PAGE", "_MENTION", "Commentable", "_kanban_card",
-        "_calendar_event", "_chat_channel", "COMMENTABLE", "REACTIONS", "MAX_ATTACHMENTS",
-        "_RECORD_PATHS",
-    ),
+    "targets": ("MAX_BODY", "PAGE", "_MENTION", "COMMENTABLE", "REACTIONS", "MAX_ATTACHMENTS", "_RECORD_PATHS"),
+    "commentable": ("WRITE_PERMISSION", "Commentable", "_kanban_card", "_calendar_event", "_chat_channel"),
     "access": (
         "_target", "_authorise_existing", "_readable", "_own", "_require_record", "_label",
         "_may_write", "_resource_of", "_link_for",
     ),
-    "reading": ("listing", "_serialize", "_bounded_limit", "_moment"),
+    "reading": ("listing", "_bounded_limit", "_moment"),
+    "comment_rows": ("_serialize",),
     "thread_facts": ("_reply_counts", "_names", "_reads"),
     "writing": ("create", "update"),
     "reactions": ("remove", "react"),

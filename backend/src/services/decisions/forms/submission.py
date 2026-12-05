@@ -14,11 +14,8 @@ from src.core.errors import ConflictError, RateLimitedError
 from src.core.naming import identifier, sequence_of
 from src.core.pagination import parse_uuid
 from src.models.forms import FormSubmission, IntakeForm
-from src.services.decisions.forms.field_checks import (
-    DEFAULT_SETTINGS,
-    HONEYPOT,
-    REFERENCE_PREFIX,
-)
+from src.services.decisions.forms.field_checks import DEFAULT_SETTINGS, REFERENCE_PREFIX
+from src.services.decisions.forms.field_checker import HONEYPOT
 from src.services.decisions.forms.public_side import _check_challenge, _live, _spend_challenge
 from src.services.decisions.forms.answer_cleaning import _clean_answers
 from src.services.decisions.forms.submissions_admin import _convert, _record_path

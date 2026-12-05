@@ -14,13 +14,10 @@ from src.services.collaboration.chat.access import (
     VISIBILITIES,
     _channel,
     _member,
-    _slug,
-    _taken,
-    _topic,
-    _users,
     audience,
     authorise_read,
 )
+from src.services.collaboration.chat.channel_names import _slug, _taken, _topic, _users
 from src.services.collaboration.chat.channel_list import _people, _summary
 from src.services.collaboration.chat.unread_counts import _unread
 

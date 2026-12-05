@@ -12,10 +12,11 @@ import json
 import re
 
 import pytest
+from tests.patching import patch_package
 
 from src.api import endpoint_map
+from src.api import endpoint_routes
 from src.config import Config
-from tests.patching import patch_package
 
 
 def test_the_committed_map_is_valid():
@@ -25,12 +26,12 @@ def test_the_committed_map_is_valid():
 def test_namespace_matches_the_api_prefix():
     """QF mounts a namespace at `/{name}`; nothing else ties it to the prefix."""
     endpoint_map.check_prefix(Config.API_PREFIX)
-    assert Config.API_PREFIX.strip("/") in {ns["name"] for ns in endpoint_map.namespaces()}
+    assert Config.API_PREFIX.strip("/") in {ns["name"] for ns in endpoint_routes.namespaces()}
 
 
 def test_every_endpoint_is_mounted(app):
     mounted = {str(rule) for rule in app.url_map.iter_rules()}
-    for route in endpoint_map.routes():
+    for route in endpoint_routes.routes():
         assert route["url"] in mounted, route["operation"]
 
 
@@ -38,7 +39,7 @@ def test_every_endpoint_is_documented(client):
     """The map, the URL map and the Swagger document describe one API."""
     spec = client.get("/swagger.json").get_json()
     documented = set(spec["paths"])
-    for route in endpoint_map.routes():
+    for route in endpoint_routes.routes():
         # The Api carries no prefix of its own, so a Swagger path is the whole
         # URL — namespace segment included. Flask spells typed path parameters
         # as `<uuid:id>` while OpenAPI spells every parameter as `{id}`.
@@ -47,7 +48,7 @@ def test_every_endpoint_is_documented(client):
 
 
 def test_routes_expose_their_handler():
-    for route in endpoint_map.routes():
+    for route in endpoint_routes.routes():
         module, _, function = route["handler"].partition(":")
         assert module.startswith("src.api.")
         assert function
@@ -120,7 +121,7 @@ def test_every_endpoint_refuses_an_anonymous_request(client):
     is covered by being in the map rather than by being remembered.
     """
     leaked = []
-    for route in endpoint_map.routes():
+    for route in endpoint_routes.routes():
         if route["url"] in PUBLIC:
             continue
         url = _concrete(route["url"])
@@ -208,7 +209,7 @@ def test_the_public_list_names_only_endpoints_that_exist():
     # A stale entry would be a hole nobody notices: it exempts a URL that has
     # moved, and the endpoint at its new address is swept as it should be —
     # until the day the old name comes back.
-    mounted = {route["url"] for route in endpoint_map.routes()}
+    mounted = {route["url"] for route in endpoint_routes.routes()}
     assert set(PUBLIC) <= mounted
 
 
@@ -237,7 +238,7 @@ def _base(**overrides):
 
 def test_missing_map_is_a_clear_failure(tmp_path):
     with pytest.raises(FileNotFoundError, match="endpoint map not found"):
-        endpoint_map.load(tmp_path / "absent.json")
+        endpoint_routes.load(tmp_path / "absent.json")
 
 
 def test_unknown_handler_is_rejected(tmp_path):
@@ -297,7 +298,7 @@ def test_prefix_mismatch_is_rejected(tmp_path):
 ])
 def test_a_map_missing_a_section_is_refused(tmp_path, document, says):
     with pytest.raises(ValueError, match=says):
-        endpoint_map.load(_write(tmp_path, document))
+        endpoint_routes.load(_write(tmp_path, document))
 
 
 @pytest.mark.parametrize(("overrides", "says"), [

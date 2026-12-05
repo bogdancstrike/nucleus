@@ -11,11 +11,8 @@ from src.core.clock import iso, now
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
-from src.services.collaboration.notifications.counting import (
-    _base_query,
-    _group_key,
-    serialize,
-)
+from src.services.collaboration.notifications.counting import _base_query, serialize
+from src.services.collaboration.notifications.notification_filters import _group_key
 
 
 def mark_all_read(

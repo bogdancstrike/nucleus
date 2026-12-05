@@ -13,12 +13,8 @@ from sqlalchemy import select
 from src.config import Config
 from src.core.errors import NotFoundError, UnauthorizedError, ValidationError
 from src.models.forms import IntakeForm
-from src.services.decisions.forms.field_checks import (
-    CHALLENGE_TTL,
-    DEFAULT_SETTINGS,
-    HONEYPOT,
-    MANAGE,
-)
+from src.services.decisions.forms.field_checks import CHALLENGE_TTL, DEFAULT_SETTINGS, MANAGE
+from src.services.decisions.forms.field_checker import HONEYPOT
 
 
 def _sign(payload: str) -> str:

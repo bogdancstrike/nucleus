@@ -6,10 +6,8 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "compiling": (
-        "MAX_DEPTH", "MAX_RULES", "_TEXT_OPERATOR", "_VALUELESS", "_children", "_rule_parts",
-        "_Counter", "compile_tree", "_compile_node",
-    ),
+    "compiling": ("MAX_DEPTH", "MAX_RULES", "_Counter", "compile_tree", "_compile_node"),
+    "rule_parts": ("_TEXT_OPERATOR", "_VALUELESS", "_children", "_rule_parts"),
     "describing": ("describe_tree", "_describe_node", "_literal"),
     "counting": ("rule_count", "always"),
 })

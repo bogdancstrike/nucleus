@@ -19,14 +19,15 @@ import time
 
 import pytest
 import requests
+from tests.chaos.conftest import Stopwatch
+from tests.patching import patch_package
+from tests.test_jwks import Realm
 
 from src.config import Config
 from src.core import auth, cache
 from src.core.auth import tokens
+from src.core.auth import jwks
 from src.core.errors import UnauthorizedError
-from tests.chaos.conftest import Stopwatch
-from tests.patching import patch_package
-from tests.test_jwks import Realm
 
 
 @pytest.fixture()
@@ -50,15 +51,17 @@ def keycloak(monkeypatch):
             raise requests.Timeout("Read timed out")
         return Response()
 
-    monkeypatch.setattr(tokens.requests, "get", fetch)
-    monkeypatch.setattr(tokens, "_jwks", tokens._JwksCache())
+    monkeypatch.setattr(jwks.requests, "get", fetch)
+    keys = jwks._JwksCache()
+    monkeypatch.setattr(tokens, "_jwks", keys)
+    monkeypatch.setattr(jwks, "_jwks", keys)
     patch_package(monkeypatch, cache, "get_json", lambda _key: None)
     patch_package(monkeypatch, cache, "set_json", lambda *_a, **_k: None)
     return state
 
 
 def _make_stale():
-    tokens._jwks._fetched_at = time.time() - Config.JWKS_CACHE_TTL - 1
+    jwks._jwks._fetched_at = time.time() - Config.JWKS_CACHE_TTL - 1
 
 
 @pytest.mark.parametrize("mode", ["refused", "hung"])
@@ -87,10 +90,10 @@ def test_keycloak_is_tried_again_after_the_back_off(keycloak, monkeypatch):
     fetches = keycloak["fetches"]
 
     keycloak["mode"] = "up"
-    tokens._jwks._failed_at = time.time() - tokens._JwksCache.RETRY_SECONDS - 1
+    jwks._jwks._failed_at = time.time() - jwks._JwksCache.RETRY_SECONDS - 1
     auth.verify_token(key.token())
     assert keycloak["fetches"] == fetches + 1
-    assert not tokens._jwks._stale()
+    assert not jwks._jwks._stale()
 
 
 def test_an_unknown_key_while_keycloak_is_down_is_a_401_not_a_500(keycloak):

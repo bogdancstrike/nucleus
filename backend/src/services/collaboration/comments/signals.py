@@ -8,7 +8,7 @@ from src.core.clock import iso, now
 from src.core.pagination import parse_uuid
 from src.models.content import Comment
 from src.services.collaboration.comments.access import _link_for, _target
-from src.services.collaboration.comments.targets import Commentable
+from src.services.collaboration.comments.commentable import Commentable
 
 
 def mark_read(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

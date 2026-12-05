@@ -8,14 +8,8 @@ from src.core import audit
 from src.core.clock import now
 from src.models.personal import Report
 from src.services.analytics import analysis
-from src.services.analytics.reports.access import (
-    KIND,
-    MANAGE_PERMISSION,
-    _owned,
-    _serialize,
-    _state,
-    _visible,
-)
+from src.services.analytics.reports.access import KIND, MANAGE_PERMISSION, _owned, _visible
+from src.services.analytics.reports.report_rows import _serialize, _state
 from src.services.analytics.reports.validation import definition
 
 

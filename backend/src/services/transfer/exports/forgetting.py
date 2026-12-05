@@ -8,13 +8,8 @@ from src.core import audit, storage
 from src.core.clock import iso, now
 from src.core.errors import ConflictError
 from src.models.platform import BackgroundJob
-from src.services.transfer.exports.policy import (
-    _PENDING,
-    PERMISSION,
-    _line,
-    retention_days,
-    stalled,
-)
+from src.services.transfer.exports.policy import _PENDING, PERMISSION, retention_days, stalled
+from src.services.transfer.exports.references import _line
 from src.services.transfer.exports.reading import _row_for
 from src.services.transfer.exports.export_rows import _describe, _serialise
 

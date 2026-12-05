@@ -10,14 +10,8 @@ from src.core.clock import iso
 from src.core.errors import ForbiddenError, ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
-from src.services.collaboration.chat.access import (
-    RESOURCE,
-    USE,
-    _channel,
-    _member,
-    _users,
-    authorise_read,
-)
+from src.services.collaboration.chat.access import RESOURCE, USE, _channel, _member, authorise_read
+from src.services.collaboration.chat.channel_names import _users
 from src.services.collaboration.chat.channel_admin import (
     _changed,
     _may_manage,

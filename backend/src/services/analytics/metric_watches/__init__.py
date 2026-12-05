@@ -18,8 +18,10 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "validated", "_check_measure",
     ),
     "rows": ("_load", "_watch_dict", "_audit_state", "_anomaly_dict", "_maybe_catch_up"),
-    "watches": ("listing", "get", "create", "update", "remove", "silence"),
+    "watches": ("listing", "get", "create", "update", "remove"),
+    "silencing": ("silence",),
     "evaluation": ("evaluate", "evaluate_now", "_hourly_job", "evaluate_all"),
     "watch_alerts": ("_recipients", "_describe", "_number", "_notify"),
-    "anomaly_reads": ("chart", "preview", "anomalies", "anomaly", "acknowledge"),
+    "anomaly_reads": ("chart", "preview", "anomalies", "anomaly"),
+    "acknowledging": ("acknowledge",),
 })

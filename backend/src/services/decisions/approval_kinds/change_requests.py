@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core.clock import iso
-from src.models.approvals import ApprovalRequest, ChangeRule
+from src.models.approvals import ChangeRule
 from src.services.decisions import approvals
 from src.services.decisions.approval_kinds.access_requests import (
     CHANGE_DECIDER,
@@ -16,6 +16,7 @@ from src.services.decisions.approval_kinds.access_requests import (
 )
 from src.services.decisions.approvals import Provider
 from src.services.records import writes as record_writes
+from src.services.decisions.approval_kinds.approved_changes import _apply_change, _describe_change
 
 
 def _matches(rule: ChangeRule, before: Any, after: Any) -> bool:
@@ -88,30 +89,6 @@ def intercept(session, resource, row, values: dict[str, Any], raw: dict[str, Any
                  "before": before, "rules": [str(rule.id) for rule in hits]},
     )
     return approvals.serialize(request, principal=principal)
-
-
-def _apply_change(session, row: ApprovalRequest, *, approved: bool, principal, comment: str) -> None:
-    if not approved:
-        return
-    from src.services.records.explorer import resource_for
-
-    payload = row.payload or {}
-    resource = resource_for(payload.get("resource_type"))
-    record = record_writes._load(session, resource, payload.get("record_id"))
-    values = record_writes._coerced(session, resource, dict(payload.get("values") or {}),
-                                    creating=False)
-    record_writes.apply_values(session, resource, record, values, principal=principal)
-
-
-def _describe_change(session, row: ApprovalRequest) -> dict[str, Any]:
-    payload = row.payload or {}
-    before = payload.get("before") or {}
-    return {
-        "changes": [
-            {"field": name, "before": before.get(name), "after": value}
-            for name, value in (payload.get("values") or {}).items()
-        ]
-    }
 
 
 def _rule_body(rule: ChangeRule) -> dict[str, Any]:

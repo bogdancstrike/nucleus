@@ -12,13 +12,8 @@ from src.core.clock import now
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
 from src.models.timekeeping import TimeEntry
-from src.services.decisions.timekeeping.common import (
-    MAX_ENTRY_MINUTES,
-    TRACK,
-    _refuse_if_locked,
-    serialize,
-    subject_info,
-)
+from src.services.decisions.timekeeping.common import MAX_ENTRY_MINUTES, TRACK, _refuse_if_locked
+from src.services.decisions.timekeeping.entry_rows import serialize, subject_info
 
 
 def _running(session, user_id: Any) -> TimeEntry | None:

@@ -22,7 +22,7 @@ from src.services.collaboration.comments.content import (
     _mentioned,
     _parent,
 )
-from src.services.collaboration.comments.reading import _serialize
+from src.services.collaboration.comments.comment_rows import _serialize
 from src.services.collaboration.comments.signals import (
     _announce,
     _audited,
@@ -30,7 +30,8 @@ from src.services.collaboration.comments.signals import (
     _notify_mentions,
     _touch,
 )
-from src.services.collaboration.comments.targets import COMMENTABLE, WRITE_PERMISSION, Commentable
+from src.services.collaboration.comments.targets import COMMENTABLE
+from src.services.collaboration.comments.commentable import WRITE_PERMISSION, Commentable
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

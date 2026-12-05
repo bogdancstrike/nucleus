@@ -13,6 +13,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "signals": ("Inputs", "band_for", "_clamp", "_days_since", "_trend"),
     "scoring": ("score",),
+    "signal_scores": ("SIGNAL_SCORERS",),
     "inputs": ("gather",),
     "recompute_job": ("_daily_job", "recompute"),
     "drop_alerts": ("_scores_on", "_alert_drops"),

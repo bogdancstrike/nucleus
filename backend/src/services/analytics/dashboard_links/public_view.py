@@ -8,11 +8,8 @@ from werkzeug.security import check_password_hash
 
 from src.core.clock import now
 from src.core.errors import ForbiddenError, UnauthorizedError, ValidationError
-from src.services.analytics.dashboard_links.answers import (
-    _answer,
-    _live_link,
-    _owner_principal,
-)
+from src.services.analytics.dashboard_links.answers import _live_link, _owner_principal
+from src.services.analytics.dashboard_links.link_answers import _answer
 from src.services.analytics.dashboard_links.link_state import (
     GRANT_SECONDS,
     UNLOCK_LIMIT,
