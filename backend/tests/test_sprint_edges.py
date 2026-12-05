@@ -9,13 +9,14 @@ itself, capacity limits, and velocity's tolerance of a bad `limit`.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 
+from src.core.utils import clock
 from src.core.http.errors import ValidationError
 from src.services.work import sprints as service
 from tests.personas import PREFIX, sign_in
@@ -43,7 +44,7 @@ def test_a_burndown_reads_stored_days_and_needs_dates(app):
     with session_scope() as session:
         assert service.burndown(session, undated, tasks=[]) == {"days": [], "ideal": [], "actual": [], "scope": []}
 
-    start = date.today() - timedelta(days=4)
+    start = clock.now().date() - timedelta(days=4)
     finished = SimpleNamespace(id=None, start_date=start, end_date=start + timedelta(days=6),
                                committed_points=Decimal("10"), completed_at=None, state="COMPLETED")
     with session_scope() as session:

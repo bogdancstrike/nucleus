@@ -8,6 +8,7 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import select
 
+from src.core.utils import clock
 from src.core.data.db import session_scope
 from src.core.http.errors import ConflictError, ValidationError
 from src.services.decisions.approval_kinds.approved_changes import _apply_change
@@ -65,7 +66,7 @@ def test_a_grid_cell_clears_duplicate_entries_and_refuses_while_a_timer_runs(app
     from src.services.decisions.timekeeping.cell_writes import set_cell
 
     admin = principal(app, "admin")
-    today = date.today()
+    today = clock.now().date()
     with session_scope() as session:
         task = session.scalars(select(Task).where(Task.deleted_at.is_(None))).first()
         cell = {"subject_type": "task", "subject_id": str(task.id), "date": today.isoformat()}

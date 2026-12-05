@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import timedelta
 
 import pytest
 
+from src.core.utils import clock
 from src.config import Config
 from tests.conftest import persona_claims
 
@@ -43,4 +44,4 @@ def _task(client, headers, title: str, **extra) -> dict:
 
 
 def _day(offset: int) -> str:
-    return (date.today() + timedelta(days=offset)).isoformat()
+    return (clock.now().date() + timedelta(days=offset)).isoformat()

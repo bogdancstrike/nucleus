@@ -11,11 +11,12 @@ past its `until`.
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import select
 
+from src.core.utils import clock
 from src.config import Config
 from src.services.work import task_templates as service
 from tests.patching import patch_package
@@ -84,7 +85,7 @@ def test_the_recurrence_runner_handles_gone_far_overdue_and_finished_rules(clien
         session.get(Task, rules[gone].task_id).deleted_at = moment
         rules[overdue].next_run_at = moment - timedelta(days=10)
         rules[finished].next_run_at = moment - timedelta(hours=1)
-        rules[finished].until = date.today()
+        rules[finished].until = clock.now().date()
 
     with session_scope() as session:
         outcome = service.run_recurrences(session, moment)

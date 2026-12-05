@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from src.core.utils import clock
 from src.core.http.errors import ValidationError
 from src.services.work import timeline as service
 from tests.personas import PREFIX, sign_in
@@ -50,7 +51,7 @@ def test_dates_come_in_three_spellings():
 @pytest.mark.database
 def test_the_view_groups_by_epic_and_person_and_can_show_done_work(client, monkeypatch):
     headers = sign_in(monkeypatch, "admin")
-    today = date.today()
+    today = clock.now().date()
     window = {"from": (today - timedelta(days=30)).isoformat(), "to": (today + timedelta(days=60)).isoformat()}
     for group, last in (("epic", "No epic"), ("assignee", "Unassigned")):
         view = client.get(f"{PREFIX}/api/work/timeline", query_string={**window, "group": group,
@@ -66,7 +67,7 @@ def test_the_view_groups_by_epic_and_person_and_can_show_done_work(client, monke
 @pytest.mark.database
 def test_moving_a_bar_past_its_successor_reports_the_clash(client, monkeypatch):
     headers = sign_in(monkeypatch, "admin")
-    today = date.today()
+    today = clock.now().date()
 
     def task(title, start, due):
         made = client.post(f"{PREFIX}/api/records/task", headers=headers, json={

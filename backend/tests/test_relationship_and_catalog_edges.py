@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from collections import namedtuple
 from contextlib import contextmanager
-from datetime import date, timedelta
+from datetime import timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 
+from src.core.utils import clock
 from src.core.data.db import session_scope
 from src.core.http.errors import ValidationError
 from src.models.business import Task
@@ -125,7 +126,7 @@ def test_moving_a_task_before_its_predecessor_ends_is_reported(client, monkeypat
     from tests.personas import PREFIX, sign_in
 
     headers = sign_in(monkeypatch, "admin")
-    today = date.today()
+    today = clock.now().date()
 
     def task(title, start, due):
         made = client.post(f"{PREFIX}/api/records/task", headers=headers, json={

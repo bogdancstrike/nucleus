@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import timedelta
 
 import pytest
 
+from src.core.utils import clock
 from tests.personas import PREFIX, sign_in
 
 pytestmark = pytest.mark.database
@@ -13,7 +14,7 @@ pytestmark = pytest.mark.database
 
 def test_a_slip_moves_the_dependant_and_the_task_lives_on_as_a_template(client, monkeypatch):
     headers = sign_in(monkeypatch, "admin")
-    today = date.today()
+    today = clock.now().date()
 
     def task(title, start, due):
         made = client.post(f"{PREFIX}/api/records/task", headers=headers, json={
