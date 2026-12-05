@@ -29,7 +29,7 @@ export default function PricingUsageTemplate() {
           <Col key={plan.name} xs={24} md={8}>
             <Card title={plan.name} extra={plan.current && <Tag color="blue" bordered={false}>Your plan</Tag>}>
               <h3>{plan.price === null ? "Talk to us" : <><Money value={plan.price} currency="EUR" /> per seat / month</>}</h3>
-              <ul className="nx-doc-ticks">{plan.features.map((feature) => <li key={feature}><CheckOutlined /> {feature}</li>)}</ul>
+              <ul style={{ listStyle: "none", padding: 0 }}>{plan.features.map((feature) => <li key={feature}><CheckOutlined /> {feature}</li>)}</ul>
               <Button block type={plan.current ? "default" : "primary"} disabled={plan.current}>{plan.current ? "Current plan" : plan.price === null ? "Contact sales" : "Switch"}</Button>
             </Card>
           </Col>
