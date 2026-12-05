@@ -10,6 +10,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Contents
 
 - [Where it stands](#where-it-stands)
+- [Requested this session (2026-12-05) — status board](#requested-this-session-2026-12-05--status-board)
 - [Reference projects](#reference-projects)
 - [How to use this tracker](#how-to-use-this-tracker)
 - [Design foundations](#design-foundations)
@@ -145,6 +146,79 @@ one of them is not finished, however well it works.
   explaining it, is a bug (§34, §76).
 
 ---
+
+## Requested this session (2026-12-05) — status board
+
+The live board for the current round. One row per request, in the order it
+came in; `[x]` done and pushed, `[~]` in progress, `[ ]` queued. **Owner** says
+who carries it: *lead* (the main session), *backend* or *frontend* (the two
+helper agents). Updated as work lands.
+
+### Audit, fixes and coverage
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [x] | Security, performance and functional audit; deploy with compose; test fully | all | ~20 security fixes, ~316 GET 500s → 4xx, HMAC-signed webhooks, SQL-side aggregation; e2e 634 green |
+| [x] | Coverage ≥ 90 % backend and frontend | all | gates at 95 %: backend 96.5 %, frontend 95.9 % at last full run |
+| [x] | `make e2e` crash in `--sync-jobs` (scheduler references) | lead | numeric-only MAX(reference) + regression test |
+| [x] | Time-tracking tests colliding with the e2e timesheet week | lead | disjoint weeks; spec skips non-draft weeks |
+| [x] | Layout shift (CLS up to 0.8) on first visit and most pages | frontend | first-visit gate on `/me`, measured KPI rows, skeleton heights |
+| [ ] | Product decisions on access scope (private collections readable via `files.view`, submissions via `records.view`, editors editing others' items, `jobs.view` payloads, kanban/timeline skipping approvals) | user | asked, not yet answered |
+
+### UI glitches and polish
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [x] | `/timeline` label column covered bars | lead | bars cut at the window edge, marked "earlier" |
+| [x] | Glass card shorter than its table (`/admin/jobs` and others) | frontend | root-cause fix + an audit probe that measures it on every route |
+| [x] | `/admin/integrations` missing the glass panel | frontend | |
+| [x] | `/admin/forms` preview of the form being built | lead | modal with the public card, URL-driven (`?preview=1`) |
+| [x] | Pages "refreshing" — `/dashboard` period switch | lead | keep the previous period dimmed while the next loads |
+| [ ] | Pages "refreshing" — other pages | lead | no repro on `/showcase/components`; waiting for more examples |
+| [ ] | `/showcase/components` index highlights the wrong item after a click | frontend | |
+| [x] | Help & page tour: works everywhere, highlight aligned | frontend | e2e gate spec |
+| [x] | Remove Timer from the navbar | lead | lives on the Time page header |
+| [x] | Command palette: more reliable, nicer, smaller text, bigger modal | frontend | 740px, list up to 60vh |
+| [x] | Keycloak sign-in: cleaner, two panels, light/dark toggle, product copy, feature chips | lead | `keycloak/themes/nucleus` |
+| [x] | Sign-in light/dark carried into the platform (and back) | lead | shared `nu_theme` cookie, saved as the account's preference |
+| [x] | Maintenance page: auto-reconnect ping, no raw proxy HTML | lead | 2→15 s backoff, on focus/online, reloads when the API answers |
+| [x] | `/admin/maintenance` preview with a simulated outage | lead | |
+| [x] | Redesign all problem pages (maintenance, 500, 404, 403, session expired) | lead | split layout, Nucleus-style illustrations, countdown digits |
+
+### Backend structure and documentation
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [~] | Python files ≤ 150 lines, good package/class/method names | backend | ratchet in `tests/structure_ratchet.json`, shrinking |
+| [~] | Audit and refactor: layering, duplication, an import-layer test | backend | |
+| [~] | More flow tests; ≥ 97 % total, no module under 90 % | backend | |
+| [ ] | `docs.md` in every backend package (and `backend/`), enforced by a test | backend | after the splits settle |
+| [ ] | `docs.md` in every frontend folder (and `frontend/`), enforced by a test | frontend | |
+
+### AI: Insights, OpenUI, assistant and documents
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [x] | Insights: 30+ components generated from a question | lead | 33 kinds in four families, validated and bound server-side; "Show me everything" uses all of them |
+| [~] | OpenUI (`@openuidev/react-lang`) in the assistant: replies can carry live components | lead | library wraps the insight renderers; prompt generated from it and kept in sync by a test |
+| [ ] | Assistant as a mini harness: autocompact, response style (user system prompt), settings | lead | |
+| [ ] | Ask your documents (`/ai/documents`): clearer UI, managing documents and collections, same harness features | lead | |
+| [ ] | Document OpenUI and the generative components (`docs/`, package `docs.md`) | lead | |
+
+### Reusable UI framework
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [x] | `src/framework`: access gates (`RoleRequired`, `PermissionRequired`, `FeatureRequired`), QueryBoundary, ConfirmAction, useUrlState, page scaffold, DataTable, FormDrawer, formatters | frontend | one import; showcase section with live demos |
+| [~] | Migrate pages onto the framework, removing ad-hoc copies | frontend | |
+
+### Housekeeping
+
+| Status | Task | Owner | Notes |
+| --- | --- | --- | --- |
+| [~] | Commit and push often; redeploy | all | |
+| [ ] | Root `README.md`: current features, more screenshots | lead | |
+| [ ] | Clean leftover e2e data in the shared database (approved operator timesheets in old weeks) | lead | |
 
 ## Requested this session (2026-09-06)
 
