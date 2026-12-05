@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthProvider";
 import { NxLogo } from "@/components/NxIcon";
-import { TimerPill } from "@/components/decisions/TimerPill";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { FEATURES, useFeatures } from "@/settings/features";
 
@@ -29,7 +28,6 @@ function PcHeader({ trail }: { trail: Trail }) {
       <Breadcrumbs trail={trail} />
       {features(FEATURES.liveUpdates) && <LiveChip />}
       {features(FEATURES.darkMode) && <ThemeButton />}
-      <TimerPill />
       <NotificationBell />
       <UserMenu placement="bottomRight">
         <button className="nx-user" type="button" aria-label="Open profile menu">
@@ -51,7 +49,6 @@ function TabletHeader({ trail }: { trail: Trail }) {
       <Breadcrumbs trail={trail} />
       {features(FEATURES.commandPalette) && <PaletteButton />}
       {features(FEATURES.darkMode) && <ThemeButton />}
-      <TimerPill />
       <NotificationBell />
     </header>
   );
@@ -65,7 +62,6 @@ function PhoneHeader({ home, title }: { home: string; title: string }) {
         <NxLogo size={28} />
       </Link>
       <span className="nx-phone-title">{title}</span>
-      <TimerPill />
       {features(FEATURES.commandPalette) && <PaletteButton />}
       <UserMenu placement="bottomRight">
         <button className="nx-rail-me" type="button" aria-label="Open profile menu">

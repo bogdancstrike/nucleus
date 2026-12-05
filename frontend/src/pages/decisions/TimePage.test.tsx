@@ -24,6 +24,11 @@ beforeEach(() => {
 });
 
 describe("TimePage — the week", () => {
+  it("carries the timer control, which left the shell header", async () => {
+    render();
+    expect(await screen.findByTestId("timer-pill")).toBeInTheDocument();
+  });
+
   it("draws the grid with totals and saves a typed cell", async () => {
     render();
     const grid = await screen.findByTestId("week-grid");

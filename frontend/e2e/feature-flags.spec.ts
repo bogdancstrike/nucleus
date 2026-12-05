@@ -65,7 +65,6 @@ test.describe("for the reader they are off for", () => {
     await expect(menu(page, /Time & timesheets/)).toHaveCount(0);
     await expect(menu(page, /^Chat/)).toHaveCount(0);
     await expect(menu(page, /^Assistant/)).toHaveCount(0);
-    await expect(page.getByTestId("timer-pill")).toHaveCount(0);
     await expect(page.getByTestId("assistant-launcher")).toHaveCount(0);
 
     for (const path of ["/kanban", "/time", "/chat", "/assistant"]) {
@@ -113,7 +112,6 @@ test.describe("for the reader they are off for", () => {
     }
     // The live channel announces it; a polling tab picks it up within a minute.
     await expect(menu(page, /Time & timesheets/)).toBeVisible({ timeout: 70_000 });
-    await expect(page.getByTestId("timer-pill").first()).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __noReload?: number }).__noReload)).toBe(1);
   });
 });

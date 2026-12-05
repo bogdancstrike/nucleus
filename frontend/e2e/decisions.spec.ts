@@ -4,7 +4,7 @@ import { apiAs, endpoint, namespaced } from "./api";
 import { storageStateFor, type Persona } from "./auth";
 
 /**
- * Time & decisions against the real stack: a timer that survives the header,
+ * Time & decisions against the real stack: a timer that survives navigation,
  * a week that is submitted and approved, a forbidden page that becomes an
  * access request and then a permission, an SLA policy edit reaching a ticket,
  * and a public form that becomes a ticket without anybody signing in.
@@ -20,7 +20,7 @@ async function pageAs(browser: Browser, persona: Persona): Promise<Page> {
   return context.newPage();
 }
 
-test("a timer started on a task runs in the header and stops into an entry", async ({ browser }) => {
+test("a timer started on a task keeps running on the time page and stops into an entry", async ({ browser }) => {
   const api = await apiAs("operator");
   await api.post(endpoint("/time/timer/stop"), { data: {} });
   const tasks = await (await api.post(endpoint("/explorer/query"), {
@@ -34,8 +34,8 @@ test("a timer started on a task runs in the header and stops into an entry", asy
   await expect(page.getByTestId("record-timer")).toContainText("Stop");
   await expect(page.getByTestId("timer-clock")).toBeVisible();
 
-  // Another page: the header still knows.
-  await page.goto("/home");
+  // Another page: the time page still knows (the header carries no timer).
+  await page.goto("/time");
   await expect(page.getByTestId("timer-clock")).toHaveText(/\d:\d\d:\d\d/);
   await page.getByTestId("timer-pill").click();
   await page.getByLabel("Note for this time").fill("e2e timer");

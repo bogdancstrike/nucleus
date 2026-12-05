@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthProvider";
+import { TimerPill } from "@/components/decisions/TimerPill";
 import { PageHeader } from "@/components/PageHeader";
 
 import { EntriesView } from "./EntriesView";
@@ -57,6 +58,7 @@ export default function TimePage() {
       <PageHeader
         title={<>Time &amp; <em>timesheets</em></>}
         subtitle="Timers, the week you submit, and where the hours went."
+        actions={<TimerPill />}
       />
       <div className="nx-td-chips" role="tablist" aria-label="Time views">
         {TABS.filter((item) => !item.approvers || canApprove).map(({ key, label }) => (
