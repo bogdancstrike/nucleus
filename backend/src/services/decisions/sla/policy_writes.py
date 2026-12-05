@@ -13,7 +13,8 @@ from src.models.sla import BusinessCalendar, SlaPolicy, TicketSla
 from src.services.decisions.sla.business_hours import MANAGE
 from src.services.decisions.sla.clocks import _policies
 from src.services.decisions.sla.escalation import sweep
-from src.services.decisions.sla.policy_checks import _checked_calendar, _checked_policy
+from src.services.decisions.sla.policy_checks import _checked_policy
+from src.services.decisions.sla.calendar_checks import _checked_calendar
 from src.services.decisions.sla.policy_reads import (
     _calendar_body,
     _calendar_row,

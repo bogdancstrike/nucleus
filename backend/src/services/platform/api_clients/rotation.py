@@ -8,8 +8,8 @@ from src.core import audit
 from src.core.clock import iso, now
 from src.core.errors import ConflictError, NotFoundError
 from src.core.pagination import parse_uuid
-from src.services.platform.api_clients.credentials import (
-    PERMISSION,
+from src.services.platform.api_clients.credentials import PERMISSION
+from src.services.platform.api_clients.client_secrets import (
     ROTATION_GRACE_DAYS,
     _mint,
     credential_state,

@@ -9,7 +9,8 @@ from sqlalchemy import select
 from src.core import audit
 from src.core.errors import ValidationError
 from src.models.personal import Favorite
-from src.services.records.favorites.favorite_state import bookmarkable, set_favorite
+from src.services.records.favorites.favorite_state import bookmarkable
+from src.services.records.favorites.favorite_toggle import set_favorite
 from src.services.records.favorites.favorites_page import listing
 
 

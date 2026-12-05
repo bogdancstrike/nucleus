@@ -12,9 +12,8 @@ from src.services.platform.api_clients.credentials import (
     PERMISSION,
     _checked,
     _checked_scopes,
-    _mint,
-    summarise_credential,
 )
+from src.services.platform.api_clients.client_secrets import _mint, summarise_credential
 from src.services.platform.api_clients.reads import summarise
 
 

@@ -11,5 +11,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "decode_png", "fit_columns",
     ),
     "pdf": ("render_pdf",),
-    "docx": ("_escape", "render_docx", "_quiet", "_caption", "_page_number_field"),
+    "docx": ("render_docx",),
+    "docx_parts": ("_escape", "_quiet", "_caption", "_page_number_field"),
 })

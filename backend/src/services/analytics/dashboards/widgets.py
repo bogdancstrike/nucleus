@@ -8,7 +8,8 @@ from src.core import audit
 from src.core.errors import ValidationError
 from src.models.personal import DashboardWidget
 from src.services.analytics.dashboards.serializers import _owned, _serialize, _widget_of
-from src.services.analytics.dashboards.validation import _geometry, _validated_widget
+from src.services.analytics.dashboards.validation import _validated_widget
+from src.services.analytics.dashboards.widget_geometry import _geometry
 from src.services.analytics.dashboards.widget_catalogue import KIND, MANAGE_PERMISSION
 
 

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.services.records.explorer.plans import Plan, plan_for, statement_of
+from src.services.records.explorer.plans import Plan, plan_for
+from src.services.records.explorer.statements import statement_of
 from src.services.records.explorer.querying import _serialize
 
 

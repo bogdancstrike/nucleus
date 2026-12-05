@@ -16,8 +16,8 @@ from src.services.people.groups.checks import (
     _checked_kind,
     _checked_name,
     _slug,
-    summarise,
 )
+from src.services.people.groups.group_catalogue import summarise
 from src.services.people.groups.listing_view import _group, _member_counts
 
 

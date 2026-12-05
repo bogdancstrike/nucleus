@@ -11,10 +11,8 @@ from src.core.errors import NotFoundError, ValidationError
 from src.services.collaboration.announcements.authoring import _NO_REACH, _reach_for
 from src.services.collaboration.announcements.serializers import _state, _visible_to
 from src.services.collaboration.announcements.validation import _row, _validated
-from src.services.collaboration.announcements.vocabulary import (
-    MANAGE_PERMISSION,
-    _notice,
-)
+from src.services.collaboration.announcements.vocabulary import MANAGE_PERMISSION
+from src.services.collaboration.announcements.audience import _notice
 
 
 def update(session, announcement_id: Any, payload: Any, *, principal) -> dict[str, Any]:

@@ -6,13 +6,11 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "checks": (
-        "MAX_NAME", "MAX_DESCRIPTION", "MAX_PER_RECORD", "CATEGORIES", "slugify", "_object",
-        "_wanted", "_name", "_description", "_colour", "_category", "_load", "_record", "_state",
-        "_serialize",
-    ),
+    "checks": ("MAX_NAME", "MAX_DESCRIPTION", "MAX_PER_RECORD", "CATEGORIES", "slugify", "_object", "_wanted", "_name", "_description", "_colour", "_category"),
+    "tag_records": ("_load", "_record", "_state", "_serialize"),
     "derived": ("_resync", "_resync_everything_tagged", "_recount"),
-    "tag_admin": ("MANAGE_PERMISSION", "APPLY_PERMISSION", "vocabulary", "create", "update"),
+    "tag_admin": ("MANAGE_PERMISSION", "APPLY_PERMISSION", "vocabulary", "create"),
+    "tag_updates": ("update",),
     "tagging": ("remove", "on_record"),
     "applying": ("apply",),
 })

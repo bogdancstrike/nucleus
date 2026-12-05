@@ -10,7 +10,8 @@ from src.core import audit
 from src.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
-from src.services.people.users.directory_view import MANAGE_PERMISSION, STATUSES, detail
+from src.services.people.users.directory_view import MANAGE_PERMISSION, STATUSES
+from src.services.people.users.user_detail import detail
 from src.services.people.users.impersonation import _role_rank
 from src.services.people.users.serializers import _load, _state
 from src.services.people.users.grant_rules import _outranks, require_may_grant

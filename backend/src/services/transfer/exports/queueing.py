@@ -22,7 +22,8 @@ from src.services.transfer.exports.policy import (
     stalled,
 )
 from src.services.transfer.exports.producing import run
-from src.services.transfer.exports.reading import _mine, _row_for, _serialise
+from src.services.transfer.exports.reading import _mine, _row_for
+from src.services.transfer.exports.export_rows import _serialise
 
 
 def queue(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

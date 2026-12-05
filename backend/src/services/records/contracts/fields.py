@@ -10,38 +10,7 @@ from sqlalchemy import func, select
 
 from src.core.errors import NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
-
-VIEW = "records.view"
-
-
-MANAGE = "contracts.manage"
-
-
-STAGES = ("UPCOMING", "NEGOTIATION", "COMMITTED", "RENEWED", "CHURNED")
-
-
-STAGE_LABELS = {
-    "UPCOMING": "Upcoming", "NEGOTIATION": "In negotiation", "COMMITTED": "Committed",
-    "RENEWED": "Renewed", "CHURNED": "Churned",
-}
-
-
-OPEN_STAGES = ("UPCOMING", "NEGOTIATION", "COMMITTED")
-
-
-CLOSED_STAGES = ("RENEWED", "CHURNED")
-
-
-DEFAULT_PROBABILITY = {"UPCOMING": 50, "NEGOTIATION": 65, "COMMITTED": 90, "RENEWED": 100, "CHURNED": 0}
-
-
-BILLING = ("MONTHLY", "QUARTERLY", "ANNUAL")
-
-
-CURRENCIES = ("EUR", "USD", "GBP")
-
-
-AT_RISK_BANDS = ("AT_RISK", "CRITICAL")
+from src.services.records.contracts.vocabulary import BILLING, CURRENCIES, STAGES
 
 
 #: The fields a form may write, by kind. Also the audit state, so a version is

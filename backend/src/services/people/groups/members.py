@@ -10,11 +10,8 @@ from src.core import audit
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
-from src.services.people.groups.checks import (
-    MEMBERS_PERMISSION,
-    VIEW_PERMISSION,
-    summarise,
-)
+from src.services.people.groups.checks import MEMBERS_PERMISSION, VIEW_PERMISSION
+from src.services.people.groups.group_catalogue import summarise
 from src.services.people.groups.listing_view import _group
 
 

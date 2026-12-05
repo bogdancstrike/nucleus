@@ -22,7 +22,7 @@ from sqlalchemy import func, select
 
 from src.core.clock import now
 from src.services.automation.workflows.queries import list_rules
-from src.services.automation.workflows.registry import catalogue
+from src.services.automation.workflows.action_catalogue import catalogue
 
 #: The window the usage charts read, and the volume that counts as "thin".
 WINDOW_DAYS = 14

@@ -14,7 +14,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "signals": ("Inputs", "band_for", "_clamp", "_days_since", "_trend"),
     "scoring": ("score",),
     "inputs": ("gather",),
-    "recompute_job": ("_daily_job", "recompute", "_scores_on", "_alert_drops"),
-    "reads": ("customer", "_health_dict", "portfolio"),
+    "recompute_job": ("_daily_job", "recompute"),
+    "drop_alerts": ("_scores_on", "_alert_drops"),
+    "reads": ("customer", "_health_dict"),
+    "portfolio_view": ("portfolio",),
     "configuration": ("save_model",),
 })

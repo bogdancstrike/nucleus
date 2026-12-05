@@ -11,7 +11,7 @@ from src.core.errors import ValidationError
 from src.models.automation_graphs import AutomationGraph, AutomationVersion
 from src.models.platform import AlertRule
 from src.services.automation.graph.checks import problems
-from src.services.automation.graph.legacy import derive_legacy
+from src.services.automation.graph.legacy_derivation import derive_legacy
 from src.services.automation.graph.shape import PERMISSION, _resource, normalize, trigger_of
 from src.services.automation.graph.walk import resource_for_principal
 from src.services.automation.workflows.serializers import _audit_state

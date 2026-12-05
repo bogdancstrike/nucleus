@@ -12,16 +12,12 @@ from src.core import audit
 from src.core.clock import now
 from src.core.errors import ConflictError, ValidationError
 from src.core.naming import identifier, sequence_of
-from src.services.records.contracts.fields import (
-    _ATTEMPTS,
+from src.services.records.contracts.fields import _ATTEMPTS, FIELDS, _check_dates, _load, coerce
+from src.services.records.contracts.vocabulary import (
     CLOSED_STAGES,
     DEFAULT_PROBABILITY,
-    FIELDS,
     MANAGE,
     STAGE_LABELS,
-    _check_dates,
-    _load,
-    coerce,
 )
 from src.services.records.contracts.lifecycle import _rescore
 from src.services.records.contracts.serializers import _detail, state

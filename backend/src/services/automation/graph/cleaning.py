@@ -10,7 +10,8 @@ from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.services.automation.graph.kinds import FLOW, MAX_WAIT_MINUTES
 from src.services.automation.graph.shape import _resource, assignable_field
-from src.services.automation.workflows.registry import ACTIONS, _recipient_config
+from src.services.automation.workflows.registry import ACTIONS
+from src.services.automation.workflows.action_catalogue import _recipient_config
 from src.services.automation.workflows.webhook import _webhook_url
 from src.services.records import writes as record_writes
 

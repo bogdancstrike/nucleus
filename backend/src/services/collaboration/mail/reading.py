@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 from typing import Any
-from uuid import UUID
 
 from sqlalchemy import func, or_, select
 
 from src.core.clock import now
 from src.core.errors import ValidationError
 from src.core.pagination import Page, envelope
-from src.core.vocabulary import EMAIL_FOLDER, EMAIL_PRIORITY
+from src.core.vocabulary import EMAIL_PRIORITY
 from src.models.content import EmailThread
 from src.services.collaboration.mail.rows import (
     MOVABLE,
@@ -21,6 +20,7 @@ from src.services.collaboration.mail.rows import (
 )
 from src.services.collaboration.mail.serializers import _thread
 from src.services.collaboration.mail.validation import _folder
+from src.services.collaboration.mail.mailbox_counts import _folder_counts, _labels
 
 
 def threads(session, args, page: Page, *, principal) -> dict[str, Any]:
@@ -82,63 +82,6 @@ def threads(session, args, page: Page, *, principal) -> dict[str, Any]:
         priorities=list(EMAIL_PRIORITY),
         movable=list(MOVABLE),
     )
-
-
-def _folder_counts(session, me: UUID) -> list[dict[str, Any]]:
-    """Every folder, its size and its unread count — in one query.
-
-    Ordered by the declared vocabulary rather than by the counts, so the
-    sidebar does not reorder itself as mail arrives. A folder with nothing in
-    it is still listed: an empty Drafts is information, and a sidebar that
-    hides folders until they fill teaches nobody where anything goes.
-    """
-    rows = session.execute(
-        select(
-            EmailThread.folder,
-            func.count().label("total"),
-            func.coalesce(func.sum(EmailThread.unread_count), 0).label("unread"),
-        )
-        .where(EmailThread.owner_id == me, EmailThread.deleted_at.is_(None))
-        .group_by(EmailThread.folder)
-    ).all()
-    found = {row.folder: (int(row.total), int(row.unread)) for row in rows}
-    return [
-        {
-            "key": name,
-            "total": found.get(name, (0, 0))[0],
-            "unread": found.get(name, (0, 0))[1],
-        }
-        for name in EMAIL_FOLDER
-    ]
-
-
-def _labels(session, me: UUID, folder: str) -> list[dict[str, Any]]:
-    """The labels in use *in this folder*, with how many threads carry each.
-
-    Read from the rows rather than from a catalogue: a label list offering
-    twelve names when three are used is a filter that mostly returns nothing.
-
-    Counted within the folder, and not across the mailbox, because that is the
-    folder the filter will search. A mailbox-wide count beside a folder-scoped
-    filter promises rows the click cannot find — which is worse than no count
-    at all, because the reader concludes the filter is broken.
-    """
-    rows = session.scalars(
-        select(EmailThread.labels).where(
-            EmailThread.owner_id == me,
-            EmailThread.folder == folder,
-            EmailThread.deleted_at.is_(None),
-            EmailThread.labels.isnot(None),
-        )
-    ).all()
-    counts: dict[str, int] = {}
-    for labels in rows:
-        for label in labels or []:
-            counts[str(label)] = counts.get(str(label), 0) + 1
-    return [
-        {"key": key, "count": count}
-        for key, count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
-    ]
 
 
 def thread(session, thread_id: Any, args, *, principal) -> dict[str, Any]:

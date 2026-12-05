@@ -8,7 +8,8 @@ from sqlalchemy import select
 
 from src.core import audit
 from src.core.clock import now
-from src.services.records.contracts.fields import MANAGE, VIEW, _load
+from src.services.records.contracts.fields import _load
+from src.services.records.contracts.vocabulary import MANAGE, VIEW
 
 
 def remove(session, contract_id: Any, *, principal) -> dict[str, Any]:

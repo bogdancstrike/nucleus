@@ -10,7 +10,8 @@ from src.core import audit
 from src.core.clock import now
 from src.core.errors import ConflictError, NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
-from src.services.work.sprints.metrics import _MIN_GAP, MANAGE, STEP, _sprint, card
+from src.services.work.sprints.metrics import _MIN_GAP, MANAGE, STEP, _sprint
+from src.services.work.sprints.sprint_summary import card
 from src.services.work.sprints.sprint_inputs import _body
 
 

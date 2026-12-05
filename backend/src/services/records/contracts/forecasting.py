@@ -9,14 +9,10 @@ from sqlalchemy import func, or_
 
 from src.core.clock import now
 from src.core.errors import ValidationError
-from src.services.records.contracts.fields import (
-    AT_RISK_BANDS,
-    OPEN_STAGES,
-    VIEW,
-    _base,
-    _load,
-)
-from src.services.records.contracts.pipeline import _filtered, _quarter
+from src.services.records.contracts.fields import _base, _load
+from src.services.records.contracts.vocabulary import AT_RISK_BANDS, OPEN_STAGES, VIEW
+from src.services.records.contracts.pipeline import _filtered
+from src.services.records.contracts.pipeline_board import _quarter
 from src.services.records.contracts.serializers import _bands, _card, _detail
 
 

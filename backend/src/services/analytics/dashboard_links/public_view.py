@@ -18,8 +18,8 @@ from src.services.analytics.dashboard_links.link_state import (
     UNLOCK_LIMIT,
     VIEW_LIMIT,
     _object,
-    _origin,
 )
+from src.services.analytics.dashboard_links.link_fields import _origin
 from src.services.analytics.dashboard_links.rate_limits import (
     _granted,
     _limit,

@@ -14,11 +14,10 @@ from src.core.query import apply_filters, apply_sort, count_of, facets_for
 from src.services.platform.api_clients.credentials import (
     DEFAULT_COLUMNS,
     PERMISSION,
-    ROTATION_GRACE_DAYS,
     _fields,
     _statement,
-    credential_state,
 )
+from src.services.platform.api_clients.client_secrets import ROTATION_GRACE_DAYS, credential_state
 
 
 def summarise(row, *, credentials: int = 0, live: int = 0) -> dict[str, Any]:

@@ -12,8 +12,10 @@ from src.core.query import count_of
 from src.services.collaboration.announcements.vocabulary import (
     CATEGORIES,
     MANAGE_PERMISSION,
-    _audience_clause,
     _category,
+)
+from src.services.collaboration.announcements.audience import (
+    _audience_clause,
     _live_clause,
     _notice,
     _receipts_for,

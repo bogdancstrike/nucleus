@@ -17,12 +17,8 @@ from src.services.collaboration.announcements.validation import (
     _status,
     _validated,
 )
-from src.services.collaboration.announcements.vocabulary import (
-    MANAGE_PERMISSION,
-    STATUSES,
-    _notice,
-    _receipts_for,
-)
+from src.services.collaboration.announcements.vocabulary import MANAGE_PERMISSION, STATUSES
+from src.services.collaboration.announcements.audience import _notice, _receipts_for
 
 
 def drafts(session, args, *, principal) -> dict[str, Any]:

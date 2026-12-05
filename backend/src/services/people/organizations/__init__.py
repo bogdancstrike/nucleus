@@ -10,7 +10,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "org_summary": ("_people_by_organization", "_people_by_department", "summarise"),
     "listing_view": ("catalogue", "listing", "_counts", "_organization", "_department"),
     "org_tree": ("tree", "_depth", "_unassigned", "_people_named"),
-    "changes": ("update", "_one_of", "_positive", "create_department", "_depth_of"),
+    "changes": ("update", "_one_of", "_positive"),
+    "department_creation": ("create_department", "_depth_of"),
     "departments": ("move_department", "_ancestry"),
     "department_removal": ("remove_department",),
 })

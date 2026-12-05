@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import documents
-from src.services.analytics.report_documents.charts import _why
+from src.services.analytics.report_documents.tabulation import _why
 from src.services.analytics.report_documents.vocabulary import (
     DEFAULT_TABLE_ROWS,
     MAX_TABLE_ROWS,

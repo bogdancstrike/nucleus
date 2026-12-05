@@ -11,5 +11,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_uuids", "_action", "_changes",
     ),
     "outcomes": ("SAMPLE", "_plain", "_describes", "_outcome", "apply_rows"),
-    "selection": ("parse_selection", "preview", "apply"),
+    "selection": ("parse_selection", "preview"),
+    "bulk_apply": ("apply",),
 })

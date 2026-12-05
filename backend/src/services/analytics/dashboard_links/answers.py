@@ -12,8 +12,8 @@ from src.services.analytics.dashboard_links.link_state import (
     PUBLIC_KINDS,
     READ_ONLY,
     VIEW_LIMIT,
-    _status,
 )
+from src.services.analytics.dashboard_links.link_fields import _status
 from src.services.analytics.dashboard_links.rate_limits import _limit
 
 

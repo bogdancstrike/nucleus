@@ -8,7 +8,8 @@ from src.core import audit
 from src.core.clock import now
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, VIEW
-from src.services.work.calendar.serializers import _audit_state, _serialize
+from src.services.work.calendar.serializers import _serialize
+from src.services.work.calendar.rule_sentences import _audit_state
 from src.services.work.calendar.participants import _answers_kept
 from src.services.work.calendar.validation import _validated
 from src.services.work.calendar.event_access import _event, _require_organiser

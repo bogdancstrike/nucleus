@@ -10,7 +10,8 @@ from src.core import audit
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
 from src.services.records.explorer import resource_for
-from src.services.records.tags.checks import MAX_PER_RECORD, _load, _serialize
+from src.services.records.tags.checks import MAX_PER_RECORD
+from src.services.records.tags.tag_records import _load, _serialize
 from src.services.records.tags.derived import _resync
 from src.services.records.tags.tag_admin import (
     APPLY_PERMISSION,

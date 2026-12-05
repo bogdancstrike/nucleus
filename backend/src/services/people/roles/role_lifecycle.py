@@ -10,13 +10,8 @@ from src.core import audit
 from src.core.auth import ROLE_DEFAULTS
 from src.core.errors import ConflictError, ValidationError
 from src.core.repository import found_or_404
-from src.services.people.roles.role_list import (
-    _CODE,
-    MANAGE_PERMISSION,
-    MAX_DESCRIPTION,
-    MAX_NAME,
-    _clean_permissions,
-)
+from src.services.people.roles.role_list import _CODE, MANAGE_PERMISSION
+from src.services.people.roles.role_updates import MAX_DESCRIPTION, MAX_NAME, _clean_permissions
 from src.services.people.roles.serializers import _serialize, _state
 
 

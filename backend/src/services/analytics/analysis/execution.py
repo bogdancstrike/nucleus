@@ -9,13 +9,8 @@ from src.core.clock import now, resolve_range
 from src.core.errors import ValidationError
 from src.core.query import apply_filters, count_of
 from src.core.rules import compile_tree
-from src.services.analytics.analysis.clauses import (
-    _dimensions,
-    _filter_args,
-    _limit,
-    _measures,
-    _totals,
-)
+from src.services.analytics.analysis.clauses import _dimensions, _measures
+from src.services.analytics.analysis.totals import _filter_args, _limit, _totals
 from src.services.analytics.analysis.labelling import Window, _describe, _grouped
 from src.services.analytics.analysis.vocabulary import AGGREGATIONS, CALENDAR_PERIODS, PERIODS
 from src.services.analytics.analysis.catalogue_view import _default_date_field

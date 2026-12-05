@@ -11,12 +11,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "authorise_read", "authorise_write", "label", "audience", "_slug", "_topic", "_users",
         "_taken",
     ),
-    "channel_admin": (
-        "detail", "create", "direct", "_may_manage", "update", "archive", "join", "_changed",
-    ),
-    "channel_list": (
-        "channels", "_unread_badge", "unread_total", "_unread", "_last_lines", "_people",
-        "_summary",
-    ),
+    "channel_admin": ("detail", "create", "direct", "_may_manage", "_changed"),
+    "channel_changes": ("update", "archive", "join"),
+    "channel_list": ("channels", "_last_lines", "_people", "_summary"),
+    "unread_counts": ("_unread_badge", "unread_total", "_unread"),
     "membership": ("leave", "add_members", "remove_member", "search", "presence", "set_presence"),
 })

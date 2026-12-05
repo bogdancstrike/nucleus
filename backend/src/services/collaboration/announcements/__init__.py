@@ -6,11 +6,8 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "vocabulary": (
-        "MANAGE_PERMISSION", "CATEGORIES", "SEVERITIES", "STATUSES", "CATEGORY_LABELS",
-        "_live_clause", "_audience_clause", "_unread_count", "_receipts_for", "_notice",
-        "_category", "_one_of",
-    ),
+    "vocabulary": ("MANAGE_PERMISSION", "CATEGORIES", "SEVERITIES", "STATUSES", "CATEGORY_LABELS", "_category", "_one_of"),
+    "audience": ("_live_clause", "_audience_clause", "_unread_count", "_receipts_for", "_notice"),
     "feed_view": ("feed", "_category_counts"),
     "serializers": ("_state", "_visible_to"),
     "validation": (

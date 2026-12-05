@@ -18,8 +18,8 @@ from src.services.work.sprints.metrics import (
     _scope,
     _sprint,
     stats,
-    summary,
 )
+from src.services.work.sprints.sprint_summary import summary
 from src.services.work.sprints.starting import snapshot
 from src.services.work.sprints.sprint_inputs import _audit, _body
 

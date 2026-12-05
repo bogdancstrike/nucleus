@@ -7,7 +7,8 @@ from typing import Any
 from src.core.clock import iso
 from src.core.rules import rule_count
 from src.models.platform import AlertRule, AlertRuleRun
-from src.services.automation.graph.legacy import describe_trigger, linear
+from src.services.automation.graph.legacy import linear
+from src.services.automation.graph.legacy_derivation import describe_trigger
 from src.services.automation.workflows.registry import ACTIONS
 from src.services.records.explorer import resources
 

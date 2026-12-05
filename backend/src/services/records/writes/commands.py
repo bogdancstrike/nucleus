@@ -9,7 +9,8 @@ from src.core.errors import ValidationError
 from src.services.records.detail import detail
 from src.services.records.explorer import resource_for
 from src.services.records.writes.apply import _after_write, _automations, apply_values
-from src.services.records.writes.coercion import _coerced, _object
+from src.services.records.writes.coercion import _coerced
+from src.services.records.writes.value_coercion import _object
 from src.services.records.writes.events import (
     CONCURRENCY_KEY,
     CREATE_PERMISSION,

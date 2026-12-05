@@ -12,9 +12,11 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "retention_days", "expires_at", "_expired", "stalled", "REFERENCE_PREFIX", "_reference",
         "_line",
     ),
-    "reading": ("_fields", "_mine", "_serialise", "_describe", "listing", "_row_for", "entry"),
+    "reading": ("_fields", "_mine", "listing", "_row_for", "entry"),
+    "export_rows": ("_serialise", "_describe"),
     "offering": ("catalogue", "estimate"),
     "queueing": ("queue", "again"),
     "producing": ("produce", "run"),
-    "delivery": ("download", "forget", "_drop"),
+    "delivery": ("download",),
+    "forgetting": ("forget", "_drop"),
 })

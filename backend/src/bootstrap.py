@@ -44,7 +44,7 @@ def create_application() -> Flask:
     from src.api import endpoint_map
     from src.core.correlation import install_flask_hooks
     from src.core.logsink import install as install_request_log
-    from src.core.errors import install_flask_error_handlers, install_restx_error_handlers
+    from src.core.error_handlers import install_flask_error_handlers, install_restx_error_handlers
 
     # Before anything is mounted: every handler the map names must import, and
     # the namespace must agree with the prefix the frontend and proxy expect.

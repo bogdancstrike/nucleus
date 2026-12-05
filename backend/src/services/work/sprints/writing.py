@@ -10,7 +10,8 @@ from sqlalchemy import func, select
 from src.core.clock import now
 from src.core.errors import ConflictError, NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
-from src.services.work.sprints.metrics import DEFAULT_LENGTH_DAYS, MANAGE, _scope, _sprint, summary
+from src.services.work.sprints.metrics import DEFAULT_LENGTH_DAYS, MANAGE, _scope, _sprint
+from src.services.work.sprints.sprint_summary import summary
 from src.services.work.timeline import as_day
 from src.services.work.sprints.sprint_inputs import _audit, _body, _capacity, _check_window
 

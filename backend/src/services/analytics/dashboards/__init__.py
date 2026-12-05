@@ -17,7 +17,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "layouts": ("listing", "get", "create", "update", "remove"),
     "copies": ("_requested_widgets", "duplicate", "_copy_name"),
     "widgets": ("add_widget", "update_widget", "remove_widget", "arrange"),
-    "validation": ("_validated", "_validated_widget", "_geometry"),
+    "validation": ("_validated", "_validated_widget"),
+    "widget_geometry": ("_geometry",),
     "widget_config": ("_config", "_module_options"),
     "serializers": (
         "_make_home", "_visible", "_owned", "_widget_of", "_slug", "_serialize", "_widget",

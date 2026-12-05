@@ -7,11 +7,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core.clock import iso
-from src.services.platform.api_clients.credentials import (
-    MAX_REQUESTS,
-    PERMISSION,
-    summarise_credential,
-)
+from src.services.platform.api_clients.credentials import MAX_REQUESTS, PERMISSION
+from src.services.platform.api_clients.client_secrets import summarise_credential
 from src.services.platform.api_clients.client_access import _client
 from src.services.platform.api_clients.reads import _counts, summarise
 

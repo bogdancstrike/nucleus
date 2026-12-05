@@ -12,11 +12,7 @@ from src.services.analytics.dashboards.widget_catalogue import (
     WIDGET_KINDS,
 )
 from src.services.analytics.dashboards.widget_config import _config
-from src.services.analytics.dashboards.widget_sizes import (
-    DEFAULT_SIZES,
-    MAX_HEIGHT,
-    MIN_HEIGHT,
-)
+from src.services.analytics.dashboards.widget_geometry import _geometry
 
 
 def _validated(
@@ -106,61 +102,4 @@ def _validated_widget(
     out.update(
         _geometry(payload, columns=columns, existing=existing, partial=partial, kind=kind)
     )
-    return out
-
-
-def _geometry(
-    payload: dict[str, Any],
-    *,
-    columns: int,
-    existing: DashboardWidget | None = None,
-    partial: bool = True,
-    kind: str = "",
-) -> dict[str, Any]:
-    """Where the card sits, checked so a grid cannot render on top of itself.
-
-    A size the caller did not give comes from the *kind*, which is the one
-    place that knows a KPI wants three columns and a heatmap wants six. A
-    client that had to send sizes would be a second copy of that table.
-    """
-    out: dict[str, Any] = {}
-    default_width, default_height = DEFAULT_SIZES.get(kind, (4, 2))
-
-    def number(key: str, default: int) -> int:
-        if key in payload:
-            try:
-                return int(payload[key])
-            except (TypeError, ValueError) as exc:
-                raise ValidationError(f"{key} must be a whole number.") from exc
-        if existing is not None:
-            return int(getattr(existing, key))
-        return default
-
-    width = number("width", default_width)
-    height = number("height", default_height)
-    x = number("x", 0)
-    y = number("y", 0)
-
-    if not 1 <= width <= columns:
-        raise ValidationError(
-            f"A widget is between 1 and {columns} columns wide.",
-            details={"width": width, "columns": columns},
-        )
-    if not MIN_HEIGHT <= height <= MAX_HEIGHT:
-        raise ValidationError(
-            f"A widget is between {MIN_HEIGHT} and {MAX_HEIGHT} rows tall.",
-            details={"height": height},
-        )
-    if x < 0 or y < 0:
-        raise ValidationError("A widget sits at a non-negative position.")
-    if x + width > columns:
-        # Refused rather than clamped: a card silently narrowed on save is a
-        # layout the reader did not choose and cannot undo.
-        raise ValidationError(
-            "That widget would hang off the right of the grid.",
-            details={"x": x, "width": width, "columns": columns},
-        )
-
-    if not partial or any(key in payload for key in ("x", "y", "width", "height")):
-        out.update({"x": x, "y": y, "width": width, "height": height})
     return out

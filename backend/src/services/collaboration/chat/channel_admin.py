@@ -7,8 +7,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import ConflictError, ForbiddenError, ValidationError
+from src.core.clock import iso
+from src.core.errors import ConflictError, ValidationError
 from src.services.collaboration.chat.access import (
     USE,
     VISIBILITIES,
@@ -20,9 +20,9 @@ from src.services.collaboration.chat.access import (
     _users,
     audience,
     authorise_read,
-    authorise_write,
 )
-from src.services.collaboration.chat.channel_list import _people, _summary, _unread
+from src.services.collaboration.chat.channel_list import _people, _summary
+from src.services.collaboration.chat.unread_counts import _unread
 
 
 def detail(session, channel_id: Any, *, principal) -> dict[str, Any]:
@@ -94,47 +94,6 @@ def _may_manage(row, principal) -> bool:
         return False
     membership = _member(row, principal.user_id)
     return principal.is_admin or (membership is not None and membership.role == "OWNER")
-
-
-def update(session, channel_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    authorise_read(session, channel_id, principal)
-    row = _channel(session, channel_id)
-    if not _may_manage(row, principal):
-        raise ForbiddenError("Only the channel's owner can change it.")
-    payload = payload or {}
-    if "name" in payload:
-        name = _slug(payload.get("name"))
-        if _taken(session, name, except_id=row.id):
-            raise ConflictError(f"There is already a channel called #{name}.", details={"field": "name"})
-        row.name = name
-    if "topic" in payload:
-        row.topic = _topic(payload.get("topic"))
-    if "muted" in payload:
-        membership = _member(row, principal.user_id)
-        if membership is not None:
-            membership.muted = bool(payload.get("muted"))
-    session.flush()
-    _changed(session, row)
-    return detail(session, row.id, principal=principal)
-
-
-def archive(session, channel_id: Any, *, principal) -> dict[str, Any]:
-    authorise_read(session, channel_id, principal)
-    row = _channel(session, channel_id)
-    if not _may_manage(row, principal):
-        raise ForbiddenError("Only the channel's owner can archive it.")
-    row.archived_at = now()
-    session.flush()
-    _changed(session, row)
-    return {"archived": True, "id": str(row.id)}
-
-
-def join(session, channel_id: Any, *, principal) -> dict[str, Any]:
-    authorise_read(session, channel_id, principal)
-    authorise_write(session, channel_id, principal)
-    row = _channel(session, channel_id)
-    _changed(session, row)
-    return detail(session, channel_id, principal=principal)
 
 
 def _changed(session, row, also: list[str] | None = None) -> None:

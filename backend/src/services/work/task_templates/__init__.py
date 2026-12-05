@@ -9,9 +9,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "template_store": ("FREQUENCIES", "UNITS", "WEEKDAY_NAMES", "MAX_CATCH_UP", "JOBS", "_template", "serialize_template", "templates", "create_template", "update_template", "_audit_template"),
     "template_fields": ("_checklist", "_apply_fields"),
     "template_use": ("remove_template", "template", "use_template", "_label", "save_as_template"),
-    "recurrence_rules": (
-        "next_after", "describe_rule", "recurrence", "set_recurrence", "clear_recurrence",
-    ),
+    "recurrence_rules": ("next_after", "describe_rule", "recurrence"),
+    "recurrence_writes": ("set_recurrence", "clear_recurrence"),
     "occurrences": ("occurrence", "run_recurrences"),
     "scheduler": ("ensure_jobs", "run_scheduler", "run_now", "catch_up"),
 })

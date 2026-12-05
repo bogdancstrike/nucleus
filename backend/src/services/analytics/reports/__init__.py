@@ -14,6 +14,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "definition", "_resource", "_period", "_visualization", "_order", "_schedule", "_SCHEMA",
         "_validated", "_dimensions", "_metrics",
     ),
-    "report_store": ("listing", "get", "create", "update", "remove", "duplicate", "run"),
+    "report_store": ("listing", "get", "create", "update"),
+    "report_copies": ("remove", "duplicate", "run"),
     "serializers": ("_stored_dimensions", "_stored_measures"),
 })

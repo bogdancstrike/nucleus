@@ -17,7 +17,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "reading": ("listing", "_serialize", "_bounded_limit", "_moment"),
     "thread_facts": ("_reply_counts", "_names", "_reads"),
-    "writing": ("create", "update", "remove", "react"),
+    "writing": ("create", "update"),
+    "reactions": ("remove", "react"),
     "content": ("_body", "_parent", "_mentioned", "_attachments"),
     "signals": (
         "mark_read", "typing", "_audited", "_mark", "_touch", "_notify_mentions", "_publish",

@@ -147,9 +147,13 @@ def test_a_handler_names_a_permission_and_calls_a_service():
     # the platform was broken is operational detail rather than a liveness
     # signal (§24). So it falls through to the check below and has to pass it.
     #
+    # `signed_blobs` is the one module that is public on purpose: it serves
+    # local-store bytes to whoever holds a signed link, and the signature is
+    # the credential (its docstring and `test_endpoint_map.PUBLIC` say why).
+    #
     # Asserted as a set rather than ignored, so a module that becomes entirely
     # public by accident shows up here rather than being waved past.
-    assert public == set(), public
+    assert public == {"signed_blobs"}, public
 
     for path in modules("api"):
         text = path.read_text()

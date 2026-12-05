@@ -14,9 +14,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "public_side": ("_sign", "challenge", "_check_challenge", "_live", "public_form"),
     "answer_cleaning": ("_visible", "_clean_answers", "_store_file"),
     "submissions_admin": ("submissions", "_record_path", "_submission_body", "retry", "_convert"),
-    "forms_admin": (
-        "_checked_settings", "_body", "listing", "_row", "entry", "_slug_from", "save",
-        "_refuse_unpublishable", "remove",
-    ),
+    "forms_admin": ("_body", "listing", "_row", "entry", "remove"),
+    "form_saving": ("_checked_settings", "_slug_from", "save", "_refuse_unpublishable"),
     "submission": ("_reference", "_form_principal", "submit"),
 })

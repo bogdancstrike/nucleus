@@ -18,10 +18,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_calendar_body", "_policy_body", "catalogue", "policies", "policy", "_policy_row",
         "_calendar_row",
     ),
-    "policy_checks": (
-        "_minutes", "_checked_policy", "_CONDITION_VALUES", "_conditions", "_targets",
-        "_calendar_choice", "_pauses", "_step", "_checked_calendar",
-    ),
+    "policy_checks": ("_minutes", "_checked_policy", "_CONDITION_VALUES", "_conditions", "_targets", "_calendar_choice", "_pauses", "_step"),
+    "calendar_checks": ("_checked_calendar",),
     "policy_writes": (
         "save_policy", "delete_policy", "reorder", "save_calendar", "delete_calendar", "apply_now",
     ),

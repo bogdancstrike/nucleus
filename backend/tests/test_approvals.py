@@ -11,10 +11,10 @@ from __future__ import annotations
 
 import pytest
 from sqlalchemy import select
+from tests.conftest import persona_claims
 
 from src.config import Config
 from src.core.db import session_scope
-from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database
 
@@ -316,6 +316,7 @@ def test_a_rule_holds_a_grid_save_and_a_selection_edit_too(client, as_, app):
     import dataclasses
 
     from src.services.records.bulk import selection
+    from src.services.records.bulk import bulk_apply
     from tests.personas import principal
 
     _priority_rule(client, as_)
@@ -338,7 +339,7 @@ def test_a_rule_holds_a_grid_save_and_a_selection_edit_too(client, as_, app):
     bulk_operator = principal(app, "operator")
     bulk_operator = dataclasses.replace(bulk_operator, permissions=bulk_operator.permissions | {"records.bulk"})
     with session_scope() as session:
-        answer = selection.apply(session, "ticket", {
+        answer = bulk_apply.apply(session, "ticket", {
             "ids": [ticket_id], "action": "update", "changes": {"priority": "CRITICAL"}},
             principal=bulk_operator)
     assert answer["applied"] == 0 and len(answer["held"]) == 1

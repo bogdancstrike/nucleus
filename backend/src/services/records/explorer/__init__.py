@@ -15,11 +15,10 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "EXPORT_PERMISSION", "run", "_base_statement", "_query_args", "_columns", "_serialize",
         "_json_value",
     ),
-    "plans": ("Plan", "plan_for", "replan", "_plan", "statement_of", "statement_for"),
-    "headlines": (
-        "BREAKDOWN_LIMIT", "insights", "_cacheable", "_insights", "_metric", "_matches",
-        "_breakdown",
-    ),
+    "plans": ("Plan", "plan_for", "replan", "_plan"),
+    "statements": ("statement_of", "statement_for"),
+    "headlines": ("insights", "_cacheable"),
+    "headline_metrics": ("BREAKDOWN_LIMIT", "_insights", "_metric", "_matches", "_breakdown"),
     "trends": ("TREND_BUCKETS", "_column_of", "_trend"),
     "exporting": ("columns_of", "rows_of", "export"),
 })

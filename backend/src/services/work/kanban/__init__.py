@@ -19,10 +19,10 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "board_view": ("board",),
     "board_writes": ("create_board", "update_board", "remove_board"),
     "board_keys": ("_board_key",),
-    "lanes": (
-        "create_lane", "update_lane", "remove_lane", "arrange_lanes", "_clear_done", "_wip_limit",
-    ),
-    "cards": ("create_card", "update_card", "remove_card"),
+    "lanes": ("create_lane", "update_lane", "_clear_done", "_wip_limit"),
+    "lane_removal": ("remove_lane", "arrange_lanes"),
+    "cards": ("create_card", "update_card"),
+    "card_removal": ("remove_card",),
     "moves": ("move_card", "_renumber"),
     "fields": (
         "_next_position", "_next_reference", "_kind", "_priority", "_labels", "_due_date",

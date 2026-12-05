@@ -6,7 +6,8 @@ from typing import Any
 
 from src.core.clock import now
 from src.core.errors import ValidationError
-from src.services.records.contracts.fields import MANAGE, STAGES, _base, _load, _value
+from src.services.records.contracts.fields import _base, _load, _value
+from src.services.records.contracts.vocabulary import MANAGE, STAGES
 from src.services.records.contracts.serializers import _detail
 from src.services.records.contracts.changes import _refuse_lost_race, apply
 

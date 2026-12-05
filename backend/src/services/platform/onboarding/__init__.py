@@ -11,8 +11,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_published_workflow", "S", "ROLES", "_steps_for",
     ),
     "checklist_view": ("checklist", "answer", "dismiss"),
-    "sample_data": (
-        "CUSTOMERS", "PROJECTS", "TASKS", "TICKETS", "DEVICES", "AREAS", "_payloads", "samples",
-        "load", "remove", "_referenced",
-    ),
+    "sample_data": ("CUSTOMERS", "PROJECTS", "TASKS", "TICKETS", "DEVICES", "AREAS", "_payloads", "samples", "load"),
+    "sample_removal": ("remove", "_referenced"),
 })

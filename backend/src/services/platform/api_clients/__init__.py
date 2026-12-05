@@ -6,11 +6,8 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "credentials": (
-        "PERMISSION", "ROTATION_GRACE_DAYS", "SECRET_PREFIX", "SECRET_BYTES", "MAX_REQUESTS",
-        "_NAME", "_LABEL", "_fields", "DEFAULT_COLUMNS", "_statement", "_checked",
-        "_checked_scopes", "_mint", "_hash", "credential_state", "summarise_credential",
-    ),
+    "credentials": ("PERMISSION", "MAX_REQUESTS", "_NAME", "_LABEL", "_fields", "DEFAULT_COLUMNS", "_statement", "_checked", "_checked_scopes"),
+    "client_secrets": ("ROTATION_GRACE_DAYS", "SECRET_PREFIX", "SECRET_BYTES", "_mint", "_hash", "credential_state", "summarise_credential"),
     "reads": ("summarise", "catalogue", "_counts", "listing"),
     "client_detail": ("entry",),
     "client_access": ("_client",),

@@ -7,7 +7,8 @@ from typing import Any
 
 from src.core.clock import now
 from src.core.errors import ValidationError
-from src.services.records.versions.history_view import _number, build, history
+from src.services.records.versions.history_view import build, history
+from src.services.records.versions.version_compare import _number
 from src.services.records.versions.subjects import RESTORE_PERMISSION, Subject, _subject
 
 

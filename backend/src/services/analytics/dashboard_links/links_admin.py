@@ -13,13 +13,12 @@ from src.core.errors import ValidationError
 from src.services.analytics.dashboard_links.link_state import (
     MANAGE,
     PUBLISH,
-    _apply,
     _audit_state,
     _link,
-    _link_dict,
     _object,
     _owned_dashboard,
 )
+from src.services.analytics.dashboard_links.link_fields import _apply, _link_dict
 
 
 def links(session, dashboard_id: Any, *, principal) -> dict[str, Any]:

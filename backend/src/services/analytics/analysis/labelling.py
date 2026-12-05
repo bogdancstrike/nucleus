@@ -8,7 +8,7 @@ from typing import Any
 
 from sqlalchemy import String, cast, func, select
 
-from src.services.analytics.analysis.clauses import _number, _over, _totals
+from src.services.analytics.analysis.totals import _number, _over, _totals
 from src.services.analytics.analysis.vocabulary import (
     CALENDAR_PERIODS,
     OTHER,
