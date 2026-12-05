@@ -154,16 +154,18 @@ test("a department is added, moved and retired through the page", async ({ page 
     );
     if (destination) {
       await page.getByTestId(`move-${code}`).click();
-      // By keyboard: the list is virtual and can open scrolled anywhere, and an
-      // option outside its window cannot be clicked — the arrows make AntD
-      // scroll to the option they reach.
-      const active = page.locator(".ant-select-dropdown:visible .ant-select-item-option-active");
-      for (let step = 0; step < 60; step += 1) {
-        if ((await active.getAttribute("title").catch(() => null)) === destination.name) break;
-        await page.keyboard.press("ArrowDown");
+      // Through the list's own scroller: it is virtual and can open scrolled
+      // anywhere, and an option outside its window is not in the DOM to click.
+      // From the top, a step at a time, until the option is drawn.
+      const dropdown = page.locator(".ant-select-dropdown:visible");
+      const holder = dropdown.locator(".rc-virtual-list-holder");
+      const option = dropdown.locator(".ant-select-item-option").filter({ has: page.locator(`[title="${destination.name}"]`) })
+        .or(dropdown.locator(`.ant-select-item-option[title="${destination.name}"]`)).first();
+      await holder.evaluate((element) => { element.scrollTop = 0; });
+      for (let step = 0; step < 30 && !(await option.isVisible()); step += 1) {
+        await holder.evaluate((element) => { element.scrollTop += 96; });
       }
-      await expect(active).toHaveAttribute("title", destination.name);
-      await page.keyboard.press("Enter");
+      await option.click();
       await expect(page.getByText("Moved.")).toBeVisible();
     }
 
