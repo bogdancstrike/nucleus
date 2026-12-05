@@ -1,6 +1,6 @@
 # src/framework — the page framework
 
-The pieces every page is built from, behind one import:
+The pieces every page is built from, behind one import (`index.ts`):
 
 ```ts
 import { PermissionRequired, QueryBoundary, PageScaffold, DataTable, useTableState } from "@/framework";
