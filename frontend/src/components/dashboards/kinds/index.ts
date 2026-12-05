@@ -22,6 +22,7 @@
 import type { WidgetKind } from "@/api/dashboards";
 import { FEATURES, flagForPath, type FeatureKey } from "@/settings/features";
 
+import { AI_KINDS } from "./ai";
 import { CHART_KINDS } from "./charts";
 import { MODULE_KINDS } from "./modules";
 import { NUMBER_KINDS } from "./numbers";
@@ -37,6 +38,7 @@ export const KINDS: Record<WidgetKind, KindSpec> = {
   ...RECORD_KINDS,
   ...MODULE_KINDS,
   ...SAVED_KINDS,
+  ...AI_KINDS,
 };
 
 /** The kinds in the order a person browses them, family by family. */
@@ -58,6 +60,10 @@ export const KIND_ORDER: WidgetKind[] = [
   "TABLE",
   "ALERTS",
   "ACTIVITY",
+  // AI
+  "AI_BRIEF",
+  "AI_CHART",
+  "AI_ASK",
   // Modules
   "TASKS",
   "PROJECTS",

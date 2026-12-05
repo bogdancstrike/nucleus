@@ -20,6 +20,9 @@ import type { DashboardWidget, WidgetKind } from "@/api/dashboards";
 import type { ExplorerResource } from "@/api/explorer";
 import { InsightWidgetBody } from "@/components/insights/InsightWidgetBody";
 
+import { AiChartBody } from "./ai/AiChartBody";
+import { AskBody } from "./ai/AskBody";
+import { BriefBody } from "./ai/BriefBody";
 import { ActivityBody } from "./bodies/ActivityBody";
 import { AlertsBody } from "./bodies/AlertsBody";
 import { ChartBody } from "./bodies/ChartBody";
@@ -52,6 +55,10 @@ export interface BodyContext {
   dataset: AnalysisCatalogue["datasets"][number] | undefined;
   resource: ExplorerResource | undefined;
   resources: ExplorerResource[];
+  /** The other widgets on the dashboard (the AI briefing reads what they drew). */
+  siblings: DashboardWidget[];
+  /** The dashboard's name. */
+  dashboardTitle: string;
 }
 
 interface BodyEntry {
@@ -132,4 +139,10 @@ export const BODIES: Record<WidgetKind, BodyEntry> = {
   REPORT: { subject: true, render: ({ widget, period }) => <ReportBody widget={widget} period={period} /> },
   SEARCH: { subject: true, render: ({ widget, resources }) => <SearchBody widget={widget} resources={resources} /> },
   INSIGHT: { subject: true, render: ({ widget }) => <InsightWidgetBody id={widget.config.insight_id ?? ""} /> },
+  AI_BRIEF: {
+    subject: false,
+    render: ({ widget, siblings, dashboardTitle }) => <BriefBody widget={widget} siblings={siblings} title={dashboardTitle} />,
+  },
+  AI_CHART: { subject: true, render: ({ widget }) => <AiChartBody widget={widget} /> },
+  AI_ASK: { subject: false, render: ({ widget }) => <AskBody widget={widget} /> },
 };

@@ -87,3 +87,17 @@
 .nx-genui-dashboard-filters { display: flex; flex-wrap: wrap; gap: 10px; min-width: min(100%, 360px); }
 .nx-genui-dashboard-filters > * { flex: 1 1 160px; }
 .nx-genui-errors > summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; }
+
+/* ── AI dashboard widgets ─────────────────────────────────────────────── */
+.nx-genui-wbrief { display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: auto; }
+.nx-genui-wbrief p, .nx-genui-wbrief ul { margin: 0 0 6px; }
+.nx-genui-wfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto;
+  font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-genui-wchart { height: 100%; overflow: auto; }
+.nx-genui-wask { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
+.nx-genui-wask-row { display: flex; gap: 8px; }
+.nx-genui-wask-answer { flex: 1; min-height: 0; overflow: auto; }
+.nx-genui-wask-error { color: var(--nu-danger, var(--ant-color-error)); margin: 0; }
+.nx-genui-wask-more { font-size: 12px; align-self: flex-end; }
+.nx-genui-wpreview { margin-top: 12px; padding: 12px; border: 1px dashed var(--nu-border-strong); border-radius: 14px; max-height: 360px; overflow: auto; }
+.nx-genui-wcompose-error { margin-top: 10px; }

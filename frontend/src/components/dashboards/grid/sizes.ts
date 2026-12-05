@@ -44,6 +44,9 @@ export const PREVIEW_SIZES: Record<DashboardWidget["kind"], { w: number; h: numb
   RELATIONSHIPS: { w: 4, h: 2 },
   FAVORITES: { w: 3, h: 2 },
   CALENDAR: { w: 4, h: 3 },
+  AI_BRIEF: { w: 6, h: 3 },
+  AI_CHART: { w: 6, h: 3 },
+  AI_ASK: { w: 6, h: 3 },
 };
 
 /** The smallest a widget may be, per kind — a chart in one column is a line. */
@@ -73,6 +76,9 @@ export const MINIMUMS: Partial<Record<DashboardWidget["kind"], { w: number; h: n
   RELATIONSHIPS: { w: 3, h: 2 },
   FAVORITES: { w: 2, h: 2 },
   CALENDAR: { w: 3, h: 2 },
+  AI_BRIEF: { w: 4, h: 2 },
+  AI_CHART: { w: 3, h: 2 },
+  AI_ASK: { w: 4, h: 2 },
 };
 
 export const MINIMUM = { w: 2, h: 1 };

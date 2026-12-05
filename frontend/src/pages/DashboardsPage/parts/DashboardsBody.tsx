@@ -91,6 +91,8 @@ export function DashboardsBody({ page }: { page: DashboardsPageData }) {
                   period={period}
                   catalogue={catalogue.data}
                   resources={resources.data?.items ?? []}
+                  siblings={widgets}
+                  dashboardTitle={board?.name ?? ""}
                 />
               </WidgetCard>
             )}

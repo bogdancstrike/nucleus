@@ -55,7 +55,14 @@ export type WidgetKind =
   | "EXPLORER"
   | "RELATIONSHIPS"
   | "FAVORITES"
-  | "CALENDAR";
+  | "CALENDAR"
+  // ── AI (§41) ─────────────────────────────────────────────────────────
+  /** A briefing on what the other widgets on the dashboard show. */
+  | "AI_BRIEF"
+  /** A chart composed once from a description; its Query() calls stay live. */
+  | "AI_CHART"
+  /** A question box answered in place by the assistant (Data mode). */
+  | "AI_ASK";
 
 /**
  * What one widget asks.
@@ -110,6 +117,14 @@ export interface WidgetConfig {
   days?: number;
   /** `FAVORITES`: bookmarks, or the places you have been. */
   view?: string;
+
+  // ── AI options ────────────────────────────────────────────────────────
+  /** `AI_BRIEF`: what the reader cares most about. */
+  focus?: string;
+  /** `AI_CHART`: the description; `AI_ASK`: a suggested question. */
+  prompt?: string;
+  /** `AI_CHART`: the composed openui-lang program. */
+  program?: string;
 }
 
 export interface DashboardWidget {

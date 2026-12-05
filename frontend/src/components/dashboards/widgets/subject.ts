@@ -13,5 +13,6 @@ export function hasSubject(widget: DashboardWidget): boolean {
   if (widget.kind === "REPORT") return Boolean(widget.config.report_id);
   if (widget.kind === "SEARCH") return Boolean(widget.config.search_id);
   if (widget.kind === "INSIGHT") return Boolean(widget.config.insight_id);
+  if (widget.kind === "AI_CHART") return Boolean(widget.config.program);
   return Boolean(widget.config.entity);
 }

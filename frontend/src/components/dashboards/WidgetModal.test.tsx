@@ -201,6 +201,8 @@ describe("every kind saves the config its widget reads", () => {
     if (needs === "report") await chooseFirst("Report");
     if (needs === "search") await chooseFirst("Saved search");
     if (needs === "insight") await chooseFirst("Insight");
+    // An AI chart is described (composing it is AiWidgets.test's business).
+    if (kind === "AI_CHART") fireEvent.change(screen.getByLabelText("Describe it"), { target: { value: "orders by channel" } });
 
     await user.click(screen.getByTestId("save-widget"));
     await waitFor(() => expect(onSave).toHaveBeenCalled());
@@ -213,6 +215,7 @@ describe("every kind saves the config its widget reads", () => {
     if (needs === "search") expect(saved.config?.search_id).toBeTruthy();
     if (needs === "insight") expect(saved.config?.insight_id).toBeTruthy();
     if (needs === "dataset") expect(saved.config?.entity).toBe("ticket");
+    if (kind === "AI_CHART") expect(saved.config?.prompt).toBe("orders by channel");
   });
 
   it("will not add a widget that does not say what it answers", async () => {

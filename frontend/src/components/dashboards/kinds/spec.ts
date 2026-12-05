@@ -3,13 +3,17 @@
 import type { ReactNode } from "react";
 
 /** The families a reader browses, in the order they are offered. */
-export const KIND_FAMILIES = ["number", "chart", "records", "module", "saved"] as const;
+export const KIND_FAMILIES = ["number", "chart", "records", "ai", "module", "saved"] as const;
 export type KindFamily = (typeof KIND_FAMILIES)[number];
 
 export const FAMILY_LABELS: Record<KindFamily, { label: string; hint: string }> = {
   number: { label: "Numbers", hint: "One figure, read at a glance." },
   chart: { label: "Charts", hint: "A shape, from a dataset you may read." },
   records: { label: "Records", hint: "The rows themselves, a few at a time." },
+  ai: {
+    label: "AI",
+    hint: "The assistant on the grid: a briefing on the other widgets, a chart you describe, a question box.",
+  },
   module: {
     label: "Your modules",
     hint: "A page of the product, in miniature — answered by that page's own endpoint.",

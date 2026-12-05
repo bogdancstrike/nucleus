@@ -32,6 +32,10 @@ export function initialValues(
     status: widget?.config.status ?? "",
     view: widget?.config.view ?? "bookmarks",
     days: widget?.config.days ?? 7,
+    // AI options.
+    focus: widget?.config.focus ?? "",
+    prompt: widget?.config.prompt ?? "",
+    program: widget?.config.program ?? "",
   };
 }
 
@@ -82,6 +86,12 @@ export function configFor(kind: WidgetKind, values: FormValues): WidgetInput["co
     case "ALERTS":
     case "ACTIVITY":
       return {};
+    case "AI_BRIEF":
+      return only({ focus: text("focus") });
+    case "AI_CHART":
+      return only({ prompt: text("prompt"), program: text("program") });
+    case "AI_ASK":
+      return only({ prompt: text("prompt") });
     default:
       // The dataset kinds. Every optional part omitted when empty, so a widget
       // that named no grouping keeps taking the dataset's declared default

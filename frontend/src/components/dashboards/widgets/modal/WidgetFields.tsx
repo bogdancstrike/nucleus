@@ -4,6 +4,7 @@ import type { AnalysisCatalogue } from "@/api/analysis";
 import type { WidgetKind } from "@/api/dashboards";
 
 import { KINDS } from "../../kinds";
+import { AI_FIELDS } from "./AiFields";
 import { DatasetFields } from "./DatasetFields";
 import { KindSelect } from "./KindSelect";
 import { MODULE_FIELDS } from "./ModuleFields";
@@ -30,6 +31,7 @@ export function WidgetFields({
 }) {
   const shape = KINDS[kind];
   const ModuleOptions = MODULE_FIELDS[kind];
+  const AiOptions = AI_FIELDS[kind];
   return (
     <>
       {/* The two fields every kind has, first — and in the order somebody
@@ -53,6 +55,7 @@ export function WidgetFields({
         <DatasetFields kind={kind} datasets={datasets} dataset={dataset} periods={periods} />
       )}
       {ModuleOptions && <ModuleOptions datasets={datasets} />}
+      {AiOptions && <AiOptions />}
     </>
   );
 }

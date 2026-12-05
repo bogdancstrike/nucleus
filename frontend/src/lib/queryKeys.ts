@@ -40,6 +40,7 @@ export const queryKeys = {
   assistantConversation: root("assistant-conversation"),
   assistantConversations: root("assistant-conversations"),
   assistantUsage: root("assistant-usage"),
+  assistantWidgetBrief: root("assistant-widget-brief"),
   audit: root("audit"),
   automation: root("automation"),
   automationCatalogue: root("automation-catalogue"),

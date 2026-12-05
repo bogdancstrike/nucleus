@@ -37,8 +37,13 @@ export function WidgetBody({
   period,
   catalogue,
   resources,
+  siblings = [],
+  dashboardTitle = "",
 }: {
   widget: DashboardWidget;
+  /** The dashboard's other widgets, and its name — what the AI briefing reads. */
+  siblings?: DashboardWidget[];
+  dashboardTitle?: string;
   /** The dashboard's period, which a widget may override. */
   period: string;
   /** What may be grouped and measured, for the defaults a widget omits. */
@@ -72,5 +77,7 @@ export function WidgetBody({
     dataset: catalogue?.datasets.find((item) => item.key === entity),
     resource: resources.find((item) => item.key === entity),
     resources,
+    siblings,
+    dashboardTitle,
   });
 }
