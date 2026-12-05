@@ -8,6 +8,8 @@
  * rather than leaving a table that lies.
  */
 
+import { FRAMEWORK_ENTRIES } from "./frameworkRegistry";
+
 export type DocGroup =
   | "Foundations"
   | "Layout"
@@ -17,7 +19,8 @@ export type DocGroup =
   | "Feedback"
   | "Charts"
   | "Overlays"
-  | "Nucleus patterns";
+  | "Nucleus patterns"
+  | "Framework";
 
 export const GROUPS: DocGroup[] = [
   "Foundations",
@@ -29,6 +32,7 @@ export const GROUPS: DocGroup[] = [
   "Charts",
   "Overlays",
   "Nucleus patterns",
+  "Framework",
 ];
 
 export interface PropDoc {
@@ -768,6 +772,7 @@ export const ENTRIES: DocEntry[] = [
     demos: [{ id: "audit-diff.basic", title: "Changed, added, cleared" }],
     importLine: 'import { AuditDiff } from "@/components/audit/AuditDiff";',
   },
+  ...FRAMEWORK_ENTRIES,
 ];
 
 /** The shared components this documentation demonstrates, for the coverage count. */

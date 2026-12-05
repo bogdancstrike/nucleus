@@ -44,7 +44,10 @@ describe("the component documentation", () => {
     for (const entry of ENTRIES) {
       if (!entry.component || !entry.api) continue;
       // A component is `X.tsx`, or — once split — the folder `X/` whose index is what callers import.
-      const base = join(process.cwd(), "src/components", entry.component);
+      // `@/framework/…` entries document the page framework rather than a shared component.
+      const base = entry.component.startsWith("@/")
+        ? join(process.cwd(), "src", entry.component.slice(2))
+        : join(process.cwd(), "src/components", entry.component);
       const source = readFileSync(existsSync(`${base}.tsx`) ? `${base}.tsx` : join(base, "index.tsx"), "utf8");
       for (const prop of entry.api) {
         // `size` on PersonAvatar comes from AntD's Avatar, which it spreads.
