@@ -1,6 +1,7 @@
 import { Progress, Tooltip, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 
+import { formatMoney } from "@/framework";
 import { StatusTag, type StatusTone } from "@/components/StatusTag";
 import { RecordActions, type RecordEditing } from "@/components/records/useRecordEditing";
 import { behindOn, projectStanding, type ProjectStanding } from "@/entities/delivery";
@@ -10,7 +11,6 @@ import type { ProjectRow } from "./types";
 
 const { Text } = Typography;
 
-const SYMBOL: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
 
 /**
  * What the derived standing is called, and how loudly.
@@ -48,8 +48,7 @@ const standingFor = (row: ProjectRow) =>
   });
 
 /** An amount with its symbol — used by the budget tooltip. */
-const money = (value: number | undefined, currency: string | undefined) =>
-  `${SYMBOL[currency ?? "EUR"] ?? ""}${Math.round(Number(value ?? 0)).toLocaleString()}`;
+const money = (value: number | undefined, currency: string | undefined) => formatMoney(value, currency ?? "EUR");
 
 /** The portfolio's columns: delivered, schedule used and budget used, side by side. */
 export function projectColumns(records: RecordEditing): ColumnsType<ProjectRow> {

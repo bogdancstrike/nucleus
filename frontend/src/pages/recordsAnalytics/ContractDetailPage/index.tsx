@@ -12,11 +12,11 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { useSmartBack } from "@/app/history";
 import { useUrlOverlay } from "@/hooks/useUrlOverlay";
-import { useAuth } from "@/auth/AuthProvider";
 import { contractsApi, STAGE_LABEL, STAGE_ORDER, type ContractStage } from "@/api/recordsAnalytics";
 import { ContractForm } from "@/components/recordsAnalytics/ContractForm";
 import { VersionHistory } from "@/components/recordsAnalytics/VersionHistory";
 import { FailureAlert } from "@/components/FailureAlert";
+import { PermissionRequired } from "@/framework";
 import { NxIcon } from "@/components/NxIcon";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusTag } from "@/components/StatusTag";
@@ -37,7 +37,6 @@ export default function ContractDetailPage() {
   const editing = useUrlOverlay("edit");
   const client = useQueryClient();
   const { message } = App.useApp();
-  const { can } = useAuth();
 
   const contract = useQuery({ queryKey: queryKeys.contract(id), queryFn: ({ signal }) => contractsApi.get(id, signal), enabled: Boolean(id) });
   const { files, upload } = useContractFiles(id);
@@ -172,9 +171,9 @@ export default function ContractDetailPage() {
           },
         ]}
       />
-      {can("contracts.manage") && (
+      <PermissionRequired permissions="contracts.manage">
         <ContractForm open={editing.value === "1"} onClose={editing.close} contract={data} />
-      )}
+      </PermissionRequired>
     </div>
   );
 }

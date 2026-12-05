@@ -12,7 +12,7 @@ import {
 } from "@/api/recordsAnalytics";
 import { Kpi } from "@/components/recordsAnalytics/parts";
 import { DropGap, useBoardDrag } from "@/components/kanban/useBoardDrag";
-import { FailureAlert } from "@/components/FailureAlert";
+import { QueryBoundary } from "@/framework";
 import { errorText } from "@/lib/errors";
 import { queryKeys } from "@/lib/queryKeys";
 
@@ -94,12 +94,11 @@ export function PipelineBoard({
     laneName: (lane) => STAGE_LABEL[lane as ContractStage],
   });
 
-  if (board.isLoading) return <Skeleton active paragraph={{ rows: 10 }} />;
-  if (board.isError) return <FailureAlert error={board.error} onRetry={() => void board.refetch()} />;
-
   return (
+    <QueryBoundary query={board} empty={false} loading={<Skeleton active paragraph={{ rows: 10 }} />}>
+      {(data) => (
     <>
-      <Summary board={board.data!} />
+      <Summary board={data} />
       <div className="nx-ra-board" data-testid="contract-board">
         {columns.map((column) => (
           <section
@@ -164,5 +163,7 @@ export function PipelineBoard({
       {drag.overlay}
       {canManage && <p className="nx-ra-keys">Drag a card to another stage — or focus it and press <kbd>Space</kbd>, the arrows, then <kbd>Space</kbd>.</p>}
     </>
+      )}
+    </QueryBoundary>
   );
 }

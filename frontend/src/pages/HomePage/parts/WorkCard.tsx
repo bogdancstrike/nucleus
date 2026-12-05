@@ -1,7 +1,7 @@
 import { Card, Skeleton, Space, Tag, Typography } from "antd";
 import { Link } from "react-router-dom";
 import { relativeTime } from "@/lib/time";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState, PermissionRequired, QueryBoundary } from "@/framework";
 
 const { Text } = Typography;
 
@@ -9,10 +9,9 @@ import type { HomePageData } from "../useHomePage";
 
 /** The reader's assigned tasks, soonest due first. */
 export function WorkCard({ page }: { page: HomePageData }) {
-  const { can, tasks } = page;
+  const { tasks } = page;
   return (
-    <>
-      {can("tasks.view") && (
+    <PermissionRequired permissions="tasks.view">
         <Card
           size="small"
           title="Your work"
@@ -23,13 +22,14 @@ export function WorkCard({ page }: { page: HomePageData }) {
             </Link>
           }
         >
-          {tasks.isLoading ? (
-            <Skeleton active paragraph={{ rows: 3 }} />
-          ) : (tasks.data?.items.length ?? 0) === 0 ? (
-            <EmptyState compact title="Nothing is assigned to you" />
-          ) : (
+          <QueryBoundary
+            query={tasks}
+            loading={<Skeleton active paragraph={{ rows: 3 }} />}
+            empty={<EmptyState compact title="Nothing is assigned to you" />}
+          >
+            {(data) => (
             <div className="nx-ov-rows">
-              {(tasks.data?.items ?? []).map((row) => (
+              {data.items.map((row) => (
                 <div key={String(row["id"])} className="nu-home-task">
                   <Link to={`/tasks/${String(row["id"])}`} className="nu-home-task-title">
                     {String(row["title"])}
@@ -49,9 +49,9 @@ export function WorkCard({ page }: { page: HomePageData }) {
                 </div>
               ))}
             </div>
-          )}
+            )}
+          </QueryBoundary>
         </Card>
-      )}
-    </>
+    </PermissionRequired>
   );
 }

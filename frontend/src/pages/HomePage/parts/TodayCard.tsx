@@ -1,7 +1,7 @@
 import { Card, Skeleton, Tag, Tooltip, Typography } from "antd";
 import { Link } from "react-router-dom";
 import { clock } from "@/components/calendar/MonthGrid";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState, PermissionRequired } from "@/framework";
 
 const { Text } = Typography;
 
@@ -9,10 +9,9 @@ import type { HomePageData } from "../useHomePage";
 
 /** Today's calendar, when the reader may see one. */
 export function TodayCard({ page }: { page: HomePageData }) {
-  const { can, events, mine } = page;
+  const { events, mine } = page;
   return (
-    <>
-      {can("calendar.view") && (
+    <PermissionRequired permissions="calendar.view">
         <Card
           size="small"
           title="Today"
@@ -49,7 +48,6 @@ export function TodayCard({ page }: { page: HomePageData }) {
             </div>
           )}
         </Card>
-      )}
-    </>
+    </PermissionRequired>
   );
 }

@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { BAND_LABEL, healthApi, type HealthComponent } from "@/api/recordsAnalytics";
-import { FailureAlert } from "@/components/FailureAlert";
+import { QueryBoundary } from "@/framework";
 import { relativeTime } from "@/lib/time";
 
 import { BandPill, Delta, meterTone, ScoreRing } from "./parts";
@@ -25,9 +25,16 @@ function CustomerHealthPanelInner({ customerId }: { customerId: string }) {
     queryFn: ({ signal }) => healthApi.customer(customerId, days, signal),
   });
 
-  if (health.isLoading) return <Skeleton active paragraph={{ rows: 6 }} />;
-  if (health.isError) return <FailureAlert error={health.error} onRetry={() => void health.refetch()} />;
-  const data = health.data!;
+  return (
+    <QueryBoundary query={health} empty={false} loading={<Skeleton active paragraph={{ rows: 6 }} />}>
+      {(data) => <HealthView data={data} days={days} setDays={setDays} />}
+    </QueryBoundary>
+  );
+}
+
+type CustomerHealth = Awaited<ReturnType<typeof healthApi.customer>>;
+
+function HealthView({ data, days, setDays }: { data: CustomerHealth; days: number; setDays: (days: number) => void }) {
 
   return (
     <div className="nx-ra-stack" data-testid="customer-health">

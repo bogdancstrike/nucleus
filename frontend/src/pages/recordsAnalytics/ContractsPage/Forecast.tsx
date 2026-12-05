@@ -3,15 +3,22 @@ import { Skeleton } from "antd";
 
 import { contractsApi, money } from "@/api/recordsAnalytics";
 import { Kpi } from "@/components/recordsAnalytics/parts";
-import { FailureAlert } from "@/components/FailureAlert";
+import { QueryBoundary } from "@/framework";
 import { queryKeys } from "@/lib/queryKeys";
 import { PanelHeader } from "@/components/layout/PanelHeader";
 
 export function Forecast() {
   const forecast = useQuery({ queryKey: queryKeys.contracts("forecast"), queryFn: ({ signal }) => contractsApi.forecast({ quarters: 4 }, signal) });
-  if (forecast.isLoading) return <Skeleton active paragraph={{ rows: 8 }} />;
-  if (forecast.isError) return <FailureAlert error={forecast.error} onRetry={() => void forecast.refetch()} />;
-  const data = forecast.data!;
+  return (
+    <QueryBoundary query={forecast} empty={false} loading={<Skeleton active paragraph={{ rows: 8 }} />}>
+      {(data) => <ForecastView data={data} />}
+    </QueryBoundary>
+  );
+}
+
+type ContractForecast = Awaited<ReturnType<typeof contractsApi.forecast>>;
+
+function ForecastView({ data }: { data: ContractForecast }) {
   const max = Math.max(1, ...data.quarters.map((q) => q.pipeline + q.renewed + q.churned));
   return (
     <div className="nx-ra-stack" data-testid="contract-forecast">

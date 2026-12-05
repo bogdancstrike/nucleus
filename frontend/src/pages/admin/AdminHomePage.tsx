@@ -31,6 +31,7 @@ import { usersApi } from "@/api/users";
 import { useAuth } from "@/auth/AuthProvider";
 import { NxIcon } from "@/components/NxIcon";
 import { PageHeader } from "@/components/PageHeader";
+import { PermissionRequired } from "@/framework";
 import { STALE, queryKeys } from "@/lib/queryKeys";
 
 interface Destination {
@@ -204,11 +205,11 @@ export default function AdminHomePage() {
         title="Administration"
         subtitle="Health, people and access at a glance — only the areas you may open are listed."
         actions={
-          can("audit.view") ? (
+          <PermissionRequired permissions="audit.view">
             <Button icon={<NxIcon name="audit" size={16} />} onClick={() => navigate("/admin/audit")}>
               Audit log
             </Button>
-          ) : undefined
+          </PermissionRequired>
         }
       />
 
