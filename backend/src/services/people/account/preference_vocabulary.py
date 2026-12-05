@@ -58,6 +58,20 @@ PREFERENCE_DEFAULTS: dict[str, dict[str, Any]] = {
         "mark_read_on_open": True,
         "signature": "",
     },
+    #: How the assistant and Ask your documents answer — the harness settings.
+    #: Applied to every conversation; read by `services/ai/assistant/harness.py`.
+    "assistant": {
+        # A preset for length and tone (`harness.STYLES`).
+        "style": "balanced",
+        # The reader's own instructions, added to the system prompt.
+        "instructions": "",
+        # Whether answers may draw live components (OpenUI).
+        "rich_ui": True,
+        # Whether a long conversation is summarised to stay within the budget.
+        "autocompact": True,
+        # The history's budget, in estimated tokens, before autocompact runs.
+        "context_budget": 8000,
+    },
 }
 
 
@@ -89,6 +103,8 @@ _CHOICES: dict[tuple[str, str], set[Any]] = {
     # there would otherwise be a folder this refuses to open in.
     ("mail", "default_folder"): set(vocabulary.EMAIL_FOLDER),
     ("mail", "preview"): {"right", "bottom", "off"},
+    ("assistant", "style"): {"concise", "balanced", "detailed", "bullets", "formal", "friendly"},
+    ("assistant", "context_budget"): {4000, 8000, 16000, 32000},
 }
 
 
@@ -101,6 +117,8 @@ _FLAGS: set[tuple[str, str]] = {
     ("appearance", "sidebar_collapsed"),
     ("notifications", "sound"),
     ("mail", "mark_read_on_open"),
+    ("assistant", "rich_ui"),
+    ("assistant", "autocompact"),
 }
 
 
@@ -119,4 +137,5 @@ _SETS: dict[tuple[str, str], set[Any]] = {
 #: a signature two characters over a limit is not a decision worth a round trip.
 _TEXT: dict[tuple[str, str], int] = {
     ("mail", "signature"): 500,
+    ("assistant", "instructions"): 2000,
 }

@@ -10,6 +10,7 @@ from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.ai import tools as assistant_tools
 from src.services.ai import usage as ai
+from src.services.ai.assistant import harness
 from src.services.ai.assistant.conversations import _mode, _own, _sources
 from src.services.ai.assistant.serializers import (
     DEFAULT_TITLE,
@@ -22,7 +23,7 @@ from src.services.ai.assistant.serializers import (
 
 GENERAL_PROMPT = """You are the Nucleus assistant, built into Nucleus — an enterprise platform for records
 (projects, customers, orders, tickets, tasks, devices), mail, calendar, files, reports and dashboards.
-Answer clearly and concisely in Markdown (short paragraphs, lists, tables when they help).
+Answer in Markdown (short paragraphs, lists, tables when they help).
 Today is {today}. You are talking to {name} ({role}).
 In General mode you cannot see the user's records; if they ask about their data, suggest switching the
 conversation to Data mode with the toggle above the message box."""
@@ -62,14 +63,6 @@ def _system(principal, mode: str, sources: dict[str, Any] | None = None, session
                  .filter(KnowledgeCollection.id.in_(sources["collections"])).all()]
         text += DOCUMENTS_PROMPT.format(names=", ".join(names) or "(none)")
     return text
-
-
-def _history(messages: list) -> list[dict[str, Any]]:
-    out = []
-    for m in messages[-HISTORY_TURNS:]:
-        if m.role in ("user", "assistant") and (m.content or "").strip():
-            out.append({"role": m.role, "content": m.content})
-    return out
 
 
 def _sse(event: str, data: Any) -> str:
@@ -118,6 +111,8 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
         if convo.title == DEFAULT_TITLE:
             first = " ".join(content.split())
             convo.title = (first[:60].rsplit(" ", 1)[0] + "…") if len(first) > 60 else first
+    settings = harness.settings_of(session, principal)
+    messages = harness.compact(session, convo, messages, settings, principal=principal)
     convo.last_message_at = now()
     ai.audit(session, principal, resource_type="assistant_conversation", resource_id=convo.id,
              label=f"Asked the assistant ({convo.mode})",
@@ -129,6 +124,8 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
         "title": convo.title,
         "user_message": message_dict(user_message),
         "sources": sources_of(convo),
-        "history": [{"role": "system", "content": _system(principal, convo.mode, sources_of(convo), session)},
-                    *_history(messages)],
+        "history": [{"role": "system",
+                     "content": harness.personalise(_system(principal, convo.mode, sources_of(convo), session), settings)},
+                    *harness.history(messages, HISTORY_TURNS)],
+        "context": harness.context_of(messages, settings),
     }

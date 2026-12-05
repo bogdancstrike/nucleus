@@ -69,6 +69,14 @@ def messages(call: Call, conversation_id=None):
 
 @requires(AI)
 @endpoint
+def compact(call: Call, conversation_id=None):
+    """Summarise a conversation's older messages now, to free its context."""
+    with session_scope() as session:
+        return service.compact_now(session, conversation_id, principal=me()), 200
+
+
+@requires(AI)
+@endpoint
 def usage(call: Call):
     """What this person's AI use has cost in tokens, and which model answers."""
     with session_scope() as session:

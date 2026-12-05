@@ -2644,6 +2644,20 @@
     },
     {
       "namespace": "platform",
+      "operation_name": "assistant_compact",
+      "model_name": "Empty",
+      "request_method": [
+        "POST"
+      ],
+      "api_url": "/api/assistant/conversations/<uuid:conversation_id>/compact",
+      "description": "Summarise the conversation's older messages now, freeing its context (the harness's autocompact, on demand).",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant",
+        "method_name": "compact"
+      }
+    },
+    {
+      "namespace": "platform",
       "operation_name": "assistant_filters",
       "model_name": "Empty",
       "request_method": [

@@ -12,11 +12,15 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "conversations": (
         "_own", "_mode", "_sources", "_title", "list_conversations", "create_conversation",
-        "get_conversation", "update_conversation", "delete_conversation", "usage",
+        "update_conversation", "delete_conversation", "usage",
     ),
     "prompting": (
-        "GENERAL_PROMPT", "DATA_PROMPT", "DOCUMENTS_PROMPT", "_system", "_history", "_sse",
+        "GENERAL_PROMPT", "DATA_PROMPT", "DOCUMENTS_PROMPT", "_system", "_sse",
         "begin_turn",
     ),
     "streaming": ("stream_turn",),
+    "harness": (
+        "STYLES", "KEEP_RECENT", "settings_of", "personalise", "estimate_tokens", "since_summary", "history",
+        "context_of", "compact", "get_conversation", "compact_now",
+    ),
 })

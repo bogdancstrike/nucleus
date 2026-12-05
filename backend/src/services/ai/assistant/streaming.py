@@ -47,7 +47,7 @@ def stream_turn(turn: dict[str, Any], *, principal) -> Iterator[str]:
         llm.max_seconds(), float(Config.LLM_TURN_MAX_SECONDS))
 
     yield _sse("start", {"conversation_id": str(turn["conversation_id"]), "title": turn["title"],
-                         "mode": mode, "user_message": turn["user_message"]})
+                         "mode": mode, "user_message": turn["user_message"], "context": turn.get("context")})
     try:
         for round_no in range(MAX_ROUNDS + 1):
             remaining = deadline - time.monotonic()

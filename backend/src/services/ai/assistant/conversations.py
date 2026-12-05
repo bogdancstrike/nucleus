@@ -117,12 +117,6 @@ def create_conversation(session, body: dict[str, Any] | None, *, principal) -> d
     return conversation_dict(row, messages=[])
 
 
-def get_conversation(session, conversation_id, *, principal) -> dict[str, Any]:
-    principal.require(ai.AI_PERMISSION)
-    row = _own(session, conversation_id, principal)
-    return conversation_dict(row, messages=list(row.messages))
-
-
 def update_conversation(session, conversation_id, body: dict[str, Any] | None, *, principal) -> dict[str, Any]:
     principal.require(ai.AI_PERMISSION)
     row = _own(session, conversation_id, principal)
