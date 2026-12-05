@@ -1,8 +1,9 @@
 import "@/styles/decisions.css";
 
-import { Alert, Skeleton } from "antd";
+import { Alert, Button, Skeleton } from "antd";
 
 import { useSmartBack } from "@/app/history";
+import { TdIcon } from "@/components/icons/TdIcon";
 import { PageHeader } from "@/components/PageHeader";
 import { errorText } from "@/lib/errors";
 import { relativeTime } from "@/lib/time";
@@ -10,6 +11,7 @@ import { relativeTime } from "@/lib/time";
 import { FORM_STATUS_TONE } from "./FormsPage";
 import { Designer } from "./formDesigner/Designer";
 import { DesignerActions } from "./formDesigner/DesignerActions";
+import { FormPreview } from "./formDesigner/FormPreview";
 import { FormSettingsTab } from "./formDesigner/FormSettingsTab";
 import { Submissions } from "./formDesigner/Submissions";
 import { useFormDesigner } from "./formDesigner/useFormDesigner";
@@ -24,7 +26,7 @@ export { moved, newField } from "./formDesigner/fieldTypes";
 export default function FormDesignerPage() {
   const back = useSmartBack();
   const designer = useFormDesigner();
-  const { id, creating, tab, setParams, loaded, list, draft, change, changeSettings } = designer;
+  const { id, creating, tab, setParams, loaded, list, draft, change, changeSettings, previewing, setPreviewing } = designer;
 
   if ((creating ? list.isLoading : loaded.isLoading) || !draft) {
     if (loaded.isError) return <Alert type="error" showIcon message={errorText(loaded.error)} />;
@@ -40,7 +42,9 @@ export default function FormDesignerPage() {
         onBack={() => back("/admin/forms")}
         tag={<span className={FORM_STATUS_TONE[draft.status]} style={{ marginInlineStart: 10 }}>{draft.status.toLowerCase()}</span>}
         subtitle={creating ? "Not saved yet" : `${draft.submission_count} submissions · ${draft.public_path} · updated ${relativeTime(draft.updated_at)}`}
-        actions={canManage ? <DesignerActions designer={designer} /> : undefined}
+        actions={canManage ? <DesignerActions designer={designer} /> : (
+          <Button icon={<TdIcon name="eye" />} onClick={() => setPreviewing(true)} data-testid="form-preview-open">Preview</Button>
+        )}
       />
       <div className="nx-td-chips" role="tablist" aria-label="Form views">
         {(["design", "settings", "submissions"] as const).map((key) => (
@@ -55,6 +59,7 @@ export default function FormDesignerPage() {
       {tab === "design" && <Designer draft={draft} target={target} editable={canManage} onFields={(fields) => change({ fields })} />}
       {tab === "settings" && <FormSettingsTab draft={draft} editable={canManage} change={change} changeSettings={changeSettings} />}
       {tab === "submissions" && !creating && <Submissions formId={id} />}
+      <FormPreview draft={draft} open={previewing} onClose={() => setPreviewing(false)} />
     </div>
   );
 }

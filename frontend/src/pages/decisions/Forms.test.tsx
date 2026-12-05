@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { render as rtl } from "@testing-library/react";
 import { App as AntApp } from "antd";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -26,12 +26,20 @@ vi.mock("@/auth/keycloak", async (importOriginal) => ({
   }),
 }));
 
+function Where() {
+  const location = useLocation();
+  return <output data-testid="location">{location.search}</output>;
+}
+
 function render(route: string) {
   return renderWithProviders(
-    <Routes>
-      <Route path="/admin/forms" element={<FormsPage />} />
-      <Route path="/admin/forms/:id" element={<FormDesignerPage />} />
-    </Routes>,
+    <>
+      <Routes>
+        <Route path="/admin/forms" element={<FormsPage />} />
+        <Route path="/admin/forms/:id" element={<FormDesignerPage />} />
+      </Routes>
+      <Where />
+    </>,
     { route },
   );
 }
@@ -113,8 +121,28 @@ describe("FormDesignerPage", () => {
     await userEvent.click(within(inspector).getByRole("combobox", { name: "Depends on" }));
     await userEvent.click(await screen.findByText("Your email", { selector: ".ant-select-item-option-content" }));
     await userEvent.type(within(inspector).getByLabelText("Equals"), "x");
-    await userEvent.click(screen.getByText("Preview"));
+    await userEvent.click(screen.getByTestId("form-preview-open"));
     expect(await screen.findByTestId("form-submit")).toHaveTextContent("Send request");
+  });
+
+  it("previews the unsaved draft as the public will see it, and a submit there sends nothing", async () => {
+    render("/admin/forms/form-1");
+    await screen.findByTestId("form-canvas");
+    await userEvent.click(screen.getByTestId("form-tool-text"));
+    const before = decisionCalls.length;
+    await userEvent.click(screen.getByTestId("form-preview-open"));
+    const preview = await screen.findByTestId("form-preview");
+    expect(screen.getByTestId("location")).toHaveTextContent("preview=1");
+    expect(preview).toHaveTextContent("unsaved draft");
+    // The field just added, though unsaved, is in the preview.
+    expect(within(preview).getAllByRole("textbox").length).toBeGreaterThan(0);
+    // Required fields are checked like the public page checks them…
+    await userEvent.click(within(preview).getByTestId("form-submit"));
+    expect(await within(preview).findAllByText(/is required/)).not.toHaveLength(0);
+    expect(decisionCalls.length).toBe(before);
+    // …and closing it takes `?preview=1` back out of the address.
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.getByTestId("location")).not.toHaveTextContent("preview=1"));
   });
 
   it("creates a new form and publishes it", async () => {

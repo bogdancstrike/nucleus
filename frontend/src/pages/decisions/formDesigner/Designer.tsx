@@ -1,8 +1,7 @@
 import { useState, type DragEvent } from "react";
-import { Alert, Card, Segmented, Typography } from "antd";
+import { Alert, Card, Typography } from "antd";
 
 import type { FieldType, FormDetail, FormField, FormTarget } from "@/api/forms";
-import { FormRenderer } from "@/components/decisions/FormRenderer";
 
 import { FieldCanvas } from "./FieldCanvas";
 import { FieldInspector } from "./FieldInspector";
@@ -29,10 +28,10 @@ interface DesignerProps {
   onFields: (fields: FormField[]) => void;
 }
 
-/** Build the form: palette, canvas (or preview) and the selected field's inspector. */
+/** Build the form: palette, canvas and the selected field's inspector. (The
+ * header's Preview shows it as the people answering will see it.) */
 export function Designer({ draft, target, editable, onFields }: DesignerProps) {
   const [selected, setSelected] = useState<string | null>(draft.fields[0]?.id ?? null);
-  const [mode, setMode] = useState<"edit" | "preview">("edit");
   const [dragging, setDragging] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
   const [canvasOver, setCanvasOver] = useState(false);
@@ -71,22 +70,18 @@ export function Designer({ draft, target, editable, onFields }: DesignerProps) {
 
         <Card
           size="small"
-          title={<Segmented size="small" value={mode} onChange={(value) => setMode(value as "edit" | "preview")} options={[{ value: "edit", label: "Build" }, { value: "preview", label: "Preview" }]} />}
+          title="Fields"
           extra={<Text type="secondary">{fields.filter((item) => item.type !== "heading").length} fields</Text>}
         >
-          {mode === "preview" ? (
-            <FormRenderer fields={fields} submitLabel={draft.settings.submit_label} disabled />
-          ) : (
-            <FieldCanvas
-              fields={fields}
-              selected={selected}
-              onSelect={setSelected}
-              editable={editable}
-              target={target}
-              onFields={onFields}
-              drag={drag}
-            />
-          )}
+          <FieldCanvas
+            fields={fields}
+            selected={selected}
+            onSelect={setSelected}
+            editable={editable}
+            target={target}
+            onFields={onFields}
+            drag={drag}
+          />
         </Card>
 
         <FieldInspector field={field} index={index} fields={fields} editable={editable} mappable={mappable} used={used} update={update} />

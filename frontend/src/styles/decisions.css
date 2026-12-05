@@ -308,3 +308,7 @@ button.nx-td-field-main {
   font: inherit; color: inherit; cursor: pointer; border-radius: 8px;
 }
 button.nx-td-field-main:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 3px; }
+
+/* ── the designer's preview: the public card inside a modal ─────────── */
+.nx-td-preview-card { max-width: none; animation: none; box-shadow: none; }
+.nx-td-preview .ant-modal-body { max-height: calc(100vh - 200px); overflow-y: auto; }

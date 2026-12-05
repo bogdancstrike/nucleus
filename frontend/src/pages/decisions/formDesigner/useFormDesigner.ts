@@ -20,6 +20,15 @@ export function useFormDesigner() {
   const { message } = App.useApp();
   const client = useQueryClient();
   const [params, setParams] = useSearchParams();
+  // The preview is a place, like the tab: in the address, so Back closes it.
+  const previewing = params.get("preview") === "1";
+  const setPreviewing = (on: boolean) =>
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (on) next.set("preview", "1");
+      else next.delete("preview");
+      return next;
+    });
   const tab = (["design", "settings", "submissions"].includes(params.get("tab") ?? "") ? params.get("tab") : "design") as DesignerTab;
 
   const loaded = useQuery({
@@ -70,5 +79,5 @@ export function useFormDesigner() {
     ...(creating ? [] : [{ id: "form.submissions", label: "See this form's submissions", keywords: "entries responses", run: () => setParams({ tab: "submissions" }) }]),
   ]);
 
-  return { id, creating, tab, setParams, loaded, list, draft, dirty, change, changeSettings, save, remove };
+  return { id, creating, tab, setParams, loaded, list, draft, dirty, change, changeSettings, save, remove, previewing, setPreviewing };
 }

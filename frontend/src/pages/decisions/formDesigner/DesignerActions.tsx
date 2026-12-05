@@ -20,6 +20,9 @@ export function DesignerActions({ designer }: { designer: ReturnType<typeof useF
           </Button>
         </Tooltip>
       )}
+      <Button icon={<TdIcon name="eye" />} onClick={() => designer.setPreviewing(true)} data-testid="form-preview-open">
+        Preview
+      </Button>
       {!creating && (
         <Popconfirm title="Remove this form? Its submissions are kept with their records." onConfirm={() => remove.mutate()}>
           <Button danger>Remove</Button>
