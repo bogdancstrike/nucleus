@@ -21,6 +21,7 @@ function Probe() {
 describe("appearance and density", () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.localStorage.setItem(STORAGE_KEYS.density, "middle");
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-density");
   });

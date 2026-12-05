@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { configure } from "@testing-library/react";
-import { afterAll, afterEach, beforeAll } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
 
 import { server } from "./server";
 
@@ -77,4 +77,9 @@ afterEach(() => {
   // exactly the cross-test coupling the MSW reset above exists to prevent.
   window.localStorage.clear();
 });
+// Every test is a browser that has shown the app before, as almost every real
+// visit is: it remembers a density, so the shell paints at once instead of
+// holding for the profile the way a first visit does (`AuthProvider`). The
+// first-visit hold has tests of its own, which clear this.
+beforeEach(() => window.localStorage.setItem("nucleus.density", "middle"));
 afterAll(() => server.close());

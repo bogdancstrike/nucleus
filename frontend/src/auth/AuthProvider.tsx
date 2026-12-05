@@ -4,16 +4,29 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from "react";
+import { Spin } from "antd";
 
 import { meApi, type CurrentUser } from "@/api/me";
 import { markSignedIn } from "@/auth/keycloak";
 import { useAppearance } from "@/theme/AppearanceProvider";
 import { signOut } from "./keycloak";
 import { queryKeys } from "@/lib/queryKeys";
+import { STORAGE_KEYS } from "@/config";
+
+/** Whether this browser has painted the app before, and so remembers a density. */
+function remembersAppearance(): boolean {
+  try {
+    return window.localStorage.getItem(STORAGE_KEYS.density) !== null;
+  } catch {
+    return false;
+  }
+}
 
 interface AuthContextValue {
   profile: CurrentUser | null;
@@ -60,9 +73,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (query.data) markSignedIn();
   }, [query.data]);
 
+  // A browser that has never shown the app has no density to paint with, and
+  // painting the default first rescaled the whole shell a moment later when
+  // the account's own arrived — a layout shift of 0.6–0.8 on a compact account
+  // (§56). So the first visit waits for the profile, which is one short
+  // request; every later visit paints at once from what localStorage kept.
+  const [coldStart] = useState(() => !remembersAppearance());
+
   // localStorage painted the first frame without a flash. Once identity
-  // resolves, the user's durable server-side preference wins.
-  useEffect(() => {
+  // resolves, the user's durable server-side preference wins — applied before
+  // the browser paints, so no frame shows the stale one.
+  useLayoutEffect(() => {
     if (!query.data || remoteApplied.current) return;
     const remote = query.data.preferences.appearance;
     lastSaved.current = { theme: remote.theme, density: remote.density };
@@ -107,6 +128,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }),
     [query.data, query.isLoading, query.error, query.refetch, can],
   );
+
+  if (coldStart && query.isLoading) {
+    return (
+      <div className="nu-boot" role="status" aria-live="polite">
+        <Spin size="large" />
+        <span>Signing you in…</span>
+      </div>
+    );
+  }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -17,6 +17,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -129,8 +130,9 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // The stylesheet reads these; AntD components read the theme below. Both are
-  // derived from the same tokens, so they cannot disagree.
-  useEffect(() => {
+  // derived from the same tokens, so they cannot disagree. Written before
+  // paint, so a density change never shows one frame at the old size.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     for (const [name, value] of Object.entries(cssVariables(appearance, rendered))) {
       root.style.setProperty(name, value);

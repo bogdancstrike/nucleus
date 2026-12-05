@@ -81,6 +81,8 @@ const where = () => screen.getByTestId("where").textContent;
 
 beforeEach(() => {
   window.localStorage.clear();
+  // A returning browser, so the shell mounts without the first-visit hold.
+  window.localStorage.setItem(STORAGE_KEYS.density, "middle");
 });
 
 afterEach(() => {
