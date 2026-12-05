@@ -51,17 +51,9 @@ export { routeLabel, summary } from "./templateCopy";
 
 const { Text } = Typography;
 
-export default function TemplatesPage() {
+/** What this page can do, for the palette (§31): the shapes themselves, and a way to the components. */
+function useTemplateCommands(shapes: typeof LAYOUTS) {
   const navigate = useNavigate();
-  const shapes = useMemo(
-    () => LAYOUTS.filter((layout) => layout.key !== "redirect"),
-    [],
-  );
-  const rest = useMemo(
-    () => LAYOUTS.filter((layout) => layout.key === "redirect"),
-    [],
-  );
-
   /**
    * What this page can do, for the palette (§31).
    *
@@ -91,6 +83,19 @@ export default function TemplatesPage() {
       run: () => navigate("/showcase/components"),
     },
   ]);
+}
+
+export default function TemplatesPage() {
+  const shapes = useMemo(
+    () => LAYOUTS.filter((layout) => layout.key !== "redirect"),
+    [],
+  );
+  const rest = useMemo(
+    () => LAYOUTS.filter((layout) => layout.key === "redirect"),
+    [],
+  );
+
+  useTemplateCommands(shapes);
 
   return (
     <div className="nu-tmpl nx-ad nx-ad--templates">

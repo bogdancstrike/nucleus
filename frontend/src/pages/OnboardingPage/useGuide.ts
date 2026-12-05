@@ -80,13 +80,13 @@ export function useGuide(stops: readonly GuideStop[] = GUIDE_STOPS) {
         window.localStorage.setItem(key, JSON.stringify(next));
         return next;
       }),
-    [key],
+    [key, setSeen],
   );
   const reset = useCallback(() => {
     window.localStorage.removeItem(key);
     setSeen(() => []);
     setCurrent(available[0]?.key ?? null);
-  }, [available, key, setCurrent]);
+  }, [available, key, setCurrent, setSeen]);
 
   const go = (to: number) => {
     const target = available[to];
