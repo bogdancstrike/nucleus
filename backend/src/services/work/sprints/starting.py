@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ConflictError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError
 from src.services.work.sprints.metrics import DEFAULT_LENGTH_DAYS, MANAGE, _scope, _sprint, stats
 from src.services.work.sprints.sprint_summary import summary
 from src.services.work.timeline import as_day
@@ -17,7 +17,7 @@ from src.services.work.sprints.sprint_inputs import _audit, _body, _check_window
 
 
 def start(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     principal.require(MANAGE)
     row = _sprint(session, sprint_id)
@@ -53,7 +53,7 @@ def start(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]
 
 def snapshot(session, row, day: date) -> None:
     """Record (or refresh) one day of a sprint's burndown."""
-    from src.models.planning import SprintSnapshot
+    from src.models.work.planning import SprintSnapshot
 
     numbers = stats(_scope(session, row.id))
     existing = session.scalars(

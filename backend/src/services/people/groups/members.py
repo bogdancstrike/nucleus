@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.people.groups.checks import MEMBERS_PERMISSION, VIEW_PERMISSION
 from src.services.people.groups.group_catalogue import summarise
 from src.services.people.groups.listing_view import _group

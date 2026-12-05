@@ -17,7 +17,7 @@ def sync_sessions(session) -> dict[str, int]:
     """
     from sqlalchemy import select as _select
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.identity import UserSession
 
     moment = now()

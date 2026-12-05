@@ -5,8 +5,9 @@ from __future__ import annotations
 import pytest
 
 from src.config import Config
-from src.core import background, storage
-from src.core.db import session_scope
+from src.core.files import storage
+from src.core.runtime import background
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database

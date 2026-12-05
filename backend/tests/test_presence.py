@@ -8,7 +8,7 @@ import time
 import pytest
 
 from tests.patching import patch_package
-from src.core import cache
+from src.core.data import cache
 from src.services.collaboration import live, presence
 from src.services.collaboration import redis_relay
 from tests.presence_support import BrokenRedis, FakeRedis, broadcasts, store  # noqa: F401

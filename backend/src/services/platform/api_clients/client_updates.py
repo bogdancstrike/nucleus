@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit, vocabulary
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.platform.api_clients.credentials import (
     _NAME,
     PERMISSION,
@@ -15,7 +15,7 @@ from src.services.platform.api_clients.credentials import (
 from src.services.platform.api_clients.reads import _counts, summarise
 from src.services.platform.api_clients.client_access import _managed_client
 from src.services.platform.api_clients.changes import _bounded
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def update(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:

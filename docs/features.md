@@ -74,8 +74,8 @@ either way, because a catalogue has to be able to say "every entity list".
 | 48 | Timeline view | detail tabs | `/admin/audit` | [x] |
 | 49 | Alerts and rules | `/workflows` | `/api/automations/rules` | [x] |
 | 50 | Data relationships | detail tabs + `/find/relationships` | `/api/relationships/*` | [x] |
-| 51 | Query inspector | `/explore` | — (`core/rules.py`) | [x] |
-| 52 | Pagination patterns | various | — (`core/pagination.py`) | [x] |
+| 51 | Query inspector | `/explore` | — (`core/data/rules.py`) | [x] |
+| 52 | Pagination patterns | various | — (`core/utils/pagination.py`) | [x] |
 | 53 | Data refresh, auto-refresh | data-heavy pages | — (`src/api/collaboration/websocket.py`) | [x] |
 | 54 | Keyboard navigation | global | — | [x] |
 | 55 | Accessibility | global | — | [x] |
@@ -94,7 +94,7 @@ either way, because a catalogue has to be able to say "every entity list".
 | 68 | Navigation history | `/favorites` | `/recents` | [x] |
 | 69 | Deep linking | global | — | [x] |
 | 70 | Search within table data | every list | generic list | [x] |
-| 71 | Server-side data model | — | — (`core/query.py`) | [x] |
+| 71 | Server-side data model | — | — (`core/data/query.py`) | [x] |
 | 72 | Query state persistence | global | — | [x] |
 | 73 | Optimistic vs confirmed actions | board, notifications, forms | — | [x] |
 | 74 | Unsaved changes protection | every drawer | — | [x] |

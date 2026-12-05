@@ -24,7 +24,7 @@ def test_a_flag_somebody_else_switched_off_does_not_switch_the_suite_off(client,
     """The live flags screen is somebody's to use; the suite reads every flag as shipped."""
     from dataclasses import replace
 
-    from src.core import features
+    from src.core.runtime import features
     from tests.personas import PREFIX, sign_in
 
     real = features._read_rows.source
@@ -38,8 +38,8 @@ def test_a_flag_somebody_else_switched_off_does_not_switch_the_suite_off(client,
 
 def test_a_flag_the_test_itself_wrote_reads_as_stored():
     """Its own flag row is the test's to switch — a new one here, so the live flags never blink."""
-    from src.core import features
-    from src.core.db import session_scope
+    from src.core.runtime import features
+    from src.core.data.db import session_scope
     from src.models.platform import FeatureFlag
 
     key = f"cov-probe-{uuid.uuid4().hex[:6]}"

@@ -7,7 +7,7 @@ from typing import Any
 
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: Reading who is in what. The same permission the user list needs, because a
 #: group's membership is directory information.

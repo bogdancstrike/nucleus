@@ -3,7 +3,7 @@ See docs/architecture/backend/chat.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "access": ("RESOURCE", "USE", "VISIBILITIES", "_channel", "_member", "authorise_read", "authorise_write", "label", "audience"),

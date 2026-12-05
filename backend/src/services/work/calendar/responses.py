@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ForbiddenError, ValidationError
+from src.core.http.errors import ForbiddenError, ValidationError
 from src.core.vocabulary import EVENT_RESPONSE
 from src.services.work.calendar.recurrence import VIEW
 from src.services.work.calendar.serializers import _serialize

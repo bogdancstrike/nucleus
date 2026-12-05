@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit, vocabulary
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError
 from src.services.transfer.imports.run_view import _serialise
 from src.services.transfer.imports.runs import _row_for
 from src.services.transfer.imports.targets import PERMISSION
@@ -88,7 +88,7 @@ def problems(session, ident: Any, *, principal):
     cannot be sorted, filtered or pasted. Line, column, the value as written,
     and the reason — the four things needed to find and fix one.
     """
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     principal.require(PERMISSION)
     row = _row_for(session, ident, principal=principal)

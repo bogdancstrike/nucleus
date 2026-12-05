@@ -35,8 +35,8 @@ def test_an_export_above_the_ceiling_is_refused_rather_than_truncated():
     """
     import pytest
 
-    from src.core import export as writer
-    from src.core.errors import ValidationError
+    from src.core.files import export as writer
+    from src.core.http.errors import ValidationError
 
     class _Counted:
         """A statement whose count is whatever the test needs."""
@@ -49,8 +49,8 @@ def test_an_export_above_the_ceiling_is_refused_rather_than_truncated():
 
     monkey = pytest.MonkeyPatch()
     try:
-        monkey.setattr("src.core.query.count_of", counted)
-        monkey.setattr("src.core.db.session_scope", _null_scope)
+        monkey.setattr("src.core.data.query.count_of", counted)
+        monkey.setattr("src.core.data.db.session_scope", _null_scope)
 
         # Under the ceiling: allowed, and the count comes back.
         assert writer.refuse_if_truncated(_Counted(10), fmt="csv") == 10
@@ -72,8 +72,8 @@ def test_the_xlsx_ceiling_is_the_one_that_applies_to_xlsx():
     never have been asked to hold."""
     import pytest
 
-    from src.core import export as writer
-    from src.core.errors import ValidationError
+    from src.core.files import export as writer
+    from src.core.http.errors import ValidationError
 
     class _Counted:
         def __init__(self, total):
@@ -81,8 +81,8 @@ def test_the_xlsx_ceiling_is_the_one_that_applies_to_xlsx():
 
     monkey = pytest.MonkeyPatch()
     try:
-        monkey.setattr("src.core.query.count_of", lambda _s, statement: statement.total)
-        monkey.setattr("src.core.db.session_scope", _null_scope)
+        monkey.setattr("src.core.data.query.count_of", lambda _s, statement: statement.total)
+        monkey.setattr("src.core.data.db.session_scope", _null_scope)
 
         # Between the two ceilings: fine as CSV, refused as XLSX.
         between = writer.MAX_XLSX_ROWS + 1

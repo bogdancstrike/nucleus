@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from src.config import Config
-from src.core.storage.base import Storage
-from src.core.storage.object_storage import ObjectStorage
-from src.core.storage.local import LocalStorage
+from src.core.files.storage.base import Storage
+from src.core.files.storage.object_storage import ObjectStorage
+from src.core.files.storage.local import LocalStorage
 
 
 _store: Storage | None = None

@@ -6,10 +6,10 @@ from typing import Any
 
 from sqlalchemy import String, and_, cast, or_, select
 
-from src.core.clock import iso
-from src.core.errors import ForbiddenError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import iso
+from src.core.http.errors import ForbiddenError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.services.collaboration.chat.access import RESOURCE, USE, _channel, _member, authorise_read
 from src.services.collaboration.chat.channel_names import _users
 from src.services.collaboration.chat.channel_admin import (
@@ -33,7 +33,7 @@ def leave(session, channel_id: Any, *, principal) -> dict[str, Any]:
 
 
 def add_members(session, channel_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.collab import ChatMember
+    from src.models.collaboration.chat import ChatMember
 
     authorise_read(session, channel_id, principal)
     row = _channel(session, channel_id)
@@ -65,7 +65,7 @@ def remove_member(session, channel_id: Any, user_id: Any, *, principal) -> dict[
 
 def search(session, args, *, principal) -> dict[str, Any]:
     """Messages matching a phrase, in every conversation this person may read."""
-    from src.models.collab import ChatChannel, ChatMember
+    from src.models.collaboration.chat import ChatChannel, ChatMember
     from src.models.content import Comment
     from src.models.identity import User
 

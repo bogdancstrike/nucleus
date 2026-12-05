@@ -16,7 +16,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.work import sprints as service
 from tests.personas import PREFIX, sign_in
 
@@ -36,8 +36,8 @@ def test_a_carried_sprint_is_named_after_the_one_it_continues():
 
 @pytest.mark.database
 def test_a_burndown_reads_stored_days_and_needs_dates(app):
-    from src.core.db import session_scope
-    from src.models.planning import SprintSnapshot
+    from src.core.data.db import session_scope
+    from src.models.work.planning import SprintSnapshot
 
     undated = SimpleNamespace(id=uuid4(), start_date=None, end_date=None)
     with session_scope() as session:
@@ -47,7 +47,7 @@ def test_a_burndown_reads_stored_days_and_needs_dates(app):
     finished = SimpleNamespace(id=None, start_date=start, end_date=start + timedelta(days=6),
                                committed_points=Decimal("10"), completed_at=None, state="COMPLETED")
     with session_scope() as session:
-        from src.models.planning import Sprint
+        from src.models.work.planning import Sprint
 
         sprint = Sprint(name="Burndown probe", state="COMPLETED", start_date=finished.start_date,
                         end_date=finished.end_date, committed_points=Decimal("10"))
@@ -68,7 +68,7 @@ def test_a_burndown_reads_stored_days_and_needs_dates(app):
 
 @pytest.mark.database
 def test_the_backlog_makes_room_when_two_cards_are_too_close(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = sign_in(monkeypatch, "admin")

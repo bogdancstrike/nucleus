@@ -6,7 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import and_, func, select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.analytics.overview.measures import _live
 
 #: The week as a reader reads it, Monday first. The heatmap's vertical axis.

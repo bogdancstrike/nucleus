@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError
+from src.core.http.errors import ConflictError
 from src.services.people.groups.checks import (
     MEMBERS_PERMISSION,
     VIEW_PERMISSION,
@@ -16,7 +16,7 @@ from src.services.people.groups.checks import (
     _slug,
 )
 from src.services.people.groups.group_catalogue import summarise
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

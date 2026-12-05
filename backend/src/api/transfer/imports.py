@@ -27,7 +27,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.transfer import imports as service
 
 
@@ -60,7 +60,7 @@ def begin(call: Call):
     The CSV arrives as text in the body rather than through a presigned upload,
     because the API has to parse it: sending it to object storage and fetching
     it back would move the same bytes through the same worker twice. Bounded by
-    `core/importer.MAX_BYTES` and refused before anything is stored.
+    `core/files/importer.MAX_BYTES` and refused before anything is stored.
     """
     with session_scope() as session:
         return service.begin(session, call.body, principal=me()), 201

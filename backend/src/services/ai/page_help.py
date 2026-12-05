@@ -17,9 +17,9 @@ import json
 import re
 from typing import Any
 
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 from src.core import llm
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.ai import usage as ai
 
 FEATURE = "page-help"

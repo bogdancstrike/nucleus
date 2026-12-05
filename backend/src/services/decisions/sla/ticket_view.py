@@ -7,10 +7,10 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.sla import TicketSla
+from src.core.utils.clock import iso, now
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.sla import TicketSla
 from src.services.decisions.sla.business_hours import (
     CLOSED,
     business_minutes_between,

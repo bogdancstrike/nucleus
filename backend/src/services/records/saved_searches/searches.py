@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit, sharing
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.personal import SavedSearch
 from src.services.records import favorites
 from src.services.records.explorer import resource_for

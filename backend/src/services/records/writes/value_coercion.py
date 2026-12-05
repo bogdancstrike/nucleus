@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.query import Field
+from src.core.http.errors import ValidationError
+from src.core.data.query import Field
 from src.services.records.explorer import Writable
 from src.services.records.writes.values import _moment, _number, _text
 from src.services.records.writes.structured_values import _document, _reference

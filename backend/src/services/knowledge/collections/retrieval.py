@@ -8,8 +8,8 @@ from uuid import UUID
 
 from sqlalchemy import and_, cast, func, literal, select
 
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.knowledge import ingest as ingest
 from src.services.knowledge.collections.access import (
     CANDIDATES,
@@ -22,7 +22,7 @@ from src.services.knowledge.collections.access import (
 
 def passage(session, ident: Any, chunk_id: Any, *, principal) -> dict[str, Any]:
     """One passage with what a preview needs to show it in place."""
-    from src.models.knowledge import KnowledgeChunk, KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeChunk, KnowledgeDocument
 
     principal.require(USE_PERMISSION)
     collection = _collection(session, ident, principal)
@@ -40,7 +40,7 @@ def passage(session, ident: Any, chunk_id: Any, *, principal) -> dict[str, Any]:
 
 def search(session, collection_ids: list[UUID], question: str, *, limit: int = SOURCES) -> list[dict[str, Any]]:
     """The passages that best answer `question`, from these collections only."""
-    from src.models.knowledge import KnowledgeChunk, KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeChunk, KnowledgeDocument
 
     if not collection_ids:
         return []
@@ -53,7 +53,7 @@ def search(session, collection_ids: list[UUID], question: str, *, limit: int = S
     ranked: dict[UUID, float] = {}
     vector = ingest.embed_query(question)
     if vector:
-        from src.models.vector import Vector
+        from src.models.content.vector import Vector
 
         distance = KnowledgeChunk.embedding.op("<=>")(cast(literal(vector, type_=Vector()), Vector()))
         hits = session.execute(

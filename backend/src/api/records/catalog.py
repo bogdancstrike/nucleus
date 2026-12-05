@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.records import catalog as service
 
 

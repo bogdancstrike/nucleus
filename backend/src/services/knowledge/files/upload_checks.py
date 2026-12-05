@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.core import storage
-from src.core.errors import ForbiddenError, ValidationError
+from src.core.files import storage
+from src.core.http.errors import ForbiddenError, ValidationError
 from src.services.knowledge.files.browsing import UPLOADING
 
 

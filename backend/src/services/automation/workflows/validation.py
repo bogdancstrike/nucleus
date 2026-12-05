@@ -4,18 +4,18 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ForbiddenError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.core.rules import compile_tree, describe_tree
+from src.core.http.errors import ForbiddenError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.core.data.rules import compile_tree, describe_tree
 from src.models.platform import AlertRule
-from src.services.automation.graph.cleaning import clean_action
-from src.services.automation.graph.cron import _schedule_fields as _cron
+from src.services.automation.graph.definition.action_config import clean_action
+from src.services.automation.graph.definition.cron import _schedule_fields as _cron
 from src.services.automation.workflows.actions import SEVERITIES
 from src.services.automation.workflows.registry import FORM_ACTIONS
 from src.services.records.explorer import resource_for
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _validated(

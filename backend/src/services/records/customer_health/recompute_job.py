@@ -8,7 +8,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.analytics import jobs as analytics_jobs
 from src.services.records.customer_health.inputs import gather
 from src.services.records.customer_health.scoring import score

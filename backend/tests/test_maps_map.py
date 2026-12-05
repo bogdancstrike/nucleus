@@ -18,7 +18,7 @@ def test_every_seeded_city_has_a_coordinate():
     Two lists — one to generate cities and one to map them — is a map with
     holes in it the first time anybody adds a city to only one of them.
     """
-    from src.core import geography
+    from src.core.utils import geography
     from src.seed import catalog
 
     seeded = {city for city, _country, _region in catalog.LOCATIONS}
@@ -35,7 +35,7 @@ def test_country_names_match_the_map_the_frontend_paints():
     choropleth cannot survive, and it is silent. So the differences are
     declared, and this asserts the declaration is still needed and still right.
     """
-    from src.core import geography
+    from src.core.utils import geography
 
     assert geography.map_name("United States") == "United States of America"
     # Everything else is called what the records call it.

@@ -13,7 +13,7 @@ from tests.report_documents_blocks_support import DOCUMENTS, _data_url, _first_r
 
 @pytest.mark.database
 def test_every_block_kind_resolves_or_says_why_not(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     admin = principal(app, "admin")
     png = _png()
@@ -87,7 +87,7 @@ def test_a_reader_without_the_dataset_gets_a_reason_not_the_rows(app):
     """
     from dataclasses import replace
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.records.explorer import resources
 
     viewer = principal(app, "user")

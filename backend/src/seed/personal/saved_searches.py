@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.core.query import Field, FieldSet
-from src.core.rules import describe_tree, rule_count
+from src.core.data.query import Field, FieldSet
+from src.core.data.rules import describe_tree, rule_count
 from src.models.business import Task
 from src.seed import catalog
 from src.seed.world import World

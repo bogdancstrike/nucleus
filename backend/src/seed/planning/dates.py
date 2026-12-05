@@ -8,7 +8,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 
 SEED = 20261112

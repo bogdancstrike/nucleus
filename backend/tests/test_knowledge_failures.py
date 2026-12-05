@@ -21,7 +21,7 @@ def test_a_failed_reading_is_recorded_and_can_be_reprocessed(client, monkeypatch
     document = client.get(f"{API}/collections/{collection['id']}/documents/{document_id}", headers=headers).get_json()
     assert document["status"] == "FAILED" and document["error_code"] == "FILE_PARSE_ERROR"
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import BackgroundJob
 
     with session_scope() as session:

@@ -16,7 +16,7 @@ pytestmark = pytest.mark.database
 
 
 def test_the_seed_fills_every_feature_and_is_idempotent():
-    from src.core.db import new_session
+    from src.core.data.db import new_session
     from src.models.platform import AuditLog
     from src.models.records_analytics import (
         Contract,
@@ -65,7 +65,7 @@ def test_the_seed_fills_every_feature_and_is_idempotent():
 
 
 def test_seed_safely_never_raises(monkeypatch):
-    from src.core.db import new_session
+    from src.core.data.db import new_session
     from src.seed import records_analytics as seed
 
     def boom(_session):

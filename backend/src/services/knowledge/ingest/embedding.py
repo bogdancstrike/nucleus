@@ -41,7 +41,7 @@ def embed_query(text: str) -> list[float] | None:
 
 def store(session, document, parsed: Parsed, passages: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Replace a document's passages with these, embedded where possible."""
-    from src.models.knowledge import KnowledgeChunk
+    from src.models.content.knowledge import KnowledgeChunk
 
     passages = chunk(parsed.sections) if passages is None else passages
     vectors, reason = embed([_embedding_text(p) for p in passages[:MAX_EMBEDDED]])

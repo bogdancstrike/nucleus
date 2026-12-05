@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from src.core.feature_catalogue import FEATURES
-from src.core.features.endpoints import (
+from src.core.runtime.feature_catalogue import FEATURES
+from src.core.runtime.features.endpoints import (
     FeatureDisabledError,
     _endpoint_entries,
     owner_of,
 )
-from src.core.features.principal_flags import globally_enabled, is_enabled
+from src.core.runtime.features.principal_flags import globally_enabled, is_enabled
 
 
 def require(key: str, principal=None) -> None:

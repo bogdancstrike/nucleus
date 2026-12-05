@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core import storage
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError
+from src.core.files import storage
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError
 from src.services.knowledge.files.browsing import READY, VIEW_PERMISSION
 from src.services.knowledge.files.serializers import _file, _serialize
 

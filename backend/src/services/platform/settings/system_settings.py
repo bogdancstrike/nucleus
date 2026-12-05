@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit
-from src.core.clock import iso
-from src.core.errors import ValidationError
-from src.core.repository import found_or_404
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
+from src.core.data.repository import found_or_404
 from src.models.platform import SystemSetting
 from src.services.platform.settings.values import _coerced, _drifted, _setting, _visible
 

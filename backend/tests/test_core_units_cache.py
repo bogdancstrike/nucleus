@@ -11,7 +11,7 @@ from tests.core_units_support import broken_cache  # noqa: F401
 
 
 def test_iso_writes_utc_with_a_z_and_dates_plainly():
-    from src.core.clock import iso
+    from src.core.utils.clock import iso
 
     assert iso(None) is None
     assert iso(date(2030, 1, 2)) == "2030-01-02"
@@ -21,7 +21,7 @@ def test_iso_writes_utc_with_a_z_and_dates_plainly():
 
 
 def test_parse_accepts_iso_and_refuses_nonsense():
-    from src.core.clock import parse
+    from src.core.utils.clock import parse
 
     assert parse(None) is None
     assert parse("") is None
@@ -48,7 +48,7 @@ def test_parse_accepts_iso_and_refuses_nonsense():
     ],
 )
 def test_every_named_range_runs_forwards(preset):
-    from src.core.clock import previous_period, resolve_range
+    from src.core.utils.clock import previous_period, resolve_range
 
     start, end = resolve_range(preset)
     assert start < end
@@ -58,7 +58,7 @@ def test_every_named_range_runs_forwards(preset):
 
 
 def test_a_custom_range_uses_what_it_was_given_and_falls_back_otherwise():
-    from src.core.clock import resolve_range
+    from src.core.utils.clock import resolve_range
 
     start, end = resolve_range("custom", "2030-01-01", "2030-02-01")
     assert (start.year, start.month, end.month) == (2030, 1, 2)
@@ -67,7 +67,7 @@ def test_a_custom_range_uses_what_it_was_given_and_falls_back_otherwise():
 
 
 def test_previous_month_ends_where_this_month_starts():
-    from src.core.clock import resolve_range
+    from src.core.utils.clock import resolve_range
 
     start, end = resolve_range("previous_month")
     assert end.day == 1 and start.day == 1
@@ -91,7 +91,7 @@ def test_a_broken_cache_reads_as_a_miss_and_writes_as_nothing(broken_cache):
 
 
 def test_no_cache_at_all_still_answers(monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     patch_package(monkeypatch, cache, "client", lambda: None)
     assert cache.generations() == {}
@@ -107,7 +107,7 @@ def test_no_cache_at_all_still_answers(monkeypatch):
 def test_an_unreachable_redis_disables_the_cache_once(monkeypatch):
     """One failed connect switches caching off rather than costing a timeout per call."""
     from src.config import Config
-    from src.core import cache
+    from src.core.data import cache
 
     monkeypatch.setattr(Config, "CACHE_ENABLED", True)
     monkeypatch.setattr(Config, "REDIS_URL", "redis://127.0.0.1:1/0")

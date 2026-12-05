@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.models.timekeeping import TimeEntry
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.models.decisions.timekeeping import TimeEntry
 
 
 SUBJECT_TYPES = ("task", "ticket", "project")

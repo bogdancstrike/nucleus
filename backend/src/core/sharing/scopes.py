@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ForbiddenError, ValidationError
+from src.core.http.errors import ForbiddenError, ValidationError
 
 
 #: The three states, in the order they widen.

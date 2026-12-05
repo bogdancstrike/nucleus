@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def scope_step(share_permission: str):

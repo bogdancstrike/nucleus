@@ -12,7 +12,7 @@ from jose import jwt
 
 from tests.patching import patch_package
 from src.config import Config
-from src.core import cache
+from src.core.data import cache
 from src.core.auth import tokens
 from src.core.auth import jwks
 

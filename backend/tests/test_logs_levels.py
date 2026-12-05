@@ -5,8 +5,9 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core import logsink, vocabulary
-from src.core.db import session_scope
+from src.core import vocabulary
+from src.core.runtime import logsink
+from src.core.data.db import session_scope
 from tests.logs_support import (  # noqa: F401
     PREFIX,
     _authenticate,

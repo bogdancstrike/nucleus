@@ -6,7 +6,7 @@ import re
 from typing import Any
 from uuid import uuid4
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.collaboration.docs.block_cleaning import _clean_block, _text
 
 VIEW = "docs.view"

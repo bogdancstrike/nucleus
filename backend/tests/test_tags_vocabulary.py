@@ -19,7 +19,7 @@ def test_applying_a_tag_writes_the_links_and_the_derived_array(
     read back from the database, because a service that returned the right
     answer and stored a different one is exactly the defect this replaces.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.content import TagLink
 
@@ -55,7 +55,7 @@ def test_the_whole_set_is_sent_so_a_tag_is_removed_by_omission(
     neither of them chose, and each sees their own change land and the other's
     vanish.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = _authenticate(monkeypatch)

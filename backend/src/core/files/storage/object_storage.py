@@ -6,9 +6,9 @@ import hashlib
 import time
 from typing import Any, BinaryIO
 
-from src.core.errors import NotFoundError
-from src.core.storage.presigning import PresignedUrls, s3_client
-from src.core.storage.base import (
+from src.core.http.errors import NotFoundError
+from src.core.files.storage.presigning import PresignedUrls, s3_client
+from src.core.files.storage.base import (
     StoredObject,
     _unreachable,
 )

@@ -6,7 +6,7 @@ import contextlib
 from collections.abc import Iterator
 from typing import Any
 
-from src.core.export.cells import BATCH, limit_for
+from src.core.files.export.cells import BATCH, limit_for
 
 
 def refuse_if_truncated(statement, *, fmt: str, what: str = "rows") -> int:
@@ -23,9 +23,9 @@ def refuse_if_truncated(statement, *, fmt: str, what: str = "rows") -> int:
     A count is one extra query against the same statement, which is cheap
     beside the export it guards. Returns the count so a caller can report it.
     """
-    from src.core.db import session_scope
-    from src.core.errors import ValidationError
-    from src.core.query import count_of
+    from src.core.data.db import session_scope
+    from src.core.http.errors import ValidationError
+    from src.core.data.query import count_of
 
     ceiling = limit_for(fmt)
     with session_scope() as session:
@@ -64,7 +64,7 @@ def stream_rows(statement, *, limit: int, session: Any = None) -> Iterator[Any]:
     table whose fifty rows were sitting uncommitted in the session it had been
     handed, and recorded that as a finished export of fifty units.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     # `nullcontext` when a session is supplied: the caller's transaction is the
     # one to read in, and closing it here would be closing somebody else's.

@@ -6,7 +6,7 @@ from datetime import timedelta
 
 import pytest
 
-from src.models.sla import BusinessCalendar
+from src.models.decisions.sla import BusinessCalendar
 from src.services.decisions import sla
 from tests.sla_policies_support import (  # noqa: F401
     OFFICE,
@@ -46,7 +46,7 @@ def test_a_calendar_with_no_hours_never_loops_forever():
 def test_matching_reads_customer_segment_category_and_channel():
     from types import SimpleNamespace
 
-    from src.models.sla import SlaPolicy
+    from src.models.decisions.sla import SlaPolicy
 
     ticket = SimpleNamespace(customer_id="c1", category="BUG", channel="EMAIL")
     customer = SimpleNamespace(segment="ENTERPRISE")

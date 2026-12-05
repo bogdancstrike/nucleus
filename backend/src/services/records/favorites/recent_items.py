@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.models.personal import Favorite, RecentItem
 from src.services.records.favorites.favorite_state import MAX_RECENTS
 

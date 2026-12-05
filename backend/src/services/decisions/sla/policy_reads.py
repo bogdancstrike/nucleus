@@ -8,10 +8,10 @@ from zoneinfo import available_timezones
 from sqlalchemy import func, select
 
 from src.core import vocabulary
-from src.core.clock import iso
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.sla import BusinessCalendar, SlaPolicy, TicketSla
+from src.core.utils.clock import iso
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.sla import BusinessCalendar, SlaPolicy, TicketSla
 from src.services.decisions.sla.business_hours import (
     ACTIONS,
     CLOSED,

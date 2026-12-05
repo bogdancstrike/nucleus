@@ -61,7 +61,7 @@ def _kanban_card() -> Commentable:
         kanban._card_row(session, record_id, principal)
 
     def label(session, record_id) -> str:
-        from src.models.kanban import BoardCard
+        from src.models.work.kanban import BoardCard
 
         row = session.get(BoardCard, record_id)
         return f"{row.reference} {row.title}" if row is not None else str(record_id)

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.db import session_scope
-from src.core.errors import ValidationError
+from src.core.data.db import session_scope
+from src.core.http.errors import ValidationError
 from src.services.automation import graph as graphs
 from tests.automation_graph_support import _graph, _tree, pytestmark_db  # noqa: F401
 

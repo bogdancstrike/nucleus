@@ -1,7 +1,7 @@
 """Every name a package exports is real.
 
 A package's `__all__` — written out, or built by a lazy facade
-(`src.core.facade.lazy`) — is its public surface. A split that moves a
+(`src.core.utils.facade.lazy`) — is its public surface. A split that moves a
 function and forgets the facade leaves a name that fails only when first
 used; a stray entry (`"annotations"`, from `from __future__ import
 annotations`) promises something that is not an API. Both fail here.

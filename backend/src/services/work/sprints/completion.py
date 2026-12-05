@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ConflictError, ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.work.sprints.metrics import (
     CLOSED,
     DEFAULT_LENGTH_DAYS,
@@ -26,7 +26,7 @@ from src.services.work.sprints.sprint_inputs import _audit, _body
 
 def complete(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]:
     """Close the box; carry unfinished work to the backlog, the next sprint or a new one."""
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     principal.require(MANAGE)
     row = _sprint(session, sprint_id)
@@ -112,7 +112,7 @@ def _next_name(name: str) -> str:
 
 def snapshot_active(session, day: date | None = None) -> int:
     """Today's snapshot for every running sprint — the scheduler's job."""
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     day = day or now().date()
     rows = session.scalars(

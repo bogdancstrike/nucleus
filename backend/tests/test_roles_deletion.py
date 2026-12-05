@@ -22,7 +22,7 @@ def test_a_role_somebody_holds_cannot_be_deleted_and_the_number_is_named(
 
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Role, User
 
     with session_scope() as session:
@@ -67,7 +67,7 @@ def test_creating_a_role_is_audited(client, monkeypatch):
 
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     with session_scope() as session:

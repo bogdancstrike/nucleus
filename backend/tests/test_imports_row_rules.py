@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.imports_support import (  # noqa: F401
     ENUM_BAD,
     ENUM_FIELD,

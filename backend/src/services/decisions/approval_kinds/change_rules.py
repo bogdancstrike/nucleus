@@ -6,17 +6,17 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.approvals import ChangeRule
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.approvals import ChangeRule
 from src.services.decisions.approval_kinds.access_requests import (
     CHANGE_DECIDER,
     OPERATORS,
 )
 from src.services.decisions.approval_kinds.change_requests import _rule_body
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _checked_rule(payload: dict[str, Any], rule: ChangeRule) -> None:
@@ -77,7 +77,7 @@ def save_rule(session, payload: dict[str, Any], *, principal, rule_id: Any = Non
 
 
 def delete_rule(session, rule_id: Any, *, principal) -> dict[str, Any]:
-    from src.core.clock import now
+    from src.core.utils.clock import now
 
     principal.require(CHANGE_DECIDER)
     rule = get_or_404(

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ApiError
+from src.core.http.errors import ApiError
 from src.services.records import writes as writes
 
 

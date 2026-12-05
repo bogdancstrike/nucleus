@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 
 from src.config import Config
-from src.core import cache
+from src.core.data import cache
 from src.services.analytics import dashboard_links as service
 from tests.conftest import persona_claims
 from tests.patching import patch_package

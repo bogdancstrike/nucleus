@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import Select, func, or_, select
 
-from src.core.pagination import parse_uuid
+from src.core.utils.pagination import parse_uuid
 from src.services.work.kanban.access import _board_row
 from src.services.work.kanban.fields import _kind
 from src.services.work.kanban.serializers import _board, _card, comment_counts
@@ -27,7 +27,7 @@ def board(session, board_id: Any, args, *, principal) -> dict[str, Any]:
     asked about, not twelve of the ones that fitted on screen (§71).
     """
     principal.require(VIEW_PERMISSION)
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _board_row(session, board_id, principal)
     assignee = (args.get("assignee_id") or "").strip()

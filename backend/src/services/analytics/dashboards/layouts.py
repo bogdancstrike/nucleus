@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from src.core import audit, sharing
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.personal import Dashboard, DashboardWidget
 from src.services.analytics.dashboards.copies import _requested_widgets
 from src.services.analytics.dashboards.serializers import (

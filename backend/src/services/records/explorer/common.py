@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.query import Field
+from src.core.data.query import Field
 
 
 def common_fields(model) -> tuple[Field, ...]:

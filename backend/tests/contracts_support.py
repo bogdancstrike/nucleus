@@ -7,7 +7,7 @@ from datetime import timedelta
 import pytest
 
 from src.config import Config
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.conftest import persona_claims
 
 

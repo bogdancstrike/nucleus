@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ConflictError
+from src.core.http.errors import ConflictError
 from src.services.people.users.impersonation import IMPERSONATE_PERMISSION, _may_impersonate
 from src.services.people.users.serializers import _load
 

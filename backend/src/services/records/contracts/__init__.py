@@ -3,7 +3,7 @@ See docs/architecture/backend/contracts.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "fields": ("FIELDS", "LABELS", "REQUIRED", "_ATTEMPTS", "coerce", "_value", "_check_dates", "_base", "_load"),

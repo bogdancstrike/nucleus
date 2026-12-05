@@ -29,7 +29,7 @@ from src.core.auth import (
     ROLE_DEFAULTS,
     authenticated,
 )
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 
 
 def application(app=None, operation: str = "", request=None, **_: Any):

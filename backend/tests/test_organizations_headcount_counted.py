@@ -6,7 +6,7 @@ import uuid
 
 from sqlalchemy import func, select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.organizations_support import (  # noqa: F401
     ORGS,
     _any_organization,

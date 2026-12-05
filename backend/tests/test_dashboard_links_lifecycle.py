@@ -7,7 +7,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.dashboard_links_support import (  # noqa: F401
     PREFIX,
     PUBLIC,
@@ -89,7 +89,7 @@ def test_revoked_and_expired_links_are_gone(client, headers, dashboard):
                       headers=headers).status_code == 400
     assert client.delete(f"{PREFIX}/api/dashboards/{dashboard}/links/{link['id']}", headers=headers).status_code == 200
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.records_analytics import DashboardLink
 
     expiring = _link(client, headers, dashboard)

@@ -61,7 +61,7 @@ def _alert_rules(world: World) -> None:
     carry what `services/workflows` reads. A demonstration automation that
     fails on Dry run demonstrates nothing.
     """
-    from src.core.rules import compile_tree, describe_tree
+    from src.core.data.rules import compile_tree, describe_tree
     from src.models.platform import AlertRule
     from src.services.records.explorer import resources
 

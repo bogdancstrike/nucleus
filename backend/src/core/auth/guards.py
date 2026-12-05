@@ -7,7 +7,7 @@ import functools
 from flask import g
 
 from src.core.auth import caller
-from src.core.errors import ForbiddenError, UnauthorizedError
+from src.core.http.errors import ForbiddenError, UnauthorizedError
 
 
 def authenticated(fn):

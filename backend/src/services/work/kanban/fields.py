@@ -8,14 +8,14 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.errors import ValidationError
-from src.core.naming import identifier, sequence_of
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.naming import identifier, sequence_of
+from src.core.utils.pagination import parse_uuid
 from src.services.work.kanban.vocabulary import KINDS, PARENT_OF, PRIORITIES
 
 
 def _next_position(session, lane_id) -> int:
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     highest = session.scalar(
         select(func.max(BoardCard.position)).where(
@@ -34,12 +34,12 @@ def _next_reference(session, board_row) -> str:
     board reusing a key started numbering at 1 and collided with the cards of
     the deleted board that had used it. Counting from the key covers both.
 
-    `MAX(reference)` works because `core/naming` pads the number, which is
+    `MAX(reference)` works because `core/utils/naming` pads the number, which is
     what keeps the identifiers lexicographically ordered — the same reason
     every other reference in the platform is padded. Soft-deleted cards are
     included on purpose: their references are spent.
     """
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     highest = session.scalar(
         select(func.max(BoardCard.reference)).where(
@@ -116,7 +116,7 @@ def _checklist(raw: Any) -> list[dict[str, Any]]:
 
 def _parent_for(session, board_row, raw: Any, kind: str):
     """The parent named, checked against the one hierarchy rule."""
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     if raw in (None, ""):
         return None

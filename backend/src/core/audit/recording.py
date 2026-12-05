@@ -6,7 +6,7 @@ from typing import Any
 from uuid import UUID
 
 from src.core.audit.redaction import diff, redact
-from src.core.clock import now
+from src.core.utils.clock import now
 
 
 def record(
@@ -34,7 +34,7 @@ def record(
     from flask import has_request_context
 
     from src.core.auth import session_fingerprint
-    from src.core.correlation import correlation_id
+    from src.core.http.correlation import correlation_id
     from src.models.platform import ActivityEntry, AuditLog
 
     fingerprint = {"ip_address": "system", "user_agent": "", "device": "Server"}
@@ -76,12 +76,12 @@ def record(
     )
     session.add(entry)
 
-    # Every audited write says which dataset it changed, and `core/db` bumps
+    # Every audited write says which dataset it changed, and `core/data/db` bumps
     # that dataset's cache generation *after the commit*. One choke point
     # rather than a call in each service: this function already runs for every
     # change the product records, so a new endpoint gets correct invalidation
     # the day it starts auditing — which it must do anyway.
-    from src.core.db import touched
+    from src.core.data.db import touched
 
     touched(session, resource_type, "activity" if activity else "")
 

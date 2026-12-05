@@ -9,9 +9,9 @@ from typing import Any, Callable
 from reportlab.lib import colors
 from reportlab.platypus import HRFlowable, Image, PageBreak, Paragraph, Spacer, Table, TableStyle
 
-from src.core.documents.docx_parts import _escape
-from src.core.documents.layout import SPACER_POINTS
-from src.core.documents.pdf_styles import RULE, Styles
+from src.core.files.documents.docx_parts import _escape
+from src.core.files.documents.layout import SPACER_POINTS
+from src.core.files.documents.pdf_styles import RULE, Styles
 
 
 @dataclass(frozen=True)

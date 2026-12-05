@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.errors import ConflictError
+from src.core.http.errors import ConflictError
 from src.models.personal import Favorite
 from src.services.records.favorites.favorite_state import MAX_FAVORITES
 

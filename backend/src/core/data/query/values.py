@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ValidationError
-from src.core.query.fields import MAX_FILTER_CHARS, MAX_FILTER_VALUES, Field
+from src.core.http.errors import ValidationError
+from src.core.data.query.fields import MAX_FILTER_CHARS, MAX_FILTER_VALUES, Field
 
 
 def _as_text(raw: Any) -> str:

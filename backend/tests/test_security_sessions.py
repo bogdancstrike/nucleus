@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.people import security as service
 from tests.security_support import (  # noqa: F401
     _Session,

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.events import Hook
+from src.core.runtime.events import Hook
 from src.services.analytics import jobs as analytics_jobs
 from src.services.collaboration import notifications
 from src.services.decisions import approvals

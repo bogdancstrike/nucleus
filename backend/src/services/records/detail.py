@@ -1,7 +1,7 @@
 """One record, in full (§8).
 
 The list side of every entity is already generic: `services/explorer.py`
-declares each dataset once and `core/query.py` turns that declaration into SQL,
+declares each dataset once and `core/data/query.py` turns that declaration into SQL,
 facets, sorting and a filter vocabulary. This is the other half — opening one
 row — and it reads the *same* declaration, so a field that can be filtered on
 the list is a field that appears on the detail page, and adding a column to an
@@ -20,9 +20,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError
+from src.core.http.errors import NotFoundError
 from src.core.audit import MASK, is_secret
-from src.core.pagination import parse_uuid
+from src.core.utils.pagination import parse_uuid
 from src.services.records.explorer import Resource, resource_for
 
 

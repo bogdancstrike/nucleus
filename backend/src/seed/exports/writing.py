@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ApiError
+from src.core.utils.clock import now
+from src.core.http.errors import ApiError
 from src.seed.exports.guarantee import _guarantee
 from src.seed.exports.recount import _plan_of, _recount, _rename
 
@@ -42,7 +42,7 @@ def materialise(session, store) -> dict[str, int]:
 
         # Counted from the statement the payload names, so the progress a
         # reader sees is over a total that exists.
-        from src.core.query import count_of
+        from src.core.data.query import count_of
 
         total = count_of(session, explorer.statement_of(plan))
         if _recount(row, total):

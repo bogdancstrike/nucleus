@@ -7,7 +7,7 @@ lanes are the declared `TASK_STATUS` vocabulary — the same values every filter
 chart and report reads. A lane invented there would be a status nothing else
 has heard of, and a card in it would vanish from every report that counts by
 status. This is the other thing people mean by a board: columns they name,
-reorder and put limits on. See `models/kanban` for what that costs.
+reorder and put limits on. See `models/work/kanban` for what that costs.
 
 Five decisions worth stating.
 

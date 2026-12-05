@@ -3,7 +3,7 @@ See docs/architecture/backend/announcements.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "vocabulary": ("MANAGE_PERMISSION", "CATEGORIES", "SEVERITIES", "STATUSES", "CATEGORY_LABELS", "_category", "_one_of"),

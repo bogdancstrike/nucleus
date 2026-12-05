@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import Numeric, func, select
 from sqlalchemy import cast as sql_cast
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.explorer.model import Resource
 from src.services.records.explorer.insight_model import Insight
 

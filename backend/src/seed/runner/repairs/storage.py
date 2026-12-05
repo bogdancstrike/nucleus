@@ -14,7 +14,7 @@ def sync_files(session) -> dict[str, int]:
     predates object storage, and its twenty file rows point at objects that
     were never written. Idempotent, so it is safe on every seed too.
     """
-    from src.core import storage
+    from src.core.files import storage
 
     return blobs.materialise(session, storage.for_config())
 
@@ -27,7 +27,7 @@ def sync_exports(session) -> dict[str, int]:
     and a row count that was a progress counter. Idempotent — an export whose
     object is already there is left alone.
     """
-    from src.core import storage
+    from src.core.files import storage
 
     return export_files.materialise(session, storage.for_config())
 

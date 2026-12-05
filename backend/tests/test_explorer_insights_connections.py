@@ -59,7 +59,7 @@ def test_the_connection_map_omits_datasets_the_caller_cannot_read(client, monkey
 @pytest.mark.database
 def test_relationships_are_derived_from_the_schema_not_a_second_list(client, monkeypatch):
     """Every group corresponds to a real foreign key, in the right direction."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Customer
 
     headers = _authenticate(monkeypatch)

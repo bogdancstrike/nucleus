@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.models.timekeeping import TimeEntry, Timesheet
+from src.core.utils.clock import iso, now
+from src.models.decisions.timekeeping import TimeEntry, Timesheet
 from src.services.decisions.timekeeping.common import (
     LOCKED,
     TRACK,

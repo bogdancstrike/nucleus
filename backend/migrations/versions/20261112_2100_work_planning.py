@@ -6,7 +6,7 @@ Created:  2026-11-12 21:00:00+00:00
 
 Adds the planning columns to `tasks` (start date, story points, sprint, epic,
 backlog rank, milestone, cover colour, status-changed time, recurrence) and the
-tables of `models/planning.py`.
+tables of `models/work/planning.py`.
 
 Written to be **re-runnable**: every table and column is added only when it is
 missing. The live development database is shared by several workstreams and

@@ -7,10 +7,10 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from src.core.clock import iso
-from src.core.errors import NotFoundError
-from src.core.naming import initials
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso
+from src.core.http.errors import NotFoundError
+from src.core.utils.naming import initials
+from src.core.utils.pagination import parse_uuid
 
 #: Sessions and sign-ins shown on the detail page. It is a profile, not a log.
 RECENT = 8

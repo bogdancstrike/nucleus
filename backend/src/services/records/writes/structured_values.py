@@ -7,9 +7,9 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.query import Field
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.query import Field
 
 
 #: A checklist longer than this is a project, not a card (§18).

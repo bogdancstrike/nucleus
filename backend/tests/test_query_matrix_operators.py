@@ -1,11 +1,11 @@
-"""`core/query.py`: query matrix operators."""
+"""`core/data/query.py`: query matrix operators."""
 
 from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
-from src.core.query import MAX_FILTER_VALUES, Field, build_predicate, canonical_operator
+from src.core.http.errors import ValidationError
+from src.core.data.query import MAX_FILTER_VALUES, Field, build_predicate, canonical_operator
 from tests.query_support import (  # noqa: F401
     ONE,
     TWO,

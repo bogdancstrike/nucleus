@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from src.core.features import evaluate
+from src.core.runtime.features import evaluate
 from src.models.platform import FeatureFlag
 
 
@@ -28,7 +28,7 @@ def enabled_for(session, principal) -> dict[str, bool]:
     it in the browser is how "it says it is on and I do not have it" becomes
     unanswerable.
     """
-    from src.core import features
+    from src.core.runtime import features
 
     del session  # read through the shared, cached snapshot instead
     return features.enabled_map(principal)

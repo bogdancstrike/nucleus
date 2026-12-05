@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 
 def _cron(value: str) -> str:

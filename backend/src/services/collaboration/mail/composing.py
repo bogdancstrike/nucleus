@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.models.content import EmailMessage, EmailThread
 from src.services.collaboration.mail.rows import MAX_SUBJECT, _me, _recount, _thread_row
 from src.services.collaboration.mail.serializers import _as_html, _next_ref, _thread
 from src.services.collaboration.mail.validation import _validated_message
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def compose(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

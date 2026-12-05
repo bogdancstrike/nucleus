@@ -5,7 +5,7 @@ from __future__ import annotations
 import functools
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.explorer.datasets import (
     customer,
     device,

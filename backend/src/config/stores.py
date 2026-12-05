@@ -39,7 +39,7 @@ class StoreSettings:
     #
     # An S3-compatible endpoint when one is configured — MinIO in the compose
     # stack — and the local directory otherwise, so `python main.py` works
-    # with nothing else running. `core/storage.for_config` picks between them
+    # with nothing else running. `core/files/storage.for_config` picks between them
     # and nothing above it knows which it got.
     STORAGE_DIR = os.getenv("STORAGE_DIR", "/app/backend/var/storage")
     STORAGE_ENDPOINT = os.getenv("STORAGE_ENDPOINT", "")

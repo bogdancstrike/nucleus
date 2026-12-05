@@ -8,14 +8,14 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.decisions.personas import NOTES, RNG_SEED, _decide, _personas
 
 
 def populate_time(session) -> dict[str, int]:
     from src.models.business import Project, Task, Ticket
     from src.models.identity import User
-    from src.models.timekeeping import TimeEntry, Timesheet
+    from src.models.decisions.timekeeping import TimeEntry, Timesheet
     from src.services.decisions import approvals
     from src.services.decisions.timekeeping import week_start
 

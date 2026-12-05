@@ -3,7 +3,7 @@ See docs/architecture/backend/groups.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "checks": ("VIEW_PERMISSION", "MEMBERS_PERMISSION", "GRANTS_PERMISSION", "_NAME", "MAX_MEMBERS", "_slug", "_checked_name", "_checked_kind", "_checked_grants"),

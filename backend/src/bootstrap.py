@@ -28,7 +28,7 @@ from pathlib import Path
 from flask import Flask
 
 from src.config import Config
-from src.core.startup_guards import _refuse_non_finite_json, refuse_unsafe_configuration
+from src.core.runtime.startup_guards import _refuse_non_finite_json, refuse_unsafe_configuration
 
 #: `backend/` — the app root QF resolves `maps/endpoint.json` and `instance/`
 #: against.
@@ -43,9 +43,9 @@ def create_application() -> Flask:
 
     from src.api import endpoint_map
     from src.api import endpoint_routes
-    from src.core.correlation import install_flask_hooks
-    from src.core.logsink import install as install_request_log
-    from src.core.error_handlers import install_flask_error_handlers, install_restx_error_handlers
+    from src.core.http.correlation import install_flask_hooks
+    from src.core.runtime.logsink import install as install_request_log
+    from src.core.http.error_handlers import install_flask_error_handlers, install_restx_error_handlers
 
     # Before anything is mounted: every handler the map names must import, and
     # the namespace must agree with the prefix the frontend and proxy expect.
@@ -88,7 +88,7 @@ def create_application() -> Flask:
     install_request_log(app)
     # After the request log, so a refused call is still a logged one; the
     # gate raises `feature_disabled`, which the error handlers below render.
-    from src.core.features import install as install_feature_gate
+    from src.core.runtime.features import install as install_feature_gate
 
     install_feature_gate(app)
     _install_websocket(app)

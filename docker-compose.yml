@@ -155,7 +155,7 @@ services:
     restart: unless-stopped
 
   # ── Redis 8 — a cache, never a dependency ────────────────────────────────
-  # `core/cache.py` degrades to a miss when this is unreachable, and readiness
+  # `core/data/cache.py` degrades to a miss when this is unreachable, and readiness
   # does not fail on it. It is here to be exercised, not to be relied on.
   redis:
     image: redis:8-alpine

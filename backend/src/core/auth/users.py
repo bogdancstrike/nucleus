@@ -11,7 +11,7 @@ from src.core.auth.provisioning import sync_user
 
 
 def principal_from_claims(claims: dict[str, Any]) -> Principal:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     subject = str(claims.get("sub") or "")
     email = str(claims.get("email") or f"{claims.get('preferred_username', subject)}@example.local")

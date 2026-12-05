@@ -44,7 +44,7 @@ def test_a_person_may_correct_their_own_details(client, monkeypatch):
     editable is exactly what a person is the authority on: what they are
     called, how to reach them, what they do, and what clock they keep.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     headers = _authenticate(monkeypatch, "user", "viewer")

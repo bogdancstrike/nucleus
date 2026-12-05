@@ -13,7 +13,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import authenticated, me, optional_json_object
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.collaboration import announcements as service
 
 

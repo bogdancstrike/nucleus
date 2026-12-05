@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from tests.conftest import persona_claims
 from src.config import Config
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 
 
 PREFIX = Config.API_PREFIX

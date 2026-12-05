@@ -17,9 +17,9 @@ from typing import Any
 
 from sqlalchemy import Select, select
 
-from src.core.naming import initials
-from src.core.pagination import envelope, parse_page
-from src.core.query import Field, FieldSet, apply_filters, apply_sort, count_of
+from src.core.utils.naming import initials
+from src.core.utils.pagination import envelope, parse_page
+from src.core.data.query import Field, FieldSet, apply_filters, apply_sort, count_of
 
 #: Enough to fill a picker; anything longer is answered by typing, not scrolling.
 MAX_PEOPLE = 50

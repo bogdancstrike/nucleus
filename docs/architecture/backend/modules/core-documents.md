@@ -1,4 +1,4 @@
-# `src/core/documents`
+# `src/core/files/documents`
 
 Turning a composed document into a file somebody can send (§28, §30).
 

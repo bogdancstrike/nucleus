@@ -10,7 +10,7 @@ from jose import jwt
 from jose.exceptions import JWTError
 
 from src.config import Config
-from src.core.errors import UnauthorizedError
+from src.core.http.errors import UnauthorizedError
 from src.core.auth.jwks import _jwks
 
 
@@ -24,7 +24,7 @@ def verify_token(token: str) -> dict[str, Any]:
     if not token:
         raise UnauthorizedError("Authentication required.")
 
-    from src.core import cache
+    from src.core.data import cache
 
     cache_key = _token_cache_key(token)
     cached = cache.get_json(cache_key)

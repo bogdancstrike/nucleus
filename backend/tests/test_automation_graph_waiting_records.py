@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.automation import graph as graphs
 from tests.automation_graph_support import (  # noqa: F401
     PREFIX,
@@ -24,7 +24,7 @@ from tests.automation_graph_support import (  # noqa: F401
 
 @pytestmark_db
 def test_a_delay_parks_the_record_and_the_scheduler_resumes_it(client, monkeypatch):
-    from src.models.automation_graphs import AutomationWait
+    from src.models.platform.automation_graphs import AutomationWait
 
     headers = _auth(monkeypatch)
     rule = _create(client, headers, _graph(actions=[
@@ -48,7 +48,7 @@ def test_a_delay_parks_the_record_and_the_scheduler_resumes_it(client, monkeypat
 
 @pytestmark_db
 def test_an_approval_resumes_down_the_side_that_was_decided(client, monkeypatch):
-    from src.models.automation_graphs import AutomationWait
+    from src.models.platform.automation_graphs import AutomationWait
 
     admin = _auth(monkeypatch)
     graph = _graph(actions=[{"kind": "APPROVAL", "title": "Approve {record}"}])
@@ -84,7 +84,7 @@ def test_an_approval_resumes_down_the_side_that_was_decided(client, monkeypatch)
 
 @pytestmark_db
 def test_resuming_a_wait_whose_record_or_rule_is_gone_cancels_it(client, monkeypatch):
-    from src.models.automation_graphs import AutomationWait
+    from src.models.platform.automation_graphs import AutomationWait
 
     headers = _auth(monkeypatch)
     rule = _create(client, headers, _graph(actions=[{"kind": "WAIT", "minutes": 5}, {"kind": "TASK"}]))
@@ -105,7 +105,7 @@ def test_resuming_a_wait_whose_record_or_rule_is_gone_cancels_it(client, monkeyp
 
 @pytestmark_db
 def test_a_scheduled_workflow_runs_when_its_cron_comes_due(client, monkeypatch):
-    from src.models.automation_graphs import AutomationGraph
+    from src.models.platform.automation_graphs import AutomationGraph
 
     headers = _auth(monkeypatch)
     graph = _graph("SCHEDULE", extra={"schedule": "* * * * *"})

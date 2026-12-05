@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 from uuid import uuid4
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 MAX_TEXT = 20_000

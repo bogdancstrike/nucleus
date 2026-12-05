@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from src.models.planning import TaskDependency
+from src.models.work.planning import TaskDependency
 from src.seed.planning.templates import MILESTONES
 from src.seed.planning.dates import _at, _day
 

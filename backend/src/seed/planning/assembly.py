@@ -10,7 +10,7 @@ from src.seed.planning.dates import _fill_ages, _fill_dates
 
 def populate(session) -> dict[str, int]:
     """Plan the seeded work. Safe to run again."""
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
     from src.services.work import task_templates
 
     counts: dict[str, int] = {}

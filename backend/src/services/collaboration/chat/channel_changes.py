@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import now
-from src.core.errors import ConflictError, ForbiddenError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, ForbiddenError
 from src.services.collaboration.chat.access import (
     _channel,
     _member,
@@ -14,7 +14,7 @@ from src.services.collaboration.chat.access import (
 )
 from src.services.collaboration.chat.channel_names import _slug, _taken, _topic
 from src.services.collaboration.chat.channel_admin import _changed, _may_manage, detail
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def update(session, channel_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:

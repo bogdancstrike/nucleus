@@ -8,8 +8,8 @@ from typing import Any
 from sqlalchemy import Select, select
 
 from src.core import vocabulary
-from src.core.clock import iso
-from src.core.query import Field, FieldSet
+from src.core.utils.clock import iso
+from src.core.data.query import Field, FieldSet
 
 #: Reading which systems are connected. Its own permission because the
 #: configuration names hosts and secret references — reconnaissance, if not

@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.work.kanban.access import (
     _board_row,
     _card_row,
@@ -25,7 +25,7 @@ def move_card(session, card_id: Any, payload: Any, *, principal) -> dict[str, An
     touches a handful of rows and can never leave two cards claiming one place.
     """
     from src.core import audit
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _card_row(session, card_id, principal)
     board_row = _board_row(session, row.board_id, principal)
@@ -87,7 +87,7 @@ def move_card(session, card_id: Any, payload: Any, *, principal) -> dict[str, An
 
 def _renumber(session, lane_id) -> None:
     """Make a lane's positions dense again after something left it."""
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     rows = session.scalars(
         select(BoardCard)

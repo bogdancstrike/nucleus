@@ -6,7 +6,7 @@ import time
 from typing import Any
 
 from src.config import Config
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 
 #: Wall-clock at import, which is process start for every practical purpose.
 _STARTED_AT = now()
@@ -38,7 +38,7 @@ def probe_database() -> dict[str, Any]:
     """
     from sqlalchemy import text
 
-    from src.core.db import get_engine
+    from src.core.data.db import get_engine
 
     started = time.perf_counter()
     try:
@@ -66,7 +66,7 @@ def probe_database() -> dict[str, Any]:
 
 
 def probe_cache() -> dict[str, Any]:
-    from src.core import cache
+    from src.core.data import cache
 
     return cache.health()
 

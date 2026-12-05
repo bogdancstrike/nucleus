@@ -29,7 +29,7 @@ CONFIG = {"measure": "count", "granularity": "day", "method": "zscore", "sensiti
 @pytest.fixture()
 def spike(client):
     """Twenty tickets created now — an unmistakable hourly spike."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
 
     ids = []

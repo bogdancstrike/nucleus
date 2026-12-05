@@ -7,7 +7,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.record_versions_support import TASKS, _auth, _versions, headers, task  # noqa: F401
 
 pytestmark = pytest.mark.database
@@ -77,7 +77,7 @@ def test_restore_one_field_is_audited_and_becomes_a_version(client, headers, tas
 
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     with session_scope() as session:

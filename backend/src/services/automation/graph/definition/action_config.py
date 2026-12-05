@@ -6,16 +6,16 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.services.automation.graph.kinds import FLOW, MAX_WAIT_MINUTES
-from src.services.automation.graph.shape import _resource, assignable_field
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.services.automation.graph.definition.kinds import FLOW, MAX_WAIT_MINUTES
+from src.services.automation.graph.definition.shape import _resource, assignable_field
 from src.services.automation.workflows.registry import ACTIONS
 from src.services.automation.workflows.action_catalogue import _recipient_config
 from src.services.automation.workflows.webhook import _webhook_url
 from src.services.records import writes as record_writes
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def clean_action(session, data: dict[str, Any], resource) -> dict[str, Any]:

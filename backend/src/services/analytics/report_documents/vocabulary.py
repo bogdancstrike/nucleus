@@ -17,7 +17,7 @@ VIEW_PERMISSION = "reports.view"
 SHARE_PERMISSION = "searches.share"
 
 
-#: What a document may be made of. Each has a renderer in `core/documents` and
+#: What a document may be made of. Each has a renderer in `core/files/documents` and
 #: a resolver below; a kind with neither would be a block that silently
 #: vanishes from the export.
 BLOCK_KINDS = frozenset({

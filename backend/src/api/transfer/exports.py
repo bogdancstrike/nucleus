@@ -24,7 +24,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.transfer import exports as service
 
 
@@ -117,7 +117,7 @@ def download(call: Call, export_id: str = ""):
 
     A URL rather than the bytes, deliberately: streaming a finished artefact
     back through a gevent worker costs the same worker twice for a file object
-    storage can serve on its own. `core/storage` signs it either way — MinIO in
+    storage can serve on its own. `core/files/storage` signs it either way — MinIO in
     the compose stack, this process when storage is local.
     """
     identifier = export_id

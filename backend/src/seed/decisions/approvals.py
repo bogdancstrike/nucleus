@@ -7,12 +7,12 @@ from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.decisions.personas import RNG_SEED, _decide, _personas
 
 
 def populate_approvals(session) -> dict[str, int]:
-    from src.models.approvals import ApprovalRequest, ChangeRule
+    from src.models.decisions.approvals import ApprovalRequest, ChangeRule
     from src.models.business import Order, Ticket
     from src.models.identity import User
     from src.models.personal import Report

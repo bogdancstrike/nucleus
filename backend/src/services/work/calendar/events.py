@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, VIEW
 from src.services.work.calendar.serializers import _serialize

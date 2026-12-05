@@ -3,7 +3,7 @@ See docs/architecture/backend/sprints.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "metrics": ("READ", "MANAGE", "STATES", "CLOSED", "DEFAULT_LENGTH_DAYS", "STEP", "_MIN_GAP", "BACKLOG_LIMIT", "_points", "_sprint", "_scope", "stats"),

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.core.clock import resolve_range
+from src.core.utils.clock import resolve_range
 from src.services.analytics import analysis
 from src.services.analytics.overview import PERIODS as DASHBOARD_PERIODS
 
@@ -44,7 +44,7 @@ def test_known_period():
 
 
 def test_the_unknown_period_error_lists_the_calendar_ones_too():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError) as raised:
         analysis.period_window("since_tuesday")

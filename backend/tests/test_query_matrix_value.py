@@ -1,10 +1,10 @@
-"""`core/query.py`: query matrix value."""
+"""`core/data/query.py`: query matrix value."""
 
 from __future__ import annotations
 
 import pytest
 
-from src.core.query import OPERATORS, OPERATORS_BY_KIND, build_predicate
+from src.core.data.query import OPERATORS, OPERATORS_BY_KIND, build_predicate
 from tests.query_support import (  # noqa: F401
     SAMPLE,
     matching,

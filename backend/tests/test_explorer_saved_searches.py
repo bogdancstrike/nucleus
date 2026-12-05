@@ -25,7 +25,7 @@ def test_the_repair_makes_saved_searches_usable_on_a_list(created_searches):
     reject the unusable key: the rows this repairs were written by the
     generator, which does not go through it.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
     from src.models.personal import SavedSearch
     from src.seed import catalog, runner
@@ -76,7 +76,7 @@ def test_the_repair_makes_saved_searches_usable_on_a_list(created_searches):
 
 @pytest.mark.database
 def test_shared_search_is_readable_but_only_owner_can_mutate(client, monkeypatch, created_searches):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import vocabulary
-from src.core.clock import now
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.records import writes as record_writes
 from src.services.work.sprints import MANAGE, READ, _points
 from src.services.work.timeline import _person, _task, span_of
@@ -33,8 +33,8 @@ def _brief(task) -> dict[str, Any]:
 def planning(session, task_id: Any, *, principal) -> dict[str, Any]:
     from src.models.business import Task
     from src.models.identity import User
-    from src.models.planning import Sprint, TaskDependency, TaskWatcher
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.planning import Sprint, TaskDependency, TaskWatcher
+    from src.models.work.templates import TaskRecurrence
 
     principal.require(READ)
     task = _task(session, task_id)
@@ -95,7 +95,7 @@ def planning(session, task_id: Any, *, principal) -> dict[str, Any]:
 def watch(session, task_id: Any, payload: Any, *, principal, on: bool) -> dict[str, Any]:
     """Watch (or stop watching) a task — yourself, or somebody else if you may edit it."""
     from src.models.identity import User
-    from src.models.planning import TaskWatcher
+    from src.models.work.planning import TaskWatcher
 
     principal.require(READ)
     task = _task(session, task_id)
@@ -119,7 +119,7 @@ def watch(session, task_id: Any, payload: Any, *, principal, on: bool) -> dict[s
 
 def lanes(session, *, principal) -> dict[str, Any]:
     from src.models.business import Task
-    from src.models.planning_templates import TaskLaneSetting
+    from src.models.work.templates import TaskLaneSetting
 
     principal.require(READ)
     limits = {row.status: row.wip_limit for row in session.scalars(select(TaskLaneSetting)).all()}

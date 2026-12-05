@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.records.versions.history_view import build, history
 from src.services.records.versions.version_compare import _number
 from src.services.records.versions.subjects import RESTORE_PERMISSION, Subject, _subject
@@ -80,7 +80,7 @@ def _refuse_lost_race(subject: Subject, expected: Any) -> None:
     if seen.tzinfo is None:
         seen = seen.replace(tzinfo=timezone.utc)
     if current is not None and abs((current - seen).total_seconds()) > 1:
-        from src.core.errors import ConflictError
+        from src.core.http.errors import ConflictError
 
         raise ConflictError(
             "This record changed since you opened its history — reload and try again.",

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.personas import PREFIX, as_each
 
 pytestmark = pytest.mark.database

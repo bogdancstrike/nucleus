@@ -7,9 +7,9 @@ from typing import Any
 
 from sqlalchemy import and_, or_, select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.records import writes as record_writes
 from src.services.work.timeline.grouping import grouped
 from src.services.work.timeline.paths import _link, critical_path
@@ -19,7 +19,7 @@ from src.services.work.timeline.spans import GROUPINGS, MAX_BARS, as_day, at_mid
 def timeline(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
     """Bars, groups, dependencies and the critical path for a window of time."""
     from src.models.business import Project, Task
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     principal.require("tasks.view")
     group = (args.get("group") or "project").lower()

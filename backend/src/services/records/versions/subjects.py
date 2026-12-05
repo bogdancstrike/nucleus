@@ -8,7 +8,7 @@ from typing import Any, Callable
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import NotFoundError, ValidationError
+from src.core.http.errors import NotFoundError, ValidationError
 
 RESTORE_PERMISSION = "records.restore"
 

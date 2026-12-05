@@ -8,12 +8,12 @@ from sqlalchemy import func, select
 
 from src.core import audit
 from src.core.auth import ROLE_DEFAULTS
-from src.core.errors import ConflictError, ValidationError
-from src.core.repository import found_or_404
+from src.core.http.errors import ConflictError, ValidationError
+from src.core.data.repository import found_or_404
 from src.services.people.roles.role_list import _CODE, MANAGE_PERMISSION
 from src.services.people.roles.role_updates import MAX_DESCRIPTION, MAX_NAME, _clean_permissions
 from src.services.people.roles.serializers import _serialize, _state
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

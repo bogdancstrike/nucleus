@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 
 @pytest.mark.parametrize(("name", "inline", "expected"), [
@@ -18,7 +18,7 @@ from src.core.errors import ValidationError
     ("noextension", True, ("attachment", "application/octet-stream")),
 ])
 def test_only_plain_media_is_ever_shown_in_place(name, inline, expected):
-    from src.core.storage import presentation
+    from src.core.files.storage import presentation
 
     assert presentation(name, inline) == expected
 
@@ -27,7 +27,7 @@ def test_a_presigned_download_overrides_the_stored_type():
     """An object stored as text/html is served as a download from MinIO too."""
     from urllib.parse import parse_qs, urlparse
 
-    from src.core.storage import ObjectStorage
+    from src.core.files.storage import ObjectStorage
 
     store = ObjectStorage(
         endpoint="http://127.0.0.1:1", bucket="b", access_key="a", secret_key="s",
@@ -42,8 +42,8 @@ def test_a_presigned_download_overrides_the_stored_type():
 
 
 def test_the_local_store_will_not_resolve_a_sibling_directory(tmp_path):
-    from src.core.errors import ValidationError
-    from src.core.storage import LocalStorage
+    from src.core.http.errors import ValidationError
+    from src.core.files.storage import LocalStorage
 
     store = LocalStorage(str(tmp_path / "storage"), secret="s", prefix="/platform")
     (tmp_path / "storage2").mkdir()

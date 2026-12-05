@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import Select
 
-from src.core.query import apply_filters
+from src.core.data.query import apply_filters
 from src.services.records.explorer import Resource
 from src.services.records.quality.checks import Check
 

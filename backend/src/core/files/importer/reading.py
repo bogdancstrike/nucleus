@@ -5,9 +5,9 @@ from __future__ import annotations
 import csv
 import io
 
-from src.core.errors import ValidationError
-from src.core.importer.sheets import MAX_BYTES, MAX_ROWS, Column, Dialect, Sheet
-from src.core.importer.sniffing import DELIMITERS, name_of, sniff
+from src.core.http.errors import ValidationError
+from src.core.files.importer.sheets import MAX_BYTES, MAX_ROWS, Column, Dialect, Sheet
+from src.core.files.importer.sniffing import DELIMITERS, name_of, sniff
 
 
 def read(text: str, *, delimiter: str = "") -> Sheet:

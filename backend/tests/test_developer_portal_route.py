@@ -7,7 +7,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import developer_portal as portal
 from tests.developer_portal_support import DEV, PREFIX, _auth, _client  # noqa: F401
 

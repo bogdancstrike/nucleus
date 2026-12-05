@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.work.kanban.access import (
     _board_row,
     _card_row,
@@ -28,7 +28,7 @@ from src.services.work.kanban import inputs
 
 def create_card(session, board_id: Any, payload: Any, *, principal) -> dict[str, Any]:
     from src.core import audit
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _board_row(session, board_id, principal)
     _require_writable(row, principal)

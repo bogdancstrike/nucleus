@@ -16,9 +16,10 @@ from dataclasses import replace
 
 import pytest
 
-from src.core import clock, llm
-from src.core import rules as core_rules
-from src.core.errors import ValidationError
+from src.core import llm
+from src.core.utils import clock
+from src.core.data import rules as core_rules
+from src.core.http.errors import ValidationError
 from src.services.ai import filters as f
 from src.services.records.explorer import resources
 from tests.personas import PREFIX, principal, sign_in
@@ -47,7 +48,7 @@ def _rules(tree) -> list[dict]:
 
 
 def test_odd_tree_shapes_are_folded_into_one_valid_query(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     admin = principal(app, "admin")
     task = resources()["task"]
@@ -78,7 +79,7 @@ def test_odd_tree_shapes_are_folded_into_one_valid_query(app):
 
 
 def test_a_reference_into_a_dataset_the_reader_cannot_see_is_ignored(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     admin = principal(app, "admin")
     task = resources()["task"]
@@ -91,7 +92,7 @@ def test_a_reference_into_a_dataset_the_reader_cannot_see_is_ignored(app):
 
 
 def test_a_tree_with_too_many_rules_is_refused(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     admin = principal(app, "admin")
     task = resources()["task"]

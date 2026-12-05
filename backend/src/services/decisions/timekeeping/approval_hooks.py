@@ -8,10 +8,10 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.timekeeping import TimeEntry, Timesheet
+from src.core.utils.clock import now
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.timekeeping import TimeEntry, Timesheet
 from src.services.decisions.timekeeping.common import _day
 
 

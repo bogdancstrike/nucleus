@@ -15,7 +15,7 @@ def _cluster(
     principal,
 ) -> dict[str, Any]:
     """Detect communities, size the nodes, and describe each cluster."""
-    from src.core import graph as graph_math
+    from src.core.data import graph as graph_math
 
     pairs = [(edge["source"], edge["target"]) for edge in edges]
     keys = sorted(nodes)

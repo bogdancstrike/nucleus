@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.automation.workflows import queries
 from src.services.automation.workflows.validation import _validated, _validated_actions, _whole
 from src.services.automation.workflows.webhook import _webhook_url
@@ -77,7 +77,7 @@ def test_a_webhook_cannot_target_an_internal_address(url):
 
 @pytest.mark.database
 def test_the_list_filters_by_dataset_and_state(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     admin = principal(app, "admin")
     with session_scope() as session:

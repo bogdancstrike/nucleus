@@ -1,4 +1,4 @@
-# `src/core/query`
+# `src/core/data/query`
 
 Declarative search, filter, sort and facets for every list endpoint.
 

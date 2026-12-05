@@ -11,7 +11,7 @@ from tests.metric_watches_support import BASE, _auth, spike  # noqa: F401
 
 
 def test_a_measure_must_be_a_number_of_the_dataset():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError):
         service._check_measure({"dataset": "order", "measure": "sum", "measure_field": "status", "filters": {}})
@@ -43,7 +43,7 @@ def test_a_spike_fires_records_and_notifies(client, monkeypatch, spike):
     headers = _auth(monkeypatch)
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import EmailMessage
     from src.models.identity import User
     from src.models.platform import Notification

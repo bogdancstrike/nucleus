@@ -11,8 +11,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.config import Config
-from src.core.errors import NotFoundError, UnauthorizedError, ValidationError
-from src.models.forms import IntakeForm
+from src.core.http.errors import NotFoundError, UnauthorizedError, ValidationError
+from src.models.decisions.forms import IntakeForm
 from src.services.decisions.forms.field_checks import CHALLENGE_TTL, DEFAULT_SETTINGS, MANAGE
 from src.services.decisions.forms.field_checker import HONEYPOT
 
@@ -53,7 +53,7 @@ def _spend_challenge(token: Any) -> None:
     correcting a field keeps their challenge. Remembered in Redis for the
     challenge's lifetime; without Redis the expiry is the only limit.
     """
-    from src.core import cache
+    from src.core.data import cache
 
     signature = str(token).rsplit(".", 1)[-1]
     if cache.incr(f"form-challenge:{signature}", ttl=CHALLENGE_TTL) > 1:

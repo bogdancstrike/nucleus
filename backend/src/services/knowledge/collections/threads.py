@@ -6,15 +6,15 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso
+from src.core.utils.pagination import parse_uuid
 from src.services.knowledge.collections.access import USE_PERMISSION, _collection
 from src.services.knowledge.collections.asking import serialize_question
 
 
 def history(session, ident: Any, args: dict[str, Any], *, principal) -> dict[str, Any]:
     """This person's questions of this collection, newest thread first."""
-    from src.models.knowledge import KnowledgeQuestion
+    from src.models.content.knowledge import KnowledgeQuestion
 
     principal.require(USE_PERMISSION)
     collection = _collection(session, ident, principal)
@@ -42,7 +42,7 @@ def history(session, ident: Any, args: dict[str, Any], *, principal) -> dict[str
 def forget_thread(session, ident: Any, thread_id: Any, *, principal) -> dict[str, Any]:
     from sqlalchemy import delete
 
-    from src.models.knowledge import KnowledgeQuestion
+    from src.models.content.knowledge import KnowledgeQuestion
 
     principal.require(USE_PERMISSION)
     collection = _collection(session, ident, principal)
@@ -57,7 +57,7 @@ def forget_thread(session, ident: Any, thread_id: Any, *, principal) -> dict[str
 
 def suggestions(session, ident: Any, *, principal) -> dict[str, Any]:
     """Questions worth asking, from the collection's own headings."""
-    from src.models.knowledge import KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeDocument
 
     principal.require(USE_PERMISSION)
     collection = _collection(session, ident, principal)

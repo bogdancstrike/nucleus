@@ -7,14 +7,14 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.utils.pagination import parse_uuid
 from src.services.work.sprints.metrics import READ, _points, _scope, stats
 
 
 def burndown(session, row, tasks: list | None = None) -> dict[str, Any]:
     """Ideal against actual, one point per day from the start to the end."""
-    from src.models.planning import SprintSnapshot
+    from src.models.work.planning import SprintSnapshot
 
     if not row.start_date or not row.end_date:
         return {"days": [], "ideal": [], "actual": [], "scope": []}
@@ -56,7 +56,7 @@ def burndown(session, row, tasks: list | None = None) -> dict[str, Any]:
 
 def velocity(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
     """Committed against completed, for the last completed sprints."""
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     principal.require(READ)
     statement = select(Sprint).where(Sprint.deleted_at.is_(None), Sprint.state == "COMPLETED")

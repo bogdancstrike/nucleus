@@ -17,5 +17,5 @@ upload that visibly failed.
 
 Everything else follows the platform's existing shapes: folders are a
 materialised-path tree so a breadcrumb is one row read, listing is
-`core/pagination`, permissions are `files.view` to read and `files.manage` to
+`core/utils/pagination`, permissions are `files.view` to read and `files.manage` to
 change, and every mutation is audited.

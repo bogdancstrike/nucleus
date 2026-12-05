@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import NotFoundError, ValidationError
+from src.core.http.errors import NotFoundError, ValidationError
 
 
 def blob(app=None, operation: str = "", request=None, **_: Any):
@@ -30,7 +30,7 @@ def blob(app=None, operation: str = "", request=None, **_: Any):
     """
     from flask import Response
 
-    from src.core import storage
+    from src.core.files import storage
 
     args = request.args if request is not None else {}
     key = str(args.get("key") or "")

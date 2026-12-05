@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import and_, func, or_, select
 
 from src.core.auth import maybe_me
-from src.core.clock import iso, now
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import iso, now
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.collaboration import notifications
 from src.services.decisions.approvals.registry import providers
 

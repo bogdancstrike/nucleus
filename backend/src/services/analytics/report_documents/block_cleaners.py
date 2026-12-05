@@ -14,9 +14,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from src.core import documents
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.files import documents
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.analytics.report_documents.vocabulary import (
     CHART_KINDS,
     DEFAULT_TABLE_ROWS,

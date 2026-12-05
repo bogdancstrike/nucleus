@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from src.core.clock import now
-from src.core.query import OPERATORS_BY_KIND
+from src.core.utils.clock import now
+from src.core.data.query import OPERATORS_BY_KIND
 from src.services.records import explorer
 
 

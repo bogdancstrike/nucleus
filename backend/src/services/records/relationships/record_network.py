@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.explorer import resources
 from src.services.records.relationships.anchors import _anchor_records, _rows_per_anchor
 from src.services.records.relationships.communities import _cluster
@@ -49,7 +49,7 @@ def network(
     Edges are then derived from the final node set rather than accumulated on
     the way in, so an edge exists exactly when both of its ends are on screen.
 
-    The clustering is :mod:`src.core.graph`'s Louvain, computed here so every
+    The clustering is :mod:`src.core.data.graph`'s Louvain, computed here so every
     viewer sees the same partition and the browser only has to draw it.
     """
     linkables = _linkables()

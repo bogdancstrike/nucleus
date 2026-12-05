@@ -6,10 +6,10 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.query import apply_filters, count_of
-from src.core.repository import get_or_404
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.query import apply_filters, count_of
+from src.core.data.repository import get_or_404
 from src.services.platform.system_logs.log_filters import (
     MAX_RELATED,
     MAX_TAIL,
@@ -133,7 +133,7 @@ def prune(session, args, *, principal) -> dict[str, Any]:
     wearing a retention policy's name.
     """
     principal.require(PERMISSION, "settings.manage")
-    from src.core import logsink
+    from src.core.runtime import logsink
 
     days = _retention(session)
     if days is None:

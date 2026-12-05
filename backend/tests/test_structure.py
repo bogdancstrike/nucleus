@@ -21,7 +21,7 @@ TEST_LIMIT = 150
 
 #: Over the limit by nature: data, not logic.
 PERMANENT: dict[str, str] = {
-    "src/core/feature_catalogue/catalogue.py": "the feature catalogue: one declarative table of 55 features, data not logic",
+    "src/core/runtime/feature_catalogue/catalogue.py": "the feature catalogue: one declarative table of 55 features, data not logic",
 }
 
 #: Still to be split, each at its current size: a file may only shrink, and

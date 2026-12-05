@@ -3,7 +3,7 @@ See docs/architecture/backend/api-clients.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "credentials": ("PERMISSION", "MAX_REQUESTS", "_NAME", "_LABEL", "_fields", "DEFAULT_COLUMNS", "_statement", "_checked", "_checked_scopes"),

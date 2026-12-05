@@ -46,7 +46,7 @@ def test_a_region_is_named_rather_than_coded(client, monkeypatch):
 
 def test_the_seed_creates_the_regions_the_map_can_name():
     """One list of regions, so a region that can be seeded is one the map names."""
-    from src.core import geography
+    from src.core.utils import geography
     from src.seed import catalog
 
     assert {code for _name, code, _tz, _cur in catalog.REGIONS} == set(geography.REGIONS_BY_CODE)

@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-ENDPOINT_MAP = Path(__file__).resolve().parents[2] / "maps" / "endpoint.json"
+ENDPOINT_MAP = Path(__file__).resolve().parents[3] / "maps" / "endpoint.json"
 
 
 @functools.lru_cache(maxsize=1)

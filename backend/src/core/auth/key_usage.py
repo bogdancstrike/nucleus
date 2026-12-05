@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 
 def _caller_address() -> str:
@@ -40,7 +40,7 @@ def record_usage(row: dict[str, Any] | None) -> None:
     if not row:
         return
     try:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
         from src.models.platform import ApiClient, ApiRequestLog
 
         with session_scope() as session:

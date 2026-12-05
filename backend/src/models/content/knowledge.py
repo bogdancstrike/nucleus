@@ -33,7 +33,7 @@ from sqlalchemy.dialects.postgresql import UUID as PgUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.models.base import Base, SoftDeleteMixin, TimestampMixin, fk, uuid_pk
-from src.models.vector import Vector
+from src.models.content.vector import Vector
 
 #: Where one document's ingest stands, in the order it moves.
 DOCUMENT_STATUSES = ("QUEUED", "PARSING", "CHUNKING", "EMBEDDING", "READY", "FAILED")

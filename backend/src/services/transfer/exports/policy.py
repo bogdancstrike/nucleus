@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 #: The same privilege that takes a copy of a list away. Exporting in the
 #: background is not a different act, only a slower one — and the navigation
@@ -47,7 +47,7 @@ _PENDING = ("QUEUED", "RUNNING", "RETRYING")
 #: stalled rather than as in progress.
 #:
 #: This is not a timeout — nothing is cancelled — it is an *interpretation*, and
-#: it exists because `core/background` says plainly that in-flight work is lost
+#: it exists because `core/runtime/background` says plainly that in-flight work is lost
 #: when the process restarts. A deployment mid-export leaves a row saying
 #: QUEUED that nothing will ever pick up, and so does the seeded queue, whose
 #: pending exports were never running in the first place. Without this, a page

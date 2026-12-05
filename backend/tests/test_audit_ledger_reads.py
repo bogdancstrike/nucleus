@@ -62,7 +62,7 @@ def test_a_thread_reads_the_records_this_one_is_joined_to(client, monkeypatch, p
     """
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
 
     headers = _authenticate(monkeypatch)

@@ -9,7 +9,7 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: Long-form text (descriptions) — generous, but not unbounded.
 DESCRIPTION_LIMIT = 20_000

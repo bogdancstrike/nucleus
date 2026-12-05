@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ConflictError
+from src.core.http.errors import ConflictError
 
 
 def _board_key(session, requested: Any, name: str) -> str:
@@ -15,7 +15,7 @@ def _board_key(session, requested: Any, name: str) -> str:
     Derived from the name when nobody chose one, because being asked for a
     "key" before the board exists is a question about implementation.
     """
-    from src.models.kanban import Board
+    from src.models.work.kanban import Board
 
     # Read from the column rather than typed here: it is the real bound on both
     # the stem and the suffix, and a second copy of "12" is a second place to

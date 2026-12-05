@@ -8,10 +8,10 @@ from urllib.parse import urlparse
 
 from werkzeug.security import generate_password_hash
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 MAX_ORIGINS = 10

@@ -18,7 +18,7 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-from src.models.vector import Vector
+from src.models.content.vector import Vector
 
 revision: str = '5e2b7c9d1a40'
 down_revision: str | None = '82f9625fa474'

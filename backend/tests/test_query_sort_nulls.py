@@ -5,9 +5,9 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.dialects import postgresql
 
-from src.core.pagination import parse_page
-from src.core.query import Field, FieldSet
-from src.core.query.statements import apply_sort
+from src.core.utils.pagination import parse_page
+from src.core.data.query import Field, FieldSet
+from src.core.data.query.statements import apply_sort
 
 
 def _sql(sort: str, order: str = "desc") -> str:
@@ -37,7 +37,7 @@ def test_facets_over_the_newest_rows_count_only_that_window():
     """`facets_for(newest=...)` groups a bounded, newest-first subquery."""
     from unittest.mock import MagicMock
 
-    from src.core.query.aggregates import facets_for
+    from src.core.data.query.aggregates import facets_for
     from src.models.platform import SystemLog
 
     spec = FieldSet(Field("level", SystemLog.level, kind="enum", facet=True))

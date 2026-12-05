@@ -6,15 +6,15 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.automation_graphs import AutomationGraph, AutomationVersion
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.platform.automation_graphs import AutomationGraph, AutomationVersion
 from src.models.platform import AlertRule, AlertRuleRun
-from src.services.automation.graph.checks import problems
-from src.services.automation.graph.legacy import from_legacy
-from src.services.automation.graph.shape import PERMISSION, STATS_RUNS, normalize
+from src.services.automation.graph.definition.checks import problems
+from src.services.automation.graph.definition.legacy import from_legacy
+from src.services.automation.graph.definition.shape import PERMISSION, STATS_RUNS, normalize
 from src.services.automation.workflows.serializers import _can_edit, _serialize
 from src.services.automation.workflows.validation import (
     _require_own as validation_require_own,

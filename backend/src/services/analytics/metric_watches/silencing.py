@@ -6,12 +6,12 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.analytics.metric_watches.detection import MANAGE
 from src.services.analytics.metric_watches.rows import _load, _watch_dict
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def silence(session, watch_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:

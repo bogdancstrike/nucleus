@@ -56,7 +56,7 @@ def test_the_audit_sentence_names_what_moved():
 
 
 def test_a_limit_is_a_whole_number_in_range():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     assert service._bounded(None, 7, 1, 10) == 7 and service._bounded("3", 7, 1, 10) == 3
     for bad in ("x", 0, 11):

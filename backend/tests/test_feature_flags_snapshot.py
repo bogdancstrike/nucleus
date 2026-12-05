@@ -6,7 +6,8 @@ import json
 import uuid
 from types import SimpleNamespace
 
-from src.core import cache, features
+from src.core.data import cache
+from src.core.runtime import features
 from tests.feature_flags_support import _Socket, _state, flags  # noqa: F401
 from tests.patching import patch_package
 

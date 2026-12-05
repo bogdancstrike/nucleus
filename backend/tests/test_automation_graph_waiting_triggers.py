@@ -5,15 +5,15 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
-from src.core.errors import NotFoundError
+from src.core.data.db import session_scope
+from src.core.http.errors import NotFoundError
 from src.services.automation import graph as graphs
 from tests.automation_graph_support import RULES, _auth, _create, _graph, pytestmark_db  # noqa: F401
 
 
 @pytestmark_db
 def test_evaluation_of_a_graph_without_a_trigger_is_a_failed_run(client, monkeypatch):
-    from src.models.automation_graphs import AutomationGraph
+    from src.models.platform.automation_graphs import AutomationGraph
     from src.models.platform import AlertRule
 
     headers = _auth(monkeypatch)

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from sqlalchemy import String, cast, func, or_
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: The full operator vocabulary of §4. `apply_filters` reads these off `__`
-#: suffixes; `core/rules.py` compiles the query-builder tree into the same set,
+#: suffixes; `core/data/rules.py` compiles the query-builder tree into the same set,
 #: so the simple filter bar and the advanced builder can never disagree about
 #: what "starts with" means.
 OPERATORS = frozenset(

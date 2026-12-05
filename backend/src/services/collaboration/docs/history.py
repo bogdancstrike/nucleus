@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso, now
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.collaboration.docs.blocks import EDIT, VIEW, plain_text
 from src.services.collaboration.docs.links import _sync_mentions
 from src.services.collaboration.docs.page_view import _page, _person, page
@@ -16,7 +16,7 @@ from src.services.collaboration.docs.page_writes import _revise
 
 
 def revisions(session, page_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.docs import DocRevision
+    from src.models.collaboration.wiki import DocRevision
 
     principal.require(VIEW)
     row = _page(session, page_id)
@@ -35,7 +35,7 @@ def revisions(session, page_id: Any, *, principal) -> dict[str, Any]:
 
 
 def _revision(session, page_row, revision_id):
-    from src.models.docs import DocRevision
+    from src.models.collaboration.wiki import DocRevision
 
     item = session.get(DocRevision, parse_uuid(revision_id, field="revision_id"))
     if item is None or item.page_id != page_row.id:

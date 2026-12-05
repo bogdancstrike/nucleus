@@ -10,8 +10,8 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.naming import identifier, sequence_of
-from src.core.pagination import parse_uuid
+from src.core.utils.naming import identifier, sequence_of
+from src.core.utils.pagination import parse_uuid
 from src.models.business import Task
 from src.models.identity import User
 from src.models.platform import AlertRule

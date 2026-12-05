@@ -8,8 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from src.core import sharing
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.models.personal import SavedSearch
 from src.services.records.saved_searches.serializers import KIND
 

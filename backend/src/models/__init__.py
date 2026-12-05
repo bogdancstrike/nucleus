@@ -5,14 +5,14 @@ what has been imported, and a model that no module happens to import is a table
 that silently does not exist.
 """
 
-from src.models.approvals import ApprovalRequest, ChangeRule  # noqa: F401
+from src.models.decisions.approvals import ApprovalRequest, ChangeRule  # noqa: F401
 from src.models.assistant import (  # noqa: F401
     AiUsage,
     AssistantBrief,
     AssistantConversation,
     AssistantMessage,
 )
-from src.models.automation_graphs import (  # noqa: F401
+from src.models.platform.automation_graphs import (  # noqa: F401
     AutomationGraph,
     AutomationVersion,
     AutomationWait,
@@ -27,8 +27,8 @@ from src.models.business import (  # noqa: F401
     Task,
     Ticket,
 )
-from src.models.collab import ChatChannel, ChatMember, ThreadRead
-from src.models.docs import DocLink, DocPage, DocRevision, DocSpace
+from src.models.collaboration.chat import ChatChannel, ChatMember, ThreadRead
+from src.models.collaboration.wiki import DocLink, DocPage, DocRevision, DocSpace
 from src.models.content import (  # noqa: F401
     Comment,
     EmailAttachment,
@@ -40,8 +40,8 @@ from src.models.content import (  # noqa: F401
     Tag,
     TagLink,
 )
-from src.models.developers import ApiExample  # noqa: F401
-from src.models.forms import FormSubmission, IntakeForm  # noqa: F401
+from src.models.platform.developers import ApiExample  # noqa: F401
+from src.models.decisions.forms import FormSubmission, IntakeForm  # noqa: F401
 from src.models.identity import (  # noqa: F401
     Department,
     Group,
@@ -56,14 +56,14 @@ from src.models.identity import (  # noqa: F401
     user_groups,
 )
 from src.models.insights import Insight  # noqa: F401
-from src.models.kanban import Board, BoardCard, BoardLane  # noqa: F401
-from src.models.knowledge import (  # noqa: F401
+from src.models.work.kanban import Board, BoardCard, BoardLane  # noqa: F401
+from src.models.content.knowledge import (  # noqa: F401
     KnowledgeChunk,
     KnowledgeCollection,
     KnowledgeDocument,
     KnowledgeQuestion,
 )
-from src.models.onboarding import OnboardingStep, SampleRecord  # noqa: F401
+from src.models.personal.onboarding import OnboardingStep, SampleRecord  # noqa: F401
 from src.models.personal import (  # noqa: F401
     Dashboard,
     DashboardWidget,
@@ -75,8 +75,8 @@ from src.models.personal import (  # noqa: F401
     ResourceShare,
     SavedSearch,
 )
-from src.models.planning import Sprint, SprintSnapshot, TaskDependency, TaskWatcher
-from src.models.planning_templates import TaskLaneSetting, TaskRecurrence, TaskTemplate
+from src.models.work.planning import Sprint, SprintSnapshot, TaskDependency, TaskWatcher
+from src.models.work.templates import TaskLaneSetting, TaskRecurrence, TaskTemplate
 from src.models.platform import (  # noqa: F401
     ActivityEntry,
     AlertRule,
@@ -107,7 +107,7 @@ from src.models.records_analytics import (  # noqa: F401
     MetricAnomaly,
     MetricWatch,
 )
-from src.models.sla import BusinessCalendar, SlaPolicy, TicketSla  # noqa: F401
-from src.models.timekeeping import TimeEntry, Timesheet  # noqa: F401
+from src.models.decisions.sla import BusinessCalendar, SlaPolicy, TicketSla  # noqa: F401
+from src.models.decisions.timekeeping import TimeEntry, Timesheet  # noqa: F401
 
 __all__ = ["Base"]

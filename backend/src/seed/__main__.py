@@ -18,7 +18,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from framework.commons.logger import logger as log
 
-    from src.core.db import get_engine, session_scope
+    from src.core.data.db import get_engine, session_scope
     from src.seed import runner
     from src.seed.world import SCALES
 

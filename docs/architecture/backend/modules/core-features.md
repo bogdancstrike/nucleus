@@ -1,8 +1,8 @@
-# `src/core/features`
+# `src/core/runtime/features`
 
 Feature flags, enforced (§27).
 
-The catalogue (`core/feature_catalogue.py`) says what each flag controls; this
+The catalogue (`core/runtime/feature_catalogue.py`) says what each flag controls; this
 module makes the API, the background jobs and the live channel obey it.
 
 **One place in the request pipeline.** `install(app)` adds a `before_request`

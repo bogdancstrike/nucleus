@@ -7,10 +7,10 @@ from uuid import UUID
 
 from sqlalchemy import update
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.services.collaboration.notifications.counting import _base_query, serialize
 from src.services.collaboration.notifications.notification_filters import _group_key
 

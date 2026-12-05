@@ -5,15 +5,15 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Any
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.models.automation_graphs import AutomationGraph
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.models.platform.automation_graphs import AutomationGraph
 from src.models.platform import AlertRule, AlertRuleRun
-from src.services.automation.graph.engine import _walk
-from src.services.automation.graph.legacy import from_legacy
-from src.services.automation.graph.shape import _by_id, _outgoing, _resource, trigger_of
-from src.services.automation.graph.storage import ensure
-from src.services.automation.graph.walk import Walk, _matches_for
+from src.services.automation.graph.execution.engine import _walk
+from src.services.automation.graph.definition.legacy import from_legacy
+from src.services.automation.graph.definition.shape import _by_id, _outgoing, _resource, trigger_of
+from src.services.automation.graph.lifecycle.storage import ensure
+from src.services.automation.graph.execution.walk import Walk, _matches_for
 from src.services.automation.workflows.matching import (
     MAX_FIRES,
     SAMPLE_SIZE,

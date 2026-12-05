@@ -8,8 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from src.core import sharing
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.models.personal import ReportDocument
 from src.services.analytics.report_documents.vocabulary import (
     DEFAULT_PAGE,

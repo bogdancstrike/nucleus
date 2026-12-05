@@ -9,7 +9,7 @@ from jose import jwt
 
 from src.config import Config
 from src.core import auth
-from src.core.errors import UnauthorizedError
+from src.core.http.errors import UnauthorizedError
 from tests.jwks_support import Realm, realm  # noqa: F401
 
 

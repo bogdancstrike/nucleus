@@ -34,7 +34,7 @@ def _field_entry(spec, present: Any, total: int) -> dict[str, Any]:
 
 
 def _operators(spec) -> frozenset[str]:
-    from src.core.query import OPERATORS, OPERATORS_BY_KIND
+    from src.core.data.query import OPERATORS, OPERATORS_BY_KIND
 
     return OPERATORS_BY_KIND.get(spec.kind, OPERATORS) if spec.filterable else frozenset()
 
@@ -67,7 +67,7 @@ def _notes(resource: Resource, fields: list[dict[str, Any]], total: int, newest)
         })
 
     if newest is not None:
-        from src.core.clock import now
+        from src.core.utils.clock import now
 
         age = (now() - newest).days
         if age > STALE_AFTER_DAYS:

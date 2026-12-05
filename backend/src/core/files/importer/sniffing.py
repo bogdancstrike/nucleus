@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import csv
 
-from src.core.errors import ValidationError
-from src.core.importer.sheets import Dialect
+from src.core.http.errors import ValidationError
+from src.core.files.importer.sheets import Dialect
 
 
 #: Separators worth trying, in the order they are worth trying them.

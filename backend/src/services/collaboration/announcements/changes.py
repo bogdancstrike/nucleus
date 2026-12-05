@@ -6,14 +6,14 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
 from src.services.collaboration.announcements.authoring import _NO_REACH, _reach_for
 from src.services.collaboration.announcements.serializers import _state, _visible_to
 from src.services.collaboration.announcements.validation import _row, _validated
 from src.services.collaboration.announcements.vocabulary import MANAGE_PERMISSION
 from src.services.collaboration.announcements.audience import _notice
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def update(session, announcement_id: Any, payload: Any, *, principal) -> dict[str, Any]:

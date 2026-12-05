@@ -13,8 +13,8 @@ from tests.seed_check_support import (  # noqa: F401
 
 def test_the_import_and_export_repairs_make_every_run_describable(session, tmp_path):
     """`--sync-imports` and `--sync-exports` on runs and exports that had drifted."""
-    from src.core import importer
-    from src.core.storage import LocalStorage
+    from src.core.files import importer
+    from src.core.files.storage import LocalStorage
     from src.models.platform import BackgroundJob, ImportRun
     from src.seed import exports as export_files
     from src.seed import imports as import_seed
@@ -66,9 +66,9 @@ def test_the_command_line_reports_drift_and_the_repairs_clear_it(scratch, monkey
     """
     from sqlalchemy import text
 
-    from src.core import storage
+    from src.core.files import storage
     from src.core.auth import ROLE_DEFAULTS
-    from src.core.storage import LocalStorage
+    from src.core.files.storage import LocalStorage
     from src.seed.__main__ import main
 
     store = LocalStorage(str(tmp_path / "objects"), secret="test", prefix="/files")

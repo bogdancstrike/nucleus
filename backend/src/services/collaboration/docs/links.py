@@ -6,13 +6,13 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.errors import ForbiddenError, NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import iso
+from src.core.http.errors import ForbiddenError, NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.collaboration.docs.blocks import EDIT, VIEW
 from src.services.collaboration.docs.page_view import _links, _page
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _record_label(session, resource_type: str, resource_id: Any, principal) -> str:
@@ -31,7 +31,7 @@ def _record_label(session, resource_type: str, resource_id: Any, principal) -> s
 
 
 def add_link(session, page_id: Any, payload: dict[str, Any], *, principal, source: str = "MANUAL") -> dict[str, Any]:
-    from src.models.docs import DocLink
+    from src.models.collaboration.wiki import DocLink
 
     principal.require(EDIT)
     row = _page(session, page_id)
@@ -56,7 +56,7 @@ def add_link(session, page_id: Any, payload: dict[str, Any], *, principal, sourc
 
 
 def remove_link(session, page_id: Any, link_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.docs import DocLink
+    from src.models.collaboration.wiki import DocLink
 
     principal.require(EDIT)
     row = _page(session, page_id)
@@ -70,7 +70,7 @@ def remove_link(session, page_id: Any, link_id: Any, *, principal) -> dict[str, 
 
 def _sync_mentions(session, row, principal) -> None:
     """Record blocks in the body are links; a removed block is a removed link."""
-    from src.models.docs import DocLink
+    from src.models.collaboration.wiki import DocLink
 
     mentioned = {
         (block["resource_type"], block["resource_id"]): block.get("label") or ""
@@ -94,7 +94,7 @@ def _sync_mentions(session, row, principal) -> None:
 
 def backlinks(session, args, *, principal) -> dict[str, Any]:
     """The pages that link to one record — what a record page lists."""
-    from src.models.docs import DocLink, DocPage, DocSpace
+    from src.models.collaboration.wiki import DocLink, DocPage, DocSpace
 
     principal.require(VIEW)
     resource_type = str(args.get("resource_type") or "")

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core import documents
+from src.core.files import documents
 from src.services.analytics import analysis, reports
 from src.services.analytics.report_documents.tabulation import _measure_of, _tabulate, _why
 

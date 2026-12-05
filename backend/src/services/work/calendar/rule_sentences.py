@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.core.vocabulary import EVENT_FREQUENCY
 from src.models.business import CalendarEvent
 

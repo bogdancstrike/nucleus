@@ -1,7 +1,7 @@
 """Repairing automations whose conditions or actions no longer compile."""
 
 from __future__ import annotations
-from src.seed.runner.automation_repairs import _derived_condition, _repaired_action
+from src.seed.runner.repairs.automation_shapes import _derived_condition, _repaired_action
 
 
 def sync_automations(session) -> dict[str, int]:
@@ -25,8 +25,8 @@ def sync_automations(session) -> dict[str, int]:
     """
     from sqlalchemy import select as _select
 
-    from src.core.errors import ValidationError
-    from src.core.rules import compile_tree, describe_tree
+    from src.core.http.errors import ValidationError
+    from src.core.data.rules import compile_tree, describe_tree
     from src.models.platform import AlertRule
     from src.services.records.explorer import resources
 

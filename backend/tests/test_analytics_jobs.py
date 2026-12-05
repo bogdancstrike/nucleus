@@ -13,7 +13,7 @@ pytestmark = pytest.mark.database
 def test_both_jobs_exist_and_a_run_is_recorded():
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import BackgroundJob
 
     with session_scope() as session:
@@ -28,7 +28,7 @@ def test_both_jobs_exist_and_a_run_is_recorded():
 
 
 def test_a_failing_run_is_recorded_not_raised(monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.records import customer_health
 
     def boom(*_a, **_k):
@@ -42,7 +42,7 @@ def test_a_failing_run_is_recorded_not_raised(monkeypatch):
 
 
 def test_catch_up_never_runs_under_test():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         assert jobs.catch_up(session) is False
@@ -52,9 +52,9 @@ def test_catch_up_starts_overdue_jobs_off_the_request(monkeypatch):
     from datetime import timedelta
 
     from src.config import Config
-    from src.core import background
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.runtime import background
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
 
     monkeypatch.setattr(Config, "ENVIRONMENT", "local")
     ran: list[str] = []

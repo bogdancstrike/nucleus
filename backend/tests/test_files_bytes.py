@@ -12,7 +12,7 @@ from tests.files_support import FILES, _authenticate, _begin, _put  # noqa: F401
 @pytest.mark.database
 def test_bytes_larger_than_declared_are_refused_and_removed(client, monkeypatch):
     """The presigned PUT has no length condition, so the confirm checks."""
-    from src.core import storage
+    from src.core.files import storage
 
     headers = _authenticate(monkeypatch)
     opening = _begin(client, headers, f"small-{uuid4().hex[:6]}.txt", 4)
@@ -24,7 +24,7 @@ def test_bytes_larger_than_declared_are_refused_and_removed(client, monkeypatch)
     assert refused.status_code == 400
     assert refused.get_json()["details"]["declared"] == 4
     key = storage.for_config()
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import FileObject
 
     with session_scope() as session:

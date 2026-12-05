@@ -14,8 +14,8 @@ from __future__ import annotations
 import pytest
 
 from src.config import Config
-from src.core import storage
-from src.core.errors import ServiceUnavailableError
+from src.core.files import storage
+from src.core.http.errors import ServiceUnavailableError
 from tests.chaos.conftest import REFUSED_HOST, REFUSED_PORT, Stopwatch
 from tests.conftest import persona_claims
 from tests.patching import patch_package

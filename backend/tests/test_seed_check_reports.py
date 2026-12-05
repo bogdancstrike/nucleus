@@ -15,7 +15,7 @@ def test_the_repairs_mend_what_check_reports(session):
     # Sessions: two "current", one of them revoked.
     from sqlalchemy import func, select
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.business import Task
     from src.models.content import Tag
     from src.models.identity import Department, UserSession

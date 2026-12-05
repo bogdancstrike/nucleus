@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.personal import ReportDocument
 from src.services.analytics.report_documents.block_cleaners import CLEANERS
 from src.services.analytics.report_documents.page_settings import _page
 from src.services.analytics.report_documents.vocabulary import BLOCK_KINDS, MAX_BLOCKS, SHARE_PERMISSION
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _validated(

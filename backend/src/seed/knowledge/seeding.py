@@ -8,17 +8,17 @@ from uuid import uuid4
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.knowledge.doc import Doc
 from src.seed.knowledge.rendering import COLLECTIONS, _questions, render
 
 
 def seed(session, *, store=None) -> dict[str, int]:
     """Create the seeded collections that are missing. Idempotent."""
-    from src.core import storage
+    from src.core.files import storage
     from src.models.content import FileObject, Folder
     from src.models.identity import User
-    from src.models.knowledge import KnowledgeCollection, KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeCollection, KnowledgeDocument
     from src.models.personal import ResourceShare
     from src.services.knowledge import ingest as ingest
 

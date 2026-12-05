@@ -8,7 +8,7 @@ import io
 import pytest
 
 from src.config import Config
-from src.core import background
+from src.core.runtime import background
 from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database

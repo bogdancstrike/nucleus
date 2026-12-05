@@ -5,8 +5,8 @@ from __future__ import annotations
 import functools
 from typing import Any
 
-from src.core.errors import ApiError
-from src.core.feature_catalogue import CORE_ENDPOINTS, FEATURES, FEATURES_BY_KEY
+from src.core.http.errors import ApiError
+from src.core.runtime.feature_catalogue import CORE_ENDPOINTS, FEATURES, FEATURES_BY_KEY
 
 #: The cache dataset a flag write bumps.
 DATASET = "feature_flags"
@@ -41,7 +41,7 @@ def _load_map() -> dict[str, Any]:
     import json
     from pathlib import Path
 
-    path = Path(__file__).resolve().parents[3] / "maps" / "endpoint.json"
+    path = Path(__file__).resolve().parents[4] / "maps" / "endpoint.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 

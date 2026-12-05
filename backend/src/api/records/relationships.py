@@ -6,7 +6,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.records import relationships as service
 
 

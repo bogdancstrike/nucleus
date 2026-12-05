@@ -26,7 +26,7 @@ _lock = threading.Lock()
 
 
 def _redis():
-    from src.core import cache
+    from src.core.data import cache
 
     return cache.client()
 

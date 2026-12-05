@@ -26,7 +26,7 @@ from functools import cached_property
 from typing import Any, Callable
 
 from src.core.auth import json_body, me, optional_json_object
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 
 
 class Call:

@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Integer, case, func, select
 from sqlalchemy import cast as sql_cast
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 
 #: How far back the day/hour heatmap looks.
 #:

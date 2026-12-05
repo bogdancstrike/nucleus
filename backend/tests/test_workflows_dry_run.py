@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.automation import workflows as service
 from tests.workflows_support import (  # noqa: F401
     RULES,

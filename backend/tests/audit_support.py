@@ -31,7 +31,7 @@ def planted(has_database):
         return
     from sqlalchemy import delete as sql_delete
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     with session_scope() as session:
@@ -41,8 +41,8 @@ def planted(has_database):
 def _plant(planted: list, **overrides):
     """One audit row, written the way `core/audit.record` writes them."""
     from src.core.audit import diff
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     before = overrides.pop("before", None)

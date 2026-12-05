@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from src.core import features
-from src.core.feature_catalogue import FEATURES, FEATURES_BY_KEY, RETIRED
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import FEATURES, FEATURES_BY_KEY, RETIRED
 from src.services.platform import settings as service
 from tests.feature_flags_support import (  # noqa: F401
     _frontend_features,

@@ -13,7 +13,7 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
 from src.config import Config
-from src.core import db
+from src.core.data import db
 from tests.chaos.conftest import REFUSED_HOST, REFUSED_PORT, Stopwatch
 from tests.conftest import persona_claims
 

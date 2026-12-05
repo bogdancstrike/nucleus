@@ -6,10 +6,10 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.naming import initials
-from src.core.pagination import envelope, parse_page, parse_uuid
-from src.core.query import apply_filters, apply_sort, count_of, facets_for
-from src.core.repository import get_or_404
+from src.core.utils.naming import initials
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
+from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
+from src.core.data.repository import get_or_404
 from src.services.people.groups.checks import (
     GRANTS_PERMISSION,
     MAX_MEMBERS,
@@ -85,7 +85,7 @@ def entry(session, group_id: str, *, principal) -> dict[str, Any]:
         {
             "id": str(user.id),
             "full_name": user.full_name,
-            # From `core/naming`, not computed in the browser: that function
+            # From `core/utils/naming`, not computed in the browser: that function
             # exists because the rule was written twice and the two copies
             # disagreed about middle names, so one person had two avatars.
             "initials": initials(user.full_name),

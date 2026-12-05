@@ -9,8 +9,8 @@ from sqlalchemy import update as sql_update
 from sqlalchemy.orm import selectinload
 
 from src.core import sharing
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.models.personal import Dashboard, DashboardWidget
 from src.services.analytics.dashboards.widget_catalogue import KIND, MANAGE_PERMISSION
 from src.services.analytics.dashboards.widget_sizes import COLUMNS

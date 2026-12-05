@@ -46,7 +46,7 @@ def test_the_matrix_shows_what_is_in_force_not_the_shipped_defaults(
 ):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Role
 
     # Change the table behind the API's back, the way a migration or another

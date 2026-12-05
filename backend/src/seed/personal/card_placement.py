@@ -23,7 +23,7 @@ class CardPlacer:
         self.positions: dict = {lane.id: 0 for lane in lanes}
 
     def place(self, kind: str, title: str, parent, lane):
-        from src.models.kanban import BoardCard
+        from src.models.work.kanban import BoardCard
 
         world, rng, board, owner, members = self.world, self.rng, self.board, self.owner, self.members
         positions = self.positions

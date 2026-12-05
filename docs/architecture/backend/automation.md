@@ -5,7 +5,7 @@ Condition → action automation (§49): the engine, and only the engine.
 An automation here is one sentence — *when records look like this, do these
 things* — and every part of it already exists somewhere else in the platform.
 The condition is the react-awesome-query-builder tree the advanced search
-produces, compiled by `core/rules.py`. The records it matches are selected
+produces, compiled by `core/data/rules.py`. The records it matches are selected
 through the same `explorer` declaration every list, chart and export reads. The
 actions write through the same services a person writes through. This module
 adds no second way to ask a question and no second way to make a change; it

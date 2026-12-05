@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.models.identity import LoginEvent, SecurityEvent
 from src.services.people.security.sessions_view import (
     FAILURES_WORTH_SAYING,

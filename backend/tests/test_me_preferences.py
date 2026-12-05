@@ -17,7 +17,7 @@ def test_me_holds_the_pop_up_and_mailbox_preferences(client, monkeypatch):
     signature). Each is validated differently, and each used to be impossible
     to express — the validator knew about scalars and one hard-coded boolean.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     headers = _authenticate(monkeypatch, "user", "viewer")
@@ -83,7 +83,7 @@ def test_me_holds_the_pop_up_and_mailbox_preferences(client, monkeypatch):
 
 @pytest.mark.database
 def test_me_reads_role_permissions_fresh_on_every_request(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Role
 
     headers = _authenticate(monkeypatch, "user", "viewer")

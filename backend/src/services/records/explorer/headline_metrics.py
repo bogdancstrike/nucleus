@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import Numeric, func, select
 from sqlalchemy import cast as sql_cast
 
-from src.core.query import apply_filters, count_of
-from src.core.rules import compile_tree
+from src.core.data.query import apply_filters, count_of
+from src.core.data.rules import compile_tree
 from src.services.records.explorer.model import Resource
 from src.services.records.explorer.insight_model import Metric
 from src.services.records.explorer.querying import _base_statement, _query_args

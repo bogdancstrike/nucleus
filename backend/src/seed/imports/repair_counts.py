@@ -23,8 +23,8 @@ def _snapshot(row) -> tuple:
 
 def _repair_rows(row, resource) -> None:
     """Hold the file when the run is open, and let it go when it is not."""
-    from src.core import importer
-    from src.core.clock import now
+    from src.core.files import importer
+    from src.core.utils.clock import now
     from src.seed.operations import _import_rows
     from src.seed.support import Rng
 
@@ -111,7 +111,7 @@ def _repair_counts(row) -> dict[str, int]:
     row.step = {"VALIDATED": "PREVIEW", "RUNNING": "EXECUTE"}.get(row.status, "DONE")
 
     if invalid and not _errors_are_readable(row):
-        from src.core.clock import now
+        from src.core.utils.clock import now
         from src.seed.support import Rng
 
         rng = Rng(int(str(row.id).replace("-", "")[:12], 16), now()).derive("import-errors")

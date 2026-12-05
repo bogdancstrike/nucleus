@@ -8,9 +8,9 @@ from uuid import UUID
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.knowledge import ingest as ingest
 from src.services.knowledge.collections.access import (
     MANAGE_PERMISSION,
@@ -29,7 +29,7 @@ def add_documents(session, ident: Any, payload: dict[str, Any], *, principal) ->
     looks for a row still inside this transaction.
     """
     from src.models.content import FileObject
-    from src.models.knowledge import KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeDocument
 
     principal.require(USE_PERMISSION, MANAGE_PERMISSION)
     row = _owned(session, ident, principal)
@@ -96,7 +96,7 @@ def add_documents(session, ident: Any, payload: dict[str, Any], *, principal) ->
 
 
 def storage_extension(name: str) -> str:
-    from src.core import storage
+    from src.core.files import storage
 
     return storage.extension_of(name)
 

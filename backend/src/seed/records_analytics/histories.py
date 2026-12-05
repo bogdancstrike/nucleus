@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.records_analytics.drop_notifications import MARK, SEED, WATCHES, _persona
 from src.seed.records_analytics.snapshots import _EDITS, _audit, _earlier, _staff
 

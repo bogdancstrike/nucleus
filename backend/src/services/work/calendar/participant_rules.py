@@ -5,11 +5,11 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.core.vocabulary import EVENT_FREQUENCY, EVENT_RESPONSE
 from src.services.work.calendar.series_rules import _WEEKDAY_INDEX, WEEKDAYS
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _validated_participants(raw: Any) -> list[dict[str, Any]] | None:
@@ -87,7 +87,7 @@ def _validated_recurrence(raw: Any) -> dict[str, Any] | None:
 def _optional_moment(raw: Any, name: str) -> datetime | None:
     if raw in (None, ""):
         return None
-    from src.core.clock import parse
+    from src.core.utils.clock import parse
 
     value = parse(str(raw))
     if value is None:

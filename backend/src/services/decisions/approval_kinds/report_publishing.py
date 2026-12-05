@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ConflictError, NotFoundError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.approvals import ApprovalRequest
+from src.core.http.errors import ConflictError, NotFoundError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.decisions import approvals
 from src.services.decisions.approval_kinds.access_requests import CHANGE_DECIDER
 from src.services.decisions.approvals import Provider

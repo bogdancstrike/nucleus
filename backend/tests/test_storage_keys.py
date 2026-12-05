@@ -6,8 +6,8 @@ import time
 
 import pytest
 
-from src.core import storage
-from src.core.errors import ValidationError
+from src.core.files import storage
+from src.core.http.errors import ValidationError
 from tests.storage_support import local  # noqa: F401
 
 

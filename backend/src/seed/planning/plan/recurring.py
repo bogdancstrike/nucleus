@@ -9,10 +9,10 @@ from types import SimpleNamespace
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.business import Project, Task
 from src.models.identity import User
-from src.models.planning_templates import TaskRecurrence
+from src.models.work.templates import TaskRecurrence
 from src.seed.planning.history import _Maker, _recount
 from src.seed.planning.plan.sprints import _sprints
 from src.seed.planning.plan.backlog import _backlog_and_timeline

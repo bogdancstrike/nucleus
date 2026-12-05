@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import json
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.core.auth.socket_validity import still_valid
 
 #: How long to wait for a client frame before sending a heartbeat. Proxies drop
@@ -69,7 +69,7 @@ def register(app, sock) -> None:
             ws.send(json.dumps({"type": "error", "error": "unauthorized", "message": str(exc)[:200]}))
             return
 
-        from src.core import features
+        from src.core.runtime import features
 
         if not features.is_enabled("live-updates", principal):
             # Switched off (§27): refused with the same envelope the API uses,

@@ -74,7 +74,7 @@ def test_every_enum_field_declares_its_values():
 @pytest.mark.database
 def test_no_seeded_value_is_missing_from_the_filter_menu(app):
     """Data ⊆ declared: whatever is in the column can be filtered for."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     missing: dict[str, list[str]] = {}
     with session_scope() as session:

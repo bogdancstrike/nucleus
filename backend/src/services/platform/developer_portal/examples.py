@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.platform.developer_portal.api_reference import _example, _raw_map
 from src.services.platform.developer_portal.guards import (
     SAMPLE_CHARS,
@@ -16,7 +16,7 @@ from src.services.platform.developer_portal.guards import (
     SAMPLE_ITEMS,
     USAGE_PERMISSION,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def sample(value: Any, depth: int = 0) -> Any:
@@ -60,7 +60,7 @@ def infer_schema(value: Any, depth: int = 0) -> dict[str, Any]:
 
 def capture(session, payload: dict[str, Any] | None, *, principal) -> dict[str, Any]:
     """Keep a successful console call as the route's example."""
-    from src.models.developers import ApiExample
+    from src.models.platform.developers import ApiExample
 
     principal.require(USAGE_PERMISSION)
     body = payload if isinstance(payload, dict) else {}

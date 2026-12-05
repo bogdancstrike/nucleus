@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.http.errors import ConflictError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.records import writes as record_writes
 from src.services.work.timeline.paths import _link
 from src.services.work.timeline.downstream import _reaches, _task
@@ -18,7 +18,7 @@ from src.services.work.timeline.spans import span_of
 
 def link(session, payload: Any, *, principal) -> dict[str, Any]:
     """Draw a finish-to-start dependency between two tasks."""
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     principal.require(record_writes.UPDATE_PERMISSION)
     body = payload if isinstance(payload, dict) else {}
@@ -67,7 +67,7 @@ def link(session, payload: Any, *, principal) -> dict[str, Any]:
 
 
 def unlink(session, dependency_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     principal.require(record_writes.UPDATE_PERMISSION)
     identifier = parse_uuid(dependency_id, field="dependency_id")

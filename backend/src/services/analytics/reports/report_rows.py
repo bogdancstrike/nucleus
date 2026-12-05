@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.models.personal import Report
 from src.services.analytics.reports.serializers import _stored_dimensions, _stored_measures
 from src.services.records import favorites
 from src.services.analytics.reports.access import KIND, MANAGE_PERMISSION
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _apply_favorite(session, row: Report, payload: Any, *, principal) -> None:

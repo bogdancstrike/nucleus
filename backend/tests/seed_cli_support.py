@@ -47,8 +47,8 @@ SYNC_FLAGS = (
 
 @pytest.fixture()
 def local_storage(monkeypatch, tmp_path):
-    from src.core import storage
-    from src.core.storage import LocalStorage
+    from src.core.files import storage
+    from src.core.files.storage import LocalStorage
 
     store = LocalStorage(str(tmp_path / "objects"), secret="test", prefix="/files")
     patch_package(monkeypatch, storage, "for_config", lambda **_kwargs: store)

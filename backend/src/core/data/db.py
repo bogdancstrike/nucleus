@@ -75,7 +75,7 @@ def _invalidate_aggregates(session: Session) -> None:
     names = session.info.pop(TOUCHED, None)
     if not names:
         return
-    from src.core import cache
+    from src.core.data import cache
 
     cache.bump(*sorted(names))
 

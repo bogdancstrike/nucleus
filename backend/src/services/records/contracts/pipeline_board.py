@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import or_
 
-from src.core.value_cleaners import whole
-from src.core.clock import now
+from src.core.utils.value_cleaners import whole
+from src.core.utils.clock import now
 from src.services.records.contracts.fields import _base
 from src.services.records.contracts.vocabulary import (
     DEFAULT_PROBABILITY,

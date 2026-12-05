@@ -12,7 +12,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.core.errors import NotFoundError, ValidationError
+from src.core.http.errors import NotFoundError, ValidationError
 from src.services.people import account as me
 from src.services.records import search, search_results
 
@@ -56,7 +56,7 @@ def test_good_preferences_are_normalised():
 def test_a_person_edits_only_their_own_details(app):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

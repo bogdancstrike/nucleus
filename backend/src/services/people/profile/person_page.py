@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso
-from src.core.errors import ValidationError
-from src.core.naming import initials
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
+from src.core.utils.naming import initials
 from src.services.people import users as directory_admin
 from src.services.people.profile.activity_trail import _recent
 from src.services.people.profile.work_stats import _analytics

@@ -10,7 +10,7 @@ from sqlalchemy import select
 def sync_flags(session, *, reset: bool = False) -> dict[str, int]:
     """Bring the flag rows in line with the feature catalogue (§27).
 
-    The catalogue (`core/feature_catalogue.py`) is the single source of truth
+    The catalogue (`core/runtime/feature_catalogue.py`) is the single source of truth
     for which flags exist. Additive and respectful of decisions, so it is safe
     on a live database:
 
@@ -28,8 +28,8 @@ def sync_flags(session, *, reset: bool = False) -> dict[str, int]:
     seeded default, decisions included — what a test run or a crawl that
     toggled switches on the live stack is undone with.
     """
-    from src.core import features as feature_gate
-    from src.core.feature_catalogue import FEATURES, RETIRED
+    from src.core.runtime import features as feature_gate
+    from src.core.runtime.feature_catalogue import FEATURES, RETIRED
     from src.models.platform import AuditLog, FeatureFlag
 
     rows = {row.key: row for row in session.scalars(select(FeatureFlag)).all()}

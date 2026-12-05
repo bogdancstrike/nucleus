@@ -4,7 +4,7 @@ Each is idempotent: it adds what a database seeded before the feature is missing
 
 from __future__ import annotations
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.seed import runner
 
 

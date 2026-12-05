@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core import importer
+from src.core.files import importer
 from tests.patching import patch_package
 
 
@@ -71,7 +71,7 @@ def test_a_column_carries_samples_so_two_can_be_told_apart():
 
 
 def test_a_file_over_the_row_cap_is_refused_with_the_number(monkeypatch):
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     patch_package(monkeypatch, importer, "MAX_ROWS", 2)
     text = "code\n" + "".join(f"C-{index}\n" for index in range(5))
@@ -83,7 +83,7 @@ def test_a_file_over_the_row_cap_is_refused_with_the_number(monkeypatch):
 
 
 def test_an_empty_file_says_so():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError, match="no rows"):
         importer.read("\n\n")

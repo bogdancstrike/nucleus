@@ -31,7 +31,7 @@ class SavedSearch(Base, TimestampMixin, SoftDeleteMixin):
     organization_id: Mapped[UUID | None] = fk("organizations.id")
     team_id: Mapped[UUID | None] = fk("teams.id")
     scope: Mapped[str] = mapped_column(String(16), default="PRIVATE", index=True)
-    #: The react-awesome-query-builder tree, compiled by `core/rules.py`.
+    #: The react-awesome-query-builder tree, compiled by `core/data/rules.py`.
     condition_tree: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     #: Human rendering for the query inspector and for list cards (§51).
     condition_text: Mapped[str | None] = mapped_column(Text)

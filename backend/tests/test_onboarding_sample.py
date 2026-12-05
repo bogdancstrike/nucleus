@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import func, select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import onboarding as service
 from tests.onboarding_support import BASE, _auth  # noqa: F401
 
@@ -100,7 +100,7 @@ def test_sample_data_is_for_administrators(client, monkeypatch):
 
 def test_a_sample_record_something_real_points_at_is_hidden_not_broken(client, monkeypatch):
     from src.models.business import Project, Task
-    from src.models.onboarding import SampleRecord
+    from src.models.personal.onboarding import SampleRecord
 
     headers = _auth(monkeypatch)
     client.post(f"{BASE}/samples/projects", headers=headers)

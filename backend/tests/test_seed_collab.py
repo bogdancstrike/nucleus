@@ -33,8 +33,8 @@ def scratch(engine):
 
 
 def test_the_seed_builds_everything_once(scratch):
-    from src.models.collab import ChatChannel, ThreadRead
-    from src.models.docs import DocLink, DocPage, DocRevision, DocSpace
+    from src.models.collaboration.chat import ChatChannel, ThreadRead
+    from src.models.collaboration.wiki import DocLink, DocPage, DocRevision, DocSpace
     from src.models.content import Comment
     from src.seed import collab
 

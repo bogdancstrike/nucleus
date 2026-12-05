@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import func, select
 
-from src.core.naming import identifier, sequence_of
+from src.core.utils.naming import identifier, sequence_of
 from src.models.content import EmailMessage
 
 

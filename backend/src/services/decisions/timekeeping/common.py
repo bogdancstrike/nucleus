@@ -8,9 +8,9 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.errors import ConflictError, ValidationError
-from src.core.pagination import parse_uuid
-from src.models.timekeeping import Timesheet
+from src.core.http.errors import ConflictError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.models.decisions.timekeeping import Timesheet
 
 TRACK = "time.track"
 
@@ -41,7 +41,7 @@ def _day(value: Any, *, field: str = "date") -> date:
 
 
 def _moment(value: Any, *, field: str) -> datetime:
-    from src.core.clock import parse
+    from src.core.utils.clock import parse
 
     try:
         parsed = parse(str(value)) if value else None

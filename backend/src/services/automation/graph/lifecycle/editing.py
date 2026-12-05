@@ -7,15 +7,15 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
-from src.models.automation_graphs import AutomationGraph, AutomationVersion
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.models.platform.automation_graphs import AutomationGraph, AutomationVersion
 from src.models.platform import AlertRule
-from src.services.automation.graph.checks import problems
-from src.services.automation.graph.legacy import apply_form_edit, linear
-from src.services.automation.graph.shape import PERMISSION, normalize
-from src.services.automation.graph.storage import _require_own, _rule, detail, ensure
-from src.services.automation.graph.publishing import _install
+from src.services.automation.graph.definition.checks import problems
+from src.services.automation.graph.definition.legacy import apply_form_edit, linear
+from src.services.automation.graph.definition.shape import PERMISSION, normalize
+from src.services.automation.graph.lifecycle.storage import _require_own, _rule, detail, ensure
+from src.services.automation.graph.lifecycle.publishing import _install
 
 
 def restore(session, rule_id: Any, payload: dict[str, Any] | None, *, principal) -> dict[str, Any]:

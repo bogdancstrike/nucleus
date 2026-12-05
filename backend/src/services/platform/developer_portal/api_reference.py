@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.platform.developer_portal.guards import (
     _PARAM,
     CHANGELOG,
@@ -21,8 +21,8 @@ from src.services.platform.developer_portal.guards import (
 def reference(session, *, principal) -> dict[str, Any]:
     """Every endpoint, grouped, with access, parameters and any captured example."""
     from src.config import Config
-    from src.core import endpoint_catalog as endpoint_map
-    from src.models.developers import ApiExample
+    from src.core.http import endpoint_catalog as endpoint_map
+    from src.models.platform.developers import ApiExample
 
     prefix = Config.API_PREFIX.rstrip("/")
     swagger_paths = (_swagger().get("paths") or {})
@@ -81,7 +81,7 @@ def reference(session, *, principal) -> dict[str, Any]:
 
 
 def _raw_map() -> dict[str, Any]:
-    from src.core import endpoint_catalog as endpoint_map
+    from src.core.http import endpoint_catalog as endpoint_map
 
     return endpoint_map.load()
 

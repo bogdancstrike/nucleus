@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.core.vocabulary import EMAIL_FOLDER, EMAIL_PRIORITY
 from src.services.collaboration.mail.mail_templates import _rendered, _template_row
 from src.services.collaboration.mail.rows import (
@@ -15,7 +15,7 @@ from src.services.collaboration.mail.rows import (
     MAX_SUBJECT,
     MOVABLE,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _validated_message(

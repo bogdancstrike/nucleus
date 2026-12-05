@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.personal import ReportDocument
 from src.services.analytics.report_documents.serializers import (
     _copy_name,

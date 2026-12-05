@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import Column, Float, Integer, Numeric, String
 
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.records import writes as rw
 from tests.record_coercion_support import _field, _spec  # noqa: F401
 

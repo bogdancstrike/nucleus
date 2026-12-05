@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.records.contracts.fields import _load
 from src.services.records.contracts.vocabulary import MANAGE, VIEW
 

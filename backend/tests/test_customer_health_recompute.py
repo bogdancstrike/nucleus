@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.core.errors import ForbiddenError, NotFoundError, ValidationError
+from src.core.http.errors import ForbiddenError, NotFoundError, ValidationError
 from src.services.records import customer_health as service
 from tests.customer_health_support import PREFIX, _auth  # noqa: F401
 
@@ -15,7 +15,7 @@ from tests.customer_health_support import PREFIX, _auth  # noqa: F401
 def test_a_band_drop_notifies_the_account_manager_or_the_configurers(monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Customer
     from src.models.identity import User
     from src.models.platform import Notification
@@ -53,7 +53,7 @@ def test_a_band_drop_notifies_the_account_manager_or_the_configurers(monkeypatch
 
 @pytest.mark.database
 def test_recompute_of_nobody_is_a_no_op():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         assert service.recompute(session, notify=False, customer_ids=[uuid4()])["customers"] == 0
@@ -61,7 +61,7 @@ def test_recompute_of_nobody_is_a_no_op():
 
 @pytest.mark.database
 def test_recompute_with_a_principal_requires_configure():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     class Viewer:
         def require(self, *_):

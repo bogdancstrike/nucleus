@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import func, select
 
-from src.core.pagination import parse_uuid
+from src.core.utils.pagination import parse_uuid
 from src.services.records.explorer import resources
 
 

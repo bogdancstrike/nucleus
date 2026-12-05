@@ -6,7 +6,7 @@ from __future__ import annotations
 from sqlalchemy import Select
 
 from src.core import vocabulary
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: Reading the logs is its own privilege and a narrow one: a log line names an
 #: address, a user id and whatever a failure said, so this is not something

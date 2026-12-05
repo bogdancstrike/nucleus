@@ -66,7 +66,7 @@ def test_renaming_and_moving_leaves_the_object_where_it_is(client, uploaded, mon
 def test_deleting_a_file_removes_the_object_too(client, monkeypatch):
     """A row without its bytes is a file somebody will try to download; bytes
     without a row are storage nobody can ever reclaim."""
-    from src.core import storage
+    from src.core.files import storage
 
     headers = _authenticate(monkeypatch)
     body = b"# gone\n"
@@ -80,7 +80,7 @@ def test_deleting_a_file_removes_the_object_too(client, monkeypatch):
     client.post(f"{FILES}/{begun['file']['id']}/confirm", headers=headers)
 
     key = None
-    with __import__("src.core.db", fromlist=["session_scope"]).session_scope() as session:
+    with __import__("src.core.data.db", fromlist=["session_scope"]).session_scope() as session:
         from src.models.content import FileObject
 
         row = session.get(FileObject, begun["file"]["id"])

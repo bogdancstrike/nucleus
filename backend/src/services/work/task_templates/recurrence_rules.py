@@ -88,7 +88,7 @@ def describe_rule(rule) -> dict[str, Any]:
 
 
 def recurrence(session, task_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     principal.require(READ)
     task = _task(session, task_id)

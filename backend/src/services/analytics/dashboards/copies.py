@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.personal import Dashboard, DashboardWidget
 from src.services.analytics.dashboards.serializers import (
     _serialize,

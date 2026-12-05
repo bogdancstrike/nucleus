@@ -1,4 +1,4 @@
-"""`core.validation` and `core.cleaners`: the declarative payload checks."""
+"""`core.utils.validation` and `core.utils.cleaners`: the declarative payload checks."""
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.core import cleaners as c
-from src.core import value_cleaners as v
-from src.core.errors import ValidationError
-from src.core.validation import Field, Schema
+from src.core.utils import cleaners as c
+from src.core.utils import value_cleaners as v
+from src.core.http.errors import ValidationError
+from src.core.utils.validation import Field, Schema
 
 SCHEMA = Schema(
     [

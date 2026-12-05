@@ -8,7 +8,7 @@ from typing import Any
 
 from sqlalchemy import String, cast
 
-from src.core.query.operators import OPERATORS_BY_KIND
+from src.core.data.query.operators import OPERATORS_BY_KIND
 
 #: A filter value long enough to be a mistake or an attack, not a search term.
 MAX_FILTER_CHARS = 500

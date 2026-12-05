@@ -6,8 +6,9 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core import importer, vocabulary
-from src.core.errors import ValidationError
+from src.core import vocabulary
+from src.core.files import importer
+from src.core.http.errors import ValidationError
 from src.models.platform import ImportRun
 from src.services.records import explorer
 

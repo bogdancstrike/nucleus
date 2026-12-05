@@ -38,7 +38,7 @@ def planted(has_database):
         return
     from sqlalchemy import delete as sql_delete
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
 
     with session_scope() as session:
@@ -48,7 +48,7 @@ def planted(has_database):
 def _user_id(username: str) -> UUID:
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:
@@ -57,7 +57,7 @@ def _user_id(username: str) -> UUID:
 
 def _plant(planted: list[UUID], *, username: str, count: int, **overrides) -> list[UUID]:
     """Write `count` notifications for `username` and register them for cleanup."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
 
     user_id = _user_id(username)

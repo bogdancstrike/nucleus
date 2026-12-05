@@ -1,4 +1,4 @@
-# Request validation — `core/validation.py`, `core/cleaners.py`
+# Request validation — `core/utils/validation.py`, `core/utils/cleaners.py`
 
 **Status:** adopted (backend refactor, 2026-11).
 
@@ -23,12 +23,12 @@ fields at once (an event's start/end pair, a shareable item's scope).
   as `{}`.
 * `checks=[...]` — cross-field rules run after every field.
 
-Cleaners (`core/cleaners.py`) are small factories — `text`, `bounded_name`,
+Cleaners (`core/utils/cleaners.py`) are small factories — `text`, `bounded_name`,
 `choice`, `flag`, `optional_uuid`, `json_object`, `object_or_null`, `whole`,
 `number`, `within`, `optional` — that always take the caller's message: the text
 of a refusal is part of the HTTP contract and the UI shows it verbatim.
 
-`core/shared_fields.py` holds the two steps every shareable resource repeats
+`core/sharing/shared_fields.py` holds the two steps every shareable resource repeats
 (visibility, members).
 
 ## Consequences

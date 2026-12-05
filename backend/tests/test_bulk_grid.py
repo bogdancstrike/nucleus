@@ -120,7 +120,7 @@ def test_a_reader_cannot_save(client, monkeypatch, tasks):
 def test_every_saved_row_is_audited_like_an_edit(client, headers, tasks):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     client.post(BULK, json={"rows": [{"id": t["id"], "changes": {"status": "IN_PROGRESS"}} for t in tasks]},

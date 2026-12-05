@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import quote
 
-from src.core.storage.base import (
+from src.core.files.storage.base import (
     CONNECT_TIMEOUT_SECONDS,
     READ_TIMEOUT_SECONDS,
     URL_TTL_SECONDS,
@@ -64,7 +64,7 @@ class PresignedUrls:
         )
 
     def download_url(self, key: str, *, filename: str = "", inline: bool = False) -> SignedUrl:
-        from src.core.storage.keys import presentation
+        from src.core.files.storage.keys import presentation
 
         params: dict[str, Any] = {"Bucket": self._bucket, "Key": key}
         # The browser saves (or shows) it under the name the person gave it

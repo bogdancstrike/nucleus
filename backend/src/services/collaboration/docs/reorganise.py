@@ -6,15 +6,15 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.collaboration.docs.blocks import EDIT
 from src.services.collaboration.docs.page_view import _page
 from src.services.collaboration.docs.wiki_spaces import _space
 
 
 def _descendants(session, page_id) -> list[Any]:
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     found: list[Any] = []
     frontier = [page_id]
@@ -29,7 +29,7 @@ def _descendants(session, page_id) -> list[Any]:
 
 def delete_page(session, page_id: Any, *, principal) -> dict[str, Any]:
     """Withdraw a page and everything under it. Soft: history stays readable."""
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(EDIT)
     row = _page(session, page_id)
@@ -47,7 +47,7 @@ def move_page(session, page_id: Any, payload: dict[str, Any], *, principal) -> d
     `before_id` / `after_id` name the sibling it lands next to; the position
     becomes the midpoint, so a drag writes one row.
     """
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(EDIT)
     row = _page(session, page_id)

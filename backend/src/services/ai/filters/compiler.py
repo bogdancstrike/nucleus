@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 from src.core import llm
-from src.core.errors import ValidationError
-from src.core.rules import describe_tree, rule_count
+from src.core.http.errors import ValidationError
+from src.core.data.rules import describe_tree, rule_count
 from src.services.ai import usage as ai
 from src.services.ai.filters.prompting import heuristic_tree, system_prompt
 from src.services.ai.filters.tree_shape import normalise

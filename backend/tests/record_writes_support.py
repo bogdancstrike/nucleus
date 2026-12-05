@@ -29,7 +29,7 @@ def _erase(record_id: str) -> None:
     occupies its `reference`, and a suite that runs fifty times leaves fifty
     invisible tasks behind.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.platform import ActivityEntry
 

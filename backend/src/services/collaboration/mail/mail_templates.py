@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError
+from src.core.http.errors import NotFoundError
 from src.models.content import EmailTemplate
 from src.services.collaboration.mail.rows import _PLACEHOLDER, _me
 from src.services.collaboration.mail.serializers import _as_text

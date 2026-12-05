@@ -6,7 +6,7 @@
 
 Both live in the platform's own jobs system (`scheduled_tasks` + one
 `background_jobs` row per run, visible at /admin/jobs), exactly like the work
-planning jobs. There is no worker process (`core/background`), so a run is
+planning jobs. There is no worker process (`core/runtime/background`), so a run is
 started by "Run now" or, lazily, by the first request to these features after
 a job's `next_run_at` — spawned off that request.
 """
@@ -18,7 +18,7 @@ from typing import Any, Callable
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 JOBS: dict[str, tuple[str, str, str, timedelta]] = {
     "analytics.customer-health": ("Customer health scores", "15 2 * * *", "HEALTH", timedelta(hours=24)),
@@ -106,7 +106,7 @@ def run(session, code: str, *, principal=None) -> dict[str, Any]:
 def catch_up(session) -> bool:
     """Start any overdue job off this request. Returns whether one was started."""
     from src.config import Config
-    from src.core import background
+    from src.core.runtime import background
     from src.models.platform import ScheduledTask
 
     if Config.ENVIRONMENT == "test":
@@ -119,7 +119,7 @@ def catch_up(session) -> bool:
             ScheduledTask.next_run_at <= now(),
         )
     ).all()
-    from src.core import features
+    from src.core.runtime import features
 
     # A job whose feature is switched off is not started (§27).
     overdue = [code for code in overdue if features.job_allowed(code)]
@@ -132,7 +132,7 @@ def catch_up(session) -> bool:
     session.flush()
 
     def work() -> None:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
 
         for code in codes:
             with session_scope() as own:

@@ -7,9 +7,9 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.analytics.metric_watches.detection import (
     HISTORY,
     SEASON,

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.errors import NotFoundError, ValidationError
+from src.core.http.errors import NotFoundError, ValidationError
 from src.services.records import writes as rw
 from tests.patching import patch_package
 
 
 @pytest.mark.database
 def test_an_import_hears_every_problem_and_a_form_hears_the_first(app):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.records.explorer import resources
 
     task = resources()["task"]
@@ -52,7 +52,7 @@ def test_a_lost_race_for_an_identifier_is_retried_and_then_named(client, monkeyp
     """
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from tests.personas import PREFIX, sign_in
 

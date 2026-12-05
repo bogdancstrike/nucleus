@@ -1,6 +1,6 @@
 """Patching a name in a service that is split into a package of submodules.
 
-A package facade (`core.facade.lazy`) resolves names on first use, and each
+A package facade (`core.utils.facade.lazy`) resolves names on first use, and each
 submodule binds the names it imports — so patching the facade alone changes
 nothing the code reads. `patch_package` patches every submodule that binds the
 name; the facade reads through to them (it caches nothing).

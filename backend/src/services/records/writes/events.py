@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.events import Hook
+from src.core.runtime.events import Hook
 
 CREATE_PERMISSION = "records.create"
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from src.config import Config
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from tests.conftest import persona_claims
 
 

@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_page
-from src.core.rules import compile_tree, describe_tree
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_page
+from src.core.data.rules import compile_tree, describe_tree
 from src.services.records.explorer.model import Resource
 from src.services.records.explorer.querying import EXPORT_PERMISSION, _columns, _query_args
 from src.services.records.explorer.registry import resource_for
@@ -92,7 +92,7 @@ def replan(stored: dict[str, Any] | None) -> Plan:
 
 
 def _plan(payload: dict[str, Any]) -> Plan:
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     if not isinstance(payload, dict):
         raise ValidationError("The query must be a JSON object.")

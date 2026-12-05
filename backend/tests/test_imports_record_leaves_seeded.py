@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from src.core import vocabulary
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 
 
 def test_no_seeded_import_describes_a_file_that_could_not_exist():
@@ -22,7 +22,7 @@ def test_no_seeded_import_describes_a_file_that_could_not_exist():
     reader *their own* runs — which is right, and means only a query can see
     all of them.
     """
-    from src.core import importer
+    from src.core.files import importer
     from src.models.platform import ImportRun
     from src.services.records import explorer
 

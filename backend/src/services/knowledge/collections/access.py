@@ -8,8 +8,8 @@ from uuid import UUID
 from sqlalchemy import and_, select
 
 from src.core import sharing
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 
 #: The feature name in the shared AI usage ledger.
 FEATURE = "documents"
@@ -63,7 +63,7 @@ STALL_MINUTES = 15
 
 
 def _visible(principal):
-    from src.models.knowledge import KnowledgeCollection
+    from src.models.content.knowledge import KnowledgeCollection
 
     return and_(
         KnowledgeCollection.deleted_at.is_(None),
@@ -72,13 +72,13 @@ def _visible(principal):
 
 
 def visible_ids(session, principal) -> list[UUID]:
-    from src.models.knowledge import KnowledgeCollection
+    from src.models.content.knowledge import KnowledgeCollection
 
     return list(session.scalars(select(KnowledgeCollection.id).where(_visible(principal))).all())
 
 
 def _collection(session, ident: Any, principal):
-    from src.models.knowledge import KnowledgeCollection
+    from src.models.content.knowledge import KnowledgeCollection
 
     identifier = parse_uuid(ident, field="collection_id")
     row = session.scalars(

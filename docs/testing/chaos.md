@@ -12,7 +12,7 @@ fail as a 503 with the normal envelope, never a 500.**
 
 | dependency | failure | what the API does | test | fixed here |
 |---|---|---|---|---|
-| **PostgreSQL** | refused / hung (connect timeout) | 503 `service_unavailable`, `details.dependency = "database"`, `Retry-After: 5`, within seconds; `/health/live` 200, `/health/ready` 503; no token is still 401 | `test_database_chaos.py` | **yes**: was a 500 "internal server error" (`core/error_handlers.database_unavailable`) |
+| **PostgreSQL** | refused / hung (connect timeout) | 503 `service_unavailable`, `details.dependency = "database"`, `Retry-After: 5`, within seconds; `/health/live` 200, `/health/ready` 503; no token is still 401 | `test_database_chaos.py` | **yes**: was a 500 "internal server error" (`core/http/error_handlers.database_unavailable`) |
 | | pool exhausted | waits `pool_timeout`, then the same 503 | `test_an_exhausted_pool_is_a_503_after_the_pool_timeout` | yes (same) |
 | | slow (+30 ms per statement) | correct answers, later | `test_a_slow_database_is_slower_not_broken` | n/a |
 | **Redis** (cache) | refused | every cache read is a miss, writes are dropped; dashboards, counts and auth all answer | `test_redis_chaos.py` | n/a |
@@ -43,10 +43,10 @@ announced here as the brief asks:
 
 | fix | file |
 |---|---|
-| DB outage → 503 + Retry-After; NUL / out-of-range input → 400 | `backend/src/core/errors.py` |
-| cache breaker, recovery, lost-bump replay | `backend/src/core/cache.py` |
+| DB outage → 503 + Retry-After; NUL / out-of-range input → 400 | `backend/src/core/http/errors.py` |
+| cache breaker, recovery, lost-bump replay | `backend/src/core/data/cache.py` |
 | JWKS stale keys + back-off | `backend/src/core/auth.py` (`_JwksCache`) |
-| storage timeouts, outage → 503, tolerant `ensure_bucket` | `backend/src/core/storage.py` |
+| storage timeouts, outage → 503, tolerant `ensure_bucket` | `backend/src/core/files/storage.py` |
 | stream read size | `backend/src/core/llm.py` (`GatewayClient._stream`) |
 | turn budget | `backend/src/services/ai/assistant/streaming.py`, `backend/src/config/` (`LLM_TURN_MAX_SECONDS`) |
 | socket drain on retire, recycling spread | `backend/gunicorn.conf.py` |

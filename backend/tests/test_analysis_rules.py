@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.analytics import analysis
 from tests.personas import PREFIX, as_each
 

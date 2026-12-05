@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import EmailThread
 from src.services.collaboration.mail.rows import _me, _owned, _recount
 from src.services.collaboration.mail.validation import _movable, _one_label
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def bulk(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

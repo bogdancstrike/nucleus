@@ -1,4 +1,4 @@
-# `src/core/cache`
+# `src/core/data/cache`
 
 Redis caching, with the cache treated as an optimisation and never a
 dependency.

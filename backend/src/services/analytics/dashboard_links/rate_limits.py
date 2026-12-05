@@ -5,8 +5,8 @@ from __future__ import annotations
 import threading
 import time
 
-from src.core import cache
-from src.core.errors import RateLimitedError
+from src.core.data import cache
+from src.core.http.errors import RateLimitedError
 from src.services.analytics.dashboard_links.link_state import GRANT_SECONDS
 
 _local_counts: dict[str, tuple[float, int]] = {}

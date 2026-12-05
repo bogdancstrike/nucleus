@@ -91,8 +91,8 @@ def test_seed_writes_and_verifies(scratch_database, tmp_path):
     The stores are local and under `tmp_path`, so a scratch database's
     artefacts never reach the bucket a real installation shares.
     """
-    from src.core.db import session_scope
-    from src.core.storage import LocalStorage
+    from src.core.data.db import session_scope
+    from src.core.files.storage import LocalStorage
     from src.seed import blobs
     from src.seed import exports as export_files
 

@@ -8,18 +8,18 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.workflows.workflows import WORKFLOWS
-from src.services.automation.graph.checks import problems
-from src.services.automation.graph.editing import create_with_graph
-from src.services.automation.graph.shape import normalize
-from src.services.automation.graph.storage import ensure
+from src.services.automation.graph.definition.checks import problems
+from src.services.automation.graph.lifecycle.editing import create_with_graph
+from src.services.automation.graph.definition.shape import normalize
+from src.services.automation.graph.lifecycle.storage import ensure
 
 
 def populate(session) -> dict[str, int]:
     """Graphs for every rule, the demo workflows, and their run history."""
     from src.core.auth import Principal
-    from src.models.automation_graphs import AutomationGraph
+    from src.models.platform.automation_graphs import AutomationGraph
     from src.models.identity import User
     from src.models.platform import AlertRule
 

@@ -2,7 +2,7 @@
 
 Presigned-URL-first: this module hands out URLs and records what happened, and
 the bytes go straight between the browser and object storage. See
-`services/files.py` for why the upload is two phases, and `core/storage.py`
+`services/files.py` for why the upload is two phases, and `core/files/storage.py`
 for the interface that makes MinIO and S3 the same code path.
 
 The one endpoint that *does* move bytes is `blob`, and it exists only for the
@@ -18,7 +18,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import json_body, me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.knowledge import files as service
 
 

@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from src.core import export
+from src.core.files import export
 from tests.export_support import COLUMNS, PREFIX, _authenticate  # noqa: F401
 
 
@@ -80,7 +80,7 @@ def test_a_filename_says_what_it_holds_and_sorts_by_when():
 
 
 def test_an_unknown_format_is_a_client_error():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError):
         export.parse_format("pdf")

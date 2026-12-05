@@ -2,7 +2,7 @@
 
 Reading a document into passages a question can find (§44).
 
-The pipeline, per document, off the request (`core/background`):
+The pipeline, per document, off the request (`core/runtime/background`):
 
 1. **parse** — the bytes come back from object storage and go to the isolated
    Docling service (`deploy/docling`), which answers with sections that keep

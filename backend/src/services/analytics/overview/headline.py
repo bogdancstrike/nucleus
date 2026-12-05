@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import and_
 
-from src.core.clock import now, previous_period
+from src.core.utils.clock import now, previous_period
 from src.services.analytics.overview.measures import _count, _kpi, _open_at, _sum
 
 

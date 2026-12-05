@@ -6,14 +6,14 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ConflictError
-from src.core.pagination import parse_uuid
-from src.models.timekeeping import TimeEntry
+from src.core.http.errors import ConflictError
+from src.core.utils.pagination import parse_uuid
+from src.models.decisions.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import TRACK, _day, _minutes, _refuse_if_locked
 from src.services.decisions.timekeeping.entry_rows import subject_info
 from src.services.decisions.timekeeping.weekly import week
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def set_cell(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

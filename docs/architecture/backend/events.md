@@ -1,4 +1,4 @@
-# Extension points instead of upward imports — `core/events.py`, `services/wiring.py`
+# Extension points instead of upward imports — `core/runtime/events.py`, `services/wiring.py`
 
 **Status:** adopted (backend refactor, 2026-11).
 
@@ -14,7 +14,7 @@ sla ↔ timekeeping ↔ workflows`, `analytics_jobs ↔ customer_health ↔
 metric_watches`) plus `core.auth ↔ core.api_keys`.
 
 ## Decision
-* The lower module **declares** an extension point — a `core.events.Hook` or a
+* The lower module **declares** an extension point — a `core.runtime.events.Hook` or a
   registry — and calls it:
   * `record_writes.update_requested` (first answer holds the edit for approval),
     `record_writes.derived` (inside the write: the SLA clock),

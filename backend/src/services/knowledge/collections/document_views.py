@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.services.knowledge.collections.access import STALL_MINUTES
 
 

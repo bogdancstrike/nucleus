@@ -1,11 +1,11 @@
-"""`core/query.py`: query parameter layer facets."""
+"""`core/data/query.py`: query parameter layer facets."""
 
 from __future__ import annotations
 
 import pytest
 from sqlalchemy import select
 
-from src.core.query import apply_filters, count_of, facets_for
+from src.core.data.query import apply_filters, count_of, facets_for
 from tests.query_support import probe, spec  # noqa: F401
 
 

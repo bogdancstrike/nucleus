@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.core.query import FieldSet
+from src.core.data.query import FieldSet
 from src.services.records.explorer.references import references_of
 from src.services.records.explorer.insight_model import Insight
 

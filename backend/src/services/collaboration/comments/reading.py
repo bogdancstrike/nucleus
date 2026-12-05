@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import Comment
 from src.services.collaboration.comments.access import _may_write, _target
 from src.services.collaboration.comments.targets import PAGE, REACTIONS

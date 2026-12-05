@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.people.groups.checks import (
     GRANTS_PERMISSION,
     MEMBERS_PERMISSION,
@@ -19,7 +19,7 @@ from src.services.people.groups.checks import (
 )
 from src.services.people.groups.group_catalogue import summarise
 from src.services.people.groups.listing_view import _group, _member_counts
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def update(session, group_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:

@@ -10,10 +10,10 @@ never the thing.
 
 | bug | before | after | where |
 |---|---|---|---|
-| NUL byte in a search term (`a\u0000b`) | 500 (psycopg2 refuses NUL) | 400 `validation_error`, without echoing the statement | `backend/src/core/errors.py` (`database_rejected_input`), which covers every text input, not just search |
+| NUL byte in a search term (`a\u0000b`) | 500 (psycopg2 refuses NUL) | 400 `validation_error`, without echoing the statement | `backend/src/core/http/errors.py` (`database_rejected_input`), which covers every text input, not just search |
 | comment on a record that does not exist (`00000000-…`, a deleted ticket) | **201**: an orphan comment stored | 404 | `backend/src/services/collaboration/comments/access.py` (`_require_record`) |
 | two saves of the same version (`expected_updated_at`) | both succeeded when within 1 s of each other, or when simultaneous: the second silently overwrote the first | the row is locked (`SELECT … FOR UPDATE OF`) and versions must match to 1 ms; exactly one of four simultaneous saves wins, the rest get 409 `conflict` | `backend/src/services/records/writes/` |
-| database out of range values (`DataError`) | 500 | 400 | `backend/src/core/errors.py` |
+| database out of range values (`DataError`) | 500 | 400 | `backend/src/core/http/errors.py` |
 
 ## Checked and fine
 
@@ -22,7 +22,7 @@ never the thing.
 empty page quickly; an unknown or SQL-ish `sort` falls back to the default
 order (whitelisted, never interpolated). Max page size is 200 everywhere.
 
-**Rule trees and filters** (explorer and anything compiling `core/rules`).
+**Rule trees and filters** (explorer and anything compiling `core/data/rules`).
 Nesting is limited to 12 (13 → 400; 900 levels → 400 in 90 ms, no recursion
 error). 200 rules at most (500 → 400). Unknown field, unknown operator, a
 non-date for a date, a non-number for a number, `children1` of the wrong type
@@ -39,7 +39,7 @@ gunicorn (400).
 **Uploads.** Upload tickets refuse over 512 MB (`MAX_UPLOAD`), refused
 extensions (`.exe`), empty names and negative sizes. The stored object key is
 generated server-side; a name like `../../etc/passwd` is only display metadata,
-and `core/storage.key_for` rejects `..` segments as a second line of defence.
+and `core/files/storage.key_for` rejects `..` segments as a second line of defence.
 
 **Permissions across personas (IDOR)**, probed live as `user` against admin's
 private kanban board, dashboard, saved search, report, notification, mail
@@ -68,7 +68,7 @@ live probes with the five personas. Each fix has a regression test (named).
 | record timeline read the audit ledger | `records.view` read any `resource_type` (users' role changes, API clients, sessions, private dashboards) | without `audit.view`: datasets by their permission, users for account managers and the person, cards/events when visible; thread neighbours filtered too | `test_audit_timeline_access.py` |
 | activity feed / dashboard strip | showed every audited change to every reader | readers without `audit.view` see the business records they can open | `test_activity_visibility.py` |
 | approval rules bypassed | grid save, selection bulk edit and version restore applied changes a rule holds; `records.bulk` was never checked | all three ask the rule; selection bulk needs `records.bulk` | `test_approvals.py`, `test_bulk_cases_every.py` |
-| automation webhook SSRF | any URL, including `127.0.0.1`, `169.254.169.254`, `redis:6379`; the run drawer echoed which ports answered | public addresses only, at save and at send, pinned to the checked address (`core/outbound`, `OUTBOUND_ALLOW_PRIVATE` to opt out) | `test_outbound.py`, `test_workflows_validation_edges.py` |
+| automation webhook SSRF | any URL, including `127.0.0.1`, `169.254.169.254`, `redis:6379`; the run drawer echoed which ports answered | public addresses only, at save and at send, pinned to the checked address (`core/http/outbound`, `OUTBOUND_ALLOW_PRIVATE` to opt out) | `test_outbound.py`, `test_workflows_validation_edges.py` |
 | webhook trigger token | shown to every `automations.manage` holder; it fires the rule as its author | shown to whoever may edit the rule | `test_automation_graph_api_create.py` |
 | uploaded HTML/SVG rendered | presigned GET served the stored type `inline` | only plain images, PDF, text, media are shown in place; everything else is an octet-stream attachment (MinIO and the local blob, which also sends `nosniff`) | `test_storage.py` |
 | upload size not enforced | the presigned PUT has no length condition; confirm stored whatever arrived | confirm refuses (and deletes) bytes over the declared size or 512 MB; only the uploader finishes an upload | `test_files.py` |

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_page
-from src.core.query import FieldSet, apply_filters, apply_sort
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_page
+from src.core.data.query import FieldSet, apply_filters, apply_sort
 from src.services.platform.audit.serializers import summarise
 from src.services.platform.audit.ledger import (
     DEFAULT_COLUMNS,
@@ -31,13 +31,13 @@ def export(args, *, principal):
     """The ledger as a file, under exactly the filters on screen (§30).
 
     Deliberately *not* handed a session: the rows are streamed after this
-    returns, so `core/export.stream_rows` opens one of its own. The statement
+    returns, so `core/files/export.stream_rows` opens one of its own. The statement
     is the same one `listing` builds, minus its page — which is what makes the
     file and the screen provably the same question.
     """
     principal.require(LEDGER_PERMISSION)
     principal.require(EXPORT_PERMISSION)
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     fields = _fields()
     fmt = writer.parse_format(args.get("format"))

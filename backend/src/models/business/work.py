@@ -93,7 +93,7 @@ class Task(Base, TimestampMixin, SoftDeleteMixin, MetadataMixin):
     tags: Mapped[list[str] | None] = mapped_column(ARRAY(String(48)))
     checklist: Mapped[list[Any] | None] = mapped_column(JSONB)
 
-    # ── Work planning (`models/planning.py`) ─────────────────────────────
+    # ── Work planning (`models/work/planning.py`) ─────────────────────────────
     #: When the work is planned to begin; the timeline's bar runs from here to
     #: `due_date`.
     start_date: Mapped[Any | None] = mapped_column(DateTime(timezone=True), index=True)

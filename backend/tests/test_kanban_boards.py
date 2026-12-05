@@ -80,8 +80,8 @@ def test_a_hundredth_board_with_the_same_initials_can_still_be_created(client, m
     that: `EBS99` existed, and every later run could not create a board at all.
     The failure a reader saw was a modal that stayed open.
     """
-    from src.core.db import session_scope
-    from src.models.kanban import Board
+    from src.core.data.db import session_scope
+    from src.models.work.kanban import Board
 
     headers = _authenticate(monkeypatch)
     # The whole space the old bound allowed, filled directly: going through the

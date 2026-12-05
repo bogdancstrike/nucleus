@@ -7,9 +7,9 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.ai import usage as ai
 from src.services.knowledge.collections.access import (
     FEATURE,
@@ -20,7 +20,7 @@ from src.services.knowledge.collections.access import (
 )
 from src.services.knowledge.collections.retrieval import search
 from src.services.knowledge.collections.citations import _extractive, _strip_markers, cite
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 SYSTEM_PROMPT = """You answer questions using ONLY the numbered sources provided from the user's documents.
 Rules:
@@ -34,7 +34,7 @@ Rules:
 def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Answer one question from one collection (or every visible one)."""
     from src.core import llm
-    from src.models.knowledge import KnowledgeCollection, KnowledgeQuestion
+    from src.models.content.knowledge import KnowledgeCollection, KnowledgeQuestion
 
     principal.require(USE_PERMISSION)
     payload = payload if isinstance(payload, dict) else {}

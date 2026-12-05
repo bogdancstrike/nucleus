@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.records.explorer import resources
 
 #: Rows shown per inbound relation before "and N more".

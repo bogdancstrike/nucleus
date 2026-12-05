@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy import func, select
 
-from src.core.errors import ValidationError
-from src.models.timekeeping import TimeEntry, Timesheet
+from src.core.http.errors import ValidationError
+from src.models.decisions.timekeeping import TimeEntry, Timesheet
 from src.services.decisions.timekeeping.common import TRACK, week_start
 from src.services.decisions.timekeeping.reports import _report_clauses
 
@@ -20,8 +20,8 @@ EXPORT_COLUMNS = (
 def export(args, *, principal):
     """Time entries as CSV or XLSX, under exactly the report's filters."""
     principal.require(TRACK)
-    from src.core import export as writer
-    from src.core.db import session_scope
+    from src.core.files import export as writer
+    from src.core.data.db import session_scope
     from src.models.business import Customer, Project
     from src.models.identity import User
 

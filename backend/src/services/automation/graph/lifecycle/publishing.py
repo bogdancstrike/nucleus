@@ -6,16 +6,16 @@ import secrets
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.models.automation_graphs import AutomationGraph, AutomationVersion
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.models.platform.automation_graphs import AutomationGraph, AutomationVersion
 from src.models.platform import AlertRule
-from src.services.automation.graph.checks import problems
-from src.services.automation.graph.legacy_derivation import derive_legacy
-from src.services.automation.graph.shape import PERMISSION, _resource, normalize, trigger_of
-from src.services.automation.graph.walk import resource_for_principal
+from src.services.automation.graph.definition.checks import problems
+from src.services.automation.graph.definition.legacy_derivation import derive_legacy
+from src.services.automation.graph.definition.shape import PERMISSION, _resource, normalize, trigger_of
+from src.services.automation.graph.execution.walk import resource_for_principal
 from src.services.automation.workflows.serializers import _audit_state
-from src.services.automation.graph.storage import _require_own, _rule, detail, ensure
+from src.services.automation.graph.lifecycle.storage import _require_own, _rule, detail, ensure
 
 
 def publish(session, rule_id: Any, payload: dict[str, Any] | None, *, principal) -> dict[str, Any]:

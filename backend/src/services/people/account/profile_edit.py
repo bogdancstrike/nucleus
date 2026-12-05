@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ValidationError
-from src.core.repository import found_or_404, get_or_404
+from src.core.http.errors import ValidationError
+from src.core.data.repository import found_or_404, get_or_404
 from src.services.people.account.preference_checks import (
     _invalid,
     _validate_patch,
@@ -97,7 +97,7 @@ def update_profile(session, user_id: UUID, patch: Any) -> dict[str, Any]:
         if key == "avatar_url" and text:
             # Rendered as everybody else's `<img src>`: an http(s) picture or
             # an inline image, never a script URL.
-            from src.core.cleaners import safe_link
+            from src.core.utils.cleaners import safe_link
 
             try:
                 safe_link(text, field="avatar_url", images=True)

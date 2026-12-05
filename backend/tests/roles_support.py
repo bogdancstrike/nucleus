@@ -33,7 +33,7 @@ def restore_roles(has_database):
 
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Role
 
     with session_scope() as session:

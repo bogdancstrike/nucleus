@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.models.identity import UserSession
 from src.services.people.security.sessions_view import _mine, _session, sessions, state
 

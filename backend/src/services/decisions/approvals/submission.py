@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Any
 
-from src.core.clock import now
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import now
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.collaboration import notifications
 from src.services.decisions.approvals.registry import (
     _event,

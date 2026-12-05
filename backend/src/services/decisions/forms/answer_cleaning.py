@@ -8,8 +8,8 @@ import re
 from typing import Any
 
 
-from src.core.errors import ValidationError
-from src.models.forms import IntakeForm
+from src.core.http.errors import ValidationError
+from src.models.decisions.forms import IntakeForm
 from src.services.decisions.forms.field_checks import EMAIL, MAX_FILE_BYTES
 
 
@@ -77,7 +77,7 @@ def _clean_answers(session, form: IntakeForm, raw: dict[str, Any]) -> tuple[dict
 
 
 def _store_file(form: IntakeForm, value: Any) -> dict[str, Any] | str:
-    from src.core import storage
+    from src.core.files import storage
 
     if not isinstance(value, dict):
         return "Attach a file."

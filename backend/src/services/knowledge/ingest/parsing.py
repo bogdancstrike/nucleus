@@ -9,7 +9,7 @@ from typing import Any, Callable
 import requests
 
 from src.config import Config
-from src.core import storage
+from src.core.files import storage
 from src.services.knowledge.ingest.model import (
     DOCLING_EXTENSIONS,
     TEXT_EXTENSIONS,

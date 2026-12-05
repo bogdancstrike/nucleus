@@ -5,8 +5,8 @@ from __future__ import annotations
 import mimetypes
 import pathlib
 
-from src.core.errors import ValidationError
-from src.core.storage.base import MAX_UPLOAD_BYTES, REFUSED_EXTENSIONS
+from src.core.http.errors import ValidationError
+from src.core.files.storage.base import MAX_UPLOAD_BYTES, REFUSED_EXTENSIONS
 
 
 def key_for(*parts: str) -> str:

@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ApiError, NotFoundError
+from src.core.http.errors import ApiError, NotFoundError
 from src.services.analytics.dashboard_links.link_state import READ_ONLY, VIEW_LIMIT
 from src.services.analytics.dashboard_links.link_fields import _status
 from src.services.analytics.dashboard_links.rate_limits import _limit

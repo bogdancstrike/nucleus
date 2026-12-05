@@ -21,7 +21,7 @@ class _Broken:
 
 @pytest.fixture()
 def broken_cache(monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     patch_package(monkeypatch, cache, "client", lambda: _Broken())
     return cache

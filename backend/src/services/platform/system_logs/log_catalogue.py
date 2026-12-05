@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import Select, func, select
 
 from src.core import vocabulary
-from src.core.query import Field, FieldSet, count_of
+from src.core.data.query import Field, FieldSet, count_of
 from src.services.platform.system_logs.log_filters import PERMISSION
 
 

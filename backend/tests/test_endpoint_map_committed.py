@@ -79,7 +79,7 @@ def test_a_signed_link_is_the_credential_and_an_unsigned_one_is_not(
     """
     import time
 
-    from src.core import storage
+    from src.core.files import storage
 
     # A store of this test's own, installed as the configured one: the
     # directory in the configuration belongs to the container image, and

@@ -12,7 +12,7 @@ from tests.record_writes_support import PREFIX, TASKS, _authenticate, _field, sc
 
 @pytest.mark.database
 def test_a_real_assignee_is_accepted(client, monkeypatch, scratch_task):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

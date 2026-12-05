@@ -70,7 +70,7 @@ def _profile(session, user_id) -> bool:
 
 
 def _published_workflow(session, user_id) -> bool:
-    from src.models.automation_graphs import AutomationVersion
+    from src.models.platform.automation_graphs import AutomationVersion
 
     return session.scalar(select(AutomationVersion.id).where(AutomationVersion.published_by_id == user_id).limit(1)) is not None
 
@@ -98,15 +98,15 @@ S = {
     "dashboard": Step("dashboard", "Create a dashboard", "Pin the numbers your team watches; share it when it is right.",
                       "/dashboards", "Open dashboards", "dashboards.manage", _owns("src.models.personal.Dashboard")),
     "board": Step("board", "Set up a board", "A kanban board for the team's work, lanes and limits your way.",
-                  "/kanban", "Open boards", "tasks.view", _owns("src.models.kanban.Board")),
+                  "/kanban", "Open boards", "tasks.view", _owns("src.models.work.kanban.Board")),
     "sprint": Step("sprint", "Plan a sprint", "Drag backlog work into a sprint and start it.", "/sprints", "Open sprints",
-                   "tasks.view", _owns("src.models.planning.Sprint", "created_by_id")),
+                   "tasks.view", _owns("src.models.work.planning.Sprint", "created_by_id")),
     "triage": Step("triage", "Triage a ticket", "Pick one from the queue, set its priority and assignee.", "/tickets",
                    "Open tickets", "records.update", _audited("ticket", "UPDATE", "STATUS_CHANGE")),
     "complete_task": Step("complete_task", "Move a task forward", "Change a task's status on the board or its page.",
                           "/tasks", "Open tasks", "records.update", _audited("task", "UPDATE", "STATUS_CHANGE")),
     "log_time": Step("log_time", "Log time", "Start the timer in the header, or add an entry to your timesheet.", "/time",
-                     "Open time", "time.track", _owns("src.models.timekeeping.TimeEntry", "user_id")),
+                     "Open time", "time.track", _owns("src.models.decisions.timekeeping.TimeEntry", "user_id")),
     "comment": Step("comment", "Leave a comment", "Mention a colleague on a record; they are notified live.", "/tasks",
                     "Open tasks", "records.comment", _owns("src.models.content.Comment", "author_id")),
     "search": Step("search", "Save a search", "Build a query in the Data Explorer and save it for later.", "/explore",

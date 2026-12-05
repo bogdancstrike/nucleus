@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import select
 
 from src.config import Config
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 
 
@@ -39,7 +39,7 @@ def as_(monkeypatch):
 @pytest.fixture(autouse=True)
 def _no_running_timer():
     """A timer left running by a person using the demo must not decide a test."""
-    from src.models.timekeeping import TimeEntry
+    from src.models.decisions.timekeeping import TimeEntry
 
     with session_scope() as session:
         for entry in session.scalars(select(TimeEntry).where(TimeEntry.ended_at.is_(None),

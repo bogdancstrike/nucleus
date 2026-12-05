@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.analytics import jobs as analytics_jobs
 from src.services.analytics.metric_watches.detection import MANAGE, threshold_of
 from src.services.analytics.metric_watches.validation import _config

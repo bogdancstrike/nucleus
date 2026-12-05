@@ -7,13 +7,13 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_list import _flag_row
 from src.services.platform.settings.flag_rows import _flag, _flag_state
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION, MAX_KEY
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def create_flag(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

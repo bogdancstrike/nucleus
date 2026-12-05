@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, or_, select
 
-from src.core.pagination import parse_uuid
-from src.models.timekeeping import TimeEntry
+from src.core.utils.pagination import parse_uuid
+from src.models.decisions.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import APPROVE, TRACK
 from src.services.decisions.timekeeping.entry_rows import serialize
 

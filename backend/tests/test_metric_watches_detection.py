@@ -102,7 +102,7 @@ def test_numbers_read_well():
     ({"name": "x", "dataset": "ticket", "recipient_ids": "me"}, "recipient_ids"),
 ])
 def test_validation_names_the_field(payload, field):
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError) as caught:
         service.validated(payload)
@@ -118,7 +118,7 @@ def test_validation_fills_the_defaults():
     assert values["enabled"] is False
     assert values["description"] is None
     assert service.validated({"window": 30}, partial=True) == {"window": 30}
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     with pytest.raises(ValidationError):
         service.validated([])

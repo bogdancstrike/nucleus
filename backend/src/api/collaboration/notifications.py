@@ -12,8 +12,8 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import json_body, me, requires
-from src.core.db import session_scope
-from src.core.pagination import parse_page
+from src.core.data.db import session_scope
+from src.core.utils.pagination import parse_page
 from src.services.collaboration import notifications as service
 
 

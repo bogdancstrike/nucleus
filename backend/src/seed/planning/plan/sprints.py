@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from decimal import Decimal
 
-from src.core.clock import now
-from src.models.planning import Sprint
+from src.core.utils.clock import now
+from src.models.work.planning import Sprint
 from src.seed.planning.history import _history
 from src.seed.planning.templates import BLOCKERS
 from src.seed.planning.dates import _at

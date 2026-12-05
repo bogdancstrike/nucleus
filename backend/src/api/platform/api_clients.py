@@ -16,7 +16,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, optional_json_object, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import api_clients as service
 
 

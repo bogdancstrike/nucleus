@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.errors import ForbiddenError, NotFoundError, ValidationError
+from src.core.http.errors import ForbiddenError, NotFoundError, ValidationError
 from src.services.platform.audit.ledger import LEDGER_PERMISSION
 
 

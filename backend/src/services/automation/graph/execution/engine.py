@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.services.automation.graph.flow import _flow
-from src.services.automation.graph.kinds import FLOW
-from src.services.automation.graph.shape import _ACTIVE, MAX_NODES, _by_id, _outgoing
-from src.services.automation.graph.walk import Walk, _filter
+from src.services.automation.graph.execution.flow import _flow
+from src.services.automation.graph.definition.kinds import FLOW
+from src.services.automation.graph.definition.shape import _ACTIVE, MAX_NODES, _by_id, _outgoing
+from src.services.automation.graph.execution.walk import Walk, _filter
 from src.services.automation.workflows.matching import _reason
 from src.services.automation.workflows.registry import ACTIONS
 

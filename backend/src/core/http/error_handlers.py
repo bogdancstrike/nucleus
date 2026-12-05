@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ApiError, ServiceUnavailableError, ValidationError
+from src.core.http.errors import ApiError, ServiceUnavailableError, ValidationError
 
 
 #: Seconds a client is told to wait after the database was unreachable.

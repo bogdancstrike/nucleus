@@ -9,7 +9,7 @@ from uuid import UUID
 from src.config import Config
 from src.core.auth.permissions import ADMIN_AREA_PERMISSION, PERMISSION_LABELS
 from src.core.auth.roles import DEFAULT_ROLE_CODE, REALM_ROLE_MAP, ROLE_DEFAULTS
-from src.core.errors import ForbiddenError
+from src.core.http.errors import ForbiddenError
 
 
 def role_from_claims(claims: dict[str, Any]) -> str:

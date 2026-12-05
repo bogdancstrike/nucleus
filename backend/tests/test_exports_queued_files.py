@@ -7,8 +7,8 @@ import io
 
 import pytest
 
-from src.core import export as writer
-from src.core.db import session_scope
+from src.core.files import export as writer
+from src.core.data.db import session_scope
 from tests.exports_support import (  # noqa: F401
     EXPORTS,
     PREFIX,
@@ -92,7 +92,7 @@ def test_a_queued_export_is_the_same_question_as_the_download_would_have_been(
 
 
 def test_the_row_count_matches_what_the_same_statement_counts(client, monkeypatch):
-    from src.core.query import count_of
+    from src.core.data.query import count_of
     from src.services.records import explorer
 
     headers = _authenticate(monkeypatch)
@@ -125,7 +125,7 @@ def test_the_stored_plan_describes_itself_from_the_field_catalogue(client, monke
 
 
 def test_a_plan_naming_a_column_that_no_longer_exists_is_a_bad_request():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
     from src.services.records import explorer
 
     # Re-validated when it runs rather than trusted: a field can be removed

@@ -26,8 +26,8 @@ from __future__ import annotations
 from typing import Any
 
 
-from src.core.errors import ValidationError
-from src.core.query import MAX_FILTER_CHARS
+from src.core.http.errors import ValidationError
+from src.core.data.query import MAX_FILTER_CHARS
 from src.services.records.explorer import resources
 from src.services.records.search_ranking import _statement
 from src.services.records.search_results import _field_label, _per_resource, _snippet

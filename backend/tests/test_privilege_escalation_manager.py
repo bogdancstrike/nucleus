@@ -8,8 +8,8 @@ import uuid
 import pytest
 
 from tests.personas import PREFIX, as_each, principal
-from src.core.db import session_scope
-from src.core.errors import ForbiddenError
+from src.core.data.db import session_scope
+from src.core.http.errors import ForbiddenError
 from tests.privilege_escalation_support import _granting_group, _user_id  # noqa: F401
 
 pytestmark = pytest.mark.database

@@ -42,7 +42,7 @@ def test_a_page_is_summarised_through_the_model(client, people, space, monkeypat
 
 @pytest.mark.database
 def test_the_meetings_space_cannot_be_removed(client, people):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.collaboration import docs
 
     with session_scope() as session:

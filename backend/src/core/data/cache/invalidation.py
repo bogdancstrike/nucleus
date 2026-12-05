@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 from src.config import Config
-from src.core.cache.connection import (
+from src.core.data.cache.connection import (
     _failed,
     _generation_key,
     _lost_bumps,

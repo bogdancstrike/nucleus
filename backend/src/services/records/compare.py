@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import NotFoundError
+from src.core.http.errors import NotFoundError
 from src.services.records.explorer import resource_for
 from src.services.records.detail import _lookup
 from src.services.records.compare_inputs import MAX_RECORDS, _comparable, _identifiers

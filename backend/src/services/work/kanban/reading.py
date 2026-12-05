@@ -30,7 +30,7 @@ def boards(session, args, *, principal) -> dict[str, Any]:
     either.
     """
     principal.require(VIEW_PERMISSION)
-    from src.models.kanban import Board, BoardCard
+    from src.models.work.kanban import Board, BoardCard
 
     include_archived = str(args.get("archived") or "").lower() in ("1", "true", "yes")
     statement = _board_statement(principal)
@@ -61,7 +61,7 @@ def boards(session, args, *, principal) -> dict[str, Any]:
 def card(session, card_id: Any, *, principal) -> dict[str, Any]:
     """One card, with the board it is on and the family around it."""
     principal.require(VIEW_PERMISSION)
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _card_row(session, card_id, principal)
     parent = session.get(BoardCard, row.parent_id) if row.parent_id else None
@@ -89,7 +89,7 @@ def card(session, card_id: Any, *, principal) -> dict[str, Any]:
 
 
 def _possible_parents(session, row) -> list[Any]:
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     wanted = [kind for kind, children in PARENT_OF.items() if row.kind in children]
     if not wanted:

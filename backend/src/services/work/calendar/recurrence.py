@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.business import CalendarEvent
 
 #: Reading the calendar and writing to it are separate privileges: everybody
@@ -25,7 +25,7 @@ MAX_WINDOW_DAYS = 400
 
 
 def _moment(raw: Any, name: str) -> datetime:
-    from src.core.clock import parse
+    from src.core.utils.clock import parse
 
     value = parse(str(raw or "")) if raw else None
     if value is None:

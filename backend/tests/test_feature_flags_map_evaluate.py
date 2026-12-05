@@ -9,9 +9,9 @@ import pytest
 
 from tests.feature_flags_support import PREFIX, _all_on, _state, flags  # noqa: F401
 from tests.patching import patch_package
-from src.core import features
-from src.core.feature_catalogue import FEATURES
-from src.core.features import FeatureDisabledError
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import FEATURES
+from src.core.runtime.features import FeatureDisabledError
 from src.services.platform import settings as service
 from tests.feature_flags_map_support import FLAGGED_ENTRIES  # noqa: F401
 
@@ -115,7 +115,7 @@ def test_listing_every_flags_endpoints_is_cheap():
     """`/admin/flags` asks for every flag's endpoints; it used to cost ~200 ms."""
     import time
 
-    from src.core.feature_catalogue import FEATURES
+    from src.core.runtime.feature_catalogue import FEATURES
 
     features.endpoints_of(FEATURES[0].key)  # warm
     started = time.perf_counter()

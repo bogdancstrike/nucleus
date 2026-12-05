@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from src.core.query import Field
+from src.core.data.query import Field
 
 #: Rows returned before the tail is folded into one named row.
 DEFAULT_LIMIT = 12
@@ -40,7 +40,7 @@ PERIODS: dict[str, int] = {
 #: rolling ones (`services.dashboard.PERIODS`), and a widget that follows its
 #: dashboard hands the engine whatever was picked there. Rejecting them made
 #: every seeded "This month" dashboard draw its widgets as errors. Resolved by
-#: `core.clock.resolve_range`, the one place "this month" is defined, so the
+#: `core.utils.clock.resolve_range`, the one place "this month" is defined, so the
 #: KPI header and the chart underneath it agree.
 CALENDAR_PERIODS: dict[str, str] = {
     "today": "Today",

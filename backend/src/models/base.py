@@ -88,6 +88,6 @@ class SoftDeleteMixin:
 class MetadataMixin:
     """Free-form attributes, which every enterprise data model grows within a
     month of shipping. Kept in JSONB so a customer-specific field costs no
-    migration; `core/query.py` can still filter it as text (§4)."""
+    migration; `core/data/query.py` can still filter it as text (§4)."""
 
     metadata_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)

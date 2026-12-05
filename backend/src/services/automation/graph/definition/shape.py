@@ -7,7 +7,7 @@ import re
 from copy import deepcopy
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 PERMISSION = "automations.manage"
 

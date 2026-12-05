@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import FileObject, Folder
 from src.services.knowledge.files.browsing import MANAGE_PERMISSION
 from src.services.knowledge.files.serializers import _folder_of

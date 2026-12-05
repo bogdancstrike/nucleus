@@ -9,7 +9,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.rules import compile_tree
+from src.core.data.rules import compile_tree
 from src.models.platform import AlertRule, AlertRuleRun
 from src.services.automation.workflows.actions import Match
 

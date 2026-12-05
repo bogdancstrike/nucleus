@@ -7,16 +7,16 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso, now
-from src.core.errors import ConflictError, ForbiddenError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ConflictError, ForbiddenError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.collaboration.docs.blocks import EDIT, VIEW
 from src.services.collaboration.docs.block_cleaning import _text
 
 
 def _space(session, space_id: Any):
-    from src.models.docs import DocSpace
+    from src.models.collaboration.wiki import DocSpace
 
     row = get_or_404(
         session,
@@ -42,7 +42,7 @@ def _space_dict(row, pages: int = 0) -> dict[str, Any]:
 
 
 def spaces(session, *, principal) -> dict[str, Any]:
-    from src.models.docs import DocPage, DocSpace
+    from src.models.collaboration.wiki import DocPage, DocSpace
 
     principal.require(VIEW)
     counts = dict(
@@ -67,7 +67,7 @@ def _space_key(raw: Any) -> str:
 
 
 def create_space(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.docs import DocSpace
+    from src.models.collaboration.wiki import DocSpace
 
     principal.require(EDIT)
     payload = payload or {}
@@ -118,7 +118,7 @@ def delete_space(session, space_id: Any, *, principal) -> dict[str, Any]:
 
 def tree(session, space_id: Any, *, principal) -> dict[str, Any]:
     """Every page in a space, flat, with its parent — the browser builds the tree."""
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(VIEW)
     space = _space(session, space_id)

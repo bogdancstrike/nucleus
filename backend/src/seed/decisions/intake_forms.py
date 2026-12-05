@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.decisions.approvals import populate_approvals
 from src.seed.decisions.personas import RNG_SEED, _personas
 from src.seed.decisions.sla_policies import (
@@ -21,7 +21,7 @@ from src.seed.decisions.time_entries import populate_time
 
 def populate_forms(session) -> dict[str, int]:
     from src.models.business import Ticket
-    from src.models.forms import FormSubmission, IntakeForm
+    from src.models.decisions.forms import FormSubmission, IntakeForm
     from src.services.decisions.forms import DEFAULT_SETTINGS
 
     people = _personas(session)

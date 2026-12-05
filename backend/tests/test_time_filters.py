@@ -12,7 +12,7 @@ from datetime import date, datetime
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.decisions import timekeeping as service
 from tests.personas import PREFIX, as_each
 
@@ -40,7 +40,7 @@ def test_the_entries_list_and_report_take_every_filter(client, monkeypatch):
 
 
 def test_an_export_bigger_than_a_file_is_refused(client, monkeypatch):
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     admin = as_each(monkeypatch)("admin")
     monkeypatch.setattr(writer, "limit_for", lambda fmt: -1)

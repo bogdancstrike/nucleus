@@ -38,7 +38,7 @@ def _auth(monkeypatch, username="admin", role="administrator"):
 
 
 def _principal(username="admin", permissions=ALL_PERMISSIONS) -> Principal:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:
@@ -64,7 +64,7 @@ def _new(client, headers, **body):
 
 
 def _notify(user_id):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
 
     with session_scope() as session:

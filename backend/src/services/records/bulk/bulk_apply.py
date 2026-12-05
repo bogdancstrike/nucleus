@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ApiError, ValidationError
+from src.core.http.errors import ApiError, ValidationError
 from src.services.records import writes as writes
 from src.services.records.bulk.outcomes import SAMPLE, _outcome, apply_rows
 from src.services.records.bulk.resolution import MAX_ROWS, _rows

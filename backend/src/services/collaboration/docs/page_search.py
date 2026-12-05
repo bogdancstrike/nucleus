@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import or_, select
 
-from src.core.clock import iso
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso
+from src.core.utils.pagination import parse_uuid
 from src.services.collaboration.docs.blocks import VIEW
 from src.services.collaboration.docs.page_view import _person
 
@@ -23,7 +23,7 @@ def _snippet(text: str, term: str) -> str:
 
 
 def search(session, args, *, principal) -> dict[str, Any]:
-    from src.models.docs import DocPage, DocSpace
+    from src.models.collaboration.wiki import DocPage, DocSpace
 
     principal.require(VIEW)
     term = str(args.get("q") or "").strip()
@@ -56,7 +56,7 @@ def search(session, args, *, principal) -> dict[str, Any]:
 
 
 def recent(session, *, principal) -> dict[str, Any]:
-    from src.models.docs import DocPage, DocSpace
+    from src.models.collaboration.wiki import DocPage, DocSpace
 
     principal.require(VIEW)
     rows = session.execute(

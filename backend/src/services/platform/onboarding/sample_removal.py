@@ -8,9 +8,9 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from src.core.clock import now
-from src.core.errors import NotFoundError
-from src.models.onboarding import SampleRecord
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError
+from src.models.personal.onboarding import SampleRecord
 from src.services.platform.onboarding.steps import SAMPLE_PERMISSION
 from src.services.platform.onboarding.sample_data import AREAS, samples
 

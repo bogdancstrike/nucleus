@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.detail import detail
 from src.services.records.explorer import resource_for
 from src.services.records.writes.apply import _after_write, _automations, apply_values

@@ -9,8 +9,8 @@ import pytest
 
 from tests.feature_flags_support import ENTRIES, FLAGGED, PREFIX, _signed_in, _url, flags  # noqa: F401
 from tests.patching import patch_package
-from src.core import features
-from src.core.feature_catalogue import CORE_ENDPOINTS, FEATURES, FEATURES_BY_KEY
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import CORE_ENDPOINTS, FEATURES, FEATURES_BY_KEY
 
 
 @pytest.mark.parametrize("entry", ENTRIES, ids=lambda e: e["operation_name"])
@@ -19,7 +19,7 @@ def test_every_endpoint_has_a_flag_decision(entry):
     key, decided = features.owner_of(entry["api_url"])
     assert decided, (
         f"{entry['api_url']} belongs to no feature flag and is not in CORE_ENDPOINTS — "
-        "add it to a Feature.endpoints in core/feature_catalogue.py, or to CORE_ENDPOINTS"
+        "add it to a Feature.endpoints in core/runtime/feature_catalogue.py, or to CORE_ENDPOINTS"
     )
     assert key is None or key in FEATURES_BY_KEY
 

@@ -12,7 +12,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import audit as service
 
 
@@ -51,7 +51,7 @@ def export(app=None, operation: str = "", request=None, **_: Any):
     """
     args = request.args if request is not None else {}
     # No `session_scope` here: the response streams after this returns, so the
-    # rows carry a session of their own. See `core/export.stream_rows`.
+    # rows carry a session of their own. See `core/files/export.stream_rows`.
     return service.export(args, principal=me())
 
 

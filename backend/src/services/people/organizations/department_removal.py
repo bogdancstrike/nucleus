@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError
 from src.services.people.organizations.common import MANAGE_PERMISSION, VIEW_PERMISSION
 from src.services.people.organizations.listing_view import _department
 

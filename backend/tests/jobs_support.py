@@ -7,7 +7,7 @@ import uuid
 import pytest
 
 from src.config import Config
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database
@@ -29,7 +29,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 def _job(**overrides) -> str:
     """One job of this test's own, so nothing here edits a seeded row."""
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.platform import BackgroundJob
 
     row = {

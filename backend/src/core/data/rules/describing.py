@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.query import FieldSet, canonical_operator
-from src.core.rules.compiling import MAX_DEPTH
-from src.core.rules.rule_parts import _TEXT_OPERATOR, _VALUELESS, _children, _rule_parts
+from src.core.http.errors import ValidationError
+from src.core.data.query import FieldSet, canonical_operator
+from src.core.data.rules.compiling import MAX_DEPTH
+from src.core.data.rules.rule_parts import _TEXT_OPERATOR, _VALUELESS, _children, _rule_parts
 
 
 def describe_tree(tree: dict[str, Any] | None, spec: FieldSet, *, indent: int = 0) -> str:

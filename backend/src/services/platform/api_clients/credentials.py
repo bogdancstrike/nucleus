@@ -9,8 +9,8 @@ from sqlalchemy import Select, select
 
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS
-from src.core.errors import ValidationError
-from src.core.query import Field, FieldSet
+from src.core.http.errors import ValidationError
+from src.core.data.query import Field, FieldSet
 
 #: Reading and writing are the same privilege here, and deliberately so: a
 #: client's scopes and its allowed addresses are exactly the information

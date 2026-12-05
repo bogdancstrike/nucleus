@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.query import canonical_operator
+from src.core.http.errors import ValidationError
+from src.core.data.query import canonical_operator
 
 
 _TEXT_OPERATOR = {

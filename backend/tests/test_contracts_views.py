@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.records import contracts as service
 from tests.contracts_support import BASE, PREFIX, contract, headers  # noqa: F401
 
@@ -61,7 +61,7 @@ def test_files_live_in_a_folder_made_on_first_upload(client, headers, contract):
     made = client.post(f"{BASE}/{contract['id']}/files", headers=headers).get_json()
     again = client.post(f"{BASE}/{contract['id']}/files", headers=headers).get_json()
     assert made["folder_id"] == again["folder_id"]
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import FileObject, Folder
 
     with session_scope() as session:
@@ -85,7 +85,7 @@ def test_delete_hides_it_and_rescoring_follows(client, headers, contract):
 def test_at_risk_follows_the_customer_band(client, headers, contract):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.records_analytics import CustomerHealth
 
     with session_scope() as session:

@@ -13,7 +13,7 @@ def record(row: dict[str, Any]) -> None:
     that has to be safe.
     """
     try:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
         from src.models.platform import SystemLog
 
         with session_scope() as session:
@@ -23,7 +23,7 @@ def record(row: dict[str, Any]) -> None:
 
 
 def _now():
-    from src.core.clock import now
+    from src.core.utils.clock import now
 
     return now()
 
@@ -37,7 +37,7 @@ def sweep(session, *, days: int) -> int:
     """
     from datetime import timedelta
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.platform import SystemLog
 
     if days <= 0:

@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.records import writes as record_writes
 from src.services.work.task_templates.recurrence_rules import next_after
 from src.services.work.task_templates.template_store import MAX_CATCH_UP
@@ -67,7 +67,7 @@ def occurrence(session, rule, source, when: datetime):
 def run_recurrences(session, moment: datetime | None = None) -> dict[str, Any]:
     """Make every occurrence that has come due; move each rule on."""
     from src.models.business import Task
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     moment = moment or now()
     rules = session.scalars(

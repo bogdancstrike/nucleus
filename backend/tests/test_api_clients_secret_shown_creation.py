@@ -8,7 +8,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import api_clients as service
 from tests.api_clients_support import (  # noqa: F401
     CLIENTS,

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.pagination import envelope, parse_page, parse_uuid
-from src.core.query import apply_filters, apply_sort, count_of, facets_for
-from src.core.repository import get_or_404
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
+from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
+from src.core.data.repository import get_or_404
 from src.services.platform.jobs.policy import (
     DEFAULT_COLUMNS,
     MANAGE_PERMISSION,

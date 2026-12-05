@@ -14,10 +14,10 @@ from reportlab.lib.pagesizes import A4, LETTER, landscape
 from reportlab.lib.units import mm
 from reportlab.platypus import BaseDocTemplate, Frame, PageBreak, PageTemplate, Paragraph, Spacer
 
-from src.core.documents.docx_parts import _escape
-from src.core.documents.pdf_blocks import Frame as TextBox
-from src.core.documents.pdf_blocks import flowables
-from src.core.documents.pdf_styles import MUTED, RULE, styles_for
+from src.core.files.documents.docx_parts import _escape
+from src.core.files.documents.pdf_blocks import Frame as TextBox
+from src.core.files.documents.pdf_blocks import flowables
+from src.core.files.documents.pdf_styles import MUTED, RULE, styles_for
 
 
 def _page_size(page: dict[str, Any]):

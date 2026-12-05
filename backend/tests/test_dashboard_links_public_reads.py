@@ -15,8 +15,8 @@ pytestmark = pytest.mark.database
 def test_the_owner_principal_reads_and_nothing_else():
     from sqlalchemy import select
 
-    from src.core.db import session_scope
-    from src.core.errors import ApiError
+    from src.core.data.db import session_scope
+    from src.core.http.errors import ApiError
     from src.models.identity import User
 
     with session_scope() as session:

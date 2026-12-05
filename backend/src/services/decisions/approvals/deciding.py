@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ForbiddenError, NotFoundError, ValidationError
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import now
+from src.core.http.errors import ForbiddenError, NotFoundError, ValidationError
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.collaboration import notifications
 from src.services.decisions.approvals.listing_view import _load, entry
 from src.services.decisions.approvals.registry import (
@@ -16,7 +16,7 @@ from src.services.decisions.approvals.registry import (
     _event,
     provider_for,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _decide_row(session, row: ApprovalRequest, status: str, comment: str, *, principal) -> None:

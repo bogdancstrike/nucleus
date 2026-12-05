@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.importer.sheets import _NOISE, Column
+from src.core.files.importer.sheets import _NOISE, Column
 
 
 def suggest(columns: tuple[Column, ...], fields: dict[str, str]) -> dict[str, str]:

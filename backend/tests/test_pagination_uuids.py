@@ -1,11 +1,11 @@
-"""`core/pagination.py`: pagination uuids."""
+"""`core/utils/pagination.py`: pagination uuids."""
 
 from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 
 
 def test_a_path_that_is_not_a_uuid_is_a_400_naming_the_field():

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ConflictError, NotFoundError, ValidationError
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
 from src.services.collaboration.docs.blocks import EDIT, VIEW, plain_text
 from src.services.collaboration.docs.links import add_link
 from src.services.collaboration.docs.page_view import _page, page

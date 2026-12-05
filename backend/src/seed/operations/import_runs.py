@@ -54,7 +54,7 @@ def _import_runs(world: World) -> None:
     counts are computed from staged rows that exist, and an open run carries
     the file it is in the middle of.
     """
-    from src.core import importer
+    from src.core.files import importer
     from src.models.platform import ImportRun
     from src.services.records import explorer
 

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core import audit, documents
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core import audit
+from src.core.files import documents
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.models.personal import ReportDocument
 from src.services.analytics.report_documents.charts import (
     _resolve_chart,

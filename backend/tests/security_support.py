@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import select
 
 from src.config import Config
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database
@@ -37,7 +37,7 @@ def _tokens(monkeypatch):
     def verify(token: str) -> dict:
         claims = _CLAIMS.get(token)
         if claims is None:
-            from src.core.errors import UnauthorizedError
+            from src.core.http.errors import UnauthorizedError
 
             raise UnauthorizedError("Unknown test token.")
         return claims

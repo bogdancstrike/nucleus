@@ -1,4 +1,4 @@
-# `src/core/rules`
+# `src/core/data/rules`
 
 Query-builder trees → SQL, and → readable text.
 

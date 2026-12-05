@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from src.core import storage
-from src.core.pagination import envelope, parse_page, parse_uuid
+from src.core.files import storage
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
 from src.models.content import FileObject, Folder
 from src.services.knowledge.files.serializers import _serialize
 

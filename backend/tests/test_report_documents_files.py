@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core import documents
+from src.core.files import documents
 
 
 def test_a_pdf_is_produced_from_resolved_content():

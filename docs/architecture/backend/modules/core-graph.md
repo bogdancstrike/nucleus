@@ -1,4 +1,4 @@
-# `src/core/graph`
+# `src/core/data/graph`
 
 Graph analysis over an in-memory edge list (§50).
 

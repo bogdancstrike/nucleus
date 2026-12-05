@@ -11,7 +11,7 @@ from tests.core_units_support import _Broken, _FakeRedis, _Socket, _resource, li
 
 
 def test_a_working_cache_reads_through_bumps_and_invalidates(monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     fake = _FakeRedis()
     patch_package(monkeypatch, cache, "client", lambda: fake)
@@ -29,7 +29,7 @@ def test_a_working_cache_reads_through_bumps_and_invalidates(monkeypatch):
 
 
 def test_a_message_reaches_every_open_tab_and_drops_closed_ones(live, monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     patch_package(monkeypatch, cache, "client", lambda: None)
     open_tab, other_tab, closed_tab = _Socket(), _Socket(), _Socket(fails=True)
@@ -51,7 +51,7 @@ def test_a_message_reaches_every_open_tab_and_drops_closed_ones(live, monkeypatc
 
 
 def test_a_failed_fan_out_still_delivers_locally(live, monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     patch_package(monkeypatch, cache, "client", lambda: _Broken())
     socket = _Socket()
@@ -60,7 +60,7 @@ def test_a_failed_fan_out_still_delivers_locally(live, monkeypatch):
 
 
 def test_the_relay_needs_a_cache_and_starts_once(live, monkeypatch):
-    from src.core import cache
+    from src.core.data import cache
 
     patch_package(monkeypatch, cache, "client", lambda: None)
     assert live.start_relay() is False
@@ -102,7 +102,7 @@ def test_an_empty_dataset_says_so_and_nothing_else():
 
 
 def test_sparse_stale_and_unsearchable_datasets_are_described():
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.services.records.catalog import _notes
 
     fields = [{"label": f"F{i}", "completeness": 10.0} for i in range(7)]

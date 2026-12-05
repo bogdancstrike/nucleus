@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.automation.workflows.queries import list_rules
 from src.services.automation.workflows.action_catalogue import catalogue
 
@@ -59,8 +59,8 @@ def _admin(session):
 
 
 def populate(session) -> dict[str, int]:
-    from src.core import endpoint_catalog as endpoint_map
-    from src.models.developers import ApiExample
+    from src.core.http import endpoint_catalog as endpoint_map
+    from src.models.platform.developers import ApiExample
     from src.services.platform.developer_portal import infer_schema, sample
 
     principal = _admin(session)
@@ -87,7 +87,7 @@ def populate(session) -> dict[str, int]:
 
 
 def _usage(session) -> int:
-    from src.core import endpoint_catalog as endpoint_map
+    from src.core.http import endpoint_catalog as endpoint_map
     from src.models.platform import ApiClient, ApiRequestLog
 
     since = now() - timedelta(days=WINDOW_DAYS)

@@ -8,8 +8,8 @@ from sqlalchemy import Select, func, select
 
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS, PERMISSION_LABELS
-from src.core.clock import iso
-from src.core.query import Field, FieldSet, count_of
+from src.core.utils.clock import iso
+from src.core.data.query import Field, FieldSet, count_of
 from src.services.people.groups.checks import GRANTS_PERMISSION, MEMBERS_PERMISSION, VIEW_PERMISSION
 
 

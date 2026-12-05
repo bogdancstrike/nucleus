@@ -20,8 +20,8 @@ def test_the_history_says_what_each_service_was_doing(client, monkeypatch):
 
     from sqlalchemy import select
 
-    from src.core.clock import iso, now
-    from src.core.db import session_scope
+    from src.core.utils.clock import iso, now
+    from src.core.data.db import session_scope
     from src.models.platform import ServiceHealth
 
     # The seeded readings end when the seed ran, so a database seeded more

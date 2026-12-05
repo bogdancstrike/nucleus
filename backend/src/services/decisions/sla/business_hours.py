@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from src.models.sla import BusinessCalendar
+from src.models.decisions.sla import BusinessCalendar
 
 MANAGE = "sla.manage"
 

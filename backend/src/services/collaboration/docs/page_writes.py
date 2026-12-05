@@ -8,8 +8,8 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
-from src.core.errors import ConflictError, ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.collaboration.docs.blocks import (
     COALESCE_MINUTES,
     EDIT,
@@ -22,11 +22,11 @@ from src.services.collaboration.docs.links import _sync_mentions
 from src.services.collaboration.docs.page_templates import TEMPLATES, _template_blocks
 from src.services.collaboration.docs.page_view import _page, page
 from src.services.collaboration.docs.wiki_spaces import _space
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _next_position(session, space_id, parent_id) -> float:
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     top = session.scalar(
         select(func.max(DocPage.position)).where(
@@ -39,7 +39,7 @@ def _next_position(session, space_id, parent_id) -> float:
 
 
 def create_page(session, payload: dict[str, Any], *, principal, event_id: UUID | None = None) -> dict[str, Any]:
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(EDIT)
     payload = payload or {}
@@ -75,7 +75,7 @@ def create_page(session, payload: dict[str, Any], *, principal, event_id: UUID |
 
 def _revise(session, row, principal, *, note: str | None = None, force: bool = False) -> None:
     """Record the page as it now stands — or fold this save into the last one."""
-    from src.models.docs import DocRevision
+    from src.models.collaboration.wiki import DocRevision
 
     latest = session.scalars(
         select(DocRevision).where(DocRevision.page_id == row.id).order_by(DocRevision.version.desc()).limit(1)

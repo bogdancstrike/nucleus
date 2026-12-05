@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import or_, select
 
-from src.core.query import Field
+from src.core.data.query import Field
 from src.services.records import explorer
 
 

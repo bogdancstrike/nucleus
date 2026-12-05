@@ -6,8 +6,8 @@ import uuid
 
 import pytest
 
-from src.core import features
-from src.core.feature_catalogue import FEATURES_BY_KEY
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import FEATURES_BY_KEY
 from tests.feature_flags_support import PREFIX, _all_on, _authenticate, _state, flags, temp_flag  # noqa: F401
 from tests.patching import patch_package
 
@@ -17,7 +17,7 @@ def test_sync_flags_creates_relabels_resets_and_retires_in_a_rolled_back_transac
     from sqlalchemy import select
     from sqlalchemy.orm import Session
 
-    from src.core.db import get_engine
+    from src.core.data.db import get_engine
     from src.models.platform import FeatureFlag
     from src.seed import runner
 
@@ -41,7 +41,7 @@ def test_sync_flags_creates_relabels_resets_and_retires_in_a_rolled_back_transac
 
         # A decision (a FLAG_CHANGE in the audit trail) survives a sync and
         # yields to a reset.
-        from src.core.clock import now as clock_now
+        from src.core.utils.clock import now as clock_now
         from src.models.platform import AuditLog
 
         decided = fresh["calendar"]
@@ -63,7 +63,7 @@ def test_sync_flags_creates_relabels_resets_and_retires_in_a_rolled_back_transac
 def test_the_planning_scheduler_skips_a_switched_off_job(flags):
     from sqlalchemy.orm import Session
 
-    from src.core.db import get_engine
+    from src.core.data.db import get_engine
     from src.services.work import task_templates
 
     flags.off("recurring-tasks", "sprints")

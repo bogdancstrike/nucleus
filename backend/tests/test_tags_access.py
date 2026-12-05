@@ -81,7 +81,7 @@ def test_a_system_tag_can_be_recoloured_but_not_renamed_or_removed(client, monke
     Renaming it would silently change what those match; deleting it would
     silently match nothing. Recolouring changes nothing but the picture.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import Tag
 
     headers = _authenticate(monkeypatch)

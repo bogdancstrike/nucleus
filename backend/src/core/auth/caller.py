@@ -11,7 +11,7 @@ from src.core.auth import impersonation
 from src.core.auth.api_keys import principal_for_key
 from src.core.auth.principal import Principal
 from src.core.auth.fingerprint import client_address
-from src.core.errors import UnauthorizedError
+from src.core.http.errors import UnauthorizedError
 
 
 def _bearer() -> str | None:
@@ -75,7 +75,7 @@ def optional_json_object() -> dict[str, Any] | None:
     object are a 400 here, rather than read as "no body" — which let a typo
     in a `PUT` answer 200 and change nothing.
     """
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     if not request.data:
         if request.mimetype == "application/x-www-form-urlencoded" and request.content_length:

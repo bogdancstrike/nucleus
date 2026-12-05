@@ -3,7 +3,7 @@
 Natural-language questions → the explorer's condition tree (§23, §42).
 
 The model is asked for the *exact* tree the Rules builder edits and
-`core/rules.py` compiles — react-awesome-query-builder's JSON: groups with
+`core/data/rules.py` compiles — react-awesome-query-builder's JSON: groups with
 ``properties.conjunction``/``properties.not`` and ``children1``, rules with
 ``properties.field``/``operator``/``value``. Nothing it writes is trusted:
 :func:`normalise` walks the tree against the dataset's own field catalogue and

@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 
 
 def _people_by_organization(session, ids: list[Any]) -> dict[Any, int]:

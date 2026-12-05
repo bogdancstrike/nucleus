@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.platform.health.incidents import _incidents, _uptime
 
 

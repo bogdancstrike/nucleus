@@ -7,9 +7,9 @@ from datetime import datetime
 from sqlalchemy import select
 
 from src.core import audit, vocabulary
-from src.core.clock import now
-from src.core.pagination import parse_uuid
-from src.models.sla import SlaPolicy, TicketSla
+from src.core.utils.clock import now
+from src.core.utils.pagination import parse_uuid
+from src.models.decisions.sla import SlaPolicy, TicketSla
 from src.services.decisions.sla.business_hours import CLOSED, MANAGE, business_minutes_between
 
 

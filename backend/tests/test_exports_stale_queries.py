@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.exports_support import (  # noqa: F401
     EXPORTS,
     _authenticate,

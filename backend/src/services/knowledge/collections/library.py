@@ -22,7 +22,7 @@ from src.services.knowledge.collections.document_store import documents
 
 
 def listing(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.knowledge import KnowledgeCollection
+    from src.models.content.knowledge import KnowledgeCollection
 
     principal.require(USE_PERMISSION)
     statement = select(KnowledgeCollection).where(_visible(principal))
@@ -63,7 +63,7 @@ def detail(session, ident: Any, *, principal) -> dict[str, Any]:
 
 def overview(session, *, principal) -> dict[str, Any]:
     """Headline numbers for the page header."""
-    from src.models.knowledge import KnowledgeDocument, KnowledgeQuestion
+    from src.models.content.knowledge import KnowledgeDocument, KnowledgeQuestion
 
     principal.require(USE_PERMISSION)
     ids = visible_ids(session, principal)

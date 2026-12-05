@@ -24,7 +24,7 @@ pytestmark = pytest.mark.database
 
 
 def _two_organizations():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Organization
 
     with session_scope() as session:

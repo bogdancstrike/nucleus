@@ -44,7 +44,7 @@ def _page(client, headers, space_id, **extra):
 
 
 def _user_id(username: str) -> UUID:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

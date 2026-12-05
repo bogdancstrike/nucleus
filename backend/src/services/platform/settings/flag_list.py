@@ -7,15 +7,15 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_rows import _codes, _flag, _flag_state, _strings
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def flags(session, args, *, principal) -> dict[str, Any]:
@@ -42,8 +42,8 @@ def flags(session, args, *, principal) -> dict[str, Any]:
     area = str((args or {}).get("area") or "").strip().lower()
     term = str((args or {}).get("q") or "").strip().lower()
 
-    from src.core import features
-    from src.core.feature_catalogue import AREAS, FEATURES_BY_KEY
+    from src.core.runtime import features
+    from src.core.runtime.feature_catalogue import AREAS, FEATURES_BY_KEY
 
     resolved = features.enabled_map(principal)
     rows = session.scalars(statement).all()

@@ -1,4 +1,4 @@
-"""User-configured outbound calls reach public addresses only (`core.outbound`)."""
+"""User-configured outbound calls reach public addresses only (`core.http.outbound`)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from src.config import Config
-from src.core import outbound
+from src.core.http import outbound
 
 
 class _Recorder(BaseHTTPRequestHandler):
@@ -98,7 +98,7 @@ def test_the_webhook_action_says_why_it_did_not_send(monkeypatch):
 
     from src.services.automation.workflows import webhook
 
-    from src.core import features
+    from src.core.runtime import features
     from tests.patching import patch_package
 
     # Through the submodules, not the facade: a value set on the facade would

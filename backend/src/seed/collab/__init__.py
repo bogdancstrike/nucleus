@@ -3,7 +3,7 @@ and meeting notes with action items."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "script": ("PERSONAS", "CHANNELS", "Script", "SCRIPTS", "DIRECTS"),

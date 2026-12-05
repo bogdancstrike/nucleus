@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.platform.integrations.listing_view import _integration
 from src.services.platform.integrations.redaction import (
     _SETTING,
@@ -15,7 +15,7 @@ from src.services.platform.integrations.redaction import (
     missing_settings,
     summarise,
 )
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def configure(

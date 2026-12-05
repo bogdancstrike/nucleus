@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core import background, storage
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.files import storage
+from src.core.runtime import background
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.knowledge.ingest.chunking import chunk
 from src.services.knowledge.ingest.embedding import store
 from src.services.knowledge.ingest.model import IngestError
@@ -20,8 +21,8 @@ def start(document_id: Any) -> str:
 
 def run(document_id: Any) -> None:
     """Read one document. Owns its sessions and records every outcome."""
-    from src.core import features
-    from src.models.knowledge import KnowledgeDocument
+    from src.core.runtime import features
+    from src.models.content.knowledge import KnowledgeDocument
 
     if not features.job_allowed("knowledge.ingest"):
         # Left queued: it is read when the feature is switched back on.

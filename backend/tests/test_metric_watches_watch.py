@@ -6,7 +6,7 @@ from datetime import timedelta
 
 import pytest
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from tests.metric_watches_support import BASE, _auth, spike  # noqa: F401
 
 
@@ -15,7 +15,7 @@ def test_a_silenced_watch_records_but_stays_quiet(client, monkeypatch, spike):
     headers = _auth(monkeypatch)
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
     from src.models.records_analytics import MetricAnomaly
 
@@ -90,7 +90,7 @@ def test_run_all_is_a_recorded_job(client, monkeypatch):
 
 @pytest.mark.database
 def test_a_broken_watch_reports_its_error(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.records_analytics import MetricWatch
 
     headers = _auth(monkeypatch)

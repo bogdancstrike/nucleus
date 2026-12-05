@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.business import Task
 from src.models.platform import AlertRule
-from src.services.automation.graph.shape import assignable_field
+from src.services.automation.graph.definition.shape import assignable_field
 from src.services.automation.workflows.actions import (
     Match,
     _next_task_reference,

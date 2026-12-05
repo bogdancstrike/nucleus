@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: What a tag may be called, and how long.
 #:

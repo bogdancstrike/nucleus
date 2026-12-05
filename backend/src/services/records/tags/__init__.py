@@ -3,7 +3,7 @@ See docs/architecture/backend/tags.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "checks": ("MAX_NAME", "MAX_DESCRIPTION", "MAX_PER_RECORD", "CATEGORIES", "slugify", "_object", "_wanted", "_name", "_description", "_colour", "_category"),

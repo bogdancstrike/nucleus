@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 from tests.workflows_support import (  # noqa: F401
     RULES,
@@ -90,7 +90,7 @@ def test_a_broken_condition_is_reported_as_a_failed_run_not_a_failed_request(
     headers = _authenticate(monkeypatch)
     rule = _rule(client, headers)
 
-    from src.models.automation_graphs import AutomationGraph
+    from src.models.platform.automation_graphs import AutomationGraph
     from src.models.platform import AlertRule
 
     with session_scope() as session:

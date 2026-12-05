@@ -26,7 +26,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 
 def _erase_task(record_id: str) -> None:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.content import Comment
     from src.models.platform import ActivityEntry

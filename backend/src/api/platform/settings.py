@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import settings as service
 
 
@@ -98,7 +98,7 @@ def _flags_changed(keys: list[str]) -> None:
     `/api/me`, because what a flag means *for a reader* is computed per
     reader. Clients without the live channel pick it up on their poll.
     """
-    from src.core import features
+    from src.core.runtime import features
     from src.services.collaboration import live
 
     features.invalidate()

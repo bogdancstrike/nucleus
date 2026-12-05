@@ -27,10 +27,11 @@ from tests.jwks_support import (  # noqa: F401
 )
 
 from src.config import Config
-from src.core import auth, cache
+from src.core import auth
+from src.core.data import cache
 from src.core.auth import tokens
 from src.core.auth import jwks
-from src.core.errors import UnauthorizedError
+from src.core.http.errors import UnauthorizedError
 
 
 @pytest.fixture()

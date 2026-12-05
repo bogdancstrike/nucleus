@@ -7,16 +7,16 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit, vocabulary
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.work.sprints import MANAGE, READ, card
 from src.services.work.task_planning.board_planning import lanes
 
 
 def set_lanes(session, payload: Any, *, principal) -> dict[str, Any]:
     """`{"IN_PROGRESS": 8, "IN_REVIEW": null}` — a limit per lane; null is none."""
-    from src.models.planning_templates import TaskLaneSetting
+    from src.models.work.templates import TaskLaneSetting
 
     principal.require(MANAGE)
     body = payload if isinstance(payload, dict) else {}

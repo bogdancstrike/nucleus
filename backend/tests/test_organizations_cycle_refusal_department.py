@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.people import organizations as service
 from tests.organizations_support import (  # noqa: F401
     DEPARTMENTS,

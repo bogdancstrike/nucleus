@@ -3,7 +3,7 @@ See docs/architecture/backend/security.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "sessions_view": ("HISTORY_DAYS", "FAILURES_WORTH_SAYING", "_mine", "expired", "state", "_session", "sessions"),

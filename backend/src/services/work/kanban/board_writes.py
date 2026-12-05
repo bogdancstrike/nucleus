@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.work.kanban.access import _board_row
 from src.services.work.kanban.serializers import _board
 from src.services.work.kanban.vocabulary import (
@@ -22,7 +22,7 @@ from src.services.work.kanban.board_keys import _board_key
 def create_board(session, payload: Any, *, principal) -> dict[str, Any]:
     principal.require(MANAGE_PERMISSION)
     from src.core import audit
-    from src.models.kanban import Board, BoardLane
+    from src.models.work.kanban import Board, BoardLane
 
     body = payload if isinstance(payload, dict) else {}
     name = inputs.text(body, "name", limit=160)

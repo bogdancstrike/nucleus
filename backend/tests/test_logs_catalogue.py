@@ -8,9 +8,10 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import select
 
-from src.core import logsink, vocabulary
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core import vocabulary
+from src.core.runtime import logsink
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.platform import system_logs as service
 from tests.logs_support import (  # noqa: F401
     LOGS,
@@ -47,7 +48,7 @@ def test_the_catalogue_reports_the_retention_the_setting_declares(client, monkey
 
 def test_the_filter_vocabulary_is_the_one_the_sql_is_built_from(client, monkeypatch):
     """A filter the UI offers is by construction a filter the backend honours —
-    which is the reason this list is built on `core/query` at all."""
+    which is the reason this list is built on `core/data/query` at all."""
     headers = _authenticate(monkeypatch)
     answer = client.get(f"{LOGS}/catalogue", headers=headers).get_json()
     names = {field["name"] for field in answer["fields"]}

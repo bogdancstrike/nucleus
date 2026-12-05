@@ -68,7 +68,7 @@ def test_a_ticket_carries_the_moments_a_support_desk_is_measured_on(client, monk
 @pytest.mark.database
 def test_an_accounts_other_tickets_are_a_filter_rather_than_a_new_endpoint(client, monkeypatch):
     """"What else has this customer raised" is the declared column, narrowed."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
 
     with session_scope() as session:
@@ -95,7 +95,7 @@ def test_an_accounts_other_tickets_are_a_filter_rather_than_a_new_endpoint(clien
 @pytest.mark.database
 def test_a_project_carries_the_account_it_is_for_and_the_money_it_is_in(client, monkeypatch):
     """A budget without its currency is a number nobody can put in a sentence."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Project
 
     with session_scope() as session:

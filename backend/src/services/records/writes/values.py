@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import Integer, Numeric, String, Text
 
-from src.core.errors import ValidationError
-from src.core.query import Field
+from src.core.http.errors import ValidationError
+from src.core.data.query import Field
 from src.services.records.explorer import Writable
 
 

@@ -6,19 +6,19 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.models.automation_graphs import AutomationGraph, AutomationWait
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.models.platform.automation_graphs import AutomationGraph, AutomationWait
 from src.models.platform import AlertRule
-from src.services.automation.graph.cron import _cron, cron_due
-from src.services.automation.graph.runs import evaluate
-from src.services.automation.graph.shape import PERMISSION, trigger_of
-from src.services.automation.graph.waits import resume
+from src.services.automation.graph.definition.cron import _cron, cron_due
+from src.services.automation.graph.execution.runs import evaluate
+from src.services.automation.graph.definition.shape import PERMISSION, trigger_of
+from src.services.automation.graph.execution.waits import resume
 
 
 def run_due(session, *, principal=None) -> dict[str, int]:
     """The scheduler's pass: scheduled workflows that are due, and delays that are over."""
-    from src.core import features
+    from src.core.runtime import features
 
     if not features.job_allowed("automation.scheduler"):
         return {"scheduled": 0, "resumed": 0}
@@ -69,7 +69,7 @@ CATCH_UP_SECONDS = 60
 def catch_up() -> bool:
     """Run the scheduler off a request, at most once a minute per process.
 
-    There is no worker process (see `core/background`), so — like the work
+    There is no worker process (see `core/runtime/background`), so — like the work
     planning scheduler — the first automations request after a minute starts a
     pass in the background. Never in tests: work started behind a test's back
     is a race.
@@ -77,7 +77,7 @@ def catch_up() -> bool:
     import time
 
     from src.config import Config
-    from src.core import background
+    from src.core.runtime import background
 
     if Config.ENVIRONMENT == "test":
         return False
@@ -86,7 +86,7 @@ def catch_up() -> bool:
     _LAST_CATCH_UP[0] = time.monotonic()
 
     def work() -> None:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
 
         with session_scope() as own:
             run_due(own)

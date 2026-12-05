@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.cleaners import bounded_name, text
-from src.core.value_cleaners import json_object, object_or_null
-from src.core.errors import ValidationError
-from src.core.shared_fields import members_step, scope_step
-from src.core.validation import Field, Schema
+from src.core.utils.cleaners import bounded_name, text
+from src.core.utils.value_cleaners import json_object, object_or_null
+from src.core.http.errors import ValidationError
+from src.core.sharing.shared_fields import members_step, scope_step
+from src.core.utils.validation import Field, Schema
 from src.models.personal import Report
 from src.services.analytics import analysis
 from src.services.analytics.reports.access import SHARE_PERMISSION, VISUALIZATIONS
@@ -66,7 +66,7 @@ def _schedule(raw: Any, ctx) -> str | None:
     if schedule:
         # Setting a schedule is the scheduled-reports feature (§27); clearing
         # one is always allowed, so a switched-off feature can still be wound down.
-        from src.core import features
+        from src.core.runtime import features
 
         features.require("report-scheduling", ctx.principal)
     return schedule

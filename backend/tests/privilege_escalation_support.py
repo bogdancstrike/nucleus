@@ -7,7 +7,7 @@ import uuid
 from sqlalchemy import select
 
 from tests.personas import PREFIX
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 
 
 def _user_id(username: str):

@@ -32,7 +32,7 @@ def test_the_stored_text_is_rendered_by_the_same_module_that_compiles_it(
     headers = _authenticate(monkeypatch)
     rule = _rule(client, headers, condition_tree=_condition("status", ("NEW", "BLOCKED")))
 
-    from src.core.rules import describe_tree
+    from src.core.data.rules import describe_tree
     from src.services.records.explorer import resources
 
     expected = describe_tree(rule["condition_tree"], resources()["task"].fields)

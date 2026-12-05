@@ -7,8 +7,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.errors import ConflictError, ValidationError
+from src.core.utils.clock import iso
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.collaboration.chat.access import (
     USE,
     VISIBILITIES,
@@ -20,7 +20,7 @@ from src.services.collaboration.chat.access import (
 from src.services.collaboration.chat.channel_names import _slug, _taken, _topic, _users
 from src.services.collaboration.chat.channel_list import _people, _summary
 from src.services.collaboration.chat.unread_counts import _unread
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def detail(session, channel_id: Any, *, principal) -> dict[str, Any]:
@@ -41,7 +41,7 @@ def detail(session, channel_id: Any, *, principal) -> dict[str, Any]:
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.collab import ChatChannel, ChatMember
+    from src.models.collaboration.chat import ChatChannel, ChatMember
 
     principal.require(USE)
     if not isinstance(payload, dict):
@@ -69,7 +69,7 @@ def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 
 def direct(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """The conversation with one other person — found if it exists, else begun."""
-    from src.models.collab import ChatChannel, ChatMember
+    from src.models.collaboration.chat import ChatChannel, ChatMember
 
     principal.require(USE)
     people = _users(session, [(payload or {}).get("user_id")])

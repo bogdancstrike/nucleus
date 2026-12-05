@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.explorer import resource_for
 from src.services.records.maps.mappables import Mappable, Metric
 

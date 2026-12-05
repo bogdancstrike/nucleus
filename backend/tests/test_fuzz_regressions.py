@@ -55,7 +55,7 @@ def test_the_contract_board_clamps_an_enormous_window(client, monkeypatch, days)
 
 @pytest.mark.parametrize("limit", ["abc", "1.5", "1e9"])
 def test_automation_runs_refuse_a_limit_that_is_not_a_number(client, monkeypatch, limit):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AlertRule
 
     with session_scope() as session:
@@ -73,7 +73,7 @@ def test_two_first_requests_with_one_new_token_record_one_session(app):
     import uuid
 
     from src.core.auth.sessions import touch_session
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User, UserSession
 
     sid = f"race-{uuid.uuid4().hex}"

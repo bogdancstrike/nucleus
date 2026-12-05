@@ -15,7 +15,7 @@ pytestmark = pytest.mark.database
 def test_a_reference_that_no_longer_exists_cannot_be_restored(client, headers, task):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     with session_scope() as session:
@@ -32,7 +32,7 @@ def test_a_reference_that_no_longer_exists_cannot_be_restored(client, headers, t
 def test_a_record_older_than_its_trail_starts_with_the_earliest_recorded(client, headers):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     made = client.post(TASKS, json={"title": "Baseline probe", "priority": "LOW"}, headers=headers).get_json()
@@ -51,7 +51,7 @@ def test_a_record_older_than_its_trail_starts_with_the_earliest_recorded(client,
 def test_references_are_named(client, headers):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

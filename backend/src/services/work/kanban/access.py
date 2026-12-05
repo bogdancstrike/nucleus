@@ -7,19 +7,19 @@ from typing import Any
 from sqlalchemy import Select, select
 
 from src.core import sharing
-from src.core.errors import ConflictError, NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.work.kanban.vocabulary import MANAGE_PERMISSION, RESOURCE
 
 
 def _visible(principal) -> Any:
-    from src.models.kanban import Board
+    from src.models.work.kanban import Board
 
     return sharing.visibility(Board, RESOURCE, principal)
 
 
 def _board_statement(principal) -> Select:
-    from src.models.kanban import Board
+    from src.models.work.kanban import Board
 
     return select(Board).where(Board.deleted_at.is_(None), _visible(principal))
 
@@ -48,7 +48,7 @@ def _require_writable(board_row, principal) -> None:
 
 
 def _board_row(session, board_id: Any, principal):
-    from src.models.kanban import Board
+    from src.models.work.kanban import Board
 
     wanted = parse_uuid(board_id, field="board_id")
     row = session.scalars(
@@ -62,7 +62,7 @@ def _board_row(session, board_id: Any, principal):
 
 
 def _lane_row(session, lane_id: Any, principal):
-    from src.models.kanban import BoardLane
+    from src.models.work.kanban import BoardLane
 
     wanted = parse_uuid(lane_id, field="lane_id")
     row = session.scalars(
@@ -75,7 +75,7 @@ def _lane_row(session, lane_id: Any, principal):
 
 
 def _card_row(session, card_id: Any, principal):
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     wanted = parse_uuid(card_id, field="card_id")
     row = session.scalars(

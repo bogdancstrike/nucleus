@@ -7,11 +7,11 @@ from typing import Any
 
 from sqlalchemy import and_, func, or_, select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import envelope, parse_page, parse_uuid
-from src.core.repository import get_or_404
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.decisions.approvals.inbox import (
     SCOPES,
     SORTS,

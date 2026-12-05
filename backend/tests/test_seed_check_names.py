@@ -16,8 +16,8 @@ from tests.seed_check_support import (  # noqa: F401
 def test_check_names_every_inconsistency_it_knows(session):
     from sqlalchemy import text
 
-    from src.core import importer
-    from src.core.clock import now
+    from src.core.files import importer
+    from src.core.utils.clock import now
     from src.models.business import Project, Task
     from src.models.content import Tag
     from src.models.identity import Department, User, UserSession

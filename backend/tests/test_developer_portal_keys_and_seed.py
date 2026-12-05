@@ -6,8 +6,8 @@ from datetime import timedelta
 
 import pytest
 
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from tests.developer_portal_support import PREFIX, _auth, _client  # noqa: F401
 
 

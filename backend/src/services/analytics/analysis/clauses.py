@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.query import Field
+from src.core.http.errors import ValidationError
+from src.core.data.query import Field
 from src.services.analytics.analysis.vocabulary import (
     _AGGREGATION_WORDS,
     AGGREGATIONS,

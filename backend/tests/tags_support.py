@@ -26,7 +26,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 
 def _erase_tag(name: str) -> None:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import Tag, TagLink
     from src.models.platform import ActivityEntry, AuditLog
 
@@ -67,7 +67,7 @@ def scratch_tag(client, monkeypatch):
 @pytest.fixture()
 def scratch_task(client, monkeypatch):
     """A task this test owns, erased on the way out."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.content import TagLink
     from src.models.platform import ActivityEntry, AuditLog

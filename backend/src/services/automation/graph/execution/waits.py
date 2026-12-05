@@ -7,14 +7,14 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.models.automation_graphs import AutomationVersion, AutomationWait
+from src.core.utils.clock import iso, now
+from src.models.platform.automation_graphs import AutomationVersion, AutomationWait
 from src.models.platform import AlertRule, AlertRuleRun
-from src.services.automation.graph.engine import _walk
-from src.services.automation.graph.kinds import APPROVAL_KIND
-from src.services.automation.graph.shape import _ACTIVE, _outgoing, _resource
-from src.services.automation.graph.storage import ensure
-from src.services.automation.graph.walk import Walk, _matches_for
+from src.services.automation.graph.execution.engine import _walk
+from src.services.automation.graph.definition.kinds import APPROVAL_KIND
+from src.services.automation.graph.definition.shape import _ACTIVE, _outgoing, _resource
+from src.services.automation.graph.lifecycle.storage import ensure
+from src.services.automation.graph.execution.walk import Walk, _matches_for
 from src.services.automation.workflows.matching import _tally
 from src.services.automation.workflows.serializers import serialize_run
 from src.services.decisions import approvals

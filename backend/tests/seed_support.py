@@ -61,7 +61,7 @@ def scratch_database(has_database):
     finally:
         admin.dispose()
 
-    from src.core import db as db_module
+    from src.core.data import db as db_module
 
     previous_engine, previous_maker = db_module._engine, db_module._SessionLocal
     db_module._engine = create_engine(scratch, future=True)

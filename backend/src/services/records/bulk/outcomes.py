@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.records import writes as writes
 from src.services.records.bulk.resolution import MAX_ROWS, Selection
 from src.services.records.bulk.change_rules import _object

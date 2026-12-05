@@ -131,7 +131,7 @@ def _unassigned(session, organization_id: Any, User) -> int:
 
 def _people_named(session, ids: set[Any]) -> dict[Any, dict[str, Any]]:
     """The managers and leads a tree mentions, in one query."""
-    from src.core.naming import initials
+    from src.core.utils.naming import initials
     from src.models.identity import User
 
     wanted = {item for item in ids if item is not None}

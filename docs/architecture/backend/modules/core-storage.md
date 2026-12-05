@@ -1,4 +1,4 @@
-# `src/core/storage`
+# `src/core/files/storage`
 
 Where the bytes live, behind one interface (§20, §29, §30).
 

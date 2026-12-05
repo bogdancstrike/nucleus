@@ -6,7 +6,7 @@ import time
 from typing import Any
 from uuid import UUID
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.collaboration.presence.store import (
     STATUSES,
     _broadcast,

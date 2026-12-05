@@ -6,8 +6,8 @@ import csv
 import io
 import json
 
-from src.core import background
-from src.core import export as writer
+from src.core.runtime import background
+from src.core.files import export as writer
 from tests.exports_support import (  # noqa: F401
     EXPORTS,
     RESOURCE,

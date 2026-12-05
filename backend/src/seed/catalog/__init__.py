@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "job_titles": ("FIRST_NAMES", "LAST_NAMES", "JOB_TITLES", "DEPARTMENTS", "SUB_DEPARTMENTS", "TEAM_NAMES", "ORG_ROOTS", "ORG_SUFFIXES", "INDUSTRIES", "ORG_TIERS", "REGIONS", "LOCATIONS"),

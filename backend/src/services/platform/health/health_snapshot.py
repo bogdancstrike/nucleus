@@ -8,7 +8,7 @@ import socket
 from typing import Any
 
 from src.config import Config
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.services.platform.health.probes import (
     _STARTED_AT,
     probe_cache,
@@ -24,7 +24,7 @@ def probe_storage() -> dict[str, Any]:
     on a laptop and streams every byte through this process, which is a trade
     nobody should be making in a deployment without knowing it.
     """
-    from src.core import storage
+    from src.core.files import storage
 
     # Named from the configuration rather than from the store object, so the
     # snapshot still says *which* store failed when building it is what failed.

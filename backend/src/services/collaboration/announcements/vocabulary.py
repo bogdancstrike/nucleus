@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: Reading needs nothing: a notice is addressed to everybody by definition.
 #: Writing one is a broadcast, and that is the privilege.

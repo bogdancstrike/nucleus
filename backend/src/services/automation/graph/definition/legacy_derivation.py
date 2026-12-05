@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.rules import describe_tree
-from src.services.automation.graph.cleaning import clean_action
-from src.services.automation.graph.cron import _cron
-from src.services.automation.graph.kinds import TRIGGERS
-from src.services.automation.graph.shape import _resource, trigger_of
+from src.core.data.rules import describe_tree
+from src.services.automation.graph.definition.action_config import clean_action
+from src.services.automation.graph.definition.cron import _cron
+from src.services.automation.graph.definition.kinds import TRIGGERS
+from src.services.automation.graph.definition.shape import _resource, trigger_of
 from src.services.automation.workflows.registry import ACTIONS
 
 

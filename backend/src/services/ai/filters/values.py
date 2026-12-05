@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Any
 
-from src.core.query import Field
+from src.core.data.query import Field
 from src.services.ai.filters.vocabulary import _VALUELESS, DATE_FORMAT
 from src.services.ai.filters.references import _references
 

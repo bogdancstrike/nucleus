@@ -8,8 +8,8 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit, sharing
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.knowledge.collections.access import (
     KIND,
     MANAGE_PERMISSION,
@@ -19,11 +19,11 @@ from src.services.knowledge.collections.access import (
 )
 from src.services.knowledge.collections.collection_rows import COLORS
 from src.services.knowledge.collections.library import detail
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.knowledge import KnowledgeCollection
+    from src.models.content.knowledge import KnowledgeCollection
 
     principal.require(USE_PERMISSION, MANAGE_PERMISSION)
     payload = payload if isinstance(payload, dict) else {}

@@ -12,7 +12,7 @@ from tests.explorer_support import PREFIX, _authenticate  # noqa: F401
 
 @pytest.mark.database
 def test_an_inbound_relation_is_counted_in_full_and_sampled(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Project, Task
 
     headers = _authenticate(monkeypatch)

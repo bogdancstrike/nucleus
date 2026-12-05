@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.workflows_support import (  # noqa: F401
     RULES,
     _authenticate,
@@ -21,7 +21,7 @@ def test_a_failing_action_is_recorded_and_does_not_take_the_others_with_it(
     """A webhook whose host is down must not lose the notification beside it."""
     from src.config import Config
 
-    # The loopback is refused by default (`core.outbound`); allowed here so
+    # The loopback is refused by default (`core.http.outbound`); allowed here so
     # the failure is a refused connection rather than the address check.
     monkeypatch.setattr(Config, "OUTBOUND_ALLOW_PRIVATE", True)
     headers = _authenticate(monkeypatch)

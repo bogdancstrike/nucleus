@@ -72,7 +72,7 @@ def _highest_reference(session) -> int:
     # schema, and a count is only coincidentally related to the highest number
     # in it: exports carry their own `EXP-` prefix (§30) and their records can
     # be removed, so the count can *fall* while `JOB-001034` still exists.
-    # `MAX(reference)` per prefix is what `core/naming` prescribes and what
+    # `MAX(reference)` per prefix is what `core/utils/naming` prescribes and what
     # every other reference generator in the platform does.
     #
     # Both prefixes, because `background_job` draws its kind and an EXPORT one

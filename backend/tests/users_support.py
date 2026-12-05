@@ -22,7 +22,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 
 def _user(username: str):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:
@@ -35,7 +35,7 @@ def restore_people(has_database):
     if not has_database:
         yield
         return
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     names = ("admin", "manager", "operator", "analyst", "user")
@@ -73,7 +73,7 @@ def manager_may_impersonate(has_database):
     if not has_database:
         yield
         return
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Role
 
     with session_scope() as session:

@@ -6,8 +6,8 @@ import uuid
 from datetime import timedelta
 
 from src.core import vocabulary
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.platform import api_clients as service
 from tests.api_clients_support import (  # noqa: F401
     CLIENTS,

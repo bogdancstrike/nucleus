@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso
-from src.core.naming import identifier, initials, sequence_of
+from src.core.utils.clock import iso
+from src.core.utils.naming import identifier, initials, sequence_of
 from src.models.content import EmailAttachment, EmailMessage, EmailThread
 
 

@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import Select, func, select
 
-from src.core.query.fields import FieldSet
+from src.core.data.query.fields import FieldSet
 
 
 def count_of(session, stmt: Select) -> int:

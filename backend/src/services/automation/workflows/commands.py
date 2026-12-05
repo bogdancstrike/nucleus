@@ -5,15 +5,15 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.platform import AlertRule
-from src.services.automation.graph.editing import (
+from src.services.automation.graph.lifecycle.editing import (
     after_form_edit,
     check_form_edit,
     create_with_graph,
 )
-from src.services.automation.graph.shape import normalize, trigger_of
-from src.services.automation.graph.storage import ensure
+from src.services.automation.graph.definition.shape import normalize, trigger_of
+from src.services.automation.graph.lifecycle.storage import ensure
 from src.services.automation.workflows.actions import PERMISSION
 from src.services.automation.workflows.serializers import _audit_state, _serialize
 from src.services.automation.workflows.validation import _require_own, _rule, _validated

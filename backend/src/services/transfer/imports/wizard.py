@@ -6,10 +6,11 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core import audit, importer, vocabulary
-from src.core.errors import ConflictError, ValidationError
-from src.core.naming import identifier, sequence_of
-from src.core.query import count_of
+from src.core import audit, vocabulary
+from src.core.files import importer
+from src.core.http.errors import ConflictError, ValidationError
+from src.core.utils.naming import identifier, sequence_of
+from src.core.data.query import count_of
 from src.models.platform import ImportRun
 from src.services.transfer.imports.run_view import _serialise
 from src.services.transfer.imports.runs import _mine
@@ -19,7 +20,7 @@ from src.services.transfer.imports.targets import (
     REFERENCE_PREFIX,
     _resource_for,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def begin(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -108,7 +109,7 @@ def begin(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 
 
 def _reference(session) -> str:
-    """The next `IMP-000123`, from `MAX(reference)` as `core/naming` prescribes."""
+    """The next `IMP-000123`, from `MAX(reference)` as `core/utils/naming` prescribes."""
     latest = session.scalar(
         select(func.max(ImportRun.reference)).where(
             ImportRun.reference.like(f"{REFERENCE_PREFIX}-%")

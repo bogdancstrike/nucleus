@@ -5,10 +5,11 @@ from __future__ import annotations
 import tempfile
 from typing import Any
 
-from src.core import background, storage
-from src.core.clock import now
-from src.core.db import session_scope
-from src.core.export import CONTENT_TYPES
+from src.core.files import storage
+from src.core.runtime import background
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
+from src.core.files.export import CONTENT_TYPES
 from src.models.platform import BackgroundJob
 from src.services.records import explorer
 from src.services.transfer.exports.policy import _PENDING, max_rows
@@ -26,7 +27,7 @@ def produce(session, row: BackgroundJob, *, store=None) -> dict[str, Any]:
     Returns the `result` the job row should carry. Raises on failure — the
     caller decides what a failure means.
     """
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     store = store or storage.for_config()
     plan = explorer.replan(row.payload)
@@ -61,7 +62,7 @@ def produce(session, row: BackgroundJob, *, store=None) -> dict[str, Any]:
 def run(job_id: Any) -> None:
     """Produce a queued export. The background entry point.
 
-    Owns its session and its failures, as `core/background` requires: there is
+    Owns its session and its failures, as `core/runtime/background` requires: there is
     no caller left to catch anything, so every outcome is written to the job
     row and nothing is raised out of here.
     """

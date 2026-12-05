@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError, NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.timekeeping import TimeEntry
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.decisions.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import (
     TRACK,
     _day,
@@ -18,8 +18,8 @@ from src.services.decisions.timekeeping.common import (
     _refuse_if_locked,
 )
 from src.services.decisions.timekeeping.entry_rows import serialize, subject_info
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _load(session, ident: Any) -> TimeEntry:

@@ -7,7 +7,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.collaboration.automated_mail import next_message_ref
 
 

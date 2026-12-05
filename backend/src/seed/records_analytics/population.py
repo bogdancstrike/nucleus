@@ -8,7 +8,7 @@ from decimal import Decimal
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.records_analytics.drop_notifications import (
     CHURN_REASONS,
     CONTRACT_TITLES,

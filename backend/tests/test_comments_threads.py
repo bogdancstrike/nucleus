@@ -12,7 +12,7 @@ from tests.comments_support import COMMENTS, TASKS, _authenticate, task  # noqa:
 
 @pytest.mark.database
 def test_a_reply_cannot_land_on_a_different_record(client, monkeypatch, task):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
 
     headers = _authenticate(monkeypatch)

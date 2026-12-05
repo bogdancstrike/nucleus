@@ -8,8 +8,8 @@ import pytest
 from sqlalchemy import select
 
 from src.config import Config
-from src.core.db import session_scope
-from src.models.sla import BusinessCalendar
+from src.core.data.db import session_scope
+from src.models.decisions.sla import BusinessCalendar
 from src.services.decisions import sla
 from tests.conftest import persona_claims
 
@@ -48,7 +48,7 @@ def restore_clocks():
     """Policies a test made are swept by the conftest; the tickets they touched
     are recomputed against what remains, so the demo's deadlines are its own."""
     yield
-    from src.models.sla import SlaPolicy
+    from src.models.decisions.sla import SlaPolicy
 
     with session_scope() as session:
         for row in session.scalars(select(SlaPolicy).where(SlaPolicy.name.like("Test %"))).all():

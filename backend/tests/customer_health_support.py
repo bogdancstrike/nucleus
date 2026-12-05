@@ -29,7 +29,7 @@ def _auth(monkeypatch, username: str = "admin", role: str = "administrator") -> 
 @pytest.fixture()
 def restore_model():
     """The model is live configuration — put it back however the test ends."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         row = service.active_model(session)

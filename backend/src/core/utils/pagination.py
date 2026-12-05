@@ -42,7 +42,7 @@ class Page:
 
 
 def parse_page(args, *, default_sort: str, default_order: str = "desc") -> Page:
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     try:
         page = max(1, int(args.get("page", 1)))
@@ -83,7 +83,7 @@ def parse_uuid(value: str, *, field: str = "id"):
     """
     from uuid import UUID
 
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
 
     try:
         return UUID(str(value))

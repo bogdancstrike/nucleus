@@ -33,7 +33,7 @@ def test_me_returns_the_live_platform_profile(client, monkeypatch):
 
 @pytest.mark.database
 def test_me_rejects_an_inactive_local_profile(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:
@@ -56,7 +56,7 @@ def test_me_rejects_an_inactive_local_profile(client, monkeypatch):
 
 @pytest.mark.database
 def test_me_updates_only_valid_preferences(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     headers = _authenticate(monkeypatch, "user", "viewer")

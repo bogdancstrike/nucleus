@@ -3,7 +3,7 @@ See docs/architecture/backend/dashboard-links.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "link_state": ("MANAGE", "PUBLISH", "GRANT_SECONDS", "VIEW_LIMIT", "UNLOCK_LIMIT", "READ_ONLY", "PUBLIC_KINDS", "CHART_FOR", "_owned_dashboard", "_link", "_object", "_audit_state"),

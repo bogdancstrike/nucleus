@@ -12,8 +12,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso
-from src.core.errors import ApiError
+from src.core.utils.clock import iso
+from src.core.http.errors import ApiError
 from src.services.ai.brief.brief_items import Brief, plural
 
 _OPEN_TASK = ("DONE", "CANCELLED")

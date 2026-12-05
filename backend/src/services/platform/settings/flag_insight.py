@@ -6,13 +6,13 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.platform.settings.flag_list import _flag_row
 from src.services.platform.settings.system_settings import FLAGS_PERMISSION
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def flag_history(session, key: Any, args, *, principal) -> dict[str, Any]:
@@ -58,7 +58,7 @@ def preview(session, args, *, principal) -> dict[str, Any]:
     """
     from types import SimpleNamespace
 
-    from src.core import features
+    from src.core.runtime import features
     from src.models.identity import Role, User
 
     principal.require(FLAGS_PERMISSION)

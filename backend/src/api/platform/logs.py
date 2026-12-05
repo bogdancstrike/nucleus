@@ -5,7 +5,7 @@ than a row being edited: `prune` enacts `retention.log_days`, and it takes the
 number of days from the setting instead of the request precisely so it cannot
 become an arbitrary delete wearing a retention policy's name.
 
-The rows here are written by `core/logsink` from the outcome of each request,
+The rows here are written by `core/runtime/logsink` from the outcome of each request,
 so a log line an endpoint could edit would be a log line worth nothing.
 """
 
@@ -15,7 +15,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import system_logs as service
 
 

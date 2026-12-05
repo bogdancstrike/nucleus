@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.services.automation.graph.shape import MAX_NODES
+from src.services.automation.graph.definition.shape import MAX_NODES
 
 #: How long a delay node may hold a record: thirty days.
 MAX_WAIT_MINUTES = 60 * 24 * 30
@@ -80,7 +80,7 @@ APPROVAL_KIND = "automation"
 
 def catalogue_extras(session) -> dict[str, Any]:
     """What the canvas palette offers beyond the form editor's catalogue."""
-    from src.models.forms import IntakeForm
+    from src.models.decisions.forms import IntakeForm
 
     try:
         forms = session.execute(

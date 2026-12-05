@@ -13,7 +13,7 @@ SPACES: tuple[tuple[str, str, str, str, str], ...] = (
 
 
 def _links_for(session, page) -> None:
-    from src.models.docs import DocLink
+    from src.models.collaboration.wiki import DocLink
     from src.services.records.explorer import resource_for
 
     for block in page.blocks or []:

@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.work.kanban.access import _board_row, _card_row, _require_writable
 from src.services.work.kanban.moves import _renumber
 
@@ -18,7 +18,7 @@ def remove_card(session, card_id: Any, *, principal) -> dict[str, Any]:
     take three tasks' comments and history with it.
     """
     from src.core import audit
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _card_row(session, card_id, principal)
     board_row = _board_row(session, row.board_id, principal)

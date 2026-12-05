@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.records import writes as record_writes
 from src.services.work.sprints import MANAGE, READ
 from src.services.work.task_templates.template_store import (

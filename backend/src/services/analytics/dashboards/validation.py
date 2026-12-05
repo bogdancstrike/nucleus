@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.personal import Dashboard, DashboardWidget
 from src.services.analytics.dashboards.widget_catalogue import (
     SHARE_PERMISSION,
@@ -13,8 +13,8 @@ from src.services.analytics.dashboards.widget_catalogue import (
 )
 from src.services.analytics.dashboards.widget_config import _config
 from src.services.analytics.dashboards.widget_geometry import _geometry
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _validated(

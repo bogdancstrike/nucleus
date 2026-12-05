@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from src.core.auth import json_body, me, requires
-from src.core.db import session_scope
-from src.core.errors import ValidationError
+from src.core.data.db import session_scope
+from src.core.http.errors import ValidationError
 from src.services.people import account as service
 
 

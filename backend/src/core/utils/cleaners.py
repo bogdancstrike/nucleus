@@ -1,4 +1,4 @@
-"""Reusable field cleaners for `core.validation` schemas.
+"""Reusable field cleaners for `core.utils.validation` schemas.
 
 Each factory returns a `(value, ctx) -> cleaned` function. Messages are
 always the caller's: they are what the client shows, so a schema keeps the
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, NoReturn
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 
 def fail(message: str, **details: Any) -> NoReturn:

@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.work.sprints.metrics import (
     BACKLOG_LIMIT,
     CLOSED,
@@ -25,7 +25,7 @@ from src.services.work.sprints.sprint_charts import burndown
 
 
 def listing(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     principal.require(READ)
     statement = select(Sprint).where(Sprint.deleted_at.is_(None))

@@ -63,7 +63,7 @@ def test_a_record_thread_is_announced_to_everybody_as_a_hint(client, people, liv
         notes = [call for call in live_calls if call[1]["type"] == "notification"]
         assert [call[0] for call in notes] == [str(_user_id("manager"))]
     finally:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
         from src.models.business import Task
         from src.models.content import Comment
 

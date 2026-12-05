@@ -15,7 +15,7 @@ length between start and due — and moves the rule on to its next date.
 
 **The scheduler** is two jobs in the platform's own jobs system
 (`scheduled_tasks` + `background_jobs`): `work.recurring-tasks` and
-`work.sprint-snapshots`. There is no worker process (see `core/background`),
+`work.sprint-snapshots`. There is no worker process (see `core/runtime/background`),
 so a run is started either by "Run now" (`POST /api/work/scheduler/run`) or,
 lazily, by the first planning request after the job's `next_run_at` — spawned
 off that request, recorded as a job like any other, visible at /admin/jobs.

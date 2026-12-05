@@ -10,7 +10,7 @@ from src.seed.exports.recount import GUARANTEED_DOWNLOADABLE, _next_reference
 def _guarantee(session, store) -> int:
     """Give every persona who may export one finished export. Additive."""
     from src.core import vocabulary
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.identity import User
     from src.models.platform import BackgroundJob
     from src.seed.identity import PERSONAS

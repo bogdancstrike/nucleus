@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core import storage
+from src.core.files import storage
 
 
 @pytest.fixture()

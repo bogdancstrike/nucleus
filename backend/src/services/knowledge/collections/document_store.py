@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ConflictError, NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.knowledge import ingest as ingest
 from src.services.knowledge.collections.access import (
     MANAGE_PERMISSION,
@@ -20,7 +20,7 @@ from src.services.knowledge.collections.document_views import _stalled, serializ
 
 
 def documents(session, collection) -> list[dict[str, Any]]:
-    from src.models.knowledge import KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeDocument
 
     rows = session.scalars(
         select(KnowledgeDocument)
@@ -31,7 +31,7 @@ def documents(session, collection) -> list[dict[str, Any]]:
 
 
 def _document(session, collection, document_id: Any):
-    from src.models.knowledge import KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeDocument
 
     identifier = parse_uuid(document_id, field="document_id")
     row = session.scalars(

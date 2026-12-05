@@ -12,7 +12,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import authenticated, json_body, me
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.decisions import approval_kinds
 from src.services.decisions import approvals as service
 

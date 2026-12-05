@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso
-from src.core.errors import ValidationError
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
 from src.models.platform import FeatureFlag
 from src.services.platform.settings.flag_state import is_on
 
 
 def _flag(row: FeatureFlag, principal, *, on_for_me: bool | None = None) -> dict[str, Any]:
-    from src.core.feature_catalogue import FEATURES_BY_KEY
+    from src.core.runtime.feature_catalogue import FEATURES_BY_KEY
 
     user_id = getattr(principal, "user_id", None)
     role_code = getattr(principal, "role_code", None)
@@ -57,8 +57,8 @@ def _flag(row: FeatureFlag, principal, *, on_for_me: bool | None = None) -> dict
 
 
 def _controls(key: str) -> dict[str, Any]:
-    from src.core import features
-    from src.core.feature_catalogue import FEATURES, FEATURES_BY_KEY
+    from src.core.runtime import features
+    from src.core.runtime.feature_catalogue import FEATURES, FEATURES_BY_KEY
 
     feature = FEATURES_BY_KEY.get(key)
     if feature is None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import resolve_range
+from src.core.utils.clock import resolve_range
 from src.services.records.explorer import Resource
 from src.services.analytics.analysis.vocabulary import (
     AGGREGATIONS,

@@ -49,7 +49,7 @@ def test_a_monthly_series_crosses_the_year_and_stops_at_its_horizon():
 def test_an_organiser_cannot_answer_for_the_people_they_invite(client, monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

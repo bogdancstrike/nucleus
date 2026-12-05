@@ -17,7 +17,7 @@ def scratch(has_database, tmp_path_factory):
     from sqlalchemy import create_engine, text
     from sqlalchemy.engine import make_url
 
-    from src.core import db as db_module
+    from src.core.data import db as db_module
     from src.seed import runner
 
     target = make_url(os.environ["TEST_DATABASE_URL"])
@@ -34,7 +34,7 @@ def scratch(has_database, tmp_path_factory):
     try:
         runner.drop_schema(db_module._engine)
         runner.bootstrap_schema(db_module._engine)
-        from src.core.storage import LocalStorage
+        from src.core.files.storage import LocalStorage
         from src.seed import blobs
         from src.seed import exports as export_files
 
@@ -55,7 +55,7 @@ def scratch(has_database, tmp_path_factory):
 @pytest.fixture()
 def session(scratch):
     """A session on the scratch world whose every change is rolled back."""
-    from src.core.db import new_session
+    from src.core.data.db import new_session
 
     s = new_session()
     try:

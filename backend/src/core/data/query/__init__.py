@@ -3,7 +3,7 @@ See docs/architecture/backend/query.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "fields": ("MAX_FILTER_CHARS", "MAX_FILTER_VALUES", "KINDS", "Field", "FieldSet"),

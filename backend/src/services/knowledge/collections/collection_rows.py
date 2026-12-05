@@ -7,7 +7,7 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.knowledge.collections.access import MANAGE_PERMISSION
 
 
@@ -15,7 +15,7 @@ COLORS = ("#2457D6", "#0E9F6E", "#C2410C", "#7C3AED", "#DB2777", "#0891B2", "#CA
 
 
 def _counts(session, ids: list[UUID]) -> dict[UUID, dict[str, Any]]:
-    from src.models.knowledge import KnowledgeDocument
+    from src.models.content.knowledge import KnowledgeDocument
 
     if not ids:
         return {}

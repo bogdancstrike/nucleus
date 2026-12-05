@@ -6,7 +6,7 @@ import uuid
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.records import favorites as service
 from tests.favorites_support import (  # noqa: F401
     FAVORITES,

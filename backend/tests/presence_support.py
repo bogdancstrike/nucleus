@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from tests.patching import patch_package
-from src.core import cache
+from src.core.data import cache
 from src.services.collaboration import live, presence
 
 

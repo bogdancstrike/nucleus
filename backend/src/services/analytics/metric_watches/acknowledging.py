@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import now
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.analytics.metric_watches.detection import MANAGE, VIEW
 from src.services.analytics.metric_watches.rows import _anomaly_dict
 
@@ -39,7 +39,7 @@ def acknowledge(session, anomaly_id: Any, *, principal) -> dict[str, Any]:
 def _require_answerable(watch, principal) -> None:
     """Acknowledging silences an alert for everybody: the watch's owner, a
     recipient it notifies, or whoever manages alerts — not every reader."""
-    from src.core.errors import ForbiddenError
+    from src.core.http.errors import ForbiddenError
 
     if watch is None:
         principal.require(MANAGE)

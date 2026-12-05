@@ -5,11 +5,11 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Any
 
-from src.core.clock import iso, now
-from src.core.pagination import parse_uuid
-from src.models.automation_graphs import AutomationWait
-from src.services.automation.graph.kinds import APPROVAL_KIND
-from src.services.automation.graph.walk import Walk
+from src.core.utils.clock import iso, now
+from src.core.utils.pagination import parse_uuid
+from src.models.platform.automation_graphs import AutomationWait
+from src.services.automation.graph.definition.kinds import APPROVAL_KIND
+from src.services.automation.graph.execution.walk import Walk
 from src.services.automation.workflows.actions import _text
 from src.services.decisions import approvals
 

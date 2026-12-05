@@ -7,7 +7,7 @@ from typing import Any
 from flask import g, request
 
 from src.config import Config
-from src.core.logsink.redaction import redact_path, redact_query
+from src.core.runtime.logsink.redaction import redact_path, redact_query
 
 
 #: Prefixes that are never logged.

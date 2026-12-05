@@ -12,7 +12,7 @@ from tests.chat_support import CHANNELS, COMMENTS, _name, _post, _user_id, live_
 
 @pytest.mark.database
 def test_a_mention_in_a_channel_notifies_the_person_named(client, people, live_calls):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
 
     channel = client.post(CHANNELS, json={"name": _name()}, headers=people["admin"]).get_json()
@@ -49,7 +49,7 @@ def test_a_picked_mention_with_a_long_name_is_still_resolved(client, people, mon
     posted = _post(client, people["admin"], channel["id"], "@Otto Operator", mention_ids=[operator])
     assert posted.get_json()["mentions"] == [operator]
     # A picked id whose name is no longer in the text is not a mention.
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         assert comments._mentioned(session, "nobody named here", [operator]) == []

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.errors import ForbiddenError
+from src.core.http.errors import ForbiddenError
 from src.services.people.users.impersonation import _role_rank
 
 

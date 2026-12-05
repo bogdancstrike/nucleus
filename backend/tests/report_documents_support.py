@@ -53,7 +53,7 @@ def document(client, monkeypatch):
 
 
 def _erase(document_id: str) -> None:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.personal import ReportDocument, ResourceShare
 
     with session_scope() as session:

@@ -73,7 +73,7 @@ asserts it module by module:
   that is supposed to be the same question. The test fails on `select(` or
   `session.execute(` anywhere under `src/api/`.
 * **`services/` know nothing about HTTP.** They take a session and a principal
-  and raise typed errors from `core/errors.py`. A service that reached for
+  and raise typed errors from `core/http/errors.py`. A service that reached for
   `flask.request` could not be called by the seed, by the importer, or by
   another service — and all three of those call services.
 * **`core/` knows nothing about a dataset.** `query.py` compiles filters for a
@@ -110,7 +110,7 @@ The numbered path on the diagram, in words:
    declaration per dataset, which is why a list and its export cannot disagree.
 7. **Aggregates are computed in PostgreSQL**, never in the browser: the number in
    a list header is the whole dataset, not the page that was downloaded (§71).
-8. **The response is enveloped** by `core/pagination.py`, so every list answers
+8. **The response is enveloped** by `core/utils/pagination.py`, so every list answers
    with the same shape and the client has one reader for all of them.
 9. **The cache is invalidated by the write**, not by a timer: a transaction
    records which datasets it touched, and an `after_commit` hook bumps each of

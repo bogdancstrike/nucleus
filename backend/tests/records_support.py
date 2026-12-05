@@ -21,7 +21,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 
 def _a_ticket():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
 
     with session_scope() as session:

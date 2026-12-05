@@ -5,14 +5,14 @@ from __future__ import annotations
 import hashlib
 from typing import Any
 
-from src.core.naming import identifier
+from src.core.utils.naming import identifier
 from src.seed.support.rng import initials_of
 
 
 def reference(prefix: str, number: int, *, width: int = 5) -> str:
     """A seeded record's human identifier.
 
-    Delegates to `core.naming` so a row written here and one created from a
+    Delegates to `core.utils.naming` so a row written here and one created from a
     form later carry the same shape; two spellings of `TSK-00042` is a dataset
     that visibly splits into "the seeded ones" and "the ones somebody made".
     """

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.ai.brief.brief_items import Brief
 from src.services.ai.brief.habits import habits
 from src.services.ai.brief.inbox_sources import mail, mentions, notifications

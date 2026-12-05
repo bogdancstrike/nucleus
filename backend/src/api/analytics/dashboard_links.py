@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core.auth import json_body, me, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.analytics import dashboard_links as service
 
 

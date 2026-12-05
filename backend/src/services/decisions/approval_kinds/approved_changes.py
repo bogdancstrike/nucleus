@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.models.approvals import ApprovalRequest
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.records import writes as record_writes
 
 

@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso
+from src.core.utils.pagination import parse_uuid
 from src.models.content import Comment
 
 
@@ -45,7 +45,7 @@ def _names(session, rows: list[Comment]) -> dict[str, str]:
 
 
 def _reads(session, resource_type: str, resource_id: str) -> list[dict[str, Any]]:
-    from src.models.collab import ThreadRead
+    from src.models.collaboration.chat import ThreadRead
     from src.models.identity import User
 
     rows = session.execute(

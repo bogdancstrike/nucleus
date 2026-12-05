@@ -8,9 +8,9 @@ from sqlalchemy import select
 
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS, PERMISSION_LABELS
-from src.core.clock import iso
-from src.core.pagination import envelope, parse_page
-from src.core.query import apply_filters, apply_sort, count_of, facets_for
+from src.core.utils.clock import iso
+from src.core.utils.pagination import envelope, parse_page
+from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
 from src.services.platform.api_clients.credentials import (
     DEFAULT_COLUMNS,
     PERMISSION,

@@ -17,8 +17,8 @@ from tests.docs_support import (  # noqa: F401
 
 @pytest.mark.database
 def test_meeting_notes_are_taken_once_per_event_and_actions_become_tasks(client, people):
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
     from src.models.business import CalendarEvent, Task
 
     with session_scope() as session:

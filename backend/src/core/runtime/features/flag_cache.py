@@ -6,7 +6,7 @@ import threading
 import time
 from dataclasses import dataclass
 
-from src.core.features.endpoints import DATASET, LOCAL_TTL
+from src.core.runtime.features.endpoints import DATASET, LOCAL_TTL
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ _snapshot_at = 0.0
 def _read_rows() -> dict[str, FlagState]:
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import FeatureFlag
 
     with session_scope() as session:
@@ -57,7 +57,7 @@ def _read_rows() -> dict[str, FlagState]:
 def snapshot() -> dict[str, FlagState]:
     """Every flag's state, from the in-process cache when it is still current."""
     global _snapshot, _snapshot_generation, _snapshot_at
-    from src.core import cache
+    from src.core.data import cache
 
     generation = cache.generations(DATASET)[DATASET]
     if (
@@ -82,7 +82,7 @@ def snapshot() -> dict[str, FlagState]:
 def invalidate() -> None:
     """A flag changed: every worker re-reads on its next request."""
     global _snapshot
-    from src.core import cache
+    from src.core.data import cache
 
     _snapshot = None
     cache.bump(DATASET)

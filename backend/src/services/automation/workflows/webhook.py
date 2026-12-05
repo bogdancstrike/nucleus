@@ -6,8 +6,8 @@ import json
 from typing import Any
 from urllib.parse import urlparse
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
 from src.models.platform import AlertRule
 from src.services.automation.workflows.actions import WEBHOOK_TIMEOUT_SECONDS, Match
 
@@ -20,7 +20,7 @@ def _webhook(session, *, rule: AlertRule, match: Match, config: dict[str, Any], 
     The URL is validated when the rule is *saved* as well, so a rule cannot sit
     in the table carrying a target the engine will refuse.
     """
-    from src.core import features
+    from src.core.runtime import features
 
     if not features.job_allowed("automation.webhook-action"):
         # Recorded as the action's outcome, so the run says why nothing was sent.
@@ -34,7 +34,7 @@ def _webhook(session, *, rule: AlertRule, match: Match, config: dict[str, Any], 
             "at": iso(now()),
         }
     ).encode()
-    from src.core import outbound
+    from src.core.http import outbound
     from src.services.automation.workflows import signing
 
     headers = {"Content-Type": "application/json", "User-Agent": "Nucleus-Automation/1"}
@@ -69,7 +69,7 @@ def _webhook_url(raw: Any) -> str:
         )
     if len(url) > 500:
         raise ValidationError("That webhook address is too long.")
-    from src.core import outbound
+    from src.core.http import outbound
 
     try:
         outbound.refuse_private_host(parsed.hostname)

@@ -6,7 +6,7 @@ import time
 from typing import Any
 
 from src.config import Config
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed import assistant as assistant_seed
 from src.seed import business, content, identity, operations, personal
 from src.seed import collab as collab_seed
@@ -20,7 +20,7 @@ from src.seed import records_analytics as analytics_seed
 from src.seed import report_documents as report_documents_seed
 from src.seed import workflows as workflows_seed
 from src.seed.runner.schema import DEFERRED_LINKS, INSERT_ORDER
-from src.seed.runner.tags_sync import sync_tags
+from src.seed.runner.repairs.tags import sync_tags
 from src.seed.support import Rng
 from src.seed.world import SCALES, Scale, World
 

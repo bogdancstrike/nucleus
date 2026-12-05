@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.query import apply_filters, count_of
+from src.core.data.query import apply_filters, count_of
 from src.services.records import quality
 from src.services.records.explorer import _base_statement, resource_for
 from tests.quality_support import PREFIX, QUALITY, _authenticate  # noqa: F401
@@ -20,7 +20,7 @@ def test_a_count_and_its_link_are_the_same_question(client, monkeypatch):
     check's filters and compares — a check counted one way and linked another
     would disagree here rather than on somebody's screen.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     body = client.get(QUALITY, headers=_authenticate(monkeypatch)).get_json()
     findings = {finding["key"]: finding for finding in body["findings"]}
@@ -73,7 +73,7 @@ def test_a_deleted_record_is_not_a_data_quality_problem(client, monkeypatch):
     open — and this suite creates and deletes records, so it would grow its own
     findings run after run.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
     from src.models.platform import ActivityEntry, AuditLog
 

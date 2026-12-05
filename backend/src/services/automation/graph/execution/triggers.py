@@ -6,13 +6,13 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.models.automation_graphs import AutomationGraph
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.models.platform.automation_graphs import AutomationGraph
 from src.models.platform import AlertRule
-from src.services.automation.graph.runs import evaluate
-from src.services.automation.graph.shape import _ACTIVE, _resource, trigger_of
+from src.services.automation.graph.execution.runs import evaluate
+from src.services.automation.graph.definition.shape import _ACTIVE, _resource, trigger_of
 from src.services.records import writes as record_writes
 
 
@@ -26,7 +26,7 @@ def on_record_write(session, resource, row, changed: set[str], *, created: bool,
     """
     if _ACTIVE.get():
         return 0
-    from src.core import features
+    from src.core.runtime import features
 
     # Workflows switched off (§27) react to nothing.
     if not features.job_allowed("automation.record-triggers"):

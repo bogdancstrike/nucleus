@@ -58,7 +58,7 @@ def test_planning_detail_watchers_epics_and_lanes(client, monkeypatch):
 
 
 def test_a_status_change_restarts_the_cards_age(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = _as(monkeypatch)

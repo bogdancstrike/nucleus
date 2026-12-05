@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.feature_catalogue.model import Feature
+from src.core.runtime.feature_catalogue.model import Feature
 
 ENTITY_GRIDS = tuple(f"/{entity}/grid" for entity in ("tasks", "projects", "tickets", "customers", "orders", "devices"))
 

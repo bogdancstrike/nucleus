@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.records import writes as record_writes
 from src.services.work.timeline.spans import CLOSED, at_midnight, span_of
 
@@ -28,7 +28,7 @@ def _task(session, task_id: Any, field: str = "task_id"):
 
 def _shift_downstream(session, resource, row, *, principal) -> list[dict[str, Any]]:
     """Push every successor (transitively) just far enough, keeping its length."""
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     moved: list[dict[str, Any]] = []
     queue = deque([row])
@@ -66,7 +66,7 @@ def _shift_downstream(session, resource, row, *, principal) -> list[dict[str, An
 
 def _reaches(session, start, target) -> bool:
     """Whether `target` is downstream of `start`."""
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     frontier = [start]
     seen = {start}

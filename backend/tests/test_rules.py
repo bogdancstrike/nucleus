@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
-from src.core.query import OPERATORS, OPERATORS_BY_KIND, canonical_operator
-from src.core.rules import MAX_DEPTH, MAX_RULES, compile_tree, describe_tree, rule_count
+from src.core.http.errors import ValidationError
+from src.core.data.query import OPERATORS, OPERATORS_BY_KIND, canonical_operator
+from src.core.data.rules import MAX_DEPTH, MAX_RULES, compile_tree, describe_tree, rule_count
 from tests.rules_support import FIELDS, group, rule, sql_of  # noqa: F401
 
 

@@ -1,7 +1,7 @@
 """Work that outlives the request that asked for it (§23, §30).
 
 An export of two hundred thousand rows cannot be a request somebody's browser
-holds open, and `core/export` refuses to try. The other half of that refusal is
+holds open, and `core/files/export` refuses to try. The other half of that refusal is
 this module: somewhere for the work to actually happen once the response has
 gone.
 

@@ -7,8 +7,8 @@ from sqlalchemy import func, select
 from src.models.business import Project, Task
 from src.models.identity import User
 from src.models.personal import Dashboard, SavedSearch
-from src.seed.runner.compile_drift import _unrunnable_automations, _unrunnable_reports
-from src.seed.runner.drift import _headcount_drift, _tags_out_of_step
+from src.seed.runner.checks.compile_drift import _unrunnable_automations, _unrunnable_reports
+from src.seed.runner.checks.drift import _headcount_drift, _tags_out_of_step
 
 
 def check_project_counters(session, problems: list[str], _orphans) -> None:

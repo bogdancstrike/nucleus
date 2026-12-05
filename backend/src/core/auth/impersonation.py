@@ -50,8 +50,8 @@ def impersonate(admin: Principal, target: str) -> Principal:
     from sqlalchemy import select
     from sqlalchemy.orm import selectinload
 
-    from src.core.db import session_scope
-    from src.core.errors import NotFoundError
+    from src.core.data.db import session_scope
+    from src.core.http.errors import NotFoundError
     from src.models.identity import User
 
     with session_scope() as session:
@@ -67,7 +67,7 @@ def impersonate(admin: Principal, target: str) -> Principal:
         # The same checks `/admin/users/<id>/impersonate` makes before the UI
         # starts: the header is only the transport, and without them every
         # header-carrying request skipped the rank and status rules.
-        from src.core.errors import ForbiddenError
+        from src.core.http.errors import ForbiddenError
         from src.core.auth.impersonation import _may_impersonate
 
         allowed, reason = _may_impersonate(session, admin, user)

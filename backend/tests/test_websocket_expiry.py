@@ -21,8 +21,8 @@ def test_an_expired_token_ends_the_socket():
 def test_a_signed_out_session_ends_the_socket(app):
     from sqlalchemy import select
 
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
     from src.models.identity import User, UserSession
 
     sid = f"ws-{uuid.uuid4().hex}"

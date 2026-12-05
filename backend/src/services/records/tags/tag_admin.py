@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.records.explorer import resources
 from src.services.records.tags.checks import (
     CATEGORIES,

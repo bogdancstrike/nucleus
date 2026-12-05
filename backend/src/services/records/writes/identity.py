@@ -8,9 +8,9 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from src.core.errors import ConflictError, NotFoundError, ValidationError
-from src.core.naming import identifier, sequence_of
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ConflictError, NotFoundError, ValidationError
+from src.core.utils.naming import identifier, sequence_of
+from src.core.utils.pagination import parse_uuid
 from src.services.records.explorer import Identity, Resource
 from src.services.records.writes.events import (
     _IDENTIFIER_ATTEMPTS,
@@ -56,7 +56,7 @@ def _next_identifier(session, resource: Resource) -> str:
     """One past the highest already issued.
 
     `MAX()` over a fixed-width, zero-padded, indexed column is an index scan
-    rather than a table read, which is the whole reason `core/naming` pads.
+    rather than a table read, which is the whole reason `core/utils/naming` pads.
     """
     identity: Identity = resource.identity  # type: ignore[assignment]
     column = getattr(resource.model, identity.field)

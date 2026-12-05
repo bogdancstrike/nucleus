@@ -124,7 +124,7 @@ def test_posting_in_a_public_channel_joins_it_and_counts_as_unread_for_the_other
     after = client.get(CHANNELS, headers=people["manager"]).get_json()
     assert next(item for item in after["items"] if item["id"] == channel["id"])["unread"] == 0
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.collaboration import chat
 
     with session_scope() as session:

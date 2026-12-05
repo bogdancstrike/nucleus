@@ -12,7 +12,7 @@ true to draw. This is the missing half:
   scopes grant — a key can never do more than the person who made it.
 * **`capture` / `record_usage`** write one `api_request_logs` row per keyed
   request, after the response, in its own transaction, swallowing every
-  failure — the same rules as the request log (`core/logsink`), because a
+  failure — the same rules as the request log (`core/runtime/logsink`), because a
   usage counter must never turn a working request into a 500.
 """
 
@@ -25,9 +25,9 @@ from sqlalchemy import func, select
 
 from src.core.auth import users
 from src.core.auth.principal import Principal
-from src.core.clock import now
-from src.core.db import session_scope
-from src.core.errors import ForbiddenError, RateLimitedError, UnauthorizedError
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
+from src.core.http.errors import ForbiddenError, RateLimitedError, UnauthorizedError
 from src.models.platform import ApiClient, ApiCredential, ApiRequestLog
 
 HEADER = "X-Api-Key"

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.services.automation.graph.cleaning import clean_action
-from src.services.automation.graph.kinds import _ports_for
-from src.services.automation.graph.shape import _by_id, _outgoing, _resource
-from src.services.automation.graph.graph_shape import (
+from src.core.http.errors import ValidationError
+from src.services.automation.graph.definition.action_config import clean_action
+from src.services.automation.graph.definition.kinds import _ports_for
+from src.services.automation.graph.definition.shape import _by_id, _outgoing, _resource
+from src.services.automation.graph.definition.topology import (
     _check_tree,
     _check_trigger,
     _cycle,

@@ -5,11 +5,11 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.rules import rule_count
+from src.core.http.errors import ValidationError
+from src.core.data.rules import rule_count
 from src.models.platform import AlertRule
-from src.services.automation.graph.kinds import FLOW
-from src.services.automation.graph.shape import _by_id, _outgoing, trigger_of
+from src.services.automation.graph.definition.kinds import FLOW
+from src.services.automation.graph.definition.shape import _by_id, _outgoing, trigger_of
 
 #: Vertical spacing of a converted rule, matching the canvas's auto-layout.
 _ROW = 150

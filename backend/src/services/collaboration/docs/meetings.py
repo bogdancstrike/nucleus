@@ -7,9 +7,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import iso
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.collaboration.docs.blocks import EDIT, MEETINGS_SPACE, VIEW
 from src.services.collaboration.docs.page_templates import meeting_blocks
 from src.services.collaboration.docs.page_view import _person, page
@@ -18,7 +18,7 @@ from src.services.collaboration.docs.page_writes import create_page
 
 def meetings_space(session, principal=None):
     """The space meeting notes are filed in, made the first time it is needed."""
-    from src.models.docs import DocSpace
+    from src.models.collaboration.wiki import DocSpace
 
     row = session.scalars(
         select(DocSpace).where(DocSpace.kind == "MEETINGS", DocSpace.deleted_at.is_(None))
@@ -35,7 +35,7 @@ def meetings_space(session, principal=None):
 
 def meeting_notes(session, args, *, principal) -> dict[str, Any]:
     """The notes taken in one event."""
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(VIEW)
     event_id = parse_uuid(args.get("event_id"), field="event_id")
@@ -57,7 +57,7 @@ def meeting_notes(session, args, *, principal) -> dict[str, Any]:
 def take_notes(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """Open the event's notes — the existing page, or a new one filled in."""
     from src.models.business import CalendarEvent
-    from src.models.docs import DocPage
+    from src.models.collaboration.wiki import DocPage
 
     principal.require(EDIT)
     principal.require("calendar.view")

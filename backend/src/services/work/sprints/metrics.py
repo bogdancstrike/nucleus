@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 
 READ = "tasks.view"
 
@@ -38,7 +38,7 @@ def _points(value: Any) -> float:
 
 
 def _sprint(session, sprint_id: Any):
-    from src.models.planning import Sprint
+    from src.models.work.planning import Sprint
 
     identifier = parse_uuid(sprint_id, field="sprint_id")
     row = session.scalars(

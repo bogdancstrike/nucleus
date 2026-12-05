@@ -6,11 +6,11 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.rules import MAX_RULES
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.rules import MAX_RULES
 from src.core.vocabulary import PRIORITY
-from src.services.automation.graph.kinds import catalogue_extras
+from src.services.automation.graph.definition.kinds import catalogue_extras
 from src.services.automation.workflows.actions import PERMISSION, SEVERITIES
 from src.services.automation.workflows.matching import MAX_FIRES, MAX_MATCHES
 from src.services.records.explorer import resources

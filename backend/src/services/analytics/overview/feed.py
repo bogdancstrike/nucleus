@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 
 
 def recent_activity(session, limit: int = 12, *, principal=None) -> list[dict[str, Any]]:

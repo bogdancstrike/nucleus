@@ -5,7 +5,7 @@ from __future__ import annotations
 import contextlib
 
 from src.config import Config
-from src.core import export
+from src.core.files import export
 from tests.conftest import persona_claims
 
 

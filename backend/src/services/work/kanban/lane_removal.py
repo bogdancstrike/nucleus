@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ConflictError, ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.work.kanban.access import _board_row, _lane_row, _require_writable
 from src.services.work.kanban.fields import _next_position
 from src.services.work.kanban.serializers import _lane
@@ -24,7 +24,7 @@ def remove_lane(session, lane_id: Any, args: Any, *, principal) -> dict[str, Any
     carried unevenly by proxies and by every HTTP client in the stack — and
     `?move_to=` is a destination somebody can read in a log line.
     """
-    from src.models.kanban import BoardCard
+    from src.models.work.kanban import BoardCard
 
     row = _lane_row(session, lane_id, principal)
     board_row = _board_row(session, row.board_id, principal)

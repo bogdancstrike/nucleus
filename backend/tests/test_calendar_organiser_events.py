@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.calendar_support import EVENTS, _authenticate  # noqa: F401
 
 

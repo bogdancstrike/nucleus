@@ -6,8 +6,8 @@ import uuid
 
 import pytest
 
-from src.core import features
-from src.core.feature_catalogue import FEATURES_BY_KEY
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import FEATURES_BY_KEY
 from tests.feature_flags_support import PREFIX, _all_on, _authenticate, _state, flags, temp_flag  # noqa: F401
 
 

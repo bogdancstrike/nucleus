@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.seed.runner.job_counts import _highest_reference, _shortfall
+from src.seed.runner.repairs.job_counts import _highest_reference, _shortfall
 
 
 def sync_jobs(session) -> dict[str, int]:
@@ -34,7 +34,7 @@ def sync_jobs(session) -> dict[str, int]:
     """
     from sqlalchemy import select as _select
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.identity import User
     from src.models.platform import ScheduledTask
     from src.seed.operations import background_job

@@ -41,8 +41,8 @@ def test_bytes_sent_through_the_api_are_stored_and_confirmed(client, monkeypatch
     assert sent.status_code == 200, sent.get_json()
     assert sent.get_json()["status"] == "READY" and sent.get_json()["size_bytes"] == len(body)
 
-    from src.core import storage
-    from src.core.db import session_scope
+    from src.core.files import storage
+    from src.core.data.db import session_scope
     from src.models.content import FileObject
 
     with session_scope() as session:

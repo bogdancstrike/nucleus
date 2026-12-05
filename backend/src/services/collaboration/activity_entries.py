@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.naming import initials
+from src.core.http.errors import ValidationError
+from src.core.utils.naming import initials
 
 
 #: The kinds the feed groups by, in the order the strip offers them.
@@ -43,7 +43,7 @@ def _entry(row) -> dict[str, Any]:
         "kind": row.kind,
         "kind_label": KIND_LABELS.get(row.kind, row.kind),
         "action": row.action,
-        # The initials come from the one rule (`core/naming`), not from a
+        # The initials come from the one rule (`core/utils/naming`), not from a
         # split done in the browser: two copies of "what are somebody's
         # initials" is how the same person ends up with two avatars.
         "actor": {

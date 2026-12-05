@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.core import cache
+from src.core.data import cache
 from tests.patching import patch_package
 
 

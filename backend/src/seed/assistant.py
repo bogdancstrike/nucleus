@@ -14,7 +14,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 PERSONAS = ("admin", "manager", "operator", "analyst", "user")
 MODEL = "nucleus-chat"

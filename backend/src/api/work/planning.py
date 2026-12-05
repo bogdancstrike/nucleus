@@ -13,7 +13,7 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, optional_json_object, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.work import task_planning, task_templates
 from src.services.work import (
     timeline as timeline_service,

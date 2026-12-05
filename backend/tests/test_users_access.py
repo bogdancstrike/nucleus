@@ -66,7 +66,7 @@ def test_reading_people_requires_users_view(client, monkeypatch):
 @pytest.mark.database
 def test_the_detail_explains_access_by_role_and_by_group(client, monkeypatch, restore_people):
     """Role alone cannot explain why somebody can cancel a job; groups can."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Group, User
 
     target = _user("user")

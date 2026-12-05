@@ -9,8 +9,8 @@ from __future__ import annotations
 import pytest
 
 from src.config import Config
-from src.core.correlation import CORRELATION_HEADER
-from src.core.errors import (
+from src.core.http.correlation import CORRELATION_HEADER
+from src.core.http.errors import (
     ConflictError,
     ForbiddenError,
     NotFoundError,

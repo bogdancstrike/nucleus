@@ -5,9 +5,10 @@ from __future__ import annotations
 from typing import Any
 from uuid import uuid4
 
-from src.core import audit, storage
-from src.core.value_cleaners import whole
-from src.core.errors import ConflictError, ValidationError
+from src.core import audit
+from src.core.files import storage
+from src.core.utils.value_cleaners import whole
+from src.core.http.errors import ConflictError, ValidationError
 from src.models.content import FileObject
 from src.services.knowledge.files.browsing import MANAGE_PERMISSION, READY, UPLOADING
 from src.services.knowledge.files.serializers import (
@@ -17,7 +18,7 @@ from src.services.knowledge.files.serializers import (
     _serialize,
 )
 from src.services.knowledge.files.upload_checks import _refuse_oversized, _require_uploader
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def begin_upload(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

@@ -58,7 +58,7 @@ def report(client, monkeypatch):
 
 
 def _erase(report_id: str) -> None:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.personal import Report, ResourceShare
 
     with session_scope() as session:

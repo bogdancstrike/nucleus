@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.services.platform.integrations.listing_view import _integration
 from src.services.platform.integrations.redaction import (
     PERMISSION,

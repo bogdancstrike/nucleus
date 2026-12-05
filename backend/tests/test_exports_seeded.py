@@ -7,8 +7,8 @@ from tests.exports_support import (  # noqa: F401
     pytestmark,
 )
 
-from src.core import storage
-from src.core.db import session_scope
+from src.core.files import storage
+from src.core.data.db import session_scope
 from src.services.transfer import exports as service
 
 
@@ -94,7 +94,7 @@ def test_every_persona_who_may_export_has_one_to_download():
 
     from datetime import timedelta
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.services.transfer.exports.policy import retention_days
 
     store = storage.for_config()

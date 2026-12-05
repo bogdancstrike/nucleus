@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 from typing import Any, Iterable
 
-from src.core.documents.docx_parts import _caption, _page_number_field, _quiet
+from src.core.files.documents.docx_parts import _caption, _page_number_field, _quiet
 
 
 def render_docx(*, title: str, page: dict[str, Any], blocks: Iterable[dict[str, Any]]) -> bytes:

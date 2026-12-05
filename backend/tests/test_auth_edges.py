@@ -17,7 +17,7 @@ from werkzeug.datastructures import Headers
 from src.config import Config
 from src.core import auth
 from src.core.auth import tokens
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from tests.conftest import persona_claims
 from tests.personas import PREFIX, sign_in
 
@@ -79,7 +79,7 @@ def test_the_caller_is_resolved_once_per_request(app, monkeypatch):
 def test_a_new_realm_identity_gets_a_profile_and_a_suspended_one_is_refused(client, monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     name = f"newcomer{uuid.uuid4().hex[:6]}"
@@ -108,7 +108,7 @@ def test_a_new_realm_identity_gets_a_profile_and_a_suspended_one_is_refused(clie
 def test_a_token_without_a_session_id_records_no_session(client, monkeypatch):
     from sqlalchemy import func, select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import UserSession
 
     claims = persona_claims("analyst", "analyst", sid="")
@@ -125,7 +125,7 @@ def test_a_token_without_a_session_id_records_no_session(client, monkeypatch):
 def test_an_administrator_acts_as_somebody_else_by_email_or_id(client, monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     headers = sign_in(monkeypatch, "admin")

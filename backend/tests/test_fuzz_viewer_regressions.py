@@ -11,7 +11,7 @@ pytestmark = pytest.mark.database
 
 
 def _first(model, *where):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         row = session.scalars(select(model).where(*where).limit(1)).first()
@@ -63,9 +63,9 @@ def test_a_message_that_is_not_text_is_refused_before_the_model(client, monkeypa
 
 
 def test_the_text_and_flag_cleaners():
-    from src.core.cleaners import string_of
-    from src.core.value_cleaners import flag_of
-    from src.core.errors import ValidationError
+    from src.core.utils.cleaners import string_of
+    from src.core.utils.value_cleaners import flag_of
+    from src.core.http.errors import ValidationError
 
     assert string_of(None, field="f") == "" and string_of("a", field="f") == "a"
     assert flag_of(None, field="f", default=True) is True and flag_of(False, field="f") is False

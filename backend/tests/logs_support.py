@@ -7,8 +7,8 @@ import uuid
 import pytest
 
 from src.config import Config
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from tests.conftest import persona_claims
 
 pytestmark = pytest.mark.database

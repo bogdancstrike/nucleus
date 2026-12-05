@@ -51,7 +51,7 @@ def _recount(session, projects) -> None:
 
 def _history(session, sprint, scope, done_rows, rng, upto: date | None = None) -> int:
     """One snapshot per day: work trickles to done, with a flat start and a late rush."""
-    from src.models.planning import SprintSnapshot
+    from src.models.work.planning import SprintSnapshot
 
     finished = {row.id: _day(row.completed_at) for row in done_rows}
     last = min(sprint.end_date, upto) if upto else sprint.end_date

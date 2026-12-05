@@ -1,4 +1,4 @@
-# `src/core/importer`
+# `src/core/files/importer`
 
 Reading a spreadsheet somebody exported from something else (§29).
 
@@ -22,7 +22,7 @@ their file has one column.
 **A BOM is not part of the first column's name.** Excel writes UTF-8 with a
 byte-order mark, so the first header comes back as `\ufeffcode` and matches
 nothing — which presents as "the first column cannot be mapped" on every file
-a Windows user produces. `core/export` writes one deliberately for the same
+a Windows user produces. `core/files/export` writes one deliberately for the same
 reason; this strips it.
 
 **A blank line is not a row of empty fields.** Trailing newlines are

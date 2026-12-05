@@ -3,7 +3,7 @@ See docs/architecture/backend/audit.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "ledger": ("LEDGER_PERMISSION", "TIMELINE_PERMISSION", "EXPORT_PERMISSION", "MAX_TIMELINE", "_fields", "DEFAULT_COLUMNS", "_statement", "catalogue", "listing"),

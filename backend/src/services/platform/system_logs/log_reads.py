@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.pagination import envelope, parse_page
-from src.core.query import apply_filters, apply_sort, count_of, facets_for
+from src.core.utils.pagination import envelope, parse_page
+from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
 from src.services.platform.system_logs.log_filters import PERMISSION, _apply_severity
 from src.services.platform.system_logs.log_catalogue import (
     DEFAULT_COLUMNS,

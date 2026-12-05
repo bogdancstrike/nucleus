@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.models.content import EmailMessage, EmailTemplate
 from src.models.identity import User
 from src.models.platform import AlertRule

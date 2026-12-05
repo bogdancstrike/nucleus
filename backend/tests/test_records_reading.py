@@ -37,7 +37,7 @@ def test_detail_preserves_the_full_body_and_declares_its_presentation(client, mo
 
 @pytest.mark.database
 def test_order_notes_are_available_even_when_not_selected_as_list_columns(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Order
 
     with session_scope() as session:

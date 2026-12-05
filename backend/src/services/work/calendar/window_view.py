@@ -8,8 +8,8 @@ from typing import Any
 from sqlalchemy import or_, select
 from sqlalchemy.orm import selectinload
 
-from src.core.clock import iso
-from src.core.errors import ValidationError
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
 from src.core.vocabulary import EVENT_CATEGORY, EVENT_RESPONSE, EVENT_STATUS
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, MAX_WINDOW_DAYS, VIEW, _involves, _moment

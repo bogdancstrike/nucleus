@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import Comment
 from src.services.collaboration.comments.access import (
     _label,
@@ -32,8 +32,8 @@ from src.services.collaboration.comments.signals import (
 )
 from src.services.collaboration.comments.targets import COMMENTABLE
 from src.services.collaboration.comments.commentable import WRITE_PERMISSION, Commentable
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def create(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

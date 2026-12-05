@@ -3,7 +3,7 @@ See docs/architecture/backend/forms.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "field_checks": ("MANAGE", "VIEW", "STATUSES", "TARGETS", "SLUG", "EMAIL", "MAX_FIELDS", "MAX_FILE_BYTES", "CHALLENGE_TTL", "REFERENCE_PREFIX", "DEFAULT_SETTINGS", "_writable", "targets_catalogue", "_checked_fields"),

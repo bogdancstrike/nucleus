@@ -7,7 +7,7 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.collab.chat import seed_chat
 from src.seed.collab.threads import seed_threads
 from src.seed.collab.script_people import _people
@@ -33,7 +33,7 @@ NOTES = (
 def seed_meetings(session, personas) -> int:
     """Notes on the most recent past meetings, with action items — some already tasks."""
     from src.models.business import CalendarEvent, Task
-    from src.models.docs import DocLink, DocPage, DocRevision
+    from src.models.collaboration.wiki import DocLink, DocPage, DocRevision
     from src.services.collaboration import docs
 
     moment = now()

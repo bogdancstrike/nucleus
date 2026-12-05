@@ -8,12 +8,12 @@ from sqlalchemy import select
 
 from src.core import audit
 from src.core.auth import ALL_PERMISSIONS, PERMISSION_LABELS
-from src.core.errors import ConflictError, ValidationError
-from src.core.repository import get_or_404
-from src.models.approvals import ApprovalRequest
+from src.core.http.errors import ConflictError, ValidationError
+from src.core.data.repository import get_or_404
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.decisions import approvals
 from src.services.decisions.approvals import Provider
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 ACCESS_DECIDER = "roles.manage"
 

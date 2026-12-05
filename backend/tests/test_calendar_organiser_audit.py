@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.work import calendar as service
 from tests.calendar_support import EVENTS, _authenticate  # noqa: F401
 

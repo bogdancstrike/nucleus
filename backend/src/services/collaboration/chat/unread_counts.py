@@ -23,7 +23,7 @@ def _unread_badge(session, user_id: UUID) -> dict[str, int]:
 
 def unread_total(session, user_id: UUID) -> int:
     """The number the Chat menu item carries."""
-    from src.models.collab import ChatChannel, ChatMember
+    from src.models.collaboration.chat import ChatChannel, ChatMember
 
     ids = list(
         session.scalars(
@@ -37,7 +37,7 @@ def unread_total(session, user_id: UUID) -> int:
 
 def _unread(session, user_id: UUID, ids: list[Any]) -> dict[str, tuple[int, int]]:
     """channel id → (unread lines, unread lines that mention the reader)."""
-    from src.models.collab import ChatMember, ThreadRead
+    from src.models.collaboration.chat import ChatMember, ThreadRead
     from src.models.content import Comment
 
     if not ids:

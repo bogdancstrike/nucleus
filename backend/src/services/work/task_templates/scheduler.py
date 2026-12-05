@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.work.sprints import MANAGE
 from src.services.work.task_templates.occurrences import run_recurrences
 from src.services.work.task_templates.template_store import JOBS
@@ -39,7 +39,7 @@ def run_scheduler(session, *, principal=None, codes: tuple[str, ...] | None = No
     started = now()
     jobs = ensure_jobs(session)
     results: dict[str, Any] = {}
-    from src.core import features
+    from src.core.runtime import features
 
     for code, scheduled in jobs.items():
         if codes and code not in codes:
@@ -93,7 +93,7 @@ def run_now(session, *, principal) -> dict[str, Any]:
 def catch_up(session) -> bool:
     """Start the jobs off this request if one is overdue. Returns whether it did."""
     from src.config import Config
-    from src.core import background
+    from src.core.runtime import background
     from src.models.platform import ScheduledTask
 
     # A test asserts on what it ran; work started behind its back is a race.
@@ -112,7 +112,7 @@ def catch_up(session) -> bool:
     codes = tuple(overdue)
 
     def work() -> None:
-        from src.core.db import session_scope
+        from src.core.data.db import session_scope
 
         with session_scope() as own:
             run_scheduler(own, codes=codes)

@@ -1,11 +1,11 @@
-# `src/core/logsink`
+# `src/core/runtime/logsink`
 
 The platform's own request log, written to the table `/admin/logs` reads.
 
 Without this the log viewer is a table of fiction: the seed writes two hundred
 plausible lines whose correlation ids match nothing, so the one thing a log
 console exists for — somebody pastes the id from an error screen and finds the
-request — cannot be demonstrated at all. The id already exists, `core/errors`
+request — cannot be demonstrated at all. The id already exists, `core/http/errors`
 already puts it in every failure payload and the frontend already prints it on
 its error screens; this closes the loop.
 

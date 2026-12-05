@@ -1,12 +1,12 @@
-"""`core/query.py`: query parameter layer filter."""
+"""`core/data/query.py`: query parameter layer filter."""
 
 from __future__ import annotations
 
 import pytest
 from sqlalchemy import select
 
-from src.core.pagination import Page
-from src.core.query import apply_sort
+from src.core.utils.pagination import Page
+from src.core.data.query import apply_sort
 from tests.query_support import filtered, probe, spec  # noqa: F401
 
 

@@ -8,13 +8,13 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.collab.script import CHANNELS, DIRECTS, SCRIPTS
 from src.seed.collab.script_people import ADMIN_READ_MINUTES_AGO, _comment, _who
 
 
 def seed_chat(session, personas, others) -> dict[str, int]:
-    from src.models.collab import ChatChannel, ChatMember, ThreadRead
+    from src.models.collaboration.chat import ChatChannel, ChatMember, ThreadRead
 
     moment = now()
     added = {"channels": 0, "messages": 0}

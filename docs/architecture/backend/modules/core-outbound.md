@@ -1,4 +1,4 @@
-# `src/core/outbound` and webhook signing
+# `src/core/http/outbound` and webhook signing
 
 Requests the platform makes to an address somebody typed — today, the
 automation **webhook** action (`services/automation/workflows/webhook.py`).

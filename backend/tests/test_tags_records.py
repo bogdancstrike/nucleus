@@ -23,7 +23,7 @@ def test_retagging_is_on_the_record_s_own_history(client, monkeypatch, scratch_t
     moved" on a page about the vocabulary, where nobody investigating the
     record would find it (§21).
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     headers = _authenticate(monkeypatch)
@@ -55,7 +55,7 @@ def test_removing_a_tag_takes_it_off_the_records_and_says_how_many(
     That is the failure mode of a denormalised column with no single writer,
     and it is why the array is rewritten wherever a link went.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = _authenticate(monkeypatch)
@@ -84,7 +84,7 @@ def test_renaming_a_tag_rewrites_it_wherever_it_appears(
     Without them a rename would be a thousand string replacements nobody could
     undo; with them it is one row and a resync.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = _authenticate(monkeypatch)

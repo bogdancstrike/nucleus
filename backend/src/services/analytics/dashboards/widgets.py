@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.personal import DashboardWidget
 from src.services.analytics.dashboards.serializers import _owned, _serialize, _widget_of
 from src.services.analytics.dashboards.validation import _validated_widget

@@ -20,7 +20,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PgUUID
 
-from src.core.query import (
+from src.core.data.query import (
     Field,
     FieldSet,
     apply_filters,

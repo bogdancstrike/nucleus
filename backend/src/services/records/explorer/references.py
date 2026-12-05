@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from src.core.query import Field
+from src.core.data.query import Field
 
 
 #: Datasets that are pickable but not explorable. People have a directory of

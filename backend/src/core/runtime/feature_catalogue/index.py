@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.core.feature_catalogue.catalogue import FEATURES
-from src.core.feature_catalogue.model import AREAS, Feature
+from src.core.runtime.feature_catalogue.catalogue import FEATURES
+from src.core.runtime.feature_catalogue.model import AREAS, Feature
 
 #: Flags an earlier catalogue seeded that no longer gate anything. The sync
 #: removes them (only when off-or-untouched is irrelevant: they control nothing).

@@ -47,7 +47,7 @@ def test_the_owner_renames_archives_and_manages_members(client, people, live_cal
 @pytest.mark.database
 def test_a_mention_in_a_private_channel_does_not_carry_the_message_outside_it(client, people, live_calls):
     """The notification body is the message: nobody outside the channel gets it."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import Notification
 
     private = client.post(CHANNELS, json={"name": _name(), "visibility": "PRIVATE"},

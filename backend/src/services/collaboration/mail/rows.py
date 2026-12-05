@@ -9,8 +9,8 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from src.core.errors import ForbiddenError, NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ForbiddenError, NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import EmailMessage, EmailThread
 
 #: Holding this is having a mailbox at all. There is no second permission for

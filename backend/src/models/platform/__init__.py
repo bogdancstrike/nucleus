@@ -1,4 +1,4 @@
-"""Platform tables: audit and logs, notifications, jobs, settings and integrations, API clients, alert rules.
+"""Platform tables: audit and logs, notifications, jobs, settings and integrations, API clients and developer examples, alert rules, automation graphs.
 
 Every submodule is imported here: importing the package registers all its tables."""
 

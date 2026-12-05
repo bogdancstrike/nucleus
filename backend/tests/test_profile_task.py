@@ -15,7 +15,7 @@ def test_finishing_a_task_shows_up_on_the_page_immediately(client, monkeypatch):
     A profile behind a timer would tell the person who just finished a task
     that they have not — and they are the one reader guaranteed to look.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.platform import ActivityEntry, AuditLog
 

@@ -6,7 +6,7 @@ import uuid
 
 from sqlalchemy import delete, func, select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.models.platform import BackgroundJob
 from src.seed import runner
 from tests.jobs_support import _job, pytestmark  # noqa: F401

@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import vocabulary
-from src.core.pagination import envelope, parse_page, parse_uuid
-from src.core.query import apply_filters, apply_sort, count_of, facets_for
-from src.core.repository import get_or_404
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
+from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
+from src.core.data.repository import get_or_404
 from src.services.platform.integrations.redaction import (
     _SECRETISH,
     DEFAULT_COLUMNS,

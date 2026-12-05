@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import vocabulary
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.models.platform import ImportRun
 from src.services.records import writes as record_writes
 from src.services.transfer.imports.runs import _row_for, entry

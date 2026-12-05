@@ -6,11 +6,11 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
-from src.core.rules import compile_tree, rule_count
-from src.services.automation.graph.cron import _cron
-from src.services.automation.graph.kinds import TRIGGERS
-from src.services.automation.graph.shape import _by_id, _outgoing
+from src.core.http.errors import ValidationError
+from src.core.data.rules import compile_tree, rule_count
+from src.services.automation.graph.definition.cron import _cron
+from src.services.automation.graph.definition.kinds import TRIGGERS
+from src.services.automation.graph.definition.shape import _by_id, _outgoing
 
 
 def _check_trigger(session, trigger, resource, outgoing, by_id, say) -> None:
@@ -34,7 +34,7 @@ def _check_trigger(session, trigger, resource, outgoing, by_id, say) -> None:
         if len(first) != 1 or first[0]["type"] != "condition":
             say(trigger["id"], "A scheduled workflow starts with one condition: it says which records each run looks at.")
     if event == "FORM_SUBMITTED" and data.get("form"):
-        from src.models.forms import IntakeForm
+        from src.models.decisions.forms import IntakeForm
 
         if session.scalar(select(IntakeForm.id).where(IntakeForm.slug == str(data["form"]))) is None:
             say(trigger["id"], "That form does not exist.")

@@ -8,8 +8,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.work.sprints import MANAGE, READ, _points
 from src.services.work.task_templates.template_fields import _apply_fields
 
@@ -34,7 +34,7 @@ JOBS = {
 
 
 def _template(session, template_id: Any):
-    from src.models.planning_templates import TaskTemplate
+    from src.models.work.templates import TaskTemplate
 
     identifier = parse_uuid(template_id, field="template_id")
     row = session.scalars(
@@ -65,7 +65,7 @@ def serialize_template(row) -> dict[str, Any]:
 
 
 def templates(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.planning_templates import TaskTemplate
+    from src.models.work.templates import TaskTemplate
 
     principal.require(READ)
     statement = select(TaskTemplate).where(TaskTemplate.deleted_at.is_(None))
@@ -80,7 +80,7 @@ def templates(session, args: dict[str, Any], *, principal) -> dict[str, Any]:
 
 
 def create_template(session, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning_templates import TaskTemplate
+    from src.models.work.templates import TaskTemplate
 
     principal.require(MANAGE)
     body = payload if isinstance(payload, dict) else {}

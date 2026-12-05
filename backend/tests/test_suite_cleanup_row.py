@@ -15,7 +15,7 @@ pytestmark = pytest.mark.database
 
 
 def test_a_row_the_test_inserts_is_recorded_and_swept(engine):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     slug = f"cleanup-own-{uuid.uuid4().hex[:8]}"
     with session_scope() as session:
@@ -52,7 +52,7 @@ def test_a_row_another_connection_inserts_is_never_recorded(engine):
 def test_a_seeded_row_the_test_edits_is_put_back(engine):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models import Tag
 
     with session_scope() as session:
@@ -72,7 +72,7 @@ def test_a_seeded_row_the_test_deletes_comes_back_with_its_dependants(engine):
     """Deleting a seeded tag cascades to its links; teardown restores both."""
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models import Tag, TagLink
 
     with session_scope() as session:
@@ -94,7 +94,7 @@ def test_a_seeded_row_the_test_deletes_comes_back_with_its_dependants(engine):
 
 
 def test_a_row_inserted_then_deleted_by_the_test_is_forgotten(engine):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     slug = f"cleanup-gone-{uuid.uuid4().hex[:8]}"
     with session_scope() as session:

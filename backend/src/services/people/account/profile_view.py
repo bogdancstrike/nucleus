@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
-from src.core.clock import iso
-from src.core.errors import NotFoundError
+from src.core.utils.clock import iso
+from src.core.http.errors import NotFoundError
 from src.services.people.account.preference_checks import _named, merged_preferences
 from src.services.platform import settings
 

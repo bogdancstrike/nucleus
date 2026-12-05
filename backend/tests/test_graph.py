@@ -1,4 +1,4 @@
-"""Community detection over an edge list (`src/core/graph.py`).
+"""Community detection over an edge list (`src/core/data/graph.py`).
 
 No database and no HTTP: the algorithm is a pure function over an edge list,
 so it is tested on graphs whose right answer is known by construction. That
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import itertools
 
-from src.core.graph import adjacency, bridges, communities, degrees, modularity
+from src.core.data.graph import adjacency, bridges, communities, degrees, modularity
 
 
 def _clique(prefix: str, size: int) -> tuple[list[str], list[tuple[str, str]]]:

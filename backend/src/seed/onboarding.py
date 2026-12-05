@@ -12,7 +12,7 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 
 ANSWERS = {
     "admin": {"tour": "DONE", "integration": "SKIPPED"},
@@ -24,7 +24,7 @@ ANSWERS = {
 
 def populate(session) -> dict[str, int]:
     from src.models.identity import User
-    from src.models.onboarding import OnboardingStep
+    from src.models.personal.onboarding import OnboardingStep
 
     added = 0
     for username, answers in ANSWERS.items():

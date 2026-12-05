@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any
 
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 
 #: The most bars one timeline draws. A Gantt chart of two thousand rows is a
 #: texture, not a plan; the reader narrows by project instead.

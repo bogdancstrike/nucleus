@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import vocabulary
-from src.core.clock import iso
+from src.core.utils.clock import iso
 
 
 #: The most attempts an operator may grant one job.

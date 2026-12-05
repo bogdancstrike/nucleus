@@ -1,11 +1,11 @@
-"""`core/pagination.py` — the page envelope and the two refusals (§52) — pagination."""
+"""`core/utils/pagination.py` — the page envelope and the two refusals (§52) — pagination."""
 
 from __future__ import annotations
 
 import pytest
 
-from src.core.errors import ValidationError
-from src.core.pagination import (
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import (
     DEFAULT_PAGE_SIZE,
     MAX_PAGE_SIZE,
     PAGE_SIZE_CHOICES,

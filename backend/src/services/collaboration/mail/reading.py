@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import func, or_, select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.pagination import Page, envelope
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import Page, envelope
 from src.core.vocabulary import EMAIL_PRIORITY
 from src.models.content import EmailThread
 from src.services.collaboration.mail.rows import (

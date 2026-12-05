@@ -11,7 +11,7 @@ from src.services.records.explorer.querying import _serialize
 
 def columns_of(plan: Plan) -> list[Any]:
     """The file's header, labelled as the field catalogue labels it."""
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     fields = plan.resource.fields.by_name
     return [writer.Column(name, fields[name].title) for name in plan.columns]
@@ -32,7 +32,7 @@ def export(payload: dict[str, Any], *, principal):
     will drift from it. Not handed a session: the rows stream after this
     returns and open one of their own.
     """
-    from src.core import export as writer
+    from src.core.files import export as writer
 
     plan = plan_for(payload, principal=principal)
     statement = statement_of(plan)

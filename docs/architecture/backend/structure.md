@@ -26,20 +26,20 @@ even through an import inside a function.
 
 A service bigger than ~200 lines is a package: one module per responsibility
 (`queries`, `commands`, `validation`, `serializers`, …), helpers below the
-modules that use them, and a **lazy facade** `__init__` (`core/facade.lazy`)
+modules that use them, and a **lazy facade** `__init__` (`core/utils/facade.lazy`)
 so `from src.services.work import kanban; kanban.create_card(...)` keeps
 working without the package importing all its submodules.
 
 ## Patterns
-* **Repository helpers** — `core/repository.get_or_404 / found_or_404`.
-* **Declarative validation** — `core/validation.Schema/Field` + `core/cleaners`
+* **Repository helpers** — `core/data/repository.get_or_404 / found_or_404`.
+* **Declarative validation** — `core/utils/validation.Schema/Field` + `core/utils/cleaners`
   (see `validation.md`).
 * **Handler adapter** — `api/handler.endpoint` gives a handler a lazy `Call`
   (verb, query, body, caller, `run(service_fn, ...)`) behind QF's signature.
-* **Observer hooks and registries** — `core/events.Hook`; `approvals.register`;
+* **Observer hooks and registries** — `core/runtime/events.Hook`; `approvals.register`;
   `analytics.jobs.runner`; composition root `services/wiring.py` (see `events.md`).
 * **Strategy tables** — workflow actions (`automation/workflows/registry.ACTIONS`),
-  PDF block writers (`core/documents/pdf_blocks.WRITERS`), overview panels
+  PDF block writers (`core/files/documents/pdf_blocks.WRITERS`), overview panels
   (`analytics/overview/chart_panels.PANELS`), explorer datasets
   (`records/explorer/datasets/<dataset>.py`).
 

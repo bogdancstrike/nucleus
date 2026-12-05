@@ -26,7 +26,7 @@ def newcomer(client, monkeypatch):
     """A fresh profile, made the way a first sign-in makes one."""
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     name = f"drawer{uuid.uuid4().hex[:6]}"
@@ -43,7 +43,7 @@ def newcomer(client, monkeypatch):
 def test_status_role_and_groups_change_and_are_refused_when_wrong(client, monkeypatch, newcomer):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import Group
 
     admin = as_each(monkeypatch)("admin")
@@ -79,7 +79,7 @@ def test_status_role_and_groups_change_and_are_refused_when_wrong(client, monkey
 def test_an_administrator_cannot_lock_themselves_out(client, monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     admin = as_each(monkeypatch)("admin")

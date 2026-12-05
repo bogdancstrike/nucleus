@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import sharing
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.models.personal import SavedSearch
 from src.services.records import favorites
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 #: The polymorphic key this kind of saved thing shares under. One string is
 #: what adopting `core/sharing` costs (§5, §46).

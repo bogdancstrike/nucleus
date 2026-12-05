@@ -6,15 +6,15 @@ from typing import Any
 
 from sqlalchemy import and_, func, or_
 
-from src.core.errors import ValidationError
-from src.core.query.fields import Field
-from src.core.query.operators import (
+from src.core.http.errors import ValidationError
+from src.core.data.query.fields import Field
+from src.core.data.query.operators import (
     OPERATORS,
     OPERATORS_BY_KIND,
     _blank,
     canonical_operator,
 )
-from src.core.query.values import _moment, _typed, _values
+from src.core.data.query.values import _moment, _typed, _values
 
 
 def build_predicate(spec: Field, operator: str, raw: Any):

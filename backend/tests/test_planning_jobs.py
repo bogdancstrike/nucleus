@@ -25,8 +25,8 @@ pytestmark = pytest.mark.database
 
 
 def test_an_overdue_job_is_started_off_the_request_except_under_test(monkeypatch):
-    from src.core import background
-    from src.core.db import session_scope
+    from src.core.runtime import background
+    from src.core.data.db import session_scope
 
     with session_scope() as session:
         assert service.catch_up(session) is False  # ENVIRONMENT == "test": never behind a test's back
@@ -51,8 +51,8 @@ def test_an_overdue_job_is_started_off_the_request_except_under_test(monkeypatch
 
 
 def test_a_job_whose_feature_is_off_is_skipped_not_failed(monkeypatch):
-    from src.core import features
-    from src.core.db import session_scope
+    from src.core.runtime import features
+    from src.core.data.db import session_scope
 
     patch_package(monkeypatch, features, "job_allowed", lambda code: False)
     with session_scope() as session:
@@ -66,9 +66,9 @@ def _task(client, headers, title):
 
 
 def test_the_recurrence_runner_handles_gone_far_overdue_and_finished_rules(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     headers = sign_in(monkeypatch, "admin")
     gone, overdue, finished = (_task(client, headers, f"Recurrence probe {n}") for n in range(3))

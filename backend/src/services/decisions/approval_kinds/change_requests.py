@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso
-from src.models.approvals import ChangeRule
+from src.core.utils.clock import iso
+from src.models.decisions.approvals import ChangeRule
 from src.services.decisions import approvals
 from src.services.decisions.approval_kinds.access_requests import (
     CHANGE_DECIDER,

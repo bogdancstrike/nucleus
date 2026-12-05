@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.work.kanban.access import _board_row, _lane_row, _require_writable
 from src.services.work.kanban.serializers import _lane
 from src.services.work.kanban.vocabulary import MAX_LANES
@@ -13,7 +13,7 @@ from src.services.work.kanban import inputs
 
 def create_lane(session, board_id: Any, payload: Any, *, principal) -> dict[str, Any]:
     """A column somebody named. The thing `/tasks` deliberately cannot do."""
-    from src.models.kanban import BoardLane
+    from src.models.work.kanban import BoardLane
 
     row = _board_row(session, board_id, principal)
     _require_writable(row, principal)

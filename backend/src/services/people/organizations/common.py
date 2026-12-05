@@ -8,8 +8,8 @@ from typing import Any
 from sqlalchemy import Select, select
 
 from src.core import vocabulary
-from src.core.errors import ValidationError
-from src.core.query import Field, FieldSet
+from src.core.http.errors import ValidationError
+from src.core.data.query import Field, FieldSet
 
 #: Reading the structure. The same permission the directory needs: where
 #: somebody sits is directory information.

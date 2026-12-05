@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from src.core import vocabulary
-from src.core.query import Field, FieldSet
+from src.core.data.query import Field, FieldSet
 from src.models.business import Ticket
 from src.services.records.explorer.common import common_fields as _common
 from src.services.records.explorer.model import Identity, Resource, Writable

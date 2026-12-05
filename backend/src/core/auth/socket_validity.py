@@ -29,7 +29,7 @@ def still_valid(claims: dict[str, Any], *, at: float | None = None) -> bool:
         return True
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import UserSession
 
     try:

@@ -6,14 +6,14 @@ from typing import Any
 
 from sqlalchemy import and_, func, or_, select
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 from src.services.collaboration.chat.access import RESOURCE, USE, _member
 from src.services.collaboration.chat.unread_counts import _unread
 
 
 def channels(session, args, *, principal) -> dict[str, Any]:
     """Every conversation this person is in, and the public ones they could join."""
-    from src.models.collab import ChatChannel, ChatMember
+    from src.models.collaboration.chat import ChatChannel, ChatMember
 
     principal.require(USE)
     me = principal.user_id

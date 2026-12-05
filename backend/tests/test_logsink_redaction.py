@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.logsink.redaction import redact_path, redact_query
+from src.core.runtime.logsink.redaction import redact_path, redact_query
 
 
 def test_share_and_webhook_tokens_are_cut_to_a_stub():
@@ -19,7 +19,7 @@ def test_credential_parameters_lose_their_values():
 
 
 def test_the_logged_row_is_redacted(app):
-    from src.core.logsink.describing import _describe
+    from src.core.runtime.logsink.describing import _describe
 
     with app.test_request_context("/platform/public/dashboards/LongSecretToken/view?signature=zzz"):
         row = _describe(200)

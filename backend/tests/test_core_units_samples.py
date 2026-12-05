@@ -8,8 +8,8 @@ import pytest
 @pytest.mark.database
 def test_every_dataset_profiles_and_samples(client, monkeypatch):
     """Profiled directly, past the cache — a warm Redis would otherwise skip it."""
-    from src.core.db import session_scope
-    from src.core.errors import ValidationError
+    from src.core.data.db import session_scope
+    from src.core.http.errors import ValidationError
     from src.services.records import catalog
     from src.services.records.explorer import resources
 

@@ -16,9 +16,9 @@ from tests.work_planning_support import (  # noqa: F401
 
 
 def test_a_recurring_task_makes_its_next_copy_when_due(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     headers = _as(monkeypatch)
     source = _task(client, headers, "Recurring report", start_date=_day(-3), due_date=_day(-2),
@@ -102,8 +102,8 @@ def test_the_seed_plans_work_and_runs_twice_without_duplicating(engine):
     from sqlalchemy import delete, func
     from sqlalchemy.orm import Session
 
-    from src.models.planning import Sprint, SprintSnapshot
-    from src.models.planning_templates import TaskTemplate
+    from src.models.work.planning import Sprint, SprintSnapshot
+    from src.models.work.templates import TaskTemplate
     from src.seed import planning
 
     with Session(engine) as session:

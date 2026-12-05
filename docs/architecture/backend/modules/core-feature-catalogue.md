@@ -1,11 +1,11 @@
-# `src/core/feature_catalogue`
+# `src/core/runtime/feature_catalogue`
 
 The feature catalogue — every switchable feature, and everything it controls (§27).
 
 One declaration per feature, and it is the **single source of truth** for:
 
 * the seeded `feature_flags` rows and the `--sync-flags` repair (`seed/`),
-* which API endpoints refuse when the flag is off (`core/features.py`, which
+* which API endpoints refuse when the flag is off (`core/runtime/features.py`, which
   reads `endpoints` against `maps/endpoint.json` at boot),
 * which background jobs and live-channel messages are skipped,
 * and what the administration screen says will disappear when somebody turns

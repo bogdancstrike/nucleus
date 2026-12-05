@@ -7,10 +7,10 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import iso, now
-from src.core.errors import ConflictError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ConflictError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.services.platform.api_clients.credentials import PERMISSION
 from src.services.platform.api_clients.client_secrets import credential_state, summarise_credential
 from src.services.platform.api_clients.client_access import _managed_client, _require_owner

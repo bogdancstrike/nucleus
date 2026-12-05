@@ -3,7 +3,7 @@ See docs/architecture/backend/exports.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "policy": ("PERMISSION", "KIND", "QUEUE", "DEFAULT_MAX_ROWS", "DEFAULT_RETENTION_DAYS", "MAX_PENDING_PER_PERSON", "_PENDING", "STALL_AFTER_SECONDS", "_setting", "max_rows", "retention_days", "expires_at", "_expired", "stalled"),

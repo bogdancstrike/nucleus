@@ -87,7 +87,7 @@ def test_an_audit_row_rolls_back_with_the_change_it_describes():
     from sqlalchemy import func, select
 
     from src.core import audit
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import AuditLog
 
     label = f"rollback probe {uuid4()}"

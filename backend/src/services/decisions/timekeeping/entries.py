@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
-from src.core.pagination import envelope, parse_page, parse_uuid
-from src.models.timekeeping import TimeEntry
+from src.core.utils.clock import now
+from src.core.utils.pagination import envelope, parse_page, parse_uuid
+from src.models.decisions.timekeeping import TimeEntry
 from src.services.decisions.timekeeping.common import APPROVE, TRACK, _day, _person_for
 from src.services.decisions.timekeeping.entry_rows import serialize
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Any
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.analytics.overview.measures import _count
 
 

@@ -7,7 +7,7 @@ from dataclasses import field as dataclass_field
 from datetime import timedelta
 from typing import Any, Callable
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.services.records.explorer import Resource
 
 VIEW_PERMISSION = "records.view"

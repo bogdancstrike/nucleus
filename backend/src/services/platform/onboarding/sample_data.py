@@ -9,10 +9,10 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.repository import found_or_404
-from src.models.onboarding import SampleRecord
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.data.repository import found_or_404
+from src.models.personal.onboarding import SampleRecord
 from src.services.platform.onboarding.steps import SAMPLE_PERMISSION
 
 CUSTOMERS = ("Halvorsen Logistics", "Bright Harbor Foods", "Kestrel Analytics", "Mosaic Health Partners",

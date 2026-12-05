@@ -164,14 +164,14 @@ seeded database:
 
 | endpoint | before | after | change |
 |---|---|---|---|
-| `GET /admin/flags` | ≈220 ms (18 000 `owner_of` calls) | ≈10 ms | endpoint ownership computed once per process (`core/features/endpoints.py`) |
+| `GET /admin/flags` | ≈220 ms (18 000 `owner_of` calls) | ≈10 ms | endpoint ownership computed once per process (`core/runtime/features/endpoints.py`) |
 | `GET /api/work/sprints` | 53 statements for 24 sprints | ≤12 (budgeted) | scopes and projects in one query each (`services/work/sprints`) |
 | `GET /api/relationships/network` | ≈100 ms, dataset declarations rebuilt ~300×/request | declarations built once | `explorer/registry._resources` memoised |
 | `GET /api/announcements` | every reader's receipt loaded per notice | not loaded | `Announcement.receipts` no longer `selectin` |
 | newest-first lists (`apply_sort`) | `DESC NULLS LAST` on NOT NULL columns → seq scan + sort (5.4 ms on 62k logs) | index scan backward (0.08 ms) | nulls clause only on nullable columns |
 
 | `GET /api/customer-health`, `GET /api/contracts` | whole book/table loaded, filtered, sorted and paged in Python | counted, summed, sorted and paged in SQL (identical answers; budgets 15 and 9) | `customer_health/portfolio_view.portfolio`, `contracts/pipeline.listing` |
-| `GET /admin/logs` facets | five GROUP BYs over every line kept (164k) | over the newest 20 000 matching lines (`facet_window` in the envelope) | `core/query.facets_for(newest=…)` |
+| `GET /admin/logs` facets | five GROUP BYs over every line kept (164k) | over the newest 20 000 matching lines (`facet_window` in the envelope) | `core/data/query.facets_for(newest=…)` |
 | `GET /api/relationships/overview` | ~66 statements (a count per entity and per foreign key) | 28 (one count per entity, links counted in the same scan) | `relationships/relation_map` |
 
 Left, measured but not changed: the default `lazy="joined"` chains on

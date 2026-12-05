@@ -7,10 +7,10 @@ from decimal import Decimal
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.business import Task
-from src.models.planning import TaskWatcher
-from src.models.planning_templates import TaskLaneSetting, TaskTemplate
+from src.models.work.planning import TaskWatcher
+from src.models.work.templates import TaskLaneSetting, TaskTemplate
 from src.seed.planning.templates import TEMPLATES
 
 

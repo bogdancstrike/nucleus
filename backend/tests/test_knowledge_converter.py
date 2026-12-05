@@ -74,7 +74,7 @@ def test_citations_are_renumbered_by_first_appearance():
 
 
 def test_the_vector_type_round_trips():
-    from src.models.vector import Vector, from_text, to_text
+    from src.models.content.vector import Vector, from_text, to_text
 
     assert to_text([1, 2.5]) == "[1.0,2.5]" and to_text(None) is None and to_text("[1]") == "[1]"
     assert from_text("[1,2.5]") == [1.0, 2.5] and from_text(None) is None
@@ -87,7 +87,7 @@ def test_the_vector_type_round_trips():
 
 @pytest.mark.database
 def test_a_document_over_the_converter_limit_is_refused(client, monkeypatch, fake_ai):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import FileObject
 
     headers = _as(monkeypatch)

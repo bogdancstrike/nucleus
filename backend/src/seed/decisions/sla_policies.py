@@ -6,12 +6,12 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.decisions.time_entries import _holidays
 
 
 def populate_sla(session) -> dict[str, int]:
-    from src.models.sla import BusinessCalendar, SlaPolicy, TicketSla
+    from src.models.decisions.sla import BusinessCalendar, SlaPolicy, TicketSla
     from src.services.decisions import sla
 
     if session.scalar(select(func.count()).select_from(SlaPolicy).where(SlaPolicy.deleted_at.is_(None))):

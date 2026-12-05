@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, TypeVar
 
-from src.core.errors import NotFoundError
+from src.core.http.errors import NotFoundError
 
 T = TypeVar("T")
 
@@ -34,6 +34,6 @@ def get_or_404(session, model: type[T], key: Any, message: str, *, live: bool = 
     """`session.get(model, key)`, or a `NotFoundError(message)`.
 
     The key is used as given: parse a path parameter with
-    `core.pagination.parse_uuid` first, so a malformed id stays a 400.
+    `core.utils.pagination.parse_uuid` first, so a malformed id stays a 400.
     """
     return found_or_404(session.get(model, key), message, live=live, details=details)

@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.collaboration.mail.rows import _recount, _thread_row
 from src.services.collaboration.mail.serializers import _thread
 from src.services.collaboration.mail.validation import _movable, _validated_labels
-from src.core.value_cleaners import flag_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def update_thread(session, thread_id: Any, payload: dict[str, Any], *, principal):

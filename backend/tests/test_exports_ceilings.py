@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core import export as writer
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.files import export as writer
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.transfer import exports as service
 from tests.exports_support import (  # noqa: F401
     EXPORTS,
@@ -79,7 +79,7 @@ def test_a_pending_export_that_is_too_old_reads_as_stalled(client, monkeypatch):
             row.created_at = row.created_at - timedelta(hours=3)
             assert service.stalled(row) is True
 
-        # `core/background` loses in-flight work when the process restarts, so
+        # `core/runtime/background` loses in-flight work when the process restarts, so
         # a QUEUED row nothing will ever pick up is a state this platform
         # genuinely produces. A spinner that never stops is the wrong answer.
         again = client.get(f"{EXPORTS}/{body['id']}", headers=headers).get_json()

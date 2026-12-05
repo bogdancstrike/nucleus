@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 VIEW = "records.view"
 

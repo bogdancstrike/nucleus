@@ -9,10 +9,10 @@ from __future__ import annotations
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import aliased
 
-from src.seed.runner import checks_people as people
-from src.seed.runner import checks_consistency
-from src.seed.runner import checks_records as records
-from src.seed.runner import checks_imports
+from src.seed.runner.checks import people
+from src.seed.runner.checks import consistency as checks_consistency
+from src.seed.runner.checks import records
+from src.seed.runner.checks import imports as checks_imports
 
 #: The checks, in the order their findings are reported.
 CHECKS = (

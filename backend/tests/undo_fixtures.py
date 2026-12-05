@@ -36,7 +36,7 @@ def _undo_log(has_database):
     from sqlalchemy.engine import Engine
 
     import src.models as models
-    from src.core.db import get_engine
+    from src.core.data.db import get_engine
     from tests.undo_log import LOG
 
     engine = get_engine()
@@ -83,7 +83,7 @@ def _remove_what_the_test_created(_undo_log):
 def _flags_as_shipped(_undo_log, monkeypatch):
     """Every feature flag reads as on — unless this test changed it.
 
-    The flag gate (`core/features`) reads the shared database, where people
+    The flag gate (`core/runtime/features`) reads the shared database, where people
     switch features off on purpose (that is what a flag is for, and the UI
     audits toggle every one). A suite that obeyed those switches would fail
     whenever somebody was using the flags screen. So a flag row this test did
@@ -96,7 +96,7 @@ def _flags_as_shipped(_undo_log, monkeypatch):
         return
     from dataclasses import fields, replace
 
-    from src.core import features
+    from src.core.runtime import features
     from tests.undo_log import LOG
 
     real = features._read_rows
@@ -109,7 +109,7 @@ def _flags_as_shipped(_undo_log, monkeypatch):
         if touched:
             from sqlalchemy import select
 
-            from src.core.db import session_scope
+            from src.core.data.db import session_scope
             from src.models.platform import FeatureFlag
 
             with session_scope() as session:

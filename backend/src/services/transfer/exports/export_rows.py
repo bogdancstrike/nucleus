@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso
-from src.core.errors import ValidationError
+from src.core.utils.clock import iso
+from src.core.http.errors import ValidationError
 from src.services.records import explorer
 from src.services.transfer.exports.policy import _expired, expires_at, stalled
 
@@ -45,7 +45,7 @@ def _serialise(row, *, days: int) -> dict[str, Any]:
         "attempt": row.attempt,
         "max_attempts": row.max_attempts,
         "error_message": row.error_message,
-        # Which of `core/background`'s mechanisms produced it, so a slow export
+        # Which of `core/runtime/background`'s mechanisms produced it, so a slow export
         # can be read for what it is rather than guessed at.
         "ran_as": result.get("ran_as") or "",
         "expires_at": iso(expiry) if expiry else None,

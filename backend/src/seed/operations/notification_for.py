@@ -12,7 +12,7 @@ def _feature_flags(world: World) -> None:
     rng = world.rng.derive("flags")
     admins = [u for u in world.users if u.id in {p.id for p in world.personas.values()}]
 
-    from src.core.feature_catalogue import FEATURES
+    from src.core.runtime.feature_catalogue import FEATURES
 
     # Every flag is seeded at its catalogue default — on at a hundred per cent
     # for a shipped feature. A rollout percentage is how a team ships

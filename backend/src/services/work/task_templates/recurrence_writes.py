@@ -7,18 +7,18 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.work.sprints import MANAGE
 from src.services.work.task_templates.template_store import FREQUENCIES, UNITS
 from src.services.work.timeline import _task, as_day
 from src.services.work.task_templates.recurrence_rules import describe_rule, next_after
-from src.core.cleaners import string_of
-from src.core.value_cleaners import flag_of
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     principal.require(MANAGE)
     task = _task(session, task_id)
@@ -74,7 +74,7 @@ def set_recurrence(session, task_id: Any, payload: Any, *, principal) -> dict[st
 
 
 def clear_recurrence(session, task_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning_templates import TaskRecurrence
+    from src.models.work.templates import TaskRecurrence
 
     principal.require(MANAGE)
     task = _task(session, task_id)

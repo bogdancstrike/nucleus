@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records import writes as record_writes
 from src.services.records.explorer import resource_for
 from src.services.work.timeline.spans import as_day, at_midnight, span_of, violates
@@ -16,7 +16,7 @@ from src.services.work.timeline.downstream import _shift_downstream, _task
 
 def schedule(session, task_id: Any, payload: Any, *, principal) -> dict[str, Any]:
     """Move or resize a bar; optionally push everything downstream along."""
-    from src.models.planning import TaskDependency
+    from src.models.work.planning import TaskDependency
 
     resource = resource_for("task", principal=principal)
     principal.require(record_writes.UPDATE_PERMISSION)

@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.records.saved_searches.access import SHARE_PERMISSION, _owned_visible
 from src.services.records.saved_searches.serializers import (
     _member_ids,

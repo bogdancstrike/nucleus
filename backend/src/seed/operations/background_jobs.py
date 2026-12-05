@@ -82,7 +82,7 @@ def background_job(rng, *, index: int, status: str, users, scheduled_tasks, fres
         # string somebody quotes back ("EXP-000012 downloaded empty") — and
         # because an export a person requests has to be indistinguishable from
         # a seeded one or the demo splits into "the real ones and mine".
-        # Sparse within its own prefix, which `core/naming` is fine with: the
+        # Sparse within its own prefix, which `core/utils/naming` is fine with: the
         # next one is `MAX(reference) + 1`, not a count.
         reference=reference("EXP" if kind == "EXPORT" else "JOB", index + 1, width=6),
         name=f"{kind.title()} — {rng.pick(('projects', 'orders', 'tickets', 'customers', 'tasks', 'audit log'))}",

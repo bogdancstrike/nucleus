@@ -29,7 +29,7 @@ def test_dashboard_requires_record_access(client, monkeypatch):
 
 @pytest.mark.database
 def test_panels_reconcile_with_the_selected_period(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Order, Ticket
 
     response = client.get(f"{PREFIX}/summary?period=current_year", headers=authenticate(monkeypatch))
@@ -85,7 +85,7 @@ def test_a_deleted_record_is_gone_from_every_number(client, monkeypatch):
     them, and every number is back where it started. A new aggregate that
     forgets the filter fails this without anybody thinking to add a case.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
     from src.models.platform import ActivityEntry, AuditLog
 
@@ -139,7 +139,7 @@ def test_a_deleted_record_is_gone_from_every_number(client, monkeypatch):
 
 @pytest.mark.database
 def test_no_tickets_does_not_claim_perfect_sla_compliance():
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Ticket
     from src.services.analytics.overview import _sla_gauge
 

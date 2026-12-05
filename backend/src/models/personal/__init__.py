@@ -1,4 +1,4 @@
-"""Personal and shared things: saved searches, reports, dashboards, favourites, sharing.
+"""Personal and shared things: saved searches, reports, dashboards, favourites, sharing, onboarding progress.
 
 Every submodule is imported here: importing the package registers all its tables."""
 

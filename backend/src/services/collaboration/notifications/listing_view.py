@@ -8,10 +8,10 @@ from uuid import UUID
 from sqlalchemy import case, distinct, func, select
 from sqlalchemy.orm import aliased
 
-from src.core.clock import now
-from src.core.errors import NotFoundError
-from src.core.pagination import Page, envelope, parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import Page, envelope, parse_uuid
+from src.core.data.repository import found_or_404
 from src.services.collaboration.notifications.counting import (
     CATEGORIES,
     SEVERITIES,

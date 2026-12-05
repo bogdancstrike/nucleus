@@ -24,7 +24,7 @@ def test_a_period_name_resolves_to_one_window():
 
 
 def test_an_unknown_period_is_refused_with_the_ones_that_exist():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
     from src.services.analytics.analysis import period_window
 
     with pytest.raises(ValidationError) as raised:

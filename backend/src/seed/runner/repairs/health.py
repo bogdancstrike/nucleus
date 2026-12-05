@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.support import Rng
 
 
@@ -55,7 +55,7 @@ def _history_is_stale(history, anchor) -> bool:
     8h, 1d and 7d windows — so `sync_health` used to call it "already has a
     month of history" and leave every chart on `/admin/health` blank.
     """
-    from src.core.clock import parse
+    from src.core.utils.clock import parse
 
     readings = [parse(str(point.get("at") or "")) for point in history if isinstance(point, dict)]
     newest = max((at for at in readings if at is not None), default=None)

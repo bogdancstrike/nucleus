@@ -3,7 +3,7 @@ See docs/architecture/backend/timeline.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "spans": ("MAX_BARS", "GROUPINGS", "CLOSED", "as_day", "at_midnight", "span_of", "violates"),

@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.feature_catalogue import FEATURES_BY_KEY
-from src.core.features.flag_cache import FlagState, snapshot
-from src.core.features.evaluation import state_on
+from src.core.runtime.feature_catalogue import FEATURES_BY_KEY
+from src.core.runtime.features.flag_cache import FlagState, snapshot
+from src.core.runtime.features.evaluation import state_on
 
 
 def _group_ids(user_id) -> tuple[str, ...]:
     """The ids *and* names of a person's groups, for group targeting."""
     from sqlalchemy import text
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
 
     try:
         with session_scope() as session:

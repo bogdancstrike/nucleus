@@ -39,7 +39,7 @@ def created_searches(has_database):
         return
     from sqlalchemy import delete as sql_delete
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.personal import ResourceShare, SavedSearch
 
     with session_scope() as session:
@@ -67,7 +67,7 @@ def preserved_defaults(has_database):
         yield
         return
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.personal import SavedSearch
 
     with session_scope() as session:

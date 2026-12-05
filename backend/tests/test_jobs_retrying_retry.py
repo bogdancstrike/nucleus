@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from src.core import vocabulary
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import jobs as service
 from tests.jobs_support import (  # noqa: F401
     JOBS,

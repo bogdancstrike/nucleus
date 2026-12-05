@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import UTC
 from typing import Any
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.rules import MAX_DEPTH, MAX_RULES, compile_tree
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.data.rules import MAX_DEPTH, MAX_RULES, compile_tree
 from src.services.ai.filters.values import _flat, coerce_values
 from src.services.ai.filters.vocabulary import (
     BUILDER_OPERATOR,

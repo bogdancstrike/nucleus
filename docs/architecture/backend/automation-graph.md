@@ -19,7 +19,7 @@ throw away the branch somebody drew.
 
 **The engine walks sets, not records.** A condition node is one `SELECT … WHERE
 id IN (…) AND <predicate>` over every record that reached it, compiled by
-`core/rules` exactly as the advanced search compiles it. So a scheduled run over
+`core/data/rules` exactly as the advanced search compiles it. So a scheduled run over
 five hundred records is a handful of queries, and the condition a reader sees
 on a node is provably the SQL that decided the path.
 

@@ -7,8 +7,8 @@ import uuid
 import pytest
 
 from src.core import vocabulary
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.platform import system_logs as service
 from tests.logs_support import (  # noqa: F401
     LOGS,

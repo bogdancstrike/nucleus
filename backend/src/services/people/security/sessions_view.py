@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import Select, select
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.models.identity import UserSession
 
 #: How far back the sign-in history reaches on this page.

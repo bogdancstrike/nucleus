@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-from src.core.features.flag_cache import FlagState
+from src.core.runtime.features.flag_cache import FlagState
 
 
 def evaluate(

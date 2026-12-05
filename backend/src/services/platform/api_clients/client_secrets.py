@@ -6,7 +6,7 @@ import hashlib
 import secrets
 from typing import Any
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 
 
 #: How long a rotated-out credential keeps working.

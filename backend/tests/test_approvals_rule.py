@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.approvals_support import APPROVALS, PREFIX, _ticket_id, _value, as_  # noqa: F401
 
 pytestmark = pytest.mark.database
@@ -97,7 +97,7 @@ def test_a_rule_that_cannot_work_is_refused(client, as_, payload):
 
 
 def test_rule_matching_covers_every_operator():
-    from src.models.approvals import ChangeRule
+    from src.models.decisions.approvals import ChangeRule
     from src.services.decisions.approval_kinds import _matches
 
     assert _matches(ChangeRule(operator="ANY"), 1, 2)

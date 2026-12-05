@@ -8,9 +8,9 @@ from typing import Any
 from sqlalchemy import func, select
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ConflictError, ValidationError
-from src.models.timekeeping import TimeEntry, Timesheet
+from src.core.utils.clock import now
+from src.core.http.errors import ConflictError, ValidationError
+from src.models.decisions.timekeeping import TimeEntry, Timesheet
 from src.services.decisions import approvals
 from src.services.decisions.approvals import Provider
 from src.services.decisions.timekeeping.common import (
@@ -28,7 +28,7 @@ from src.services.decisions.timekeeping.approval_hooks import (
     _describe_timesheet,
     _withdraw_timesheet,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def submit_week(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:

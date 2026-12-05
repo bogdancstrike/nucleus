@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.export import CONTENT_TYPES, FORMATS, MAX_ROWS, MAX_XLSX_ROWS, limit_for
-from src.core.query import count_of
+from src.core.files.export import CONTENT_TYPES, FORMATS, MAX_ROWS, MAX_XLSX_ROWS, limit_for
+from src.core.data.query import count_of
 from src.models.platform import BackgroundJob
 from src.services.records import explorer
 from src.services.transfer.exports.policy import (
@@ -118,7 +118,7 @@ def estimate(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         "maximum": ceiling,
         "streams_up_to": MAX_ROWS,
         # What the page should do with it: download it now, or queue it. The
-        # streaming ceiling is `core/export`'s own, asked of it rather than
+        # streaming ceiling is `core/files/export`'s own, asked of it rather than
         # restated, so the answer here and the refusal there agree.
         "can_stream": total <= limit_for(plan.fmt),
         "can_queue": total <= ceiling,

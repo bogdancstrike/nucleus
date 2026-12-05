@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.cleaners import text
-from src.core.errors import ValidationError
-from src.core.validation import Field, Schema
-from src.core.value_cleaners import flag
+from src.core.utils.cleaners import text
+from src.core.http.errors import ValidationError
+from src.core.utils.validation import Field, Schema
+from src.core.utils.value_cleaners import flag
 from tests.mail_support import THREADS, _compose
 from tests.personas import PREFIX, as_each
 

@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ConflictError, ForbiddenError, NotFoundError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.http.errors import ConflictError, ForbiddenError, NotFoundError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 
 RESOURCE = "chat_channel"
 
@@ -20,7 +20,7 @@ VISIBILITIES = ("PUBLIC", "PRIVATE")
 
 
 def _channel(session, channel_id: Any):
-    from src.models.collab import ChatChannel
+    from src.models.collaboration.chat import ChatChannel
 
     row = get_or_404(
         session,
@@ -45,7 +45,7 @@ def authorise_read(session, channel_id: Any, principal) -> None:
 
 
 def authorise_write(session, channel_id: Any, principal) -> None:
-    from src.models.collab import ChatMember
+    from src.models.collaboration.chat import ChatMember
 
     row = _channel(session, channel_id)
     if row.archived_at is not None:
@@ -60,7 +60,7 @@ def authorise_write(session, channel_id: Any, principal) -> None:
 
 
 def label(session, channel_id: Any) -> str:
-    from src.models.collab import ChatChannel
+    from src.models.collaboration.chat import ChatChannel
 
     row = session.get(ChatChannel, channel_id)
     if row is None:
@@ -70,7 +70,7 @@ def label(session, channel_id: Any) -> str:
 
 def readers(session, channel_id: Any) -> set[str] | None:
     """Who may read this conversation: None when anybody may (a public channel)."""
-    from src.models.collab import ChatChannel
+    from src.models.collaboration.chat import ChatChannel
 
     row = session.get(ChatChannel, channel_id)
     if row is not None and row.visibility == "PUBLIC" and row.kind == "CHANNEL":
@@ -79,7 +79,7 @@ def readers(session, channel_id: Any) -> set[str] | None:
 
 
 def audience(session, channel_id: Any) -> list[str]:
-    from src.models.collab import ChatMember
+    from src.models.collaboration.chat import ChatMember
 
     return [
         str(user_id)

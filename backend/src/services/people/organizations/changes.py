@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit, vocabulary
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.people.organizations.common import (
     MANAGE_PERMISSION,
     VIEW_PERMISSION,
@@ -14,7 +14,7 @@ from src.services.people.organizations.common import (
 )
 from src.services.people.organizations.org_summary import _people_by_organization, summarise
 from src.services.people.organizations.listing_view import _organization
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def update(session, organization_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:

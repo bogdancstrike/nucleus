@@ -1,4 +1,4 @@
-"""`core.repository`: one way to say "that row does not exist"."""
+"""`core.data.repository`: one way to say "that row does not exist"."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.core.errors import NotFoundError
-from src.core.repository import found_or_404, get_or_404, is_missing
+from src.core.http.errors import NotFoundError
+from src.core.data.repository import found_or_404, get_or_404, is_missing
 
 
 class _Session:

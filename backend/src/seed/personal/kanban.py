@@ -28,7 +28,7 @@ def _kanban(world: World) -> None:
     computes nothing from those, but every report does — and a dataset where
     they disagree is a dataset that makes the reports look broken.
     """
-    from src.models.kanban import Board, BoardLane
+    from src.models.work.kanban import Board, BoardLane
 
     rng = world.rng.derive("kanban")
     audience = _audience(world)

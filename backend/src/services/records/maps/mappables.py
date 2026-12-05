@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from src.core import geography
+from src.core.utils import geography
 from src.services.records.explorer import resource_for
 
 #: What a dataset can be measured by on a map. `count` measures rows; anything

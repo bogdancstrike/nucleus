@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.automation import graph as graphs
 from tests.automation_graph_support import _graph  # noqa: F401
 

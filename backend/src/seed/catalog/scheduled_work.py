@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.core.feature_catalogue import FEATURES as _CATALOGUE
+from src.core.runtime.feature_catalogue import FEATURES as _CATALOGUE
 
 
 JOB_ERRORS: tuple[str, ...] = (

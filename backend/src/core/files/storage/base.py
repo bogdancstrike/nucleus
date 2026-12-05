@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, BinaryIO, Protocol
 
-from src.core.errors import ServiceUnavailableError
+from src.core.http.errors import ServiceUnavailableError
 
 #: How long the API waits on object storage. botocore's defaults are a 60 s
 #: connect timeout and several retries, so with MinIO down a download link sat

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core import storage
-from src.core.db import session_scope
+from src.core.files import storage
+from src.core.data.db import session_scope
 from tests.exports_support import (  # noqa: F401
     EXPORTS,
     _artifact,

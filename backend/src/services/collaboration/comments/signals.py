@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso, now
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso, now
+from src.core.utils.pagination import parse_uuid
 from src.models.content import Comment
 from src.services.collaboration.comments.access import _link_for, _target
 from src.services.collaboration.comments.commentable import Commentable
@@ -51,7 +51,7 @@ def _mark(session, user_id, resource_type: str, resource_id: str, moment) -> Non
     """Upsert one "read up to here", never moving it backwards."""
     from sqlalchemy.dialects.postgresql import insert
 
-    from src.models.collab import ThreadRead
+    from src.models.collaboration.chat import ThreadRead
 
     statement = insert(ThreadRead).values(
         user_id=user_id, resource_type=resource_type, resource_id=resource_id, last_read_at=moment,
@@ -68,7 +68,7 @@ def _mark(session, user_id, resource_type: str, resource_id: str, moment) -> Non
 def _touch(session, resource, record_id, moment) -> None:
     """A channel remembers when it last spoke, so its list sorts by activity."""
     if isinstance(resource, Commentable) and resource.key == "chat_channel":
-        from src.models.collab import ChatChannel
+        from src.models.collaboration.chat import ChatChannel
 
         channel = session.get(ChatChannel, record_id)
         if channel is not None:

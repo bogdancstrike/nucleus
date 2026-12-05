@@ -6,7 +6,7 @@ from datetime import timedelta
 
 import pytest
 
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from tests.announcements_support import DRAFTS, FEED, PREFIX, _authenticate, _notice  # noqa: F401
 
 

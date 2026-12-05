@@ -58,7 +58,7 @@ def test_a_closed_form_says_so(client, as_):
 
 
 def test_expired_and_malformed_challenges_are_refused():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
     from src.services.decisions import forms
 
     with pytest.raises(ValidationError):
@@ -71,7 +71,7 @@ def test_expired_and_malformed_challenges_are_refused():
 
 
 def test_a_solved_challenge_is_good_for_one_submission(client, as_):
-    from src.core import cache
+    from src.core.data import cache
 
     if cache.client() is None:
         pytest.skip("needs Redis to remember spent challenges")

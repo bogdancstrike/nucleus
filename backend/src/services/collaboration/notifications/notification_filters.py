@@ -6,7 +6,7 @@ from uuid import UUID
 
 from sqlalchemy import String, cast, func, or_
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 
 def _clauses(user_id: UUID, args) -> list:

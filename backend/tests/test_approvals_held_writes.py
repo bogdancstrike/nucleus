@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.approvals_support import APPROVALS, PREFIX, _priority_rule, _ticket_id, _value, as_  # noqa: F401
 
 pytestmark = pytest.mark.database
@@ -40,7 +40,7 @@ def test_publishing_a_report_needs_approval_and_then_happens(client, as_):
 
 
 def test_an_unknown_kind_is_a_clear_error():
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
     from src.services.decisions import approvals
 
     with pytest.raises(ValidationError):

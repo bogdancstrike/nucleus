@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core import cache
-from src.core.clock import iso, now
+from src.core.data import cache
+from src.core.utils.clock import iso, now
 from src.services.people.profile.activity_trail import _heatmap, _touches
 
 #: How far back the throughput chart looks, in weeks.

@@ -7,9 +7,9 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.clock import iso
-from src.core.errors import NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso
+from src.core.http.errors import NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.models.personal import Favorite
 from src.services.records.favorites.favorite_state import MAX_FAVORITES, bookmarkable
 

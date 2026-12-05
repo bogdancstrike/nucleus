@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import iso, now
-from src.core.errors import NotFoundError, ValidationError
-from src.models.onboarding import OnboardingStep
+from src.core.utils.clock import iso, now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.models.personal.onboarding import OnboardingStep
 from src.services.platform.onboarding.steps import (
     CARD_KEY,
     SAMPLE_PERMISSION,

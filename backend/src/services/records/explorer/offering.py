@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.query import count_of
+from src.core.data.query import count_of
 from src.services.records.explorer.querying import _base_statement
 from src.services.records.explorer.registry import resources
 

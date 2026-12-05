@@ -28,7 +28,7 @@ def test_catalogue_is_live_and_drives_the_query_contract(client, monkeypatch):
 
 @pytest.mark.database
 def test_query_combines_simple_and_nested_conditions_in_sql(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     with session_scope() as session:

@@ -16,7 +16,7 @@ having at all.
 `Check` carries the same `filters` a reader could type into the URL bar, and
 both the count and the *link* come from them — so "42 unassigned open tickets"
 opens exactly the forty-two rows it counted, through `apply_filters` and
-`core/query`'s operator vocabulary. A count nobody can open is a count nobody
+`core/data/query`'s operator vocabulary. A count nobody can open is a count nobody
 can fix, and a count computed by one query and linked to another is a count
 that will eventually disagree with its own list.
 

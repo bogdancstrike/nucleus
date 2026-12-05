@@ -1,4 +1,4 @@
-"""Content: files and folders, mail, comments and tags.
+"""Content: files and folders, mail, comments and tags, knowledge collections and the `vector` column type.
 
 Every submodule is imported here: importing the package registers all its tables."""
 

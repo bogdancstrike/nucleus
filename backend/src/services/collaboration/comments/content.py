@@ -6,15 +6,15 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.models.content import Comment
 from src.services.collaboration.comments.targets import (
     _MENTION,
     MAX_ATTACHMENTS,
     MAX_BODY,
 )
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def _body(payload: dict[str, Any], *, allow_empty: bool = False) -> str:

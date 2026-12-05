@@ -6,9 +6,9 @@ from typing import Any
 
 from sqlalchemy import and_, not_, or_
 
-from src.core.errors import ValidationError
-from src.core.query import FieldSet, build_predicate, canonical_operator
-from src.core.rules.rule_parts import _VALUELESS, _children, _rule_parts
+from src.core.http.errors import ValidationError
+from src.core.data.query import FieldSet, build_predicate, canonical_operator
+from src.core.data.rules.rule_parts import _VALUELESS, _children, _rule_parts
 
 #: A tree deep enough to be a denial-of-service rather than a question.
 MAX_DEPTH = 12

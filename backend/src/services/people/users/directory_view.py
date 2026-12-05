@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from src.core.pagination import envelope, parse_page
-from src.core.query import (
+from src.core.utils.pagination import envelope, parse_page
+from src.core.data.query import (
     Field,
     FieldSet,
     apply_filters,

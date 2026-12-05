@@ -49,7 +49,7 @@ def test_it_explains_why_the_reader_can_do_what_they_can(client, monkeypatch):
     assert set(access["from_groups_only"]) <= set(access["effective"])
 
     # And it is the administrator's own answer, not a second opinion.
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.services.people import users
 
     with session_scope() as session:

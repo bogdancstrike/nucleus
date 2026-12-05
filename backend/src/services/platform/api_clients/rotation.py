@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import iso, now
-from src.core.errors import ConflictError, NotFoundError
-from src.core.pagination import parse_uuid
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ConflictError, NotFoundError
+from src.core.utils.pagination import parse_uuid
 from src.services.platform.api_clients.credentials import PERMISSION
 from src.services.platform.api_clients.client_secrets import (
     ROTATION_GRACE_DAYS,
@@ -16,7 +16,7 @@ from src.services.platform.api_clients.client_secrets import (
     summarise_credential,
 )
 from src.services.platform.api_clients.client_access import _managed_client
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def rotate(session, client_id: str, payload: dict[str, Any], *, principal) -> dict[str, Any]:

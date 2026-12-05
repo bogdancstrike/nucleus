@@ -80,7 +80,7 @@ def publish_to_user(user_id: UUID | str, payload: dict[str, Any]) -> int:
 
     delivered = _deliver_locally(str(user_id), payload)
 
-    from src.core import cache
+    from src.core.data import cache
 
     client = cache.client()
     if client is not None:
@@ -114,7 +114,7 @@ def publish_to_all(payload: dict[str, Any]) -> int:
 
     delivered = _deliver_to_everyone(payload)
 
-    from src.core import cache
+    from src.core.data import cache
 
     client = cache.client()
     if client is not None:

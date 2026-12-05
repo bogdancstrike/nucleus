@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from src.core.errors import ForbiddenError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.http.errors import ForbiddenError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 
 
 def _client(session, client_id: str):

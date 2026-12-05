@@ -7,8 +7,8 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.records.explorer import resource_for
 from src.services.records.tags.checks import _wanted
 from src.services.records.tags.tag_records import _record

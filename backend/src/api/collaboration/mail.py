@@ -19,10 +19,10 @@ from typing import Any
 
 from src.api.handler import Call, endpoint
 from src.core.auth import me, optional_json_object, requires
-from src.core.db import session_scope
-from src.core.pagination import parse_page
+from src.core.data.db import session_scope
+from src.core.utils.pagination import parse_page
 from src.services.collaboration import mail as service
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 @requires("mail.access")

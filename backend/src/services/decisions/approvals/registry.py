@@ -7,10 +7,10 @@ from typing import Any, Callable
 
 from sqlalchemy import func, or_, select
 
-from src.core.clock import iso, now
-from src.core.errors import ValidationError
-from src.core.naming import identifier, sequence_of
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import iso, now
+from src.core.http.errors import ValidationError
+from src.core.utils.naming import identifier, sequence_of
+from src.models.decisions.approvals import ApprovalRequest
 
 REFERENCE_PREFIX = "APR"
 

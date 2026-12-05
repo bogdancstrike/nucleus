@@ -80,7 +80,7 @@ def test_kanban_lanes_and_cards_check_their_types_too(client, monkeypatch):
 def test_the_inputs_helpers_directly():
     from decimal import Decimal
 
-    from src.core.errors import ValidationError
+    from src.core.http.errors import ValidationError
     from src.services.work.kanban import inputs
 
     assert inputs.text({}, "name", limit=5) == ""

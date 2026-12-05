@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from src.core.cleaners import safe_link
-from src.core.errors import ValidationError
+from src.core.utils.cleaners import safe_link
+from src.core.http.errors import ValidationError
 from tests.personas import PREFIX, as_each
 
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.services.automation.graph.shape import trigger_of
+from src.services.automation.graph.definition.shape import trigger_of
 
 
 def _unrunnable_reports(session) -> list[str]:
@@ -77,9 +77,9 @@ def _unrunnable_automations(session) -> list[str]:
     """
     from sqlalchemy import select as _select
 
-    from src.core.errors import ValidationError
-    from src.core.rules import compile_tree
-    from src.models.automation_graphs import AutomationGraph
+    from src.core.http.errors import ValidationError
+    from src.core.data.rules import compile_tree
+    from src.models.platform.automation_graphs import AutomationGraph
     from src.models.platform import AlertRule
     from src.services.automation.workflows import ACTIONS
     from src.services.records.explorer import resources

@@ -64,7 +64,7 @@ def test_wrong_passwords_from_many_addresses_still_run_out(client, headers, dash
 
 
 def test_a_suspended_owners_link_stops_answering(client, headers, dashboard):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
     from src.services.analytics.dashboard_links import answers
 
@@ -81,7 +81,7 @@ def test_a_suspended_owners_link_stops_answering(client, headers, dashboard):
 
 
 def test_a_widget_that_fails_says_so_in_place(client, headers, dashboard):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.personal import DashboardWidget
 
     with session_scope() as session:

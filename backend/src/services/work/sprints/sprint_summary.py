@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.work.timeline import _person
 from src.services.work.sprints.metrics import _points, _scope, stats
 

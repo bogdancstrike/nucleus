@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core.auth import maybe_me, me, optional, requires
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import health as probes
 
 

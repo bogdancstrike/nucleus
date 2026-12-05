@@ -13,8 +13,8 @@ LEDGER_ONLY = {"feature_flag", "user", "group", "api_client", "api_credential", 
 
 
 def _plant(app, resource_type: str):
-    from src.core.clock import now
-    from src.core.db import session_scope
+    from src.core.utils.clock import now
+    from src.core.data.db import session_scope
     from src.models.platform import ActivityEntry
     from tests.personas import principal
 

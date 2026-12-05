@@ -20,8 +20,8 @@ from sqlalchemy import func, select
 
 from src.config import Config
 from src.core import llm
-from src.core.clock import now
-from src.core.errors import RateLimitedError, ServiceUnavailableError
+from src.core.utils.clock import now
+from src.core.http.errors import RateLimitedError, ServiceUnavailableError
 
 AI_PERMISSION = "ai.use"
 

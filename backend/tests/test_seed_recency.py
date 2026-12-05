@@ -85,7 +85,7 @@ def test_nothing_is_dated_after_the_run_except_what_is_scheduled(world):
 
 
 def test_the_anchor_is_the_moment_of_generation():
-    from src.core.clock import now
+    from src.core.utils.clock import now
 
     before = now()
     generated = runner.generate(scale=SCALES["small"], seed=SEED)

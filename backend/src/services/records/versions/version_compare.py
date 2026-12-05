@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import NotFoundError, ValidationError
+from src.core.http.errors import NotFoundError, ValidationError
 from src.services.records.versions.subjects import _subject
 from src.services.records.versions.history_view import _resolve, build
 

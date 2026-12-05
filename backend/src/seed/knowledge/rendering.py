@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.knowledge.doc import BODY_W, MARGIN, PAGE_H, PAGE_W, Doc
 from src.seed.knowledge.documents import HANDBOOK, ONBOARDING_MD, PLAYBOOK, RELEASE, SECURITY
 
@@ -94,7 +94,7 @@ def render(doc: Doc) -> tuple[bytes, list[dict[str, Any]], int]:
 
 
 def _questions(session, users) -> None:
-    from src.models.knowledge import KnowledgeCollection, KnowledgeQuestion
+    from src.models.content.knowledge import KnowledgeCollection, KnowledgeQuestion
     from src.services.knowledge import collections as knowledge
 
     thread = uuid4()

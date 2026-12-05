@@ -8,8 +8,8 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 
 
 MAX_NAME = 80
@@ -58,7 +58,7 @@ def _users(session, raw: Any) -> list[UUID]:
 
 
 def _taken(session, name: str, *, except_id=None) -> bool:
-    from src.models.collab import ChatChannel
+    from src.models.collaboration.chat import ChatChannel
 
     clauses = [ChatChannel.kind == "CHANNEL", ChatChannel.archived_at.is_(None),
                func.lower(ChatChannel.name) == name]

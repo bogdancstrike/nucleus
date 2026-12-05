@@ -7,8 +7,8 @@ from uuid import UUID
 
 from sqlalchemy import func, or_, select
 
-from src.core.clock import iso
-from src.core.naming import initials
+from src.core.utils.clock import iso
+from src.core.utils.naming import initials
 from src.services.collaboration.announcements.vocabulary import CATEGORY_LABELS
 
 

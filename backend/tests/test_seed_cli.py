@@ -56,7 +56,7 @@ def test_a_month_of_history_that_ended_long_ago_is_stale():
     """
     from datetime import timedelta
 
-    from src.core.clock import iso, now
+    from src.core.utils.clock import iso, now
     from src.seed.runner import _history_is_stale
 
     anchor = now()
@@ -76,8 +76,8 @@ def test_sync_health_rewrites_a_history_that_ended_long_ago(
 
     from sqlalchemy import select
 
-    from src.core.clock import iso, now
-    from src.core.db import session_scope
+    from src.core.utils.clock import iso, now
+    from src.core.data.db import session_scope
     from src.models.platform import ServiceHealth
     from src.seed import runner
     from src.seed.__main__ import main

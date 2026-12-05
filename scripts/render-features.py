@@ -159,8 +159,8 @@ CATALOGUE: list[dict[str, object]] = [
         50, "Data relationships", "detail tabs + `/find/relationships`",
         "`/api/relationships/*`", "done",
     ),
-    feature(51, "Query inspector", "`/explore`", "— (`core/rules.py`)", "done"),
-    feature(52, "Pagination patterns", "various", "— (`core/pagination.py`)", "done"),
+    feature(51, "Query inspector", "`/explore`", "— (`core/data/rules.py`)", "done"),
+    feature(52, "Pagination patterns", "various", "— (`core/utils/pagination.py`)", "done"),
     feature(
         53, "Data refresh, auto-refresh", "data-heavy pages",
         # The socket is mounted on Flask directly rather than through the
@@ -190,7 +190,7 @@ CATALOGUE: list[dict[str, object]] = [
     feature(68, "Navigation history", "`/favorites`", "`/recents`", "done"),
     feature(69, "Deep linking", "global", "—", "done"),
     feature(70, "Search within table data", "every list", "generic list", "done"),
-    feature(71, "Server-side data model", "—", "— (`core/query.py`)", "done"),
+    feature(71, "Server-side data model", "—", "— (`core/data/query.py`)", "done"),
     feature(72, "Query state persistence", "global", "—", "done"),
     feature(
         73, "Optimistic vs confirmed actions", "board, notifications, forms", "—", "done",

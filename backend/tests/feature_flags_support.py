@@ -12,11 +12,11 @@ from tests.patching import patch_package
 
 from src.api import endpoint_routes
 from src.config import Config
-from src.core import features
-from src.core.feature_catalogue import (
+from src.core.runtime import features
+from src.core.runtime.feature_catalogue import (
     FEATURES,
 )
-from src.core.features import FlagState
+from src.core.runtime.features import FlagState
 
 PREFIX = Config.API_PREFIX
 
@@ -104,7 +104,7 @@ def temp_flag():
     """A flag of the test's own, removed afterwards — never a shared one."""
     from sqlalchemy import delete
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import FeatureFlag
 
     key = f"test-ff-{uuid.uuid4().hex[:8]}"

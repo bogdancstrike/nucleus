@@ -39,7 +39,7 @@ os.environ.setdefault("ENABLE_TRACING", "false")
 @pytest.fixture(scope="session")
 def app():
     from src.bootstrap import create_application
-    from src.core.errors import ConflictError
+    from src.core.http.errors import ConflictError
 
     application = create_application()
     application.config.update(TESTING=True)
@@ -69,7 +69,7 @@ def engine(has_database):
     """The configured engine, for the few tests that talk to the schema itself."""
     if not has_database:
         pytest.skip("set TEST_DATABASE_URL to run tests that need PostgreSQL")
-    from src.core.db import get_engine
+    from src.core.data.db import get_engine
 
     return get_engine()
 

@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import case, func, or_, select
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.records.customer_health.scoring_model import (
     BAND_LABELS,
     BANDS,

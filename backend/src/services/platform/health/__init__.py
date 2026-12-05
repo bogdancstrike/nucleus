@@ -3,7 +3,7 @@ See docs/architecture/backend/health.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "probes": ("_STARTED_AT", "_STARTED_MONOTONIC", "uptime_seconds", "liveness", "probe_database", "probe_cache", "readiness"),

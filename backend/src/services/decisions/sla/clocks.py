@@ -6,8 +6,8 @@ from datetime import datetime
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.models.sla import SlaPolicy, TicketSla
+from src.core.utils.clock import now
+from src.models.decisions.sla import SlaPolicy, TicketSla
 from src.services.decisions.sla.business_hours import (
     CLOSED,
     add_business_minutes,

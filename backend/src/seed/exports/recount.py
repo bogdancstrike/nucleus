@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ApiError
-from src.core.naming import identifier, sequence_of
+from src.core.http.errors import ApiError
+from src.core.utils.naming import identifier, sequence_of
 
 #: Which explorer resource an old payload's `entity` meant. Only needed for
 #: rows written before the payload was a plan; a fresh seed never uses it.

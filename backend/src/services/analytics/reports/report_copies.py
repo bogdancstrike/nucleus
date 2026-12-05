@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.models.personal import Report
 from src.services.analytics import analysis
 from src.services.analytics.reports.access import KIND, MANAGE_PERMISSION, _owned, _visible

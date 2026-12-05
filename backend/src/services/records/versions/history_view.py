@@ -7,8 +7,8 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
 from src.services.records.versions.subjects import (
     RESTORE_PERMISSION,
     Subject,

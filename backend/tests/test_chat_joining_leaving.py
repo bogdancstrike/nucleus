@@ -54,7 +54,7 @@ def test_search_finds_lines_only_in_rooms_the_reader_may_read(client, people, li
 
 @pytest.mark.database
 def test_files_go_with_a_message(client, people, live_calls):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.content import FileObject
 
     with session_scope() as session:

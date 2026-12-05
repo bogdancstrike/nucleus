@@ -42,7 +42,7 @@ def start_relay() -> bool:
     if _relay_started:
         return True
 
-    from src.core import cache
+    from src.core.data import cache
 
     client = cache.client()
     if client is None:

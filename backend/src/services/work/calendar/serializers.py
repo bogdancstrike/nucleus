@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.clock import iso
-from src.core.naming import initials
+from src.core.utils.clock import iso
+from src.core.utils.naming import initials
 from src.models.business import CalendarEvent
 from src.services.work.calendar.recurrence import MANAGE, _involves, _response_of
 from src.services.work.calendar.expansion import Occurrence
@@ -59,7 +59,7 @@ def _serialize(row: CalendarEvent, principal) -> dict[str, Any]:
         },
         "project_id": str(row.project_id) if row.project_id else None,
         "task_id": str(row.task_id) if row.task_id else None,
-        # Initials from `core/naming`, like every other person the platform
+        # Initials from `core/utils/naming`, like every other person the platform
         # draws. Computing them in the browser is how "Ada Marie
         # Administrator" came to be `AA` on one screen and `AM` on another.
         "participants": [

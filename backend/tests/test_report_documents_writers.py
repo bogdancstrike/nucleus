@@ -7,7 +7,7 @@ import zipfile
 
 import pytest
 
-from src.core import documents
+from src.core.files import documents
 from src.services.analytics import report_documents as docs
 from tests.report_documents_blocks_support import EVERY_PIECE, _data_url, _png  # noqa: F401
 

@@ -53,7 +53,7 @@ def test_after_a_card_means_directly_after_it_not_the_end_of_the_lane(client, mo
 
 
 def test_a_lane_with_no_room_left_is_renumbered_rather_than_refused(client, monkeypatch):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     headers = _authenticate(monkeypatch)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from src.core.errors import UnauthorizedError
+from src.core.http.errors import UnauthorizedError
 from src.core.auth.fingerprint import session_fingerprint
 
 #: How stale a session's `last_seen_at` may be before a request updates it.
@@ -44,7 +44,7 @@ def touch_session(session, user, claims: dict[str, Any]) -> None:
     Done inside the session `principal_from_claims` already opened, so it
     costs one query and — at most once a minute per session — one update.
     """
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.identity import UserSession
 
     token_id = str(claims.get("sid") or "")

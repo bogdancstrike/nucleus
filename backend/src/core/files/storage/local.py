@@ -10,9 +10,9 @@ import time
 from typing import Any, BinaryIO
 from urllib.parse import quote
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.storage.base import URL_TTL_SECONDS, SignedUrl, StoredObject
-from src.core.storage.keys import content_type_for
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.files.storage.base import URL_TTL_SECONDS, SignedUrl, StoredObject
+from src.core.files.storage.keys import content_type_for
 
 
 class LocalStorage:

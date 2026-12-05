@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ForbiddenError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
+from src.core.http.errors import ForbiddenError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
 from src.models.business import CalendarEvent
 
 

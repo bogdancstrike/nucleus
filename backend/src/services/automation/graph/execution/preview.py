@@ -6,19 +6,19 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.errors import ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
-from src.services.automation.graph.engine import _walk
-from src.services.automation.graph.legacy import from_legacy
-from src.services.automation.graph.shape import (
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import get_or_404
+from src.services.automation.graph.execution.engine import _walk
+from src.services.automation.graph.definition.legacy import from_legacy
+from src.services.automation.graph.definition.shape import (
     PERMISSION,
     _resource,
     normalize,
     trigger_of,
 )
-from src.services.automation.graph.storage import _rule, ensure
-from src.services.automation.graph.walk import (
+from src.services.automation.graph.lifecycle.storage import _rule, ensure
+from src.services.automation.graph.execution.walk import (
     Walk,
     _matches_for,
     resource_for_principal,

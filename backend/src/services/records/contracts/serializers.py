@@ -9,7 +9,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.services.records.contracts.fields import FIELDS, LABELS
 from src.services.records.contracts.vocabulary import (
     AT_RISK_BANDS,

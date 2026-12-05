@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from src.core import geography, vocabulary
+from src.core import vocabulary
+from src.core.utils import geography
 from src.core.vocabulary import weighted
 
 FIRST_NAMES: tuple[str, ...] = (

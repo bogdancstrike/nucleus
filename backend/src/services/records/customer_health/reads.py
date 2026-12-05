@@ -7,9 +7,9 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.pagination import parse_uuid
-from src.core.repository import found_or_404
+from src.core.utils.clock import now
+from src.core.utils.pagination import parse_uuid
+from src.core.data.repository import found_or_404
 from src.services.records.customer_health.recompute_job import recompute
 from src.services.records.customer_health.scoring_model import (
     BAND_LABELS,

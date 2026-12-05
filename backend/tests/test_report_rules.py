@@ -81,8 +81,8 @@ def test_shapes_are_folded_and_a_partial_edit_clears_what_it_names(client, monke
 def test_sharing_with_named_people_needs_the_share_permission(client, monkeypatch, app):
     from dataclasses import replace
 
-    from src.core.db import session_scope
-    from src.core.errors import ForbiddenError
+    from src.core.data.db import session_scope
+    from src.core.http.errors import ForbiddenError
     from tests.personas import principal
 
     admin = principal(app, "admin")

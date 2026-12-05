@@ -7,7 +7,8 @@ from uuid import uuid4
 import pytest
 
 from src.config import Config
-from src.core import background, llm
+from src.core import llm
+from src.core.runtime import background
 from src.services.knowledge import ingest as ingest
 from tests.conftest import persona_claims
 
@@ -61,8 +62,8 @@ def fake_ai():
 
 def _file(name: str, body: bytes):
     """A READY file in the file manager with its bytes in storage."""
-    from src.core import storage
-    from src.core.db import session_scope
+    from src.core.files import storage
+    from src.core.data.db import session_scope
     from src.models.content import FileObject
 
     key = storage.key_for("files", "tests", f"{uuid4().hex}-{name}")

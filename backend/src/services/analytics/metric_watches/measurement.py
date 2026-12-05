@@ -7,9 +7,9 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import now
-from src.core.errors import ValidationError
-from src.core.query import apply_filters
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
+from src.core.data.query import apply_filters
 from src.services.analytics.metric_watches.detection import (
     CHANNELS,
     DIRECTIONS,

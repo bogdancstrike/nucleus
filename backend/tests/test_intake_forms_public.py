@@ -6,7 +6,7 @@ import base64
 
 import pytest
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.intake_forms_support import FORMS, PUBLIC, _answer, _make, as_  # noqa: F401
 
 pytestmark = pytest.mark.database

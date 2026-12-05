@@ -9,9 +9,9 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.errors import ValidationError
-from src.core.pagination import envelope, parse_page
-from src.core.query import count_of
+from src.core.http.errors import ValidationError
+from src.core.utils.pagination import envelope, parse_page
+from src.core.data.query import count_of
 from src.services.analytics.analysis import period_window
 from src.services.collaboration.activity_access import readable_types
 from src.services.collaboration.activity_entries import KINDS, _entry, _kind

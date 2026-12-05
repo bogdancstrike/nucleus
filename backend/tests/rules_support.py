@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, select
 
-from src.core.query import Field, FieldSet
-from src.core.rules import compile_tree
+from src.core.data.query import Field, FieldSet
+from src.core.data.rules import compile_tree
 
 
 _metadata = MetaData()

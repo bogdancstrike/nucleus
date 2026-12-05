@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import llm
-from src.core.clock import iso, now
+from src.core.utils.clock import iso, now
 from src.services.ai import usage as ai
 from src.services.ai.brief.brief_items import FEATURE, MAX_ITEMS
 from src.services.ai.brief.gathering import gather

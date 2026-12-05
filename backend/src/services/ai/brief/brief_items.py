@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 
 FEATURE = "brief"
 

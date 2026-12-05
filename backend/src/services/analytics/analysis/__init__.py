@@ -3,7 +3,7 @@ See docs/architecture/backend/analysis.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "vocabulary": ("DEFAULT_LIMIT", "MAX_LIMIT", "TIMESERIES_LIMIT", "GRANULARITIES", "PERIODS", "CALENDAR_PERIODS", "AGGREGATIONS", "DIMENSION_KINDS", "MEASURE_KINDS", "OTHER", "_AGGREGATION_WORDS", "Measure", "Dimension"),

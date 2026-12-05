@@ -51,7 +51,7 @@ def _lane(client, headers, ids: set[str]) -> list[str]:
 
 
 def _ranks(ids) -> dict[str, float]:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     with session_scope() as session:

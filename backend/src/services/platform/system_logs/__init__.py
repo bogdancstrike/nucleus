@@ -3,7 +3,7 @@ See docs/architecture/backend/logs.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "log_filters": ("PERMISSION", "MAX_RELATED", "MAX_TAIL", "_at_least", "_apply_severity"),

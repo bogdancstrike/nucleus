@@ -36,7 +36,7 @@ def test_private_search_is_not_discoverable_by_another_user(client, monkeypatch,
 @pytest.mark.database
 def test_sharing_needs_the_share_permission(client, monkeypatch, created_searches):
     """A viewer keeps their own searches and publishes none of anyone's."""
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:
@@ -69,7 +69,7 @@ def test_sharing_needs_the_share_permission(client, monkeypatch, created_searche
 
 @pytest.mark.database
 def test_ownership_transfer_is_explicit_and_leaves_the_previous_owner_reading(client, monkeypatch, created_searches):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

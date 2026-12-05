@@ -8,8 +8,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.errors import NotFoundError, ValidationError
-from src.core.pagination import parse_uuid
+from src.core.http.errors import NotFoundError, ValidationError
+from src.core.utils.pagination import parse_uuid
 from src.services.records.contracts.vocabulary import BILLING, CURRENCIES, STAGES
 
 

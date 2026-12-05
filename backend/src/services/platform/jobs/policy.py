@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import Select, func, select
 
 from src.core import vocabulary
-from src.core.query import Field, FieldSet, count_of
+from src.core.data.query import Field, FieldSet, count_of
 
 #: Reading the queue: what ran, and what it did.
 VIEW_PERMISSION = "jobs.view"

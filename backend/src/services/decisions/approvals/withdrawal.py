@@ -7,9 +7,9 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.errors import NotFoundError, ValidationError
-from src.models.approvals import ApprovalRequest
+from src.core.utils.clock import now
+from src.core.http.errors import NotFoundError, ValidationError
+from src.models.decisions.approvals import ApprovalRequest
 from src.services.decisions.approvals.listing_view import _load, entry
 from src.services.decisions.approvals.registry import _event, provider_for
 

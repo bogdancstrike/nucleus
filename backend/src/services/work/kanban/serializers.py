@@ -6,8 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core.clock import iso
-from src.core.naming import initials
+from src.core.utils.clock import iso
+from src.core.utils.naming import initials
 from src.services.work.kanban.access import _writable
 
 

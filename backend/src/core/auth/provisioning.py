@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from src.config import Config
 from src.core.auth.sessions import SESSION_TOUCH_SECONDS
-from src.core.errors import ForbiddenError
+from src.core.http.errors import ForbiddenError
 
 
 def sync_user(session, *, subject: str, email: str, username: str, full_name: str, role_code: str):
@@ -17,7 +17,7 @@ def sync_user(session, *, subject: str, email: str, username: str, full_name: st
     from sqlalchemy import select
     from sqlalchemy.orm import selectinload
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.identity import Role, User
 
     def _load(clause):

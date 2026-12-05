@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import Numeric, cast, func, select
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.analytics.analysis.vocabulary import (
     DEFAULT_LIMIT,
     MAX_LIMIT,

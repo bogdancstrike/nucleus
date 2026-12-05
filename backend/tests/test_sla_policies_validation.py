@@ -7,8 +7,8 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import select
 
-from src.core.clock import now
-from src.core.db import session_scope
+from src.core.utils.clock import now
+from src.core.data.db import session_scope
 from src.services.decisions import sla
 from tests.sla_policies_support import SLA, _open_ticket, as_, restore_clocks  # noqa: F401
 
@@ -16,7 +16,7 @@ from tests.sla_policies_support import SLA, _open_ticket, as_, restore_clocks  #
 @pytest.mark.database
 def test_waiting_on_the_customer_pauses_the_clock_and_escalations_fire_once(client, as_, restore_clocks):
     from src.models.business import Ticket
-    from src.models.sla import TicketSla
+    from src.models.decisions.sla import TicketSla
 
     ticket_id, priority, customer_id = _open_ticket()
     made = client.post(f"{SLA}/policies", json={
@@ -30,7 +30,7 @@ def test_waiting_on_the_customer_pauses_the_clock_and_escalations_fire_once(clie
     client.put(f"{SLA}/policies/order", json={"ids": [made["id"]] + [i for i in ids if i != made["id"]]},
                headers=as_("admin"))
 
-    from src.models.sla import SlaPolicy
+    from src.models.decisions.sla import SlaPolicy
 
     with session_scope() as session:
         # In force for a day, so a two-minute target is long gone.

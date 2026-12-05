@@ -34,7 +34,7 @@ def _erase(ids: list[str]) -> None:
     occupies its `reference`, and a suite that runs fifty times otherwise
     leaves fifty invisible tasks behind.
     """
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.platform import ActivityEntry, AuditLog
 
@@ -63,7 +63,7 @@ def untouched_dataset(has_database):
         yield
         return
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
 
     def snapshot() -> dict[str, tuple[str, str]]:

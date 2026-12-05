@@ -6,8 +6,8 @@ import difflib
 import uuid
 from typing import Any
 
-from src.core.errors import ValidationError
-from src.core.query import OPERATORS_BY_KIND, Field, canonical_operator
+from src.core.http.errors import ValidationError
+from src.core.data.query import OPERATORS_BY_KIND, Field, canonical_operator
 
 FEATURE = "filters"
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from tests.mail_support import (  # noqa: F401
     MESSAGES,
     THREADS,
@@ -55,7 +55,7 @@ def test_a_thread_names_the_people_in_it(client, monkeypatch):
     )
     emails = {person["email"] for person in thread["participants"]}
     assert {"first@example.com", "second@example.com"} <= emails
-    # Initials from `core/naming`, like every other person the platform draws.
+    # Initials from `core/utils/naming`, like every other person the platform draws.
     assert all(person["initials"] for person in thread["participants"])
 
 

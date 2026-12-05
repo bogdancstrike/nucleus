@@ -22,7 +22,8 @@ def test_a_signature_verifies_and_a_tampered_or_stale_one_does_not():
 
 
 def _send(monkeypatch, key_value):
-    from src.core import features, outbound
+    from src.core.http import outbound
+    from src.core.runtime import features
     from src.services.automation.workflows import webhook
     from tests.patching import patch_package
 
@@ -56,7 +57,7 @@ def test_no_key_means_no_signature_header(monkeypatch):
 def test_the_shipped_placeholder_and_an_empty_value_do_not_count_as_a_key(app, monkeypatch):
     from sqlalchemy import select
 
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.platform import SystemSetting
 
     with session_scope() as session:

@@ -7,13 +7,13 @@ from typing import Any
 
 from sqlalchemy import select
 
-from src.core.clock import now
+from src.core.utils.clock import now
 from src.seed.collab.wiki_pages import _wiki_pages
 from src.seed.collab.wiki_links import SPACES, _links_for
 
 
 def seed_wiki(session, personas) -> dict[str, int]:
-    from src.models.docs import DocPage, DocRevision, DocSpace
+    from src.models.collaboration.wiki import DocPage, DocRevision, DocSpace
     from src.services.collaboration import docs
 
     moment = now()

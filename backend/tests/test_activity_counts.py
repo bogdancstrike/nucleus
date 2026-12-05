@@ -18,7 +18,7 @@ def test_initials_are_one_rule_rather_than_two_that_disagree():
     user endpoint took the first *two*. "Ada Marie Administrator" was `AA` on
     one screen and `AM` on another, and nothing said which was wrong.
     """
-    from src.core.naming import initials
+    from src.core.utils.naming import initials
 
     assert initials("Ada Administrator") == "AA"
     # The case that separated the two copies.

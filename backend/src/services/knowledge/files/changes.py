@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core import audit, storage
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core import audit
+from src.core.files import storage
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.knowledge.files.browsing import MANAGE_PERMISSION
 from src.services.knowledge.files.serializers import _file, _folder_of, _serialize
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def update(session, file_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:

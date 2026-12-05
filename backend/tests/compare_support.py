@@ -26,7 +26,7 @@ def _authenticate(monkeypatch, username: str = "admin", role: str = "administrat
 
 
 def _erase(ids: list[str]) -> None:
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.business import Task
     from src.models.platform import ActivityEntry, AuditLog
 

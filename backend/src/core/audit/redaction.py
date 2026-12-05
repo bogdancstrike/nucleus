@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from src.core.clock import iso
+from src.core.utils.clock import iso
 
 #: Actions the UI offers as filters. Free-form strings are still accepted —
 #: this is the vocabulary, not a constraint.

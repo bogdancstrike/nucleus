@@ -3,7 +3,7 @@ See docs/architecture/backend/importer.md."""
 
 from __future__ import annotations
 
-from src.core.facade import lazy
+from src.core.utils.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "sheets": ("MAX_BYTES", "MAX_ROWS", "PREVIEW_ROWS", "_NOISE", "Dialect", "Column", "Sheet"),

@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from flask import g
 
-from src.core.logsink.writing import record
-from src.core.logsink.describing import _describe
+from src.core.runtime.logsink.writing import record
+from src.core.runtime.logsink.describing import _describe
 
 
 def install(app) -> None:

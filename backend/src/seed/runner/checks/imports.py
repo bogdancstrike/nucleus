@@ -14,7 +14,7 @@ def check_imports(session, problems: list[str], _orphans) -> None:
     # did not add up, the mapping named fields the target does not have, the
     # row count was past what one import may carry, and an open draft held no
     # staged rows — so resuming one showed an empty wizard (§29).
-    from src.core import importer as _importer
+    from src.core.files import importer as _importer
     from src.core import vocabulary
 
     for row in session.scalars(select(ImportRun)):

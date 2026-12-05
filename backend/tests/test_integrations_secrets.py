@@ -6,7 +6,7 @@ import uuid
 
 from sqlalchemy import select
 
-from src.core.db import session_scope
+from src.core.data.db import session_scope
 from src.services.platform import integrations as service
 from tests.integrations_support import (  # noqa: F401
     INTEGRATIONS,

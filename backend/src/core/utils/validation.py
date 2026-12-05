@@ -4,7 +4,7 @@ A service describes its payload once — which fields exist, how each one is
 cleaned, which are only read when sent — and `Schema.validate` does the
 walking: the object check, unknown-field refusal, partial updates (a `PUT`
 touches only what it names) and cross-field checks. Cleaners live in
-`core/cleaners.py`; they are `(value, ctx) -> cleaned` and raise
+`core/utils/cleaners.py`; they are `(value, ctx) -> cleaned` and raise
 `ValidationError` with the message the client shows.
 See docs/architecture/backend/validation.md.
 """
@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field as dc_field
 from typing import Any, Callable, Iterable
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 Cleaner = Callable[[Any, "Context"], Any]
 Check = Callable[[dict[str, Any], "Context"], None]

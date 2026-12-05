@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from src.core import audit
-from src.core.clock import now
-from src.core.errors import ValidationError
+from src.core.utils.clock import now
+from src.core.http.errors import ValidationError
 from src.services.collaboration.comments.access import _own, _readable, _resource_of
 from src.services.collaboration.comments.comment_rows import _serialize
 from src.services.collaboration.comments.signals import _announce, _audited

@@ -3,13 +3,13 @@
 The system log viewer (§22): what the platform has been doing, and why.
 
 Read-only, like the audit ledger and for a stronger reason: these rows are
-written by `core/logsink` from the outcome of a request, so a log line somebody
+written by `core/runtime/logsink` from the outcome of a request, so a log line somebody
 could edit is a log line worth nothing. There is no create, no update and no
 delete — pruning is `logsink.sweep`, bounded by `retention.log_days`.
 
 Four decisions worth stating.
 
-**It is built on `core/query.py`, like every other list.** One declaration
+**It is built on `core/data/query.py`, like every other list.** One declaration
 drives the SQL, the sort, the facets *and* the filter vocabulary the frontend
 renders, so a filter the UI offers is by construction a filter the backend
 honours. The alternative — a hand-written `WHERE` per parameter — is how a

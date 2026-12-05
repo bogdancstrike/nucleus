@@ -48,7 +48,7 @@ def test_admin_surfaces_refuse_a_viewer(client, as_persona, method, path, body):
 
 
 def test_impersonation_header_is_ignored_for_a_non_admin(client, as_persona):
-    from src.core.db import session_scope
+    from src.core.data.db import session_scope
     from src.models.identity import User
 
     with session_scope() as session:

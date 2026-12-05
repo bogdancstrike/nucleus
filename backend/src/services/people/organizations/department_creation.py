@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from src.core import audit
-from src.core.errors import ConflictError, ValidationError
+from src.core.http.errors import ConflictError, ValidationError
 from src.services.people.organizations.common import (
     MANAGE_PERMISSION,
     MAX_DEPTH,
@@ -16,7 +16,7 @@ from src.services.people.organizations.common import (
     _checked_name,
 )
 from src.services.people.organizations.listing_view import _department, _organization
-from src.core.cleaners import string_of
+from src.core.utils.cleaners import string_of
 
 
 def create_department(

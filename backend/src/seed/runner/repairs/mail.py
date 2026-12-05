@@ -21,7 +21,7 @@ def sync_mailboxes(session) -> dict[str, int]:
     from sqlalchemy import func
     from sqlalchemy import select as _select
 
-    from src.core.clock import now
+    from src.core.utils.clock import now
     from src.models.content import EmailThread
     from src.models.identity import User
     from src.seed.content import GUARANTEED_INBOX, inbox_thread

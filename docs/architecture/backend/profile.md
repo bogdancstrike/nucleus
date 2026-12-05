@@ -31,5 +31,5 @@ so the two can never disagree about what somebody may do.
 
 **The analytics are aggregates and are cached like the other aggregates.** Four
 `GROUP BY`s over the whole dataset per profile, invalidated by the writes that
-make them stale rather than by a timer — see `core/cache`. Keyed on the person,
+make them stale rather than by a timer — see `core/data/cache`. Keyed on the person,
 because a profile is a question about one of them.

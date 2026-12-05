@@ -48,7 +48,7 @@ def test_readiness_follows_the_database(client, has_database):
 def test_readiness_does_not_fail_on_a_cache_that_is_not_there(
     client, monkeypatch, enabled, expected
 ):
-    """The cache is an optimisation (`core/cache.py`), never a dependency.
+    """The cache is an optimisation (`core/data/cache.py`), never a dependency.
 
     Both states are arranged rather than inherited from the suite's own
     configuration. This test used to assert "disabled" and pass only because
@@ -58,7 +58,7 @@ def test_readiness_does_not_fail_on_a_cache_that_is_not_there(
     was never covered at all.
     """
     from src.config import Config
-    from src.core import cache
+    from src.core.data import cache
 
     monkeypatch.setattr(Config, "CACHE_ENABLED", enabled)
     patch_package(monkeypatch, cache, "client", lambda: None)
@@ -99,7 +99,7 @@ def test_the_snapshot_names_the_store_even_when_it_cannot_be_reached(client, mon
     fallback's directory was unwritable, the probe fell into its `except`, and
     the snapshot dropped the one field that says *which* store had failed.
     """
-    from src.core import storage
+    from src.core.files import storage
     from src.services.platform import health
 
     monkeypatch.setattr(
