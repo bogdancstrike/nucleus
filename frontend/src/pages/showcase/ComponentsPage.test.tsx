@@ -1,6 +1,6 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Route, Routes } from "react-router-dom";
 
 import ComponentsPage, { coverage, inventory } from "@/pages/showcase/ComponentsPage";
@@ -234,5 +234,57 @@ describe("the documentation", () => {
     const header = screen.getByTestId("demo-PageHeader");
     expect(within(header).getByText("API")).toBeInTheDocument();
     expect(within(header).getByText("onBack")).toBeInTheDocument();
+  });
+});
+
+describe("the index marks where the reader is", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** An observer the test drives: the band holds the sections it is told. */
+  function stubObserver() {
+    const callbacks: IntersectionObserverCallback[] = [];
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          callbacks.push(callback);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    return (entries: Array<{ id: string; top: number; on: boolean }>) =>
+      act(() => {
+        const records = entries.map(({ id, top, on }) => {
+          const target = document.getElementById(`doc-${id}`)!;
+          target.getBoundingClientRect = () => new DOMRect(0, top, 10, 10);
+          return { target, isIntersecting: on } as unknown as IntersectionObserverEntry;
+        });
+        callbacks.at(-1)!(records, {} as IntersectionObserver);
+      });
+  }
+
+  it("keeps the entry that was clicked while the page scrolls to it, and follows the reader's own scrolling after", async () => {
+    const band = stubObserver();
+    window.HTMLElement.prototype.scrollIntoView = () => undefined;
+    render();
+    const nav = screen.getByRole("navigation");
+    await userEvent.click(within(nav).getByRole("link", { name: "PageHeader" }));
+    expect(within(nav).getByRole("link", { name: "PageHeader" })).toHaveAttribute("aria-current", "location");
+
+    // The smooth scroll passes another section on its way.
+    band([{ id: "colours", top: 200, on: true }]);
+    expect(within(nav).getByRole("link", { name: "PageHeader" })).toHaveAttribute("aria-current", "location");
+
+    // The reader scrolls: the topmost section in the band is marked, whatever order the records came in.
+    window.dispatchEvent(new Event("wheel"));
+    band([
+      { id: "colours", top: -400, on: false },
+      { id: "card", top: 300, on: true },
+      { id: "glass", top: 180, on: true },
+    ]);
+    expect(within(nav).getByRole("link", { name: "Glass panel" })).toHaveAttribute("aria-current", "location");
+    band([{ id: "glass", top: 0, on: false }]);
+    expect(within(nav).getByRole("link", { name: "Card" })).toHaveAttribute("aria-current", "location");
   });
 });

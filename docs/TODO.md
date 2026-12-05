@@ -175,7 +175,7 @@ helper agents). Updated as work lands.
 | [x] | `/admin/forms` preview of the form being built | lead | modal with the public card, URL-driven (`?preview=1`) |
 | [x] | Pages "refreshing" — `/dashboard` period switch | lead | keep the previous period dimmed while the next loads |
 | [ ] | Pages "refreshing" — other pages | lead | no repro on `/showcase/components`; waiting for more examples |
-| [ ] | `/showcase/components` index highlights the wrong item after a click | frontend | |
+| [x] | `/showcase/components` index highlights the wrong item after a click | frontend | the clicked entry is held until the reader scrolls; otherwise the topmost section in the band, not the first observer record |
 | [x] | Help & page tour: works everywhere, highlight aligned | frontend | e2e gate spec |
 | [x] | Remove Timer from the navbar | lead | lives on the Time page header |
 | [x] | Command palette: more reliable, nicer, smaller text, bigger modal | frontend | 740px, list up to 60vh |

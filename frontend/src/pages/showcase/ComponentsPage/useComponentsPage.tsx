@@ -39,10 +39,32 @@ export function useComponentsPage() {
   // A component's section is a place: its anchor is pushed, so back returns
   // to the one before, and a link to `#doc-table` lands on the table.
   const location = useLocation();
+  // The entry the reader chose, held until they scroll themselves: the smooth
+  // scroll to it passes every section in between, and a section near the end
+  // never reaches the band the observer watches — either way the index used to
+  // mark a neighbour rather than what was clicked.
+  const chosen = useRef<string | null>(null);
   const jump = (id: string) => {
+    chosen.current = id;
     setActive(id);
     navigate({ search: location.search, hash: `#doc-${id}` });
   };
+  useEffect(() => {
+    const release = () => {
+      chosen.current = null;
+    };
+    const keys = (event: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) release();
+    };
+    window.addEventListener("wheel", release, { passive: true });
+    window.addEventListener("touchmove", release, { passive: true });
+    window.addEventListener("keydown", keys);
+    return () => {
+      window.removeEventListener("wheel", release);
+      window.removeEventListener("touchmove", release);
+      window.removeEventListener("keydown", keys);
+    };
+  }, []);
   useEffect(() => {
     const id = location.hash.replace(/^#doc-/, "");
     if (!id || id === location.hash) return;
@@ -62,10 +84,17 @@ export function useComponentsPage() {
   // Which section is on screen, so the index can say where the reader is.
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined" || !main.current) return;
+    const inBand = new Map<string, Element>();
     const observer = new IntersectionObserver(
       (records) => {
-        const visible = records.filter((record) => record.isIntersecting);
-        if (visible[0]) setActive(visible[0].target.id.replace(/^doc-/, ""));
+        for (const record of records) {
+          if (record.isIntersecting) inBand.set(record.target.id, record.target);
+          else inBand.delete(record.target.id);
+        }
+        if (chosen.current) return;
+        // The topmost section in the band, not whichever record came first.
+        const top = [...inBand.values()].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+        if (top) setActive(top.id.replace(/^doc-/, ""));
       },
       { rootMargin: "-20% 0px -70% 0px" },
     );
