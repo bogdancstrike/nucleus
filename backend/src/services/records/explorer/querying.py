@@ -10,6 +10,7 @@ from uuid import UUID
 from sqlalchemy import Select, select
 
 from src.core.http.errors import ValidationError
+from src.core.utils.value_cleaners import flag_of
 from src.core.utils.pagination import envelope, parse_page
 from src.core.data.query import apply_filters, apply_sort, count_of, facets_for
 from src.core.data.rules import compile_tree, describe_tree, rule_count
@@ -42,7 +43,7 @@ def run(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     # menus nobody renders is work the reader waits for.
     facets = (
         facets_for(session, statement, resource.fields)
-        if bool(payload.get("facets"))
+        if flag_of(payload.get("facets"), field="facets")
         else {}
     )
     statement = apply_sort(statement, page, resource.fields, default=resource.default_sort)

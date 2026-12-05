@@ -6,6 +6,8 @@ import re
 from typing import Any
 
 from src.core.http.errors import ValidationError
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 FIELD_TYPES = ("text", "textarea", "email", "number", "select", "multiselect", "date", "file",
@@ -32,20 +34,20 @@ class _FieldChecker:
     def check(self, index: int, item: Any) -> dict[str, Any]:
         if not isinstance(item, dict):
             raise _refuse(f"Field {index + 1} is not an object.")
-        kind = str(item.get("type") or "")
+        kind = string_of(item.get("type"), field="type")
         if kind not in FIELD_TYPES:
             raise _refuse(f"Field {index + 1}: unknown type {kind!r}.")
-        ident = str(item.get("id") or f"f{index + 1}")
+        ident = string_of(item.get("id"), field="id") or f"f{index + 1}"
         if not re.match(r"^[A-Za-z0-9_-]{1,40}$", ident) or ident in self.seen_ids or ident == HONEYPOT:
             raise _refuse(f"Field {index + 1}: the id must be unique and simple.")
         self.seen_ids.add(ident)
-        label = str(item.get("label") or "").strip()
+        label = string_of(item.get("label"), field="label").strip()
         if not label:
             raise _refuse(f"Field {index + 1} needs a label.")
         field: dict[str, Any] = {"id": ident, "type": kind, "label": label[:200],
-                                 "help": str(item.get("help") or "")[:400],
-                                 "required": bool(item.get("required")) and kind != "heading",
-                                 "placeholder": str(item.get("placeholder") or "")[:120]}
+                                 "help": string_of(item.get("help"), field="help")[:400],
+                                 "required": flag_of(item.get("required"), field="required") and kind != "heading",
+                                 "placeholder": string_of(item.get("placeholder"), field="placeholder")[:120]}
         if kind in ("select", "multiselect"):
             options = [str(option).strip()[:120] for option in item.get("options") or [] if str(option).strip()]
             if not options:
@@ -58,7 +60,7 @@ class _FieldChecker:
         return field
 
     def _mapping(self, field: dict[str, Any], item: dict[str, Any], kind: str, label: str) -> None:
-        map_to = str(item.get("map_to") or "")
+        map_to = string_of(item.get("map_to"), field="map_to")
         if not map_to or kind in ("heading", "file"):
             return
         if map_to not in self.writable:

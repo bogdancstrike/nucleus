@@ -17,6 +17,7 @@ from src.core.http.errors import ServiceUnavailableError, ValidationError
 from src.services.ai import usage as ai
 from src.services.ai.assistant.harness import OPENUI_DATA_PROMPT
 from src.services.ai.tools import catalogue_text
+from src.core.utils.cleaners import string_of
 
 FEATURE_CHART = "widget-chart"
 MAX_PROGRAM = 20000
@@ -45,7 +46,7 @@ def extract_program(text: str) -> str:
 
 def compose(session, body: dict[str, Any], *, principal) -> dict[str, Any]:
     """The program for a described widget, ready to store in its configuration."""
-    prompt = str(body.get("prompt") or "").strip()[:500]
+    prompt = string_of(body.get("prompt"), field="prompt").strip()[:500]
     if not prompt:
         raise ValidationError("Describe the chart, numbers or table you want.", details={"field": "prompt"})
     ai.guard(session, principal, FEATURE_CHART)

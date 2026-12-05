@@ -14,6 +14,8 @@ from src.services.analytics.insights.pages.tools import (
     SHARE_PERMISSION,
     USE_PERMISSION,
 )
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -23,13 +25,13 @@ def update(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[s
     payload = payload if isinstance(payload, dict) else {}
     before = {"title": row.title, "scope": row.scope, "pinned": row.pinned}
     if "title" in payload:
-        title = str(payload.get("title") or "").strip()[:200]
+        title = string_of(payload.get("title"), field="title").strip()[:200]
         if not title:
             raise ValidationError("An insight needs a title.", details={"field": "title"})
         row.title = title
         row.spec = {**row.spec, "title": title}
     if "pinned" in payload:
-        row.pinned = bool(payload.get("pinned"))
+        row.pinned = flag_of(payload.get("pinned"), field="pinned")
     if "scope" in payload:
         row.scope = sharing.scope_of(payload.get("scope"), current=row.scope, principal=principal,
                                      share_permission=SHARE_PERMISSION)

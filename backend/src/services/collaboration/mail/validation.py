@@ -89,7 +89,7 @@ def _validated_recipients(raw: Any, field: str) -> list[dict[str, str]]:
             item = {"email": item}
         if not isinstance(item, dict):
             raise ValidationError(f"each entry in {field} must be an address")
-        email = str(item.get("email") or "").strip().lower()
+        email = string_of(item.get("email"), field="email").strip().lower()
         if not _EMAIL.match(email):
             raise ValidationError(
                 f"{email or '(empty)'} is not an email address.", details={"field": field}
@@ -97,7 +97,7 @@ def _validated_recipients(raw: Any, field: str) -> list[dict[str, str]]:
         if email in seen:
             continue
         seen.add(email)
-        cleaned.append({"name": str(item.get("name") or "").strip()[:160], "email": email})
+        cleaned.append({"name": string_of(item.get("name"), field="name").strip()[:160], "email": email})
     return cleaned
 
 

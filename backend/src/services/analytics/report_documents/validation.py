@@ -65,13 +65,13 @@ def _blocks(raw: Any, *, principal) -> list[dict[str, Any]]:
     for index, entry in enumerate(raw):
         if not isinstance(entry, dict):
             raise ValidationError("Each block must be an object.")
-        kind = str(entry.get("kind") or "").strip().upper()
+        kind = string_of(entry.get("kind"), field="kind").strip().upper()
         if kind not in BLOCK_KINDS:
             raise ValidationError(
                 "That is not a block this platform can render.",
                 details={"kind": kind, "allowed": sorted(BLOCK_KINDS)},
             )
-        block: dict[str, Any] = {"id": str(entry.get("id") or f"b{index + 1}")[:48], "kind": kind}
+        block: dict[str, Any] = {"id": (string_of(entry.get("id"), field="id") or f"b{index + 1}")[:48], "kind": kind}
         CLEANERS[kind](entry, block, principal)
         out.append(block)
     return out

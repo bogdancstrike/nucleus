@@ -12,6 +12,7 @@ from src.models.decisions.approvals import ApprovalRequest
 from src.services.decisions import approvals
 from src.services.decisions.approval_kinds.access_requests import CHANGE_DECIDER
 from src.services.decisions.approvals import Provider
+from src.core.utils.cleaners import string_of
 
 
 def _apply_report(session, row: ApprovalRequest, *, approved: bool, principal, comment: str) -> None:
@@ -46,7 +47,7 @@ def request_publish(session, payload: dict[str, Any], *, principal) -> dict[str,
     row = approvals.submit(
         session, kind="report", requester_id=principal.user_id, requester_label=principal.full_name,
         title=f"Publish report: {report.name}",
-        summary=str(payload.get("reason") or "") or "Share this report with the whole organisation.",
+        summary=string_of(payload.get("reason"), field="reason") or "Share this report with the whole organisation.",
         subject_type="report", subject_id=report.id, subject_label=report.name,
         link=f"/reports?report={report.id}",
         payload={"report_id": str(report.id), "scope": "ORGANIZATION", "from_scope": report.scope},
@@ -57,7 +58,7 @@ def request_publish(session, payload: dict[str, Any], *, principal) -> dict[str,
 def _describe_report(session, row: ApprovalRequest) -> dict[str, Any]:
     payload = row.payload or {}
     return {"facts": [
-        {"label": "Currently", "value": str(payload.get("from_scope") or "PRIVATE").title()},
+        {"label": "Currently", "value": (string_of(payload.get("from_scope"), field="from_scope") or "PRIVATE").title()},
         {"label": "Becomes", "value": "Organisation-wide"},
     ]}
 

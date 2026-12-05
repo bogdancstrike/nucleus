@@ -37,12 +37,12 @@ def _validated_participants(raw: Any) -> list[dict[str, Any]] | None:
         if user_id in seen:
             continue
         seen.add(user_id)
-        response = str(item.get("response") or "NEEDS_ACTION").upper()
+        response = (string_of(item.get("response"), field="response") or "NEEDS_ACTION").upper()
         entries.append(
             {
                 "user_id": user_id,
-                "name": str(item.get("name") or "")[:160] or None,
-                "email": str(item.get("email") or "")[:255] or None,
+                "name": string_of(item.get("name"), field="name")[:160] or None,
+                "email": string_of(item.get("email"), field="email")[:255] or None,
                 "response": response if response in EVENT_RESPONSE else "NEEDS_ACTION",
             }
         )

@@ -20,6 +20,7 @@ from src.core import llm
 from src.core.utils.clock import iso, now
 from src.core.http.errors import ValidationError
 from src.services.ai import usage as ai
+from src.core.utils.value_cleaners import flag_of
 
 FEATURE_BRIEF = "widget-brief"
 MAX_FACTS = 24
@@ -82,7 +83,7 @@ def brief(session, body: dict[str, Any], *, principal) -> dict[str, Any]:
     """The briefing for these facts, from the cache when the same person sent the same facts lately."""
     facts = clean_facts(body.get("facts"))
     title, focus = _text(body.get("title"), 120), _text(body.get("focus"), 300)
-    refresh = bool(body.get("refresh"))
+    refresh = flag_of(body.get("refresh"), field="refresh")
     key = hashlib.sha256(json.dumps([str(principal.user_id), title, focus, facts], sort_keys=True,
                                     default=str).encode()).hexdigest()
     cached = _CACHE.get(key)

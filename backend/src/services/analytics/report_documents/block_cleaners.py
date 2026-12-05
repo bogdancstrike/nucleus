@@ -24,6 +24,7 @@ from src.services.analytics.report_documents.vocabulary import (
     SHOW_MODES,
 )
 from src.services.records import explorer
+from src.core.utils.cleaners import string_of
 
 
 def _whole(raw: Any, default: int) -> int:
@@ -39,17 +40,17 @@ def _whole(raw: Any, default: int) -> int:
 
 
 def _caption(entry: dict[str, Any], block: dict[str, Any]) -> None:
-    block["caption"] = str(entry.get("caption") or "")[:200]
+    block["caption"] = string_of(entry.get("caption"), field="caption")[:200]
 
 
 def _show(entry: dict[str, Any], block: dict[str, Any], default: str) -> None:
-    show = str(entry.get("show") or default)
+    show = string_of(entry.get("show"), field="show") or default
     block["show"] = show if show in SHOW_MODES else default
 
 
 def _entity(entry: dict[str, Any], block: dict[str, Any], principal) -> None:
     """The dataset a block reads, checked to exist and to be readable."""
-    entity = str(entry.get("entity") or "").strip()
+    entity = string_of(entry.get("entity"), field="entity").strip()
     if entity:
         explorer.resource_for(entity, principal=principal)
         block["entity"] = entity
@@ -63,22 +64,22 @@ def _filters(entry: dict[str, Any], block: dict[str, Any], what: str) -> None:
 
 
 def _heading(entry, block, principal) -> None:
-    block["text"] = str(entry.get("text") or "")[:200]
+    block["text"] = string_of(entry.get("text"), field="text")[:200]
     level = _whole(entry.get("level"), 2)
     block["level"] = level if level in (1, 2, 3) else 2
 
 
 def _text(entry, block, principal) -> None:
-    block["text"] = str(entry.get("text") or "")[:8000]
+    block["text"] = string_of(entry.get("text"), field="text")[:8000]
 
 
 def _spacer(entry, block, principal) -> None:
-    size = str(entry.get("size") or "medium")
+    size = string_of(entry.get("size"), field="size") or "medium"
     block["size"] = size if size in documents.SPACER_POINTS else "medium"
 
 
 def _report(entry, block, principal) -> None:
-    reference = str(entry.get("report_id") or "").strip()
+    reference = string_of(entry.get("report_id"), field="report_id").strip()
     if reference:
         # Parsed, not resolved: whether the reader may *see* that report is
         # decided when the document is rendered, by the endpoint that owns it.
@@ -90,13 +91,13 @@ def _report(entry, block, principal) -> None:
 
 def _chart(entry, block, principal) -> None:
     _entity(entry, block, principal)
-    chart = str(entry.get("chart") or "bar")
+    chart = string_of(entry.get("chart"), field="chart") or "bar"
     block["chart"] = chart if chart in CHART_KINDS else "bar"
     for key in ("dimension", "granularity", "stack", "measure", "period"):
-        value = str(entry.get(key) or "").strip()[:64]
+        value = string_of(entry.get(key), field=key).strip()[:64]
         if value:
             block[key] = value
-    aggregation = str(entry.get("aggregation") or "count").strip()
+    aggregation = (string_of(entry.get("aggregation"), field="aggregation") or "count").strip()
     block["aggregation"] = aggregation[:16] or "count"
     _show(entry, block, "chart")
     _filters(entry, block, "chart")
@@ -109,8 +110,8 @@ def _table(entry, block, principal) -> None:
     if isinstance(columns, list):
         block["columns"] = [str(column)[:64] for column in columns][:12]
     _filters(entry, block, "table")
-    block["sort"] = str(entry.get("sort") or "")[:64]
-    block["order"] = "asc" if str(entry.get("order")) == "asc" else "desc"
+    block["sort"] = string_of(entry.get("sort"), field="sort")[:64]
+    block["order"] = "asc" if string_of(entry.get("order"), field="order") == "asc" else "desc"
     block["limit"] = min(MAX_TABLE_ROWS, max(1, _whole(entry.get("limit"), DEFAULT_TABLE_ROWS) or DEFAULT_TABLE_ROWS))
     _caption(entry, block)
 

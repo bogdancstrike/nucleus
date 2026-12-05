@@ -21,6 +21,8 @@ from src.services.analytics.insights.pages.tools import (
     _catalogue,
 )
 from src.services.records import explorer
+from src.core.utils.cleaners import string_of
+from src.core.utils.value_cleaners import flag_of
 
 
 def _visible(principal):
@@ -104,23 +106,23 @@ def save(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 
     principal.require(USE_PERMISSION)
     payload = payload if isinstance(payload, dict) else {}
-    question = str(payload.get("question") or "").strip()[:MAX_QUESTION]
+    question = string_of(payload.get("question"), field="question").strip()[:MAX_QUESTION]
     if not question:
         raise ValidationError("An insight needs the question it answers.", details={"field": "question"})
     try:
         spec, dropped = specs.validate(payload.get("spec"))
     except specs.SpecError as exc:
         raise ValidationError(str(exc), details={"field": "spec"}) from exc
-    title = str(payload.get("title") or spec["title"]).strip()[:200] or "Insight"
+    title = (string_of(payload.get("title"), field="title") or spec["title"]).strip()[:200] or "Insight"
     spec["title"] = title
     rendered, errors = specs.bind(session, spec, principal=principal)
     scope = sharing.scope_of(payload.get("scope"), principal=principal, share_permission=SHARE_PERMISSION)
     source = payload.get("source") if payload.get("source") in ("ai", "suggested", "fallback") else "ai"
     row = Insight(title=title, question=question, summary=spec["summary"] or None,
                   datasets=specs.queries_of(spec), spec=spec, rendered=rendered, warnings=dropped + errors or None,
-                  source=source, model=str(payload.get("model") or "")[:80] or None,
+                  source=source, model=string_of(payload.get("model"), field="model")[:80] or None,
                   usage=payload.get("usage") if isinstance(payload.get("usage"), dict) else None,
-                  scope=scope, pinned=bool(payload.get("pinned")), refreshed_at=now(),
+                  scope=scope, pinned=flag_of(payload.get("pinned"), field="pinned"), refreshed_at=now(),
                   owner_id=principal.user_id, organization_id=principal.organization_id)
     session.add(row)
     session.flush()

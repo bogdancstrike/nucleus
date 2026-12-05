@@ -20,12 +20,13 @@ from src.services.analytics.insights.pages.tools import (
     _catalogue,
     _run_tool,
 )
+from src.core.utils.cleaners import string_of
 
 
 def generate(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
     """A draft insight for a question — composed, validated and bound; not saved."""
     payload = payload if isinstance(payload, dict) else {}
-    question = str(payload.get("question") or "").strip()
+    question = string_of(payload.get("question"), field="question").strip()
     if not question:
         raise ValidationError("Ask a question about your data.", details={"field": "question"})
     if len(question) > MAX_QUESTION:

@@ -16,6 +16,7 @@ from src.services.analytics.dashboards.widget_catalogue import (
     REFERENCE_KINDS,
 )
 from src.services.records.explorer import resource_for
+from src.core.utils.cleaners import string_of
 
 
 def _config(raw: Any, *, kind: str, principal) -> dict[str, Any]:
@@ -34,7 +35,7 @@ def _config(raw: Any, *, kind: str, principal) -> dict[str, Any]:
     copy of the analysis catalogue.
     """
     config = dict(raw or {})
-    entity = str(config.get("entity") or "").strip()
+    entity = string_of(config.get("entity"), field="entity").strip()
 
     if kind in AI_KINDS:
         return clean_ai_config(config, kind=kind, principal=principal)
@@ -54,7 +55,7 @@ def _config(raw: Any, *, kind: str, principal) -> dict[str, Any]:
 
     if kind in REFERENCE_KINDS:
         key, noun = REFERENCE_KINDS[kind]
-        reference = str(config.get(key) or "").strip()
+        reference = string_of(config.get(key), field=key).strip()
         if reference:
             # Parsed, not resolved: whether the reader may *see* that report is
             # decided when the widget is drawn, by the endpoint that owns it. A

@@ -21,6 +21,7 @@ from src.services.ai.assistant.serializers import (
     message_dict,
     sources_of,
 )
+from src.core.utils.value_cleaners import flag_of
 
 GENERAL_PROMPT = """You are the Nucleus assistant, built into Nucleus — an enterprise platform for records
 (projects, customers, orders, tickets, tasks, devices), mail, calendar, files, reports and dashboards.
@@ -94,7 +95,8 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
     if body.get("sources"):
         convo.sources = _sources(session, body["sources"], principal=principal)
     messages = list(convo.messages)
-    if body.get("regenerate"):
+    regenerate = flag_of(body.get("regenerate"), field="regenerate")
+    if regenerate:
         last_user = next((m for m in reversed(messages) if m.role == "user"), None)
         if last_user is None:
             raise ValidationError("There is nothing to answer again.")
@@ -126,7 +128,7 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
     system = system_prompt(session, convo, settings, principal)
     ai.audit(session, principal, resource_type="assistant_conversation", resource_id=convo.id,
              label=f"Asked the assistant ({convo.mode})",
-             metadata={"mode": convo.mode, "regenerate": bool(body.get("regenerate")),
+             metadata={"mode": convo.mode, "regenerate": regenerate,
                        "chars": len(user_message.content)})
     return {
         "conversation_id": convo.id,
