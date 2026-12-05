@@ -1,17 +1,4 @@
-"""Redis down, hung or back again: the cache must degrade and recover (§ caching).
-
-The cache is an optimisation, never a dependency. These pin the three ways it
-used to fall short of that:
-
-* one failed connection switched caching off **for the life of the process**,
-  so a Redis restart left every worker recomputing every dashboard and
-  re-verifying every token signature until the API itself was restarted;
-* a *hung* Redis (accepts, never answers) cost its 2 s socket timeout on
-  **every** cache call, so each request paid it several times over;
-* a write made while Redis was unreachable could not bump its dataset's
-  generation, so after recovery an aggregate cached before the outage looked
-  fresh.
-"""
+"""Redis down, hung or back again: the cache must degrade and recover (§ caching) — redis chaos."""
 
 from __future__ import annotations
 
@@ -21,74 +8,7 @@ from src.config import Config
 from src.core import cache
 from tests.chaos.conftest import REFUSED_HOST, REFUSED_PORT, Stopwatch
 from tests.patching import patch_package
-
-
-@pytest.fixture()
-def fresh_cache(monkeypatch):
-    """A cache module in its pristine state, with caching switched on."""
-    monkeypatch.setattr(Config, "CACHE_ENABLED", True)
-    patch_package(monkeypatch, cache, "_client", None)
-    patch_package(monkeypatch, cache, "_unavailable", False)
-    patch_package(monkeypatch, cache, "_retry_at", 0.0)
-    patch_package(monkeypatch, cache, "_lost_bumps", set())
-    clock = {"now": 1000.0}
-    monkeypatch.setattr("time.monotonic", lambda: clock["now"])
-    return clock
-
-
-class _HungRedis:
-    """Connected, then every command times out — Redis wedged mid-flight."""
-
-    def __init__(self):
-        self.calls = 0
-
-    def ping(self):
-        return True
-
-    def _hang(self, *_args, **_kwargs):
-        from redis.exceptions import TimeoutError as RedisTimeoutError
-
-        self.calls += 1
-        raise RedisTimeoutError("Timeout reading from socket")
-
-    get = set = mget = incr = _hang
-
-    def pipeline(self):
-        return self
-
-    def execute(self):
-        return self._hang()
-
-    def expire(self, *_args):
-        return self
-
-
-class _GoodRedis:
-    def __init__(self, store=None):
-        self.store = {} if store is None else store
-        self.pinged = 0
-
-    def ping(self):
-        self.pinged += 1
-        return True
-
-    def get(self, key):
-        return self.store.get(key)
-
-    def set(self, key, value, ex=None):
-        self.store[key] = value
-
-    def mget(self, keys):
-        return [self.store.get(k) for k in keys]
-
-    def incr(self, key):
-        self.store[key] = str(int(self.store.get(key) or 0) + 1)
-        return int(self.store[key])
-
-    def scan_iter(self, match="*", count=None):
-        import fnmatch
-
-        return [k for k in list(self.store) if fnmatch.fnmatch(k, match)]
+from tests.chaos.redis_chaos_support import _GoodRedis, _HungRedis, fresh_cache  # noqa: F401
 
 
 def test_refused_redis_is_a_miss_not_an_error(fresh_cache, monkeypatch):

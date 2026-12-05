@@ -5,9 +5,11 @@ How it works and why: docs/testing/backend.md ("undoes exactly what it did").
 
 from __future__ import annotations
 
-import json
-import re
 from typing import Any
+
+from tests.undo_keeping import KeptRows
+from tests.undo_restore import recount_tags, restore, sweep
+from tests.undo_sql import _bound_key, _same_database, _select_for
 
 
 class Window:
@@ -25,7 +27,7 @@ class Window:
         return bool(self.inserted or self.original)
 
 
-class UndoLog:
+class UndoLog(KeptRows):
     def __init__(self) -> None:
         #: Session totals, for the line the run ends with.
         self.swept = self.restored = 0
@@ -110,42 +112,6 @@ class UndoLog:
                 window.deleted.add(entry)
                 window.inserted.pop(entry, None)
 
-    def _keep(self, table, rows: list[str]) -> None:
-        window = self.current
-        names = [c.name for c in table.primary_key.columns]
-        for text in rows:
-            row = json.loads(text)
-            entry = (table.name, tuple(str(row.get(n)) for n in names))
-            if entry in window.inserted or entry in window.original:
-                continue
-            window.original[entry] = text
-
-    def _keep_dependants(self, reader, table, rows: list[str], depth: int = 0) -> None:
-        """The rows a foreign key will cascade to or null when these go."""
-        if not rows or depth > 4:
-            return
-        parsed = [json.loads(text) for text in rows]
-        for child in self.metadata.tables.values():
-            for fk in child.foreign_key_constraints:
-                if fk.referred_table is not table or (fk.ondelete or "").upper() not in ("CASCADE", "SET NULL"):
-                    continue
-                if len(fk.columns) != 1:
-                    continue
-                column = next(iter(fk.columns)).name
-                referred = fk.elements[0].column.name
-                values = sorted({str(r[referred]) for r in parsed if r.get(referred) is not None})
-                if not values:
-                    continue
-                reader.execute(
-                    f'SELECT row_to_json("{child.name}".*)::text FROM "{child.name}" '
-                    f'WHERE "{column}"::text = ANY(%(v)s)',
-                    {"v": values},
-                )
-                found = [r[0] for r in reader.fetchall()]
-                self._keep(child, found)
-                if (fk.ondelete or "").upper() == "CASCADE" and child is not table:
-                    self._keep_dependants(reader, child, found, depth + 1)
-
     # ── undoing ────────────────────────────────────────────────────────
 
     def undo(self, engine, window: Window) -> list[str]:
@@ -171,204 +137,3 @@ class UndoLog:
 
 LOG = UndoLog()
 
-
-# ── helpers ──────────────────────────────────────────────────────────────
-
-
-def _same_database(url_a, url_b) -> bool:
-    if url_a is None or url_b is None:
-        return False
-    return (url_a.host, url_a.port, url_a.database) == (url_b.host, url_b.port, url_b.database)
-
-
-def _bound_key(table, params) -> tuple | None:
-    columns = list(table.primary_key.columns)
-    if not columns or not isinstance(params, dict):
-        return None
-    try:
-        return tuple(params[column.key] for column in columns)
-    except KeyError:
-        return None
-
-
-def _top_level(sql: str, word: str, start: int = 0) -> int:
-    """Index of ` word ` outside parentheses and quotes, or -1."""
-    depth, quote, i, needle, n = 0, None, start, f" {word} ", len(sql)
-    upper = sql.upper()
-    while i < n:
-        ch = sql[i]
-        if quote:
-            if ch == quote:
-                quote = None
-        elif ch in ("'", '"'):
-            quote = ch
-        elif ch == "(":
-            depth += 1
-        elif ch == ")":
-            depth -= 1
-        elif depth == 0 and upper.startswith(needle, i):
-            return i
-        i += 1
-    return -1
-
-
-_DELETE = re.compile(r"^\s*DELETE\s+FROM\s+(\"[^\"]+\"|[\w.]+)", re.I | re.S)
-_UPDATE = re.compile(r"^\s*UPDATE\s+(\"[^\"]+\"|[\w.]+)\s+SET\s", re.I | re.S)
-
-
-def _select_for(statement: str, kind: str) -> tuple[str, str] | None:
-    """`SELECT row_to_json(t.*)` over the rows an UPDATE/DELETE will touch."""
-    sql = " ".join(statement.split())
-    match = (_DELETE if kind == "DELETE" else _UPDATE).match(sql)
-    if not match or ";" in sql:
-        return None
-    table = match.group(1)
-    where = _top_level(sql, "WHERE", match.end() - 1)
-    tail = sql[where + 7:] if where >= 0 else ""
-    returning = _top_level(" " + tail, "RETURNING")
-    if returning >= 0:
-        tail = tail[: returning - 1]
-    if kind == "DELETE":
-        middle = sql[match.end():where if where >= 0 else len(sql)]
-        using = _top_level(middle + " ", "USING")
-        sources = table + ((", " + middle[using + 7:].strip()) if using >= 0 else "")
-    else:
-        # UPDATE … SET … FROM other WHERE …: not worth reading; skip it.
-        if _top_level(sql[match.end() - 1:where if where >= 0 else len(sql)] + " ", "FROM") >= 0:
-            return None
-        sources = table
-    condition = f" WHERE {tail}" if where >= 0 else ""
-    return table, f"SELECT DISTINCT row_to_json({table}.*)::text FROM {sources}{condition}"
-
-
-def sweep(engine, inserted: dict) -> list[str]:
-    """Delete the recorded rows, children before parents; return what refused.
-
-    The order is derived rather than declared: newest table first, and a table
-    whose delete is refused by a foreign key (a child of ours not yet gone) is
-    retried after the others, until a pass makes no progress.
-    """
-    from sqlalchemy import tuple_
-    from sqlalchemy.exc import DBAPIError
-
-    by_table: dict[str, tuple[Any, list[tuple]]] = {}
-    for (name, _text), (table, bound) in inserted.items():
-        by_table.setdefault(name, (table, []))[1].append(bound)
-        by_table[name] = by_table.pop(name)  # most recently written first
-    pending = list(reversed(by_table))
-    errors: dict[str, str] = {}
-    while pending:
-        refused = []
-        for name in pending:
-            table, keys = by_table[name]
-            columns = list(table.primary_key.columns)
-            try:
-                with engine.begin() as connection:
-                    for start in range(0, len(keys), 500):
-                        chunk = keys[start:start + 500]
-                        if len(columns) == 1:
-                            condition = columns[0].in_([key[0] for key in chunk])
-                        else:
-                            condition = tuple_(*columns).in_(chunk)
-                        connection.execute(table.delete().where(condition))
-            except DBAPIError as exc:
-                # A test's own temporary table (`tests/test_query` probes the
-                # operators on one) is gone by teardown, and so are its rows.
-                if getattr(getattr(exc, "orig", None), "pgcode", None) == "42P01":
-                    continue
-                refused.append(name)
-                errors[name] = str(getattr(exc, "orig", exc)).strip().splitlines()[0]
-        if len(refused) == len(pending):
-            return [f"{name}: {errors[name]}" for name in refused]
-        pending = refused
-    return []
-
-
-_COLUMNS: dict[str, list[str]] = {}
-
-
-def _writable_columns(connection, table: str) -> list[str]:
-    """The live table's columns, minus generated ones — the model may be ahead."""
-    if table not in _COLUMNS:
-        from sqlalchemy import text
-
-        _COLUMNS[table] = list(connection.execute(text(
-            "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' "
-            "AND table_name = :t AND is_generated = 'NEVER' AND identity_generation IS NULL "
-            "ORDER BY ordinal_position"), {"t": table}).scalars())
-    return _COLUMNS[table]
-
-
-def restore(engine, original: dict, metadata, counter: list | None = None) -> list[str]:
-    """Put every kept row back as it was: update it, or insert it if it is gone.
-
-    `counter`, when given, receives the number of rows actually written.
-    """
-    from sqlalchemy import text
-    from sqlalchemy.exc import DBAPIError
-
-    changed = 0
-    pending = list(original.items())
-    errors: dict[tuple, str] = {}
-    while pending:
-        failed = []
-        for (name, key), row in pending:
-            table = metadata.tables[name]
-            names = [c.name for c in table.primary_key.columns]
-            try:
-                with engine.begin() as connection:
-                    columns = _writable_columns(connection, name)
-                    if not columns:
-                        continue
-                    cols = ", ".join(f'"{c}"' for c in columns)
-                    match = " AND ".join(f'"{n}"::text = :k{i}' for i, n in enumerate(names))
-                    params = {"row": row, **{f"k{i}": v for i, v in enumerate(key)}}
-                    source = f"SELECT {cols} FROM json_populate_record(NULL::\"{name}\", CAST(:row AS json))"
-                    # Only rows that differ are written: a statement the
-                    # test rolled back left nothing to undo.
-                    differs = f'row_to_json("{name}".*)::jsonb IS DISTINCT FROM CAST(:row AS jsonb)'
-                    updated = connection.execute(
-                        text(f'UPDATE "{name}" SET ({cols}) = ({source}) WHERE {match} AND {differs}'
-                             if len(columns) > 1 else
-                             f'UPDATE "{name}" SET {cols} = ({source}) WHERE {match} AND {differs}'),
-                        params,
-                    ).rowcount
-                    if not updated:
-                        updated = connection.execute(
-                            text(f'INSERT INTO "{name}" ({cols}) {source} ON CONFLICT DO NOTHING'), params
-                        ).rowcount
-                    changed += updated
-            except DBAPIError as exc:
-                failed.append(((name, key), row))
-                errors[(name, key)] = str(getattr(exc, "orig", exc)).strip().splitlines()[0]
-        if len(failed) == len(pending):
-            if counter is not None:
-                counter.append(changed)
-            return [f"restore {name} {key}: {errors[(name, key)]}" for (name, key), _row in failed]
-        pending = failed
-    if counter is not None:
-        counter.append(changed)
-    return []
-
-
-def recount_tags(engine) -> None:
-    """Recompute the derived counts the sweep may have invalidated.
-
-    Deleting a link is not the whole undo when something else caches a count
-    of it: a test that tags a seeded record leaves `tags.usage_count`
-    incremented on a row seeded months ago. Recomputed rather than
-    decremented, the same way the service does — a derived column has one
-    truth, and it is the links.
-    """
-    from sqlalchemy import text
-
-    with engine.begin() as connection:
-        connection.execute(
-            text(
-                'UPDATE "tags" SET usage_count = ('
-                '  SELECT count(*) FROM "tag_links" WHERE "tag_links".tag_id = "tags".id'
-                ') WHERE usage_count <> ('
-                '  SELECT count(*) FROM "tag_links" WHERE "tag_links".tag_id = "tags".id'
-                ')'
-            )
-        )

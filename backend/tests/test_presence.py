@@ -1,10 +1,4 @@
-"""Presence (§47) and the live channel's broadcast.
-
-Presence is bookkeeping about sockets, so it is tested as bookkeeping: with no
-cache (one process), with a cache standing in for Redis (many workers), and
-with a cache that fails — which must degrade to the in-process answer rather
-than to an error.
-"""
+"""Presence (§47) and the live channel's broadcast — presence."""
 
 from __future__ import annotations
 
@@ -12,68 +6,12 @@ import json
 import time
 
 import pytest
-from tests.patching import patch_package
 
+from tests.patching import patch_package
 from src.core import cache
 from src.services.collaboration import live, presence
 from src.services.collaboration import redis_relay
-
-
-class FakeRedis:
-    def __init__(self):
-        self.values: dict[str, str] = {}
-        self.published: list[tuple[str, str]] = []
-
-    def get(self, key):
-        return self.values.get(key)
-
-    def set(self, key, value, ex=None):
-        self.values[key] = value
-
-    def delete(self, *keys):
-        for key in keys:
-            self.values.pop(key, None)
-
-    def incrby(self, key, amount):
-        self.values[key] = str(int(self.values.get(key, "0")) + amount)
-        return int(self.values[key])
-
-    def expire(self, key, seconds):
-        return True
-
-    def mget(self, keys):
-        return [self.values.get(key) for key in keys]
-
-    def scan_iter(self, match, count=None):
-        prefix = match.rstrip("*")
-        return [key for key in list(self.values) if key.startswith(prefix)]
-
-    def publish(self, channel, message):
-        self.published.append((channel, message))
-
-
-class BrokenRedis:
-    def __getattr__(self, name):
-        def fail(*args, **kwargs):
-            raise ConnectionError("down")
-
-        return fail
-
-
-@pytest.fixture()
-def broadcasts(monkeypatch):
-    sent: list[dict] = []
-    monkeypatch.setattr(live, "publish_to_all", lambda payload: sent.append(payload) or 0)
-    presence.reset_for_tests()
-    yield sent
-    presence.reset_for_tests()
-
-
-@pytest.fixture(params=["local", "redis", "broken"])
-def store(request, monkeypatch):
-    client = {"local": None, "redis": FakeRedis(), "broken": BrokenRedis()}[request.param]
-    patch_package(monkeypatch, cache, "client", lambda: client)
-    return client
+from tests.presence_support import BrokenRedis, FakeRedis, broadcasts, store  # noqa: F401
 
 
 def test_a_socket_makes_its_owner_online_and_the_last_one_offline(store, broadcasts):

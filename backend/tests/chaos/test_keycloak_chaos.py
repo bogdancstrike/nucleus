@@ -21,7 +21,10 @@ import pytest
 import requests
 from tests.chaos.conftest import Stopwatch
 from tests.patching import patch_package
-from tests.test_jwks import Realm
+from tests.jwks_support import (  # noqa: F401
+    Realm,
+    realm,
+)
 
 from src.config import Config
 from src.core import auth, cache

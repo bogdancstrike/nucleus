@@ -1,80 +1,13 @@
-"""Two or more records side by side (§47).
-
-The claims worth asserting:
-
-**The fields that are the same are returned too.** They are the evidence that
-two records are the same thing, which is the commonest reason anybody opens
-this view — a comparison that only ever shows differences cannot answer "are
-these duplicates".
-
-**`differs` is computed on the value the page draws.** Comparing the ORM
-attributes would let two records look identical on screen and be marked
-different: `Decimal("10.00")` and `Decimal("10.0")` are not equal in Python and
-are the same money.
-
-**The order is the reader's.** A comparison whose columns arrive in database
-order is one somebody has to re-find their place in.
-
-**The refusals name the numbers.** Fewer than two is the detail page; more than
-five is a table nobody can compare anything in.
-"""
+"""Two or more records side by side (§47) — compare."""
 
 from __future__ import annotations
 
 from uuid import uuid4
 
 import pytest
-from tests.conftest import persona_claims
 
-from src.config import Config
 from src.services.records import compare_inputs
-
-PREFIX = Config.API_PREFIX
-TASKS = f"{PREFIX}/api/records/task"
-COMPARE = f"{TASKS}/compare"
-
-
-def _authenticate(monkeypatch, username: str = "admin", role: str = "administrator"):
-    monkeypatch.setattr(
-        "src.core.auth.tokens.verify_token",
-        lambda _token: persona_claims(username, role, sid=f"compare-{username}"),
-    )
-    return {"Authorization": f"Bearer compare-{username}"}
-
-
-def _erase(ids: list[str]) -> None:
-    from src.core.db import session_scope
-    from src.models.business import Task
-    from src.models.platform import ActivityEntry, AuditLog
-
-    with session_scope() as session:
-        for record_id in ids:
-            session.query(ActivityEntry).filter(
-                ActivityEntry.resource_id == str(record_id)
-            ).delete(synchronize_session=False)
-            session.query(AuditLog).filter(
-                AuditLog.resource_id == str(record_id)
-            ).delete(synchronize_session=False)
-            session.query(Task).filter(Task.id == record_id).delete(synchronize_session=False)
-
-
-@pytest.fixture()
-def pair(client, monkeypatch):
-    """Two tasks that agree about one field and disagree about another."""
-    headers = _authenticate(monkeypatch)
-    made = []
-    for status in ("NEW", "IN_PROGRESS"):
-        response = client.post(
-            TASKS,
-            json={"title": "Compare probe", "status": status, "priority": "HIGH"},
-            headers=headers,
-        )
-        assert response.status_code == 201, response.get_json()
-        made.append(response.get_json()["id"])
-    try:
-        yield made
-    finally:
-        _erase(made)
+from tests.compare_support import COMPARE, PREFIX, _authenticate, pair  # noqa: F401
 
 
 def test_a_comparison_needs_a_bearer_token(client):

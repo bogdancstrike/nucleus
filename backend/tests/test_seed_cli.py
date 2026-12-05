@@ -1,75 +1,12 @@
-"""`python -m src.seed` as an operator runs it (§back-end phase 2).
-
-`test_seed` checks what the generator builds and that a seeded database
-verifies. This drives the command line itself — every `--sync-*` repair, the
-`--check` report, the refusal to seed twice — against the scratch database, so
-none of it touches the demo dataset the running stack serves, and with object
-storage swapped for a directory under `tmp_path` so no bytes reach the shared
-bucket.
-
-Each repair is run twice: the second pass is the idempotence claim every one of
-them makes in its docstring ("safe to run on every seed"), and a repair that
-finds work on its own output is a repair that never converges.
-"""
+"""`python -m src.seed` as an operator runs it (§back-end phase 2) — seed cli."""
 
 from __future__ import annotations
 
-from tests.seed_support import (  # noqa: F401
-    scratch_database,
-    world,
-)
-
 import pytest
 
-from tests.patching import patch_package
-from tests.seed_support import scratch_database  # noqa: F401 - a fixture, used by name
-
-SYNC_FLAGS = (
-    "--sync-files",
-    "--sync-exports",
-    "--sync-imports",
-    "--sync-favorites",
-    "--sync-tags",
-    "--sync-searches",
-    "--sync-sessions",
-    "--sync-roles",
-    "--sync-settings",
-    "--sync-mailboxes",
-    "--sync-org",
-    "--sync-flags",
-    "--sync-activity",
-    "--sync-preferences",
-    "--sync-health",
-    "--sync-jobs",
-    "--sync-automations",
-    "--sync-reports",
-    # The feature repairs added with each workstream (§18, §41–49, §12–25).
-    "--sync-analytics",
-    "--sync-workflows",
-    "--sync-developers",
-    "--sync-planning",
-    "--sync-approvals",
-    "--sync-time",
-    "--sync-sla",
-    "--sync-forms",
-    "--sync-dashboards",
-    "--sync-insights",
-    "--sync-knowledge",
-    "--sync-assistant",
-    "--sync-collab",
-    "--sync-onboarding",
-    "--sync-report-documents",
-)
-
-
-@pytest.fixture()
-def local_storage(monkeypatch, tmp_path):
-    from src.core import storage
-    from src.core.storage import LocalStorage
-
-    store = LocalStorage(str(tmp_path / "objects"), secret="test", prefix="/files")
-    patch_package(monkeypatch, storage, "for_config", lambda **_kwargs: store)
-    return store
+from tests.seed_support import scratch_database  # noqa: F401
+from tests.seed_support import scratch_database  # noqa: F401
+from tests.seed_cli_support import SYNC_FLAGS, local_storage  # noqa: F401
 
 
 def test_a_dry_run_builds_without_a_database(capsys):

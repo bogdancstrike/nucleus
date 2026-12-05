@@ -1,0 +1,98 @@
+"""Shared fixtures and helpers for the query budgets tests."""
+
+from __future__ import annotations
+
+import os
+
+from tests.perf.conftest import PREFIX
+
+
+MEASURE = bool(os.getenv("PERF_MEASURE"))
+
+
+#: Statements one authenticated request costs before the handler runs a query.
+AUTH_FLOOR = 5
+
+
+#: (method, path, body, budget). `{task}` etc. are filled from `sample_ids`.
+#: Budgets were measured on the seeded data and rounded up by a small margin;
+#: the margin is for harmless drift (one more lookup), not for a loop.
+BUDGETS: list[tuple[str, str, dict | None, int]] = [
+    ("GET", "/api/me", None, 12),
+    # +4 since the approvals badge (one count) and the chat badge (a savepoint
+    # around two fixed queries) ride on the same poll — constant, not per row.
+    ("GET", "/notifications/counts", None, 15),
+    ("GET", "/notifications?page_size=20", None, 17),
+    ("GET", "/dashboard/alerts", None, 12),
+    ("GET", "/api/activity?page_size=10", None, 10),
+    ("GET", "/favorites", None, 8),
+    ("GET", "/recents", None, 9),
+    ("GET", "/api/announcements", None, 13),
+    ("POST", "/api/explorer/query", {"resource_type": "ticket", "facets": True, "page_size": 25}, 14),
+    ("POST", "/api/explorer/query", {"resource_type": "order", "facets": True, "page_size": 50}, 14),
+    ("POST", "/api/explorer/insights", {"resource_type": "order"}, 17),
+    ("GET", "/api/records/ticket/{ticket}", None, 9),
+    ("GET", "/api/records/project/{project}", None, 9),
+    ("GET", "/api/audit/timeline?resource_type=ticket&resource_id={ticket}", None, 9),
+    ("GET", "/api/search/global?q=acme", None, 16),
+    ("GET", "/api/kanban/boards", None, 12),
+    ("GET", "/api/kanban/boards/{board}", None, 16),
+    ("GET", "/api/files?page_size=25", None, 10),
+    ("GET", "/exports?page_size=25", None, 13),
+    ("GET", "/api/mail/threads?page_size=25", None, 14),
+    ("GET", "/api/dashboards", None, 11),
+    ("GET", "/api/reports", None, 13),
+    ("GET", "/api/saved-searches", None, 11),
+    ("GET", "/api/report-documents", None, 12),
+    ("GET", "/tags", None, 8),
+    ("GET", "/admin/audit?page_size=50", None, 15),
+    ("GET", "/admin/users?page_size=25", None, 13),
+    ("GET", "/admin/logs?page_size=50", None, 13),
+    ("GET", "/admin/jobs?page_size=25", None, 14),
+    ("GET", "/admin/groups", None, 11),
+    ("GET", "/admin/organizations", None, 17),
+    ("GET", "/admin/roles", None, 9),
+    ("GET", "/security/overview", None, 14),
+    ("GET", "/security/sessions", None, 8),
+    # One query for every sprint's scope and one for their projects — it was
+    # two per sprint (53 statements for 24 sprints).
+    ("GET", "/api/work/sprints", None, 12),
+    # Counted, ranked and paged in SQL — they loaded the whole book or table.
+    ("GET", "/api/customer-health", None, 15),
+    ("GET", "/api/contracts", None, 9),
+    # One count per entity (rows and every link in one scan) plus the hubs — it was ~66.
+    ("GET", "/api/relationships/overview", None, 28),
+]
+
+
+def _fill(path: str, ids: dict[str, list[str]]) -> str | None:
+    for key, values in ids.items():
+        token = "{" + key + "}"
+        if token in path:
+            if not values:
+                return None
+            path = path.replace(token, values[0])
+    return path
+
+
+def _call(client, method: str, path: str, body, headers):
+    return client.open(f"{PREFIX}{path}", method=method, headers=headers, json=body)
+
+
+#: List endpoints whose statement count must not depend on the page size.
+FLAT = [
+    ("POST", "/api/explorer/query", lambda n: {"resource_type": "task", "page_size": n}),
+    ("POST", "/api/explorer/query", lambda n: {"resource_type": "order", "page_size": n, "facets": True}),
+    ("POST", "/api/explorer/query", lambda n: {"resource_type": "customer", "page_size": n}),
+    ("GET", "/notifications?page_size={n}", None),
+    ("GET", "/api/activity?page_size={n}", None),
+    ("GET", "/admin/audit?page_size={n}", None),
+    ("GET", "/admin/users?page_size={n}", None),
+    ("GET", "/admin/logs?page_size={n}", None),
+    ("GET", "/admin/jobs?page_size={n}", None),
+    ("GET", "/api/files?page_size={n}", None),
+    ("GET", "/exports?page_size={n}", None),
+    ("GET", "/api/mail/threads?page_size={n}", None),
+    ("GET", "/security/sessions?page_size={n}", None),
+    ("GET", "/imports?page_size={n}", None),
+]
