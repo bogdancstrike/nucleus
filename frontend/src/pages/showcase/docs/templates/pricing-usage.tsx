@@ -52,7 +52,7 @@ export default function PricingUsageTemplate() {
           { title: "Date", dataIndex: "at", render: (value: string) => <DateValue value={value} /> },
           { title: "Amount", dataIndex: "amount", align: "right", render: (value: number) => <Money value={value} currency="EUR" /> },
           { title: "", dataIndex: "status", render: (value: string) => <Tag color={value === "Due" ? "orange" : "green"} bordered={false}>{value}</Tag> },
-          { title: "", key: "pdf", render: () => <Button type="link" icon={<DownloadOutlined />}>PDF</Button> },
+          { title: "", key: "pdf", render: () => <Button type="text" icon={<DownloadOutlined />}>PDF</Button> },
         ]} />
       </Card>
     </div>

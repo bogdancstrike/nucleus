@@ -48,15 +48,9 @@ export interface TourStop {
 export const TOURS: Record<string, TourStop[]> = {
   "/onboarding": [
     {
-      title: "A tour of Nucleus, then your checklist",
+      title: "A tour of Nucleus",
       description:
-        "The first tab walks through the parts worth knowing, one stop at a time; the second is the checklist for your role, most of which ticks itself off when you do the thing.",
-    },
-    {
-      target: "onboarding-tabs",
-      title: "Two halves, one address each",
-      description:
-        "The tab is in the address, so a link to the checklist opens the checklist — and Back returns to the tour.",
+        "One stop per feature: what it does, when to reach for it, an example — and a preview of the page drawn by its own components with sample data.",
     },
     {
       target: "guide-current",

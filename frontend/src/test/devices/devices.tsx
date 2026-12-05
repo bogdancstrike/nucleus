@@ -36,9 +36,11 @@ export function devicePages(device: keyof typeof WIDTHS, shard: number, of: numb
       renderWithProviders(<App />, { route: `/${route}` });
       await waitFor(
         () => {
-          // A skeleton in a closed drawer or modal is not on screen.
+          // A skeleton in a closed drawer or modal is not on screen, and one
+          // inside a gallery thumbnail (an inert, scaled preview of a template
+          // whose lazy map jsdom never loads) is not the page loading.
           const loading = [...document.querySelectorAll(".ant-skeleton")].filter(
-            (node) => !node.closest(".ant-drawer, .ant-modal-root"),
+            (node) => !node.closest(".ant-drawer, .ant-modal-root, .nx-tpl-thumb"),
           );
           expect(loading).toEqual([]);
           expect(document.querySelector("h1")).not.toBeNull();

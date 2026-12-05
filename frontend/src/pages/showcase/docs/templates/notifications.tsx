@@ -30,7 +30,7 @@ export default function NotificationsTemplate() {
       <Card className="nx-ad-panel">
         <List dataSource={shown} renderItem={(item) => (
           <List.Item
-            actions={[!item.read && <Button key="read" type="link" onClick={() => markRead(item.id)}>Mark read</Button>]}
+            actions={[!item.read && <Button key="read" type="text" onClick={() => markRead(item.id)}>Mark read</Button>]}
             extra={<span className="nx-doc-muted">{item.when}</span>}
           >
             <List.Item.Meta

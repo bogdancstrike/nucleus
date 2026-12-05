@@ -1,4 +1,4 @@
-import { Button, Card, Checkbox, Col, Form, Progress, Radio, Row, Select, Table } from "antd";
+import { Button, Card, Checkbox, Col, Form, Progress, Row, Segmented, Select, Table } from "antd";
 import { DownloadOutlined } from "@ant-design/icons";
 
 import { PageHeader } from "@/components/PageHeader";
@@ -23,7 +23,7 @@ function NewExport() {
           <Checkbox.Group options={COLUMNS} />
         </Form.Item>
         <Form.Item label="Format" name="format">
-          <Radio.Group optionType="button" options={[{ value: "csv", label: "CSV" }, { value: "xlsx", label: "Excel" }, { value: "json", label: "JSON" }]} />
+          <Segmented aria-label="Format" options={[{ value: "csv", label: "CSV" }, { value: "xlsx", label: "Excel" }, { value: "json", label: "JSON" }]} />
         </Form.Item>
         <Button type="primary" icon={<DownloadOutlined />}>Start export</Button>
       </Form>
@@ -44,7 +44,7 @@ export default function ExportCenterTemplate() {
               { title: "Rows", dataIndex: "rows", align: "right", render: (value: number) => value.toLocaleString() },
               { title: "State", dataIndex: "status", render: (value: string, row) => (value === "RUNNING" ? <Progress percent={row.progress} aria-label={`${row.name}: ${row.progress}% done`} /> : <StatusTag status={value} />) },
               { title: "Started", dataIndex: "at", render: (value: string) => <DateValue value={value} mode="relative" /> },
-              { title: "", key: "get", render: (_: unknown, row) => row.status === "COMPLETED" && <Button type="link" icon={<DownloadOutlined />}>Download</Button> },
+              { title: "", key: "get", render: (_: unknown, row) => row.status === "COMPLETED" && <Button type="text" icon={<DownloadOutlined />}>Download</Button> },
             ]} />
           </Card>
         </Col>

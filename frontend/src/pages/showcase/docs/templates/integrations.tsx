@@ -28,7 +28,7 @@ export default function IntegrationsTemplate() {
             <Card
               title={<>{app.icon} {app.name}</>}
               extra={<Switch aria-label={`${app.name} on`} checked={on[app.key]} onChange={(value) => setOn((before) => ({ ...before, [app.key]: value }))} />}
-              actions={[<Button key="set" type="link" onClick={() => connect.open(app.key)}>Configure</Button>]}
+              actions={[<Button key="set" type="text" onClick={() => connect.open(app.key)}>Configure</Button>]}
             >
               <p>{app.what}</p>
               {on[app.key] ? <Tag color="green" bordered={false}>Connected</Tag> : <Tag bordered={false}>Off</Tag>}

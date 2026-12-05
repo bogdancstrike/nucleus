@@ -1,8 +1,8 @@
-import { Button, Card, Col, Descriptions, Empty, Input, List, Row, Segmented, Tag } from "antd";
+import { Button, Card, Col, Descriptions, Input, List, Row, Segmented, Tag } from "antd";
 
 import { PageHeader } from "@/components/PageHeader";
 import { PersonAvatar } from "@/components/PersonAvatar";
-import { Money, useUrlParam } from "@/framework";
+import { EmptyState, Money, useUrlParam } from "@/framework";
 
 const REQUESTS = [
   { id: "APR-00012", kind: "Discount", title: "18% discount on ORD-10422", who: "Otto Operator", initials: "OO", age: "2h", due: "in 20h", amount: 7_380, reason: "Three-year renewal; competitor offered 20%." },
@@ -45,7 +45,7 @@ export default function ApprovalInboxTemplate() {
             )} />
           </Card>
         </Col>
-        <Col xs={24} lg={14}>{current ? <Detail request={current} /> : <Empty description="Pick a request" />}</Col>
+        <Col xs={24} lg={14}>{current ? <Detail request={current} /> : <EmptyState title="Pick a request" hint="Choose one from the queue to read it and decide." />}</Col>
       </Row>
     </div>
   );
