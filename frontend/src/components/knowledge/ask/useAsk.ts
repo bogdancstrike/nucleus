@@ -24,9 +24,6 @@ export function useAsk(
   const queryClient = useQueryClient();
   const [pending, setPending] = useState<string | null>(null);
   const [failure, setFailure] = useState<{ question: string; text: string } | null>(null);
-  // How many collections each answer of this visit was asked of, to say so when
-  // the server answered from fewer.
-  const [askedOf, setAskedOf] = useState<Record<string, number>>({});
 
   const history = useQuery({
     queryKey: queryKeys.knowledgeHistory(collection.id, threadId),
@@ -55,7 +52,6 @@ export function useAsk(
       setFailure(null);
     },
     onSuccess: (answer) => {
-      setAskedOf((before) => ({ ...before, [answer.id]: 1 + also.length }));
       onAnswered();
       setPending(null);
       queryClient.setQueryData(
@@ -97,12 +93,7 @@ export function useAsk(
     ask.mutate(text);
   };
 
-  /** Whether the server answered `answer` from fewer collections than it was asked. */
-  const narrowed = (answer: Answer) =>
-    (askedOf[answer.id] ?? 1) > (answer.collection_ids?.length ?? 1);
-
   return {
-    narrowed,
     turns,
     threads,
     suggestions: suggestions.data?.items ?? [],

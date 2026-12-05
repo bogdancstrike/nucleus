@@ -42,11 +42,9 @@
 .nx-kn-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 4px 6px; }
 .nx-kn-scope-label { font-size: 12px; }
 .nx-kn-scope-select { flex: 1; min-width: 180px; }
-.nx-kn-scope-note {
-  margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; font-size: 12px;
-  background: var(--nu-warn-bg); color: var(--nu-text-secondary);
-}
+.nx-kn-move-conflict { margin-top: 10px; }
 
+.nx-kn-source-collection { align-self: flex-start; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--nu-tint); color: var(--nu-accent); }
 .nx-kn-source-heading { font-size: 12px; font-weight: 600; color: var(--nu-text-secondary); }
 .nx-kn-source-open { font-size: 12px; color: var(--nu-accent); }
 .nx-kn-source:hover .nx-kn-source-open { text-decoration: underline; }

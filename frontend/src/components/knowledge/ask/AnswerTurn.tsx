@@ -18,13 +18,14 @@ import { SourceList } from "./SourceList";
 export function AnswerTurn({
   turn,
   onCite,
-  narrowedTo,
+  collectionName,
 }: {
   turn: Answer;
   onCite: (citation: Citation) => void;
-  /** Set when several collections were asked and the answer came from this one alone. */
-  narrowedTo?: string;
+  /** A collection's name, to say where each source came from when several were asked. */
+  collectionName?: (id: string) => string | undefined;
 }) {
+  const several = (turn.collection_ids?.length ?? 1) > 1;
   const cite = useCallback(
     (n: number) => {
       const citation = turn.citations.find((item) => item.n === n);
@@ -47,16 +48,10 @@ export function AnswerTurn({
     <div className="nx-kn-turn" data-testid="answer">
       <div className="nx-kn-q">{turn.question}</div>
       <div className={`nx-kn-a${turn.status === "NO_ANSWER" ? " nx-kn-a--none" : ""}`}>
-        {narrowedTo && (
-          <p className="nx-kn-scope-note" data-testid="answer-narrowed">
-            Answered from {narrowedTo} only: this server does not yet answer from several
-            collections at once.
-          </p>
-        )}
         <CiteContext.Provider value={cite}>
           <RichAnswer text={turn.answer} stateKey={turn.id} />
         </CiteContext.Provider>
-        <SourceList citations={turn.citations} onCite={onCite} />
+        <SourceList citations={turn.citations} onCite={onCite} collectionName={several ? collectionName : undefined} />
       </div>
     </div>
   );

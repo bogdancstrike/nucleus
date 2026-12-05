@@ -15,7 +15,8 @@ import { server } from "@/test/server";
 /**
  * Managing a library (§44): the overview's counts lead to what needs a look,
  * documents filter by where their reading stands and move between
- * collections, and a question can be put to several collections at once.
+ * collections (with their passages; a file already there is refused), and a
+ * question can be put to several collections at once, each source naming its own.
  */
 function render(route = "/ai/documents") {
   return renderWithProviders(
@@ -85,16 +86,18 @@ describe("the documents library", () => {
     expect(knowledgeState.collections[1]!.documents).toHaveLength(2);
   });
 
-  it("puts a question to several collections, and says so when only one answered", async () => {
+  it("puts a question to several collections, and says which one each source came from", async () => {
     secondCollectionReady();
     const asked: unknown[] = [];
     server.use(
       http.post("/platform/api/knowledge/ask", async ({ request }) => {
-        const body = (await request.json()) as { collection_id: string; question: string };
+        const body = (await request.json()) as { collection_id: string; collection_ids: string[]; question: string };
         asked.push(body);
+        const [first, second] = knowledgeState.answers[0]!.citations;
         const answer = {
           ...knowledgeState.answers[0]!, id: "kq-scoped", thread_id: "kt-new",
-          collection_id: body.collection_id, question: body.question,
+          collection_id: body.collection_id, collection_ids: body.collection_ids, question: body.question,
+          citations: [{ ...first!, collection_id: "kc-1" }, ...(second ? [{ ...second, collection_id: "kc-2" }] : [{ ...first!, n: 2, chunk_id: "x-2", collection_id: "kc-2" }])],
         };
         knowledgeState.answers.push(answer);
         return HttpResponse.json(answer);
@@ -105,8 +108,25 @@ describe("the documents library", () => {
     await userEvent.click(await screen.findByTitle("Support knowledge base"));
     await userEvent.type(screen.getByTestId("ask-input"), "Who is on call?");
     await userEvent.click(screen.getByTestId("ask-send"));
-    expect(await screen.findByTestId("answer-narrowed")).toHaveTextContent("Answered from Company policies only");
+    const labels = await screen.findAllByTestId("answer-source-collection");
+    expect(labels.map((label) => label.textContent)).toEqual(["Company policies", "Support knowledge base"]);
     expect(asked[0]).toMatchObject({ collection_id: "kc-1", collection_ids: ["kc-1", "kc-2"] });
+    expect(screen.queryByTestId("answer-narrowed")).not.toBeInTheDocument();
+  });
+
+  it("says so, and moves nothing, when the other collection already has the file", async () => {
+    secondCollectionReady();
+    knowledgeState.collections[1]!.documents.push(knowledgeDocument({ id: "kd-twin", name: "Employee Handbook.pdf", collection_id: "kc-2" }));
+    knowledgeState.collections[1]!.documents.at(-1)!.file.id = knowledgeState.collections[0]!.documents.find((d) => d.id === "kd-1")!.file.id;
+    render("/ai/documents?collection=kc-1");
+    await userEvent.click(await screen.findByRole("button", { name: "Move Employee Handbook.pdf" }));
+    fireEvent.mouseDown(within(await screen.findByTestId("move-target")).getByRole("combobox"));
+    await userEvent.click(await screen.findByTitle("Support knowledge base"));
+    await userEvent.click(screen.getByTestId("move-confirm"));
+    const conflict = await screen.findByTestId("move-conflict");
+    expect(conflict).toHaveTextContent("Support knowledge base already has this document.");
+    expect(within(conflict).getByRole("link", { name: "Open Support knowledge base" })).toHaveAttribute("href", "/ai/documents?collection=kc-2");
+    expect(knowledgeState.collections[0]!.documents.map((d) => d.id)).toContain("kd-1");
   });
 
   it("draws the answer's citations as buttons that open the passage", async () => {

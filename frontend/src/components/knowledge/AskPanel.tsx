@@ -39,7 +39,7 @@ export function AskPanel({
 }) {
   const [draft, setDraft] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
-  const { turns, threads, suggestions, ready, pending, failure, ask, forget, submit, narrowed } = useAsk(
+  const { turns, threads, suggestions, ready, pending, failure, ask, forget, submit } = useAsk(
     collection,
     threadId,
     onThread,
@@ -70,7 +70,7 @@ export function AskPanel({
             key={turn.id}
             turn={turn}
             onCite={onCite}
-            narrowedTo={narrowed(turn) ? collection.name : undefined}
+            collectionName={(id) => (id === collection.id ? collection.name : others.find((item) => item.id === id)?.name)}
           />
         ))}
 

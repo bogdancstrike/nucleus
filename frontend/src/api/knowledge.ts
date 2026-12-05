@@ -94,6 +94,8 @@ export interface Citation {
   quote: string;
   boxes: PassageBox[];
   score: number;
+  /** The collection the passage came from (an answer can draw on several). */
+  collection_id?: string | null;
 }
 
 export interface Answer {
@@ -157,6 +159,11 @@ export const knowledgeApi = {
     }),
   reprocess: (id: string, documentId: string) =>
     api.post<KnowledgeDocument>(`${base}/collections/${id}/documents/${documentId}/reprocess`, {}),
+  /** Move a document with its passages (no re-read); 409 when the target holds the same file. */
+  moveDocument: (id: string, documentId: string, toCollectionId: string) =>
+    api.post<KnowledgeDocument & { moved_from: string }>(`${base}/collections/${id}/documents/${documentId}/move`, {
+      to_collection_id: toCollectionId,
+    }),
   removeDocument: (id: string, documentId: string) =>
     api.delete<{ id: string; removed: boolean }>(`${base}/collections/${id}/documents/${documentId}`),
 

@@ -209,6 +209,22 @@ export const knowledgeHandlers = [
     found.counts = counts(found.documents);
     return HttpResponse.json({ id: params["doc"], removed: true });
   }),
+  http.post("/platform/api/knowledge/collections/:id/documents/:doc/move", async ({ request, params }) => {
+    const from = find(String(params["id"]))!;
+    const { to_collection_id } = (await request.json()) as { to_collection_id: string };
+    const to = find(to_collection_id)!;
+    const document = from.documents.find((d) => d.id === String(params["doc"]))!;
+    const twin = to.documents.find((d) => d.file.id === document.file.id);
+    if (twin) {
+      return HttpResponse.json({ error: "conflict", message: `${to.name} already has this document.`,
+        details: { collection_id: to.id, document_id: twin.id } }, { status: 409 });
+    }
+    from.documents = from.documents.filter((d) => d !== document);
+    from.counts = counts(from.documents);
+    to.documents = [...to.documents, { ...document, collection_id: to.id }];
+    to.counts = counts(to.documents);
+    return HttpResponse.json({ ...document, collection_id: to.id, moved_from: from.id });
+  }),
   http.get("/platform/api/knowledge/collections/:id/history", ({ request, params }) => {
     const thread = new URL(request.url).searchParams.get("thread_id");
     const mine = knowledgeState.answers.filter((a) => a.collection_id === String(params["id"]));
@@ -237,9 +253,10 @@ export const knowledgeHandlers = [
     if (knowledgeFlags.askStatus !== 200) {
       return HttpResponse.json({ message: "The AI model could not answer just now." }, { status: knowledgeFlags.askStatus });
     }
-    const body = (await request.json()) as { collection_id: string; question: string; thread_id?: string | null };
+    const body = (await request.json()) as { collection_id: string; collection_ids?: string[]; question: string; thread_id?: string | null };
     const answer: Answer = {
       ...knowledgeState.answers[0]!,
+      collection_ids: body.collection_ids ?? [body.collection_id],
       id: `kq-${knowledgeState.answers.length + 1}`,
       collection_id: body.collection_id,
       thread_id: body.thread_id ?? "kt-new",

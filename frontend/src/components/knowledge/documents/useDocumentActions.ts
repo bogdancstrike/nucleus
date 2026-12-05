@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { App as AntApp } from "antd";
 import { useState } from "react";
 
+import { ApiError } from "@/api/client";
 import { filesApi } from "@/api/files";
 import { knowledgeApi, type CollectionDetail, type KnowledgeDocument } from "@/api/knowledge";
 
@@ -11,14 +12,23 @@ import { useRefreshCollection } from "./uploads";
  * What can be done to a document already in the collection: read it again,
  * remove it, rename its file, or move it to another collection.
  *
- * A move is the file added to the other collection and then taken out of this
- * one — the endpoints there are — so the document is read again over there.
+ * A move takes the document's passages with it (no re-read). When the other
+ * collection already holds the same file, the server answers 409 and the move
+ * dialog says so, with a way to open that copy, rather than a passing toast.
  */
+/** The target already holds the same file: where, to open it there. */
+export interface MoveConflict {
+  text: string;
+  collectionId: string;
+  name: string;
+}
+
 export function useDocumentActions(collection: CollectionDetail) {
   const { message } = AntApp.useApp();
   const refresh = useRefreshCollection(collection.id);
   const [renaming, setRenaming] = useState<KnowledgeDocument | null>(null);
   const [moving, setMoving] = useState<KnowledgeDocument | null>(null);
+  const [conflict, setConflict] = useState<MoveConflict | null>(null);
   const reprocess = useMutation({
     mutationFn: (document: KnowledgeDocument) => knowledgeApi.reprocess(collection.id, document.id),
     onSuccess: () => {
@@ -48,16 +58,25 @@ export function useDocumentActions(collection: CollectionDetail) {
   });
   const move = useMutation({
     mutationFn: async ({ document, to }: { document: KnowledgeDocument; to: { id: string; name: string } }) => {
-      await knowledgeApi.addDocuments(to.id, [document.file.id!]);
-      await knowledgeApi.removeDocument(collection.id, document.id);
+      await knowledgeApi.moveDocument(collection.id, document.id, to.id);
       return to;
     },
+    onMutate: () => setConflict(null),
     onSuccess: (to) => {
-      message.success(`Moved to ${to.name} — it is being read there`);
+      message.success(`Moved to ${to.name} — ready to ask there`);
       setMoving(null);
       refresh();
     },
-    onError: (error: Error) => message.error(error.message),
+    onError: (error: Error, { to }) => {
+      if (error instanceof ApiError && error.status === 409) {
+        const details = error.details as { collection_id?: string; document_id?: string };
+        setConflict({ text: error.message, collectionId: details.collection_id ?? to.id, name: to.name });
+      } else message.error(error.message);
+    },
   });
-  return { reprocess, remove, rename, renaming, setRenaming, move, moving, setMoving };
+  const startMove = (document: KnowledgeDocument | null) => {
+    setConflict(null);
+    setMoving(document);
+  };
+  return { reprocess, remove, rename, renaming, setRenaming, move, moving, setMoving: startMove, conflict, setConflict };
 }

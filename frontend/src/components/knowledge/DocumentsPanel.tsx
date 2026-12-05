@@ -38,7 +38,7 @@ export function DocumentsPanel({
 }) {
   const [term, setTerm] = useState("");
   const { tray, accept, send, dismiss } = useUploadTray(collection, supported, maxBytes);
-  const { reprocess, remove, rename, renaming, setRenaming, move, moving, setMoving } =
+  const { reprocess, remove, rename, renaming, setRenaming, move, moving, setMoving, conflict, setConflict } =
     useDocumentActions(collection);
   const [view, setView] = useUrlParam<StatusView>("status", {
     fallback: "all",
@@ -114,6 +114,8 @@ export function DocumentsPanel({
         document={moving}
         targets={targets}
         saving={move.isPending}
+        conflict={conflict}
+        onTarget={() => setConflict(null)}
         onClose={() => setMoving(null)}
         onMove={(to) => moving && move.mutate({ document: moving, to })}
       />
