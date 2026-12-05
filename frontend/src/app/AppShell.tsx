@@ -90,7 +90,19 @@ export function AppShell() {
           home={home}
           title={title}
         />
-        {device === "tablet" && currentGroup && <GroupChips group={currentGroup} selected={selected} />}
+        {device === "tablet" &&
+          (currentGroup ? (
+            <GroupChips group={currentGroup} selected={selected} />
+          ) : auth.loading ? (
+            // The chips' row, held until the profile says which items this
+            // reader has: most need a permission, so before /me the section
+            // often had none, and its chips arriving pushed the page down.
+            <div className="nx-chips" aria-hidden data-testid="group-chips-pending">
+              <span className="nx-chip" style={{ visibility: "hidden" }}>
+                {"\u00a0"}
+              </span>
+            </div>
+          ) : null)}
         <ImpersonationBar />
         <AnnouncementBanner />
         <main className={`nx-scroll nu-content${settled ? " nx-settled" : ""}`} id="nu-main" ref={scrollerRef}>

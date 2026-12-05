@@ -4,12 +4,14 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { http } from "msw";
 
 import { AuthProvider } from "@/auth/AuthProvider";
 import { STORAGE_KEYS } from "@/config";
 import { CommandProvider } from "@/commands/CommandContext";
 import { PreferencesProvider } from "@/settings/PreferencesProvider";
 import { makeQueryClient } from "@/test/render";
+import { server } from "@/test/server";
 import { AppearanceProvider } from "@/theme/AppearanceProvider";
 
 import { AppShell } from "./AppShell";
@@ -148,6 +150,17 @@ describe("on a tablet", () => {
     await waitFor(() =>
       expect(window.localStorage.getItem(STORAGE_KEYS.appearance)).toBe(before === "dark" ? "light" : "dark"),
     );
+  });
+});
+
+describe("on a tablet, before the profile has answered", () => {
+  it("holds the chips' row, so the section's pages arriving do not push the page down", async () => {
+    atWidth(1000);
+    // A profile that never answers: every page of the AI section needs a
+    // permission, so until it does the section has no chips to show.
+    server.use(http.get("/platform/api/me", () => new Promise<never>(() => {})));
+    renderShell("/assistant");
+    expect(await screen.findByTestId("group-chips-pending")).toBeInTheDocument();
   });
 });
 

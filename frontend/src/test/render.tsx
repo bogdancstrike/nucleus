@@ -69,6 +69,11 @@ export function renderWithProviders(
   options?: Omit<RenderOptions, "wrapper"> & { route?: string },
 ): RenderResult {
   const { route, ...rest } = options ?? {};
+  // A browser that has shown the app before, even in a test that cleared
+  // storage: otherwise the first-visit hold in `AuthProvider` would stand
+  // between the test and the UI it is about.
+  if (window.localStorage.getItem("nucleus.density") === null)
+    window.localStorage.setItem("nucleus.density", "middle");
   return render(ui, {
     wrapper: ({ children }) => <Providers route={route}>{children}</Providers>,
     ...rest,
