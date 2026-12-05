@@ -43,7 +43,7 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         raise ValidationError("Ask a question.", details={"field": "question"})
     if len(question) > MAX_QUESTION:
         raise ValidationError(f"A question is at most {MAX_QUESTION} characters.")
-    collection = _collection(session, payload.get("collection_id"), principal)
+    collection, scope = _scope(session, payload, principal)
     thread_id = _thread(payload.get("thread_id"))
     # The shared per-user limit on AI calls, before any work (§41–46).
     ai.guard(session, principal, FEATURE)
@@ -58,7 +58,7 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
 
     # Follow-ups ("and the deadline?") retrieve better with the last question.
     lookup = f"{history[-1].question}\n{question}" if history else question
-    sources = search(session, [collection.id], lookup)
+    sources = search(session, scope, lookup)
 
     client = llm.get_client()
     status, model, usage = "ANSWERED", getattr(client, "model", ""), None
@@ -96,7 +96,26 @@ def ask(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
         .values(last_asked_at=now())
     )
     session.flush()
-    return serialize_question(row)
+    return {**serialize_question(row), "collection_ids": [str(ident) for ident in scope]}
+
+
+def _scope(session, payload: dict[str, Any], principal) -> tuple[Any, list[UUID]]:
+    """The thread's collection and every collection the question is asked across.
+
+    `collection_ids` is the whole scope; each must be one the reader can see
+    (the same 404 as for one collection). The thread stays with
+    `collection_id`, or with the first of the scope when only that is sent.
+    """
+    raw = payload.get("collection_ids")
+    if raw is None:
+        collection = _collection(session, payload.get("collection_id"), principal)
+        return collection, [collection.id]
+    if not isinstance(raw, list) or not raw or len(raw) > 20:
+        raise ValidationError("collection_ids must list 1 to 20 collections.", details={"field": "collection_ids"})
+    rows = [_collection(session, ident, principal) for ident in raw]
+    collection = _collection(session, payload["collection_id"], principal) if payload.get("collection_id") else rows[0]
+    scope = list(dict.fromkeys([collection.id, *(row.id for row in rows)]))
+    return collection, scope
 
 
 def _thread(value: Any) -> UUID:
@@ -118,6 +137,7 @@ def serialize_question(row) -> dict[str, Any]:
     return {
         "id": str(row.id),
         "collection_id": str(row.collection_id),
+        "collection_ids": [str(row.collection_id)],
         "thread_id": str(row.thread_id),
         "question": row.question,
         "answer": row.answer or "",

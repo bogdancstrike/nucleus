@@ -11,9 +11,10 @@ Design and rationale: [docs/architecture/backend/knowledge.md](../../../../../do
 ## Modules
 
 - `access.py` — Limits, who sees a collection, and a collection as the API returns it.
-- `asking.py` — Answering a question from retrieved passages, with citations.
+- `asking.py` — Answering a question from retrieved passages, with citations; across several collections when `collection_ids` is sent.
 - `citations.py` — Citations in an answer: [n] markers mapped to passages, and the extractive fallback.
 - `collection_rows.py` — A collection as a list row: its counts and what the reader may do.
+- `document_moves.py` — Moving a document to another collection, passages and embeddings with it.
 - `document_intake.py` — Adding files to a collection: validation, de-duplication and queuing ingestion.
 - `document_store.py` — A collection's documents: adding, reprocessing, removing, and reading a passage.
 - `document_views.py` — A knowledge document as the API returns it, stalled ingestion included.
@@ -31,6 +32,7 @@ Imported as `src.services.knowledge.collections` (a lazy facade); its public nam
 - `library`: `listing`, `detail`, `overview`
 - `library_writes`: `create`, `update`, `remove`
 - `document_store`: `documents`, `document_detail`, `reprocess`, `remove_document`
+- `document_moves`: `move_document`
 - `document_intake`: `add_documents`, `storage_extension`, `start_pending`
 - `document_views`: `serialize_document`
 - `retrieval`: `passage`, `search`

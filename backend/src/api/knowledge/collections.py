@@ -84,6 +84,14 @@ def reprocess(call: Call, collection_id: str = "", document_id: str = ""):
 
 @requires("ai.use")
 @endpoint
+def move(call: Call, collection_id: str = "", document_id: str = ""):
+    """Move a document to another collection; its passages and embeddings go with it."""
+    with session_scope() as session:
+        return service.move_document(session, collection_id, document_id, call.body, principal=me()), 200
+
+
+@requires("ai.use")
+@endpoint
 def passage(call: Call, collection_id: str = "", chunk_id: str = ""):
     """One cited passage, with its page and the boxes to mark."""
     with session_scope() as session:

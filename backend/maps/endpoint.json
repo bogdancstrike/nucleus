@@ -1037,6 +1037,20 @@
     },
     {
       "namespace": "platform",
+      "operation_name": "knowledge_document_move",
+      "model_name": "Empty",
+      "request_method": [
+        "POST"
+      ],
+      "api_url": "/api/knowledge/collections/<uuid:collection_id>/documents/<uuid:document_id>/move",
+      "description": "Move a document to another collection ({to_collection_id}); its passages and embeddings go with it, nothing is read again.",
+      "exec_method": {
+        "module_name": "src.api.knowledge.collections",
+        "method_name": "move"
+      }
+    },
+    {
+      "namespace": "platform",
       "operation_name": "knowledge_history",
       "model_name": "Empty",
       "request_method": [

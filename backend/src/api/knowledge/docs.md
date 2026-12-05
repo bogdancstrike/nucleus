@@ -34,6 +34,7 @@ Endpoints (from `maps/endpoint.json`):
 - `POST /api/knowledge/collections/<uuid:collection_id>/documents` → `collections.documents`
 - `GET/DELETE /api/knowledge/collections/<uuid:collection_id>/documents/<uuid:document_id>` → `collections.document`
 - `POST /api/knowledge/collections/<uuid:collection_id>/documents/<uuid:document_id>/reprocess` → `collections.reprocess`
+- `POST /api/knowledge/collections/<uuid:collection_id>/documents/<uuid:document_id>/move` → `collections.move`
 - `GET /api/knowledge/collections/<uuid:collection_id>/history` → `collections.history`
 - `GET /api/knowledge/collections/<uuid:collection_id>/passages/<uuid:chunk_id>` → `collections.passage`
 - `GET /api/knowledge/collections/<uuid:collection_id>/suggestions` → `collections.suggestions`

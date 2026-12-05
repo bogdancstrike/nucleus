@@ -35,6 +35,7 @@ def _citation(source: dict[str, Any]) -> dict[str, Any]:
         "n": source["n"],
         "chunk_id": source["chunk_id"],
         "document_id": source["document_id"],
+        "collection_id": source.get("collection_id"),
         "file_id": source["file_id"],
         "file_name": source["file_name"],
         "extension": source["extension"],
