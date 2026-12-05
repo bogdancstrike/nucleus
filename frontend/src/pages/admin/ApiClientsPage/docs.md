@@ -6,15 +6,15 @@
 
 | File | What it is |
 | --- | --- |
-| `clientColumns.tsx` | The same row as a card on a phone. |
-| `ClientDetail.tsx` | One client: its keys, its limits, and the requests it has recently made. |
-| `ClientDrawer.tsx` | One client in the drawer the address opens, with its retirement. |
-| `ClientKeys.tsx` | A client's keys, each with its state in words and its rotate and revoke. |
-| `credentialCopy.ts` | The tone a credential's state earns. |
-| `index.tsx` | `/admin/api` — the machines that call this platform (§25). |
-| `NewClientModal.tsx` | Register a client; its first key is minted with it and shown once. |
-| `SecretModal.tsx` | The one place a secret is ever shown. |
-| `useApiClientsPage.ts` | The clients, the open one, and the key operations on it. |
+| `clientColumns.tsx` | The same row as a card on a phone |
+| `ClientDetail.tsx` | One client: its keys, its limits, and the requests it has recently made |
+| `ClientDrawer.tsx` | One client in the drawer the address opens, with its retirement |
+| `ClientKeys.tsx` | A client's keys, each with its state in words and its rotate and revoke |
+| `credentialCopy.ts` | The tone a credential's state earns |
+| `index.tsx` | `/admin/api` — the machines that call this platform (§25) |
+| `NewClientModal.tsx` | Register a client; its first key is minted with it and shown once |
+| `SecretModal.tsx` | The one place a secret is ever shown |
+| `useApiClientsPage.ts` | The clients, the open one, and the key operations on it |
 
 ## Entry points and exports
 

@@ -6,15 +6,15 @@ Small hooks used across pages: URL-backed state and overlays, list search, debou
 
 | File | What it is |
 | --- | --- |
-| `useAutoRefresh.ts` | A refresh the reader turns on, per page (§53). |
-| `useDebouncedValue.ts` | Delay rapidly changing values while preserving cancellation in query clients. |
-| `useDiscardGuard.ts` | Leaving with unsaved changes is a decision, not an accident (§74). |
-| `useEscapeToClose.ts` | Esc closes an open popup wherever focus happens to be. |
-| `useListSearch.ts` | A list page's address-backed filters with a debounced free-text box. |
-| `useRecentSearches.ts` | The last few things this person searched for, per dataset (§4). |
-| `useSticky.ts` | `useState`, but the initial value is what this reader last chose (§72). |
-| `useUrlOverlay.ts` | An overlay whose open state lives in the address (`?group=<id>`). |
-| `useUrlState.ts` | A change to the address: a value sets the key, an empty one removes it. |
+| `useAutoRefresh.ts` | A refresh the reader turns on, per page (§53) |
+| `useDebouncedValue.ts` | Delay rapidly changing values while preserving cancellation in query clients |
+| `useDiscardGuard.ts` | Leaving with unsaved changes is a decision, not an accident (§74) |
+| `useEscapeToClose.ts` | Esc closes an open popup wherever focus happens to be |
+| `useListSearch.ts` | A list page's address-backed filters with a debounced free-text box |
+| `useRecentSearches.ts` | The last few things this person searched for, per dataset (§4) |
+| `useSticky.ts` | `useState`, but the initial value is what this reader last chose (§72) |
+| `useUrlOverlay.ts` | An overlay whose open state lives in the address (`?group=<id>`) |
+| `useUrlState.ts` | A change to the address: a value sets the key, an empty one removes it |
 
 ## Tests
 

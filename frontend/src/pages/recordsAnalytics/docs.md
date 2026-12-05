@@ -6,9 +6,9 @@ Anomaly alerts and a watch's page, record lists as a spreadsheet, and contracts 
 
 | File | What it is |
 | --- | --- |
-| `AlertsPage.tsx` | Anomaly alerts (§22): the watches — each a metric with its recent shape and status — and the history of everything they flagged. |
+| `AlertsPage.tsx` | Anomaly alerts (§22): the watches — each a metric with its recent shape and status — and the history of everything they flagged |
 | `RecordGridPage.tsx` | A record list as a spreadsheet (§18) — `/customers/grid`, `/tasks/grid`, … The columns are the dataset's editable fields of a kind a cell can hold (text, number, status, yes/no, date); references and read-only fields… |
-| `WatchDetailPage.tsx` | One metric watch (§22): the series as the detector sees it — the expected band and every flagged point marked — what it flagged, and the controls: evaluate now, snooze, mute, edit, delete. |
+| `WatchDetailPage.tsx` | One metric watch (§22): the series as the detector sees it — the expected band and every flagged point marked — what it flagged, and the controls: evaluate now, snooze, mute, edit, delete |
 
 ## Folders
 

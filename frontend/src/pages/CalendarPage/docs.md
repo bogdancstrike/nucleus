@@ -6,12 +6,12 @@
 
 | File | What it is |
 | --- | --- |
-| `Agenda.tsx` | A list of what is coming, grouped by day. |
-| `CalendarBar.tsx` | Back, forward and today; the period's title; the kind filter and whose events. |
-| `index.tsx` | `/calendar` — a window of time, and what is in it (§19, §20). |
-| `useCalendarPage.ts` | The calendar's state: the view, day and filters in the address, the open and edited events, the window query, answering an invitation and the optimistic reschedule — and the palette commands. |
-| `views.ts` | The address keys that are places rather than adjustments (§history). |
-| `WeekHours.tsx` | A week, as an hour grid. |
+| `Agenda.tsx` | A list of what is coming, grouped by day |
+| `CalendarBar.tsx` | Back, forward and today; the period's title; the kind filter and whose events |
+| `index.tsx` | `/calendar` — a window of time, and what is in it (§19, §20) |
+| `useCalendarPage.ts` | The calendar's state: the view, day and filters in the address, the open and edited events, the window query, answering an invitation and the optimistic reschedule — and the palette commands |
+| `views.ts` | The address keys that are places rather than adjustments (§history) |
+| `WeekHours.tsx` | A week, as an hour grid |
 
 ## Entry points and exports
 

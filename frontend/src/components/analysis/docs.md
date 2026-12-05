@@ -6,10 +6,10 @@ The controls that compose a grouped analysis — dataset, measure, grouping, per
 
 | File | What it is |
 | --- | --- |
-| `MeasureParts.tsx` | The chosen dataset's measurable columns. |
-| `QuestionBar.tsx` | The analysis question, as one bar (§28, §44). |
-| `QuestionPart.tsx` | What each control is *for*, said on hover rather than permanently. |
-| `SaveAnalysisDialog.tsx` | Naming and sharing a saved analysis, in a dialog (§5, §10, §28). |
+| `MeasureParts.tsx` | The chosen dataset's measurable columns |
+| `QuestionBar.tsx` | The analysis question, as one bar (§28, §44) |
+| `QuestionPart.tsx` | What each control is *for*, said on hover rather than permanently |
+| `SaveAnalysisDialog.tsx` | Naming and sharing a saved analysis, in a dialog (§5, §10, §28) |
 
 ## Tests
 

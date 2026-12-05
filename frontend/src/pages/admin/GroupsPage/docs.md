@@ -6,14 +6,14 @@
 
 | File | What it is |
 | --- | --- |
-| `groupColumns.tsx` | The same row as a card on a phone. |
-| `groupCopy.ts` | How many grants a row names before it starts counting them. |
-| `GroupDrawer.tsx` | One group: who is in it and what it adds, each on its own privilege. |
-| `GroupGrants.tsx` | What being in the group adds; editable with `roles.manage`. |
-| `GroupMembers.tsx` | Who is in the group; editable with `users.manage`. |
-| `index.tsx` | `/admin/groups` — sets of people, and what being in one adds (§11). |
-| `NewGroupModal.tsx` | Name a new group; it starts granting nothing. |
-| `useGroupsPage.ts` | The groups page's address, reads and the one removal it starts. |
+| `groupColumns.tsx` | The same row as a card on a phone |
+| `groupCopy.ts` | How many grants a row names before it starts counting them |
+| `GroupDrawer.tsx` | One group: who is in it and what it adds, each on its own privilege |
+| `GroupGrants.tsx` | What being in the group adds; editable with `roles.manage` |
+| `GroupMembers.tsx` | Who is in the group; editable with `users.manage` |
+| `index.tsx` | `/admin/groups` — sets of people, and what being in one adds (§11) |
+| `NewGroupModal.tsx` | Name a new group; it starts granting nothing |
+| `useGroupsPage.ts` | The groups page's address, reads and the one removal it starts |
 
 ## Entry points and exports
 

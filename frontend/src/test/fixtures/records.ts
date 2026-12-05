@@ -1,6 +1,5 @@
 /** One record fixture per type, by the type a route asks for. */
 
-
 export const recordDetail = {
   content_fields: ["description"],
   metadata: { source: "Customer portal", tags: ["migration", "enterprise"] },

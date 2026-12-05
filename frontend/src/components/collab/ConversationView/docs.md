@@ -6,9 +6,9 @@ A conversation's messages, newest at the bottom (§47) — used for a channel an
 
 | File | What it is |
 | --- | --- |
-| `grouping.ts` | Lines this close together from one person read as one message. |
-| `index.tsx` | A conversation's messages, newest at the bottom (§47) — used for a channel and, with `parentId`, for the replies in a thread panel. |
-| `useConversationScroll.ts` | Stay at the bottom while the reader is at the bottom, keep their place when they have scrolled up, and bring a highlighted line (a search hit) into view. |
+| `grouping.ts` | Lines this close together from one person read as one message |
+| `index.tsx` | A conversation's messages, newest at the bottom (§47) — used for a channel and, with `parentId`, for the replies in a thread panel |
+| `useConversationScroll.ts` | Stay at the bottom while the reader is at the bottom, keep their place when they have scrolled up, and bring a highlighted line (a search hit) into view |
 
 ## Entry points and exports
 

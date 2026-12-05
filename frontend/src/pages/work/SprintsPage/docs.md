@@ -6,14 +6,14 @@
 
 | File | What it is |
 | --- | --- |
-| `BacklogCard.tsx` | The ranked backlog: drag to rank, or into a sprint to plan it. |
+| `BacklogCard.tsx` | The ranked backlog: drag to rank, or into a sprint to plan it |
 | `constants.ts` | Exports `BACKLOG`, `BOARD_LANES`. |
-| `index.tsx` | `/sprints` — backlog, sprint planning, the running sprint's board, and how the sprints went (§18). |
-| `SprintBoard.tsx` | The running sprint as a board: status lanes, the task board's drag and write. |
-| `SprintColumn.tsx` | One open sprint: its dates, goal and capacity, its actions, and the work planned into it — a drop target. |
-| `SprintPlanning.tsx` | The open sprints beside the backlog, with the drag between them. |
-| `SprintReports.tsx` | Burndown, velocity and the report of one sprint. |
-| `useSprintsPage.tsx` | Sprint planning's state: the project and tab in the address, the sprints and their details, the backlog, the drag that plans and ranks, and the sprint writes (save, complete, remove). |
+| `index.tsx` | `/sprints` — backlog, sprint planning, the running sprint's board, and how the sprints went (§18) |
+| `SprintBoard.tsx` | The running sprint as a board: status lanes, the task board's drag and write |
+| `SprintColumn.tsx` | One open sprint: its dates, goal and capacity, its actions, and the work planned into it — a drop target |
+| `SprintPlanning.tsx` | The open sprints beside the backlog, with the drag between them |
+| `SprintReports.tsx` | Burndown, velocity and the report of one sprint |
+| `useSprintsPage.tsx` | Sprint planning's state: the project and tab in the address, the sprints and their details, the backlog, the drag that plans and ranks, and the sprint writes (save, complete, remove) |
 
 ## Entry points and exports
 

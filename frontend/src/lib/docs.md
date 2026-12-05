@@ -6,21 +6,21 @@ Plain functions and constants with no UI of their own: query keys, formats, erro
 
 | File | What it is |
 | --- | --- |
-| `appPath.ts` | Whether a link target is a path inside this application. |
-| `calendarGrid.ts` | The arithmetic behind a calendar grid (§19). |
-| `chime.ts` | The sound a notification makes, when the reader has asked for one (§17, §40). |
-| `confirm.tsx` | Asking before doing something that cannot be taken back (§73). |
-| `dashboardLayout.ts` | How the organisation dashboard lays its panels out — kept apart from the page so the arithmetic can be tested without rendering ECharts. |
-| `download.ts` | Hand a signed download URL to the browser. |
-| `errors.ts` | One failure, one sentence — in one place. |
-| `formats.ts` | The reader's own date, time and number formats (§40). |
-| `queryKeys.ts` | Every React Query key in the application, by root. |
-| `refresh.ts` | What has to be re-read after a record is written (§9, §73). |
-| `serverFieldError.ts` | Put a server's validation message on the field it names. |
-| `staleBuild.ts` | Recovering from a redeploy under an open tab. |
-| `sticky.ts` | State that survives a refresh, without pretending to be saved (§72). |
-| `text.ts` | Render an unknown value as text a person can read. |
-| `time.ts` | Timestamps, rendered the two ways an operational screen needs them. |
+| `appPath.ts` | Whether a link target is a path inside this application |
+| `calendarGrid.ts` | The arithmetic behind a calendar grid (§19) |
+| `chime.ts` | The sound a notification makes, when the reader has asked for one (§17, §40) |
+| `confirm.tsx` | Asking before doing something that cannot be taken back (§73) |
+| `dashboardLayout.ts` | How the organisation dashboard lays its panels out — kept apart from the page so the arithmetic can be tested without rendering ECharts |
+| `download.ts` | Hand a signed download URL to the browser |
+| `errors.ts` | One failure, one sentence — in one place |
+| `formats.ts` | The reader's own date, time and number formats (§40) |
+| `queryKeys.ts` | Every React Query key in the application, by root |
+| `refresh.ts` | What has to be re-read after a record is written (§9, §73) |
+| `serverFieldError.ts` | Put a server's validation message on the field it names |
+| `staleBuild.ts` | Recovering from a redeploy under an open tab |
+| `sticky.ts` | State that survives a refresh, without pretending to be saved (§72) |
+| `text.ts` | Render an unknown value as text a person can read |
+| `time.ts` | Timestamps, rendered the two ways an operational screen needs them |
 
 ## Folders
 
@@ -52,6 +52,6 @@ Plain functions and constants with no UI of their own: query keys, formats, erro
 
 Uses: [`src/api`](../api/docs.md).
 
-Used by: [`src`](../docs.md), [`src/api`](../api/docs.md), [`src/app`](../app/docs.md), [`src/app/shell`](../app/shell/docs.md), [`src/auth`](../auth/docs.md), [`src/components`](../components/docs.md), [`src/components/CommandPalette`](../components/CommandPalette/docs.md), [`src/components/announcements`](../components/announcements/docs.md), [`src/components/assistant`](../components/assistant/docs.md), [`src/components/assistant/chat`](../components/assistant/chat/docs.md), [`src/components/audit`](../components/audit/docs.md), [`src/components/automations`](../components/automations/docs.md), [`src/components/automations/AutomationDrawer`](../components/automations/AutomationDrawer/docs.md), [`src/components/automations/AutomationWizard`](../components/automations/AutomationWizard/docs.md), and 148 more.
+Used by: [`src`](../docs.md), [`src/api/http`](../api/http/docs.md), [`src/app`](../app/docs.md), [`src/app/shell`](../app/shell/docs.md), [`src/auth`](../auth/docs.md), [`src/components`](../components/docs.md), [`src/components/CommandPalette`](../components/CommandPalette/docs.md), [`src/components/announcements`](../components/announcements/docs.md), [`src/components/assistant`](../components/assistant/docs.md), [`src/components/assistant/chat`](../components/assistant/chat/docs.md), [`src/components/audit`](../components/audit/docs.md), [`src/components/automations`](../components/automations/docs.md), [`src/components/automations/AutomationDrawer`](../components/automations/AutomationDrawer/docs.md), [`src/components/automations/AutomationWizard`](../components/automations/AutomationWizard/docs.md), and 148 more.
 
 Part of [`src`](../docs.md).

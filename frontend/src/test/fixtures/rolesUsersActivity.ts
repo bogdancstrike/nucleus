@@ -1,6 +1,5 @@
 /** Roles, users, the tag vocabulary and the activity feed. */
 
-
 export const SEEDED_ROLES = {
   items: [
     {

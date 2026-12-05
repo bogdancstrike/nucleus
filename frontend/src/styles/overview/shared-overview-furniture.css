@@ -1,0 +1,261 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Shared overview furniture
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Panel rows: a hairline between rows, 44px tall, as the design's lists. */
+.nx-ov-rows { display: flex; flex-direction: column; }
+.nx-ov-rows > * {
+  min-height: 44px; display: flex; align-items: center; gap: 10px;
+  border-top: 1px solid rgba(var(--nu-ink-rgb), 0.07);
+}
+.nx-ov-rows--plain > * { border-top: 0; min-height: 40px; }
+
+/* Cards on overview pages: the design's 18px panel padding, header inline. */
+.nx-ov-home .ant-card .ant-card-head,
+.nx-ov-panel.ant-card .ant-card-head { min-height: 0; padding: 18px 18px 8px; }
+.nx-ov-home .ant-card .ant-card-body,
+.nx-ov-panel.ant-card .ant-card-body { padding: 0 18px 14px; }
+.nx-ov-home .ant-card-extra a,
+.nx-ov-panel .ant-card-extra a { font-size: 13px; font-weight: 600; color: var(--nu-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.nx-app--phone .nx-ov-home .ant-card .ant-card-head { padding: 16px 16px 6px; }
+.nx-app--phone .nx-ov-home .ant-card .ant-card-body { padding: 0 16px 12px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Home
+   ═══════════════════════════════════════════════════════════════════════ */
+.nx-ov-home { gap: 16px; }
+.nx-ov-home > .nu-page-header { margin-bottom: 2px; }
+
+.nx-ov-home .nu-hero {
+  border-radius: 30px; padding: 24px 26px;
+  background: var(--nu-glass-strong);
+  background-image: linear-gradient(120deg, rgba(var(--nu-glow-rgb), 0.16) 0%, rgba(var(--nu-glow-rgb), 0.03) 70%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--nu-glass-border);
+  box-shadow: var(--nu-glass-shadow);
+  flex-wrap: nowrap;
+  animation: nxRise 0.8s var(--nx-ease) 0.05s both;
+}
+.nx-ov-home .nu-hero-who { align-items: flex-start; gap: 16px; }
+.nx-ov-hero-avatar {
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; overflow: hidden;
+  background: var(--nu-accent); color: var(--nu-on-accent);
+  font: 700 17px var(--nu-font);
+  display: flex; align-items: center; justify-content: center;
+}
+.nx-ov-home .nu-hero-words { gap: 4px; }
+.nx-ov-home .nu-home-greeting.ant-typography {
+  font-size: 34px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em;
+}
+.nx-ov-home .nu-hero-line { font-size: 13px; color: var(--nu-text-secondary); }
+.nx-ov-home .nu-hero-summary { font-size: 14px; font-weight: 600; }
+.nx-ov-home .nu-hero .ant-btn { height: 44px; padding-inline: 18px; font-size: 14px; }
+.nx-ov-home .nu-hero .ant-btn-default { background: var(--nu-raised); border-color: rgba(var(--nu-ink-rgb), 0.12); }
+
+.nx-ov-home .nu-home-waiting { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.nx-ov-home .nu-waitcard {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 64px; padding: 14px 16px; border-radius: 26px;
+  background: var(--nu-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--nu-glass-border); border-left: 3px solid var(--nu-accent);
+  box-shadow: var(--nu-glass-shadow);
+  animation: nxRise 0.7s var(--nx-ease) both;
+}
+.nx-ov-home .nu-waitcard--pending { animation: none; border-left-color: var(--nu-glass-border); }
+.nx-ov-home .nu-waitcard--pending .nu-waitcard-icon { background: none; }
+.nx-ov-home .nu-waitcard:hover { background: var(--nu-glass-strong); border-color: var(--nu-glass-border); border-left-color: var(--nu-accent); }
+.nx-ov-home .nu-waitcard-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--nu-tint); color: var(--nu-accent-ink); flex-shrink: 0; }
+/* Count and label stack beside the chip. */
+.nx-ov-home .nu-waitcard { flex-wrap: wrap; align-content: center; position: relative; padding-left: 64px; }
+.nx-ov-home .nu-waitcard-icon { position: absolute; left: 16px; top: 50%; margin-top: -18px; }
+.nx-ov-home .nu-waitcard-count { width: 100%; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.nx-ov-home .nu-waitcard-label { width: 100%; font-size: 12.5px; color: var(--nu-text-secondary); line-height: 1.25; margin-top: 2px; }
+
+.nx-ov-home .nu-home-event-when { width: 64px; font-size: 12.5px; }
+.nx-ov-home .nu-home-event-what, .nx-ov-home .nu-home-task-title { font-size: 14px; color: var(--nu-text); }
+.nx-ov-home .nu-home-event-what:hover, .nx-ov-home .nu-home-task-title:hover { color: var(--nu-accent-ink); }
+.nx-ov-home .nu-home-event, .nx-ov-home .nu-home-task { align-items: center; }
+.nx-ov-home .nu-home-task .ant-tag { background: rgba(var(--nu-ink-rgb), 0.07); color: var(--nu-text-secondary); font-size: 11px; line-height: 22px; margin: 0; }
+.nx-ov-home .nu-home-task .ant-typography { font-size: 12.5px; }
+.nx-ov-home .nu-home-task .ant-typography-danger { font-weight: 600; }
+.nx-ov-home .nu-home-feed { padding: 10px 0; align-items: baseline; font-size: 13.5px; line-height: 1.4; }
+
+/* Two across where the side column is wide enough for a label (desktop and
+   phone), one where it is not: at tablet width the column is ~190px, two doors
+   were 93px each, and "Analytics" ran out of its tile and scrolled the page. */
+.nx-ov-home .nu-home-doors { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); }
+.nx-ov-home .nu-door {
+  min-height: 44px; padding: 9px 10px; border-radius: 18px;
+  background: rgba(var(--nu-ink-rgb), 0.04); border: 0;
+  box-shadow: inset 0 0 0 1px rgba(var(--nu-ink-rgb), 0.07);
+}
+.nx-ov-home .nu-door:hover { background: var(--nu-raised); box-shadow: inset 0 0 0 1px rgba(var(--nu-ink-rgb), 0.1), var(--nu-lift); }
+.nx-ov-home .nu-door-icon { border-radius: 10px; background: var(--nu-raised); }
+.nx-ov-home .nu-home-recent { padding: 0; }
+.nx-ov-home .nu-home-recent .nu-home-recent-label { font-size: 13px; }
+
+.nx-app--tablet .nx-ov-home .nu-home-greeting.ant-typography { font-size: 32px; }
+.nx-app--tablet .nx-ov-home .nu-home-columns { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+
+.nx-app--phone .nx-ov-home .nu-hero { flex-direction: column; align-items: stretch; padding: 20px; }
+.nx-app--phone .nx-ov-home .nu-home-greeting.ant-typography { font-size: 26px; }
+.nx-app--phone .nx-ov-home .nu-hero .ant-space { flex-direction: column; align-items: flex-start; }
+.nx-app--phone .nx-ov-home .nu-home-waiting { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nx-app--phone .nx-ov-home .nu-home-columns { grid-template-columns: minmax(0, 1fr); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Dashboard grid — always movable for an owner
+   ═══════════════════════════════════════════════════════════════════════ */
+.nx-ov-rgl .react-grid-item { transition: transform 0.28s var(--nx-ease), width 0.28s var(--nx-ease), height 0.28s var(--nx-ease); }
+.nx-ov-rgl .react-grid-item.react-draggable-dragging,
+.nx-ov-rgl .react-grid-item.resizing { transition: none; z-index: 4; }
+.nx-ov-rgl .nu-widget-card.ant-card { animation: none; }
+.nx-ov-rgl .nu-widget-card > .ant-card-head { padding: 12px 18px 0; min-height: 48px; }
+.nx-ov-rgl .nu-widget-card > .ant-card-body { padding: 8px 18px 16px; }
+.nx-ov-rgl .nu-widget-card .ant-card-head-title { font-size: 15px; }
+.nx-ov-rgl:not(.is-movable) .nu-widget-card > .ant-card-head { cursor: default; }
+
+/* The drop target: a soft, accent-tinted glass slot. */
+.nx-ov-rgl .react-grid-placeholder {
+  background: rgba(var(--nu-glow-rgb), 0.12) !important;
+  opacity: 1 !important;
+  border: 1.5px dashed rgba(var(--nu-glow-rgb), 0.55);
+  border-radius: 28px;
+  z-index: 1 !important;
+  box-shadow: inset 0 0 0 6px rgba(var(--nu-glow-rgb), 0.05);
+  transition: transform 0.18s var(--nx-ease), width 0.18s ease, height 0.18s ease;
+}
+.nx-ov-rgl .react-grid-item.react-draggable-dragging .nu-widget-card {
+  border-color: rgba(var(--nu-glow-rgb), 0.45) !important;
+  box-shadow: 0 26px 60px rgba(40, 35, 60, 0.22), 0 0 0 4px rgba(var(--nu-glow-rgb), 0.12);
+  transform: rotate(-0.4deg) scale(1.01);
+}
+
+/* The grip shows on hover so the card reads as something you can pick up. */
+.nx-ov-rgl .nu-widget-grip { color: var(--nu-text-tertiary); opacity: 0.45; transition: opacity 0.2s ease; }
+.nx-ov-rgl .react-grid-item:hover .nu-widget-grip { opacity: 1; color: var(--nu-accent-ink); }
+
+/* Resize handles: a round corner knob and soft edge pills, on hover. */
+.nx-ov-rgl .react-resizable-handle { z-index: 3; }
+.nx-ov-rgl .react-resizable-handle-se,
+.nx-ov-rgl .react-resizable-handle-sw {
+  width: 22px; height: 22px; bottom: 6px;
+}
+.nx-ov-rgl .react-resizable-handle-se { right: 6px; cursor: se-resize; }
+.nx-ov-rgl .react-resizable-handle-sw { left: 6px; cursor: sw-resize; }
+.nx-ov-rgl .react-resizable-handle-se::after,
+.nx-ov-rgl .react-resizable-handle-sw::after {
+  content: ""; position: absolute; inset: auto; width: 12px; height: 12px;
+  bottom: 4px; border: 0; border-radius: 0 0 9px 0;
+  border-right: 2.5px solid var(--nu-accent) !important;
+  border-bottom: 2.5px solid var(--nu-accent) !important;
+}
+.nx-ov-rgl .react-resizable-handle-se::after { right: 4px; }
+.nx-ov-rgl .react-resizable-handle-sw::after { left: 4px; transform: scaleX(-1); }
+.nx-ov-rgl .react-resizable-handle-e::after,
+.nx-ov-rgl .react-resizable-handle-s::after { border-radius: 3px; background: rgba(var(--nu-glow-rgb), 0.55); }
+.nx-ov-rgl .react-resizable-handle-e:hover::after,
+.nx-ov-rgl .react-resizable-handle-s:hover::after { background: var(--nu-accent); }
+.nx-ov-rgl .nu-widget-size {
+  top: 12px; right: 14px; padding: 3px 10px; border-radius: 999px;
+  background: var(--nu-accent); color: var(--nu-on-accent);
+  box-shadow: 0 6px 16px rgba(var(--nu-glow-rgb), 0.35);
+}
+
+/* Phone: one column, in reading order, no gestures. */
+.nx-ov-stack { display: flex; flex-direction: column; gap: 12px; }
+.nx-ov-stack-item { display: flex; min-height: 0; }
+.nx-ov-stack-item > .nu-widget { width: 100%; }
+.nx-ov-stack .nu-widget-card > .ant-card-head { cursor: default; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Dashboards gallery
+   ═══════════════════════════════════════════════════════════════════════ */
+.nu-boards { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.nu-board-card {
+  padding: 14px 14px 16px; gap: 8px; border-radius: 28px;
+  background: var(--nu-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--nu-glass-border); box-shadow: var(--nu-glass-shadow);
+  animation: nxRise 0.6s var(--nx-ease) both;
+  transition: transform 0.25s var(--nx-ease), box-shadow 0.25s ease;
+}
+.nu-board-card:hover { border-color: var(--nu-glass-border); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(40, 35, 60, 0.14); }
+.nu-board-card .nu-board-head { padding: 4px 2px 0; }
+.nu-board-card .nu-board-open .ant-typography { font-size: 15px; font-weight: 700; }
+.nu-board-card .nu-board-foot { padding: 0 2px; gap: 8px; }
+.nu-board-card .nu-board-kinds { padding: 0 2px; gap: 4px; }
+.nu-board-card .nu-board-kinds .ant-tag { font-size: 11px; line-height: 20px; }
+.nx-ov-board-meta.ant-typography { font-size: 12.5px; min-width: 0; flex: 1; }
+.nx-ov-pill.ant-tag { margin: 0; font-size: 11px; font-weight: 700; line-height: 22px; }
+.nx-ov-pill--accent.ant-tag { background: var(--nu-tint); color: var(--nu-accent-ink); }
+
+/* The thumbnail: the layout in miniature on a soft well. */
+.nx-ov-thumb {
+  height: 128px; padding: 12px; border-radius: 20px; box-sizing: border-box;
+  background: rgba(var(--nu-ink-rgb), 0.045);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px;
+  overflow: hidden;
+}
+.nx-ov-thumb-tile {
+  border-radius: 10px; background: var(--nu-raised); min-height: 0;
+  display: flex; align-items: flex-end; gap: 4px; padding: 6px; box-sizing: border-box;
+}
+.nx-ov-thumb-tile i { display: block; align-self: flex-end; min-height: 4px; }
+.nx-ov-thumb-tile.is-wide { grid-column: span 2; }
+.nx-ov-thumb-tile--number { background: color-mix(in srgb, var(--nu-accent) 20%, var(--nu-raised)); }
+.nx-ov-thumb-tile--chart i { flex: 1; border-radius: 3px; background: color-mix(in srgb, var(--nu-accent) 72%, transparent); }
+.nx-ov-thumb-tile--saved { background: color-mix(in srgb, var(--nu-accent) 10%, var(--nu-raised)); }
+.nx-ov-thumb-tile--empty { grid-column: 1 / -1; background: transparent; border: 1.5px dashed rgba(var(--nu-ink-rgb), 0.14); }
+
+/* Filter bar: a glass strip holding a search well and chip selects. */
+.nx-ov-filterbar {
+  display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 14px;
+  border-radius: 26px;
+  background: var(--nu-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--nu-glass-border); box-shadow: var(--nu-glass-shadow);
+}
+.nx-ov-filterbar > .ant-input-affix-wrapper { flex: 1; min-width: 0; height: 44px; border-radius: 22px; padding-inline: 16px; }
+.nx-ov-filterbar .ant-input-prefix { color: var(--nu-text-tertiary); margin-inline-end: 8px; }
+.nx-ov-chipselect.ant-select { height: 44px; flex-shrink: 0; }
+.nx-ov-chipselect.ant-select .ant-select-selector { border-radius: 22px !important; padding-inline: 16px !important; font-weight: 600; background: rgba(var(--nu-ink-rgb), 0.06) !important; border-color: transparent !important; }
+.nx-ov-chipselect.is-ink.ant-select .ant-select-selector { background: var(--nu-text) !important; color: var(--nu-on-ink); }
+.nx-ov-chipselect.is-ink.ant-select .ant-select-arrow { color: var(--nu-on-ink); }
+.nx-app--phone .nx-ov-filterbar { flex-wrap: wrap; }
+.nx-app--phone .nx-ov-filterbar > .ant-input-affix-wrapper { flex: 1 1 100%; }
+.nx-app--phone .nx-ov-chipselect.ant-select { flex: 1; }
+.nx-ov-stack .nu-widget-grip { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Feeds — activity, notifications, announcements
+   ═══════════════════════════════════════════════════════════════════════ */
+/* Kind filters as the design's compact pills: label then count, centred,
+   the chosen one raised white. */
+.nx-ov-kinds { gap: 8px; margin-bottom: 16px; }
+.nx-ov-kinds > .nu-kindchip {
+  flex: none; min-width: 0; height: 40px; padding: 0 16px;
+  flex-direction: row; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 20px;
+  background: rgba(var(--nu-ink-rgb), 0.06);
+  color: var(--nu-text); font: 600 13px var(--nu-font); text-align: center;
+  white-space: nowrap;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.nx-ov-kinds > .nu-kindchip:hover:not(:disabled) { background: rgba(var(--nu-ink-rgb), 0.1); }
+.nx-ov-kinds > .nu-kindchip.is-active { background: var(--nu-raised); box-shadow: var(--nu-lift); font-weight: 700; }
+.nx-ov-kinds > .nu-kindchip.is-empty { opacity: 0.5; }
+.nx-ov-kinds .nu-kindchip-label { font-size: 13px; color: inherit; }
+.nx-ov-kinds .nu-kindchip-count {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; box-sizing: border-box;
+  background: rgba(var(--nu-ink-rgb), 0.08); color: var(--nu-text-secondary);
+  font-size: 11px; font-weight: 700; line-height: 20px; text-align: center;
+}
+.nx-ov-kinds > .nu-kindchip.is-active .nu-kindchip-count { background: var(--nu-accent); color: var(--nu-on-accent); }
+.nx-app--phone .nx-ov-kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding-inline: 14px; }
+.nx-app--phone .nx-ov-kinds::-webkit-scrollbar { display: none; }
+
+/* The filter strip: a glass bar of pill selects. */
+.nx-ov-feedfilters.ant-card { border-radius: 26px; margin-bottom: 16px; }
+.nx-ov-feedfilters.ant-card .ant-card-body { padding: 8px; }

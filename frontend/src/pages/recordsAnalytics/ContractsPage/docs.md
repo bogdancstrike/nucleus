@@ -9,7 +9,7 @@ Contracts and the renewals pipeline (§13).
 | `ContractTable.tsx` | Exports `ContractTable`. |
 | `contractWords.tsx` | Exports `VIEWS`, `riskFlag`, `endsIn`. |
 | `Forecast.tsx` | Exports `Forecast`. |
-| `index.tsx` | Contracts and the renewals pipeline (§13). |
+| `index.tsx` | Contracts and the renewals pipeline (§13) |
 | `PipelineBoard.tsx` | Exports `Summary`, `PipelineBoard`. |
 | `RenewalCalendar.tsx` | Exports `RenewalCalendar`. |
 

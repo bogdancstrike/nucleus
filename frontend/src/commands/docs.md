@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `CommandContext.tsx` | Page-contributed commands (§31). |
+| `CommandContext.tsx` | Page-contributed commands (§31) |
 
 ## Tests
 

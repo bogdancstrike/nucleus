@@ -6,11 +6,11 @@
 
 | File | What it is |
 | --- | --- |
-| `DocIndex.tsx` | The components by group, each a jump to its section; the one on screen is marked. |
-| `DocSection.tsx` | Prose with `backticks` set as inline code. |
-| `index.tsx` | `/showcase/components` — the shared components, demonstrated live (§60). |
-| `inventory.ts` | Every shared component file, from the directory itself. |
-| `useComponentsPage.tsx` | The search in the address, the section on screen, folded groups, and the palette. |
+| `DocIndex.tsx` | The components by group, each a jump to its section; the one on screen is marked |
+| `DocSection.tsx` | Prose with `backticks` set as inline code |
+| `index.tsx` | `/showcase/components` — the shared components, demonstrated live (§60) |
+| `inventory.ts` | Every shared component file, from the directory itself |
+| `useComponentsPage.tsx` | The search in the address, the section on screen, folded groups, and the palette |
 
 ## Entry points and exports
 

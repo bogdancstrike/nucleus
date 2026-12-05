@@ -6,14 +6,14 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/admin/logs` — what the platform has been doing, and why (§22). |
-| `LevelStrip.tsx` | A severity floor, not a set of toggles: each chip is "this level and worse". |
-| `LineDetail.tsx` | One line in full. |
-| `LogActions.tsx` | Live/pause, refresh, and applying the retention policy. |
-| `logColumns.tsx` | The same line as a card on a phone. |
-| `logFormat.ts` | How often the tail asks, while it is running. |
-| `useLogsPage.ts` | The log's question in the address, its reads, the tail and retention. |
-| `useLogTail.ts` | Following the log: a poll every few seconds from a cursor, newest first. |
+| `index.tsx` | `/admin/logs` — what the platform has been doing, and why (§22) |
+| `LevelStrip.tsx` | A severity floor, not a set of toggles: each chip is "this level and worse" |
+| `LineDetail.tsx` | One line in full |
+| `LogActions.tsx` | Live/pause, refresh, and applying the retention policy |
+| `logColumns.tsx` | The same line as a card on a phone |
+| `logFormat.ts` | How often the tail asks, while it is running |
+| `useLogsPage.ts` | The log's question in the address, its reads, the tail and retention |
+| `useLogTail.ts` | Following the log: a poll every few seconds from a cursor, newest first |
 
 ## Entry points and exports
 

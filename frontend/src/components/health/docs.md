@@ -6,11 +6,11 @@ Dependency health over time (§24): the latency chart, a service's history card 
 
 | File | What it is |
 | --- | --- |
-| `LatencyChart.tsx` | A dependency's latency across a window, on a real time axis (§24). |
-| `ServiceHistoryCard.tsx` | One dependency, across a window of time (§24). |
-| `ServiceHistoryDetail.tsx` | Everything about one service in the window: the figures, the full axis, every period of trouble. |
-| `serviceParts.tsx` | The pieces a service's card and its detail dialog share. |
-| `when.ts` | Short, readable moments for the health cards (§24). |
+| `LatencyChart.tsx` | A dependency's latency across a window, on a real time axis (§24) |
+| `ServiceHistoryCard.tsx` | One dependency, across a window of time (§24) |
+| `ServiceHistoryDetail.tsx` | Everything about one service in the window: the figures, the full axis, every period of trouble |
+| `serviceParts.tsx` | The pieces a service's card and its detail dialog share |
+| `when.ts` | Short, readable moments for the health cards (§24) |
 
 ## Tests
 

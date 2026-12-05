@@ -6,10 +6,10 @@ Which dialogs ask before discarding, and which deliberately do not (§74).
 
 | File | What it is |
 | --- | --- |
-| `guardedDialogs.ts` | Dialogs that ask before discarding: what they hold costs something to retype. |
-| `index.ts` | Which dialogs ask before discarding, and which deliberately do not (§74). |
-| `types.ts` | One dialog that holds a form, and what was decided about closing it. |
-| `unguardedDialogs.ts` | Dialogs that close without asking, each with the reason nothing is lost. |
+| `guardedDialogs.ts` | Dialogs that ask before discarding: what they hold costs something to retype |
+| `index.ts` | Which dialogs ask before discarding, and which deliberately do not (§74) |
+| `types.ts` | One dialog that holds a form, and what was decided about closing it |
+| `unguardedDialogs.ts` | Dialogs that close without asking, each with the reason nothing is lost |
 
 ## Entry points and exports
 

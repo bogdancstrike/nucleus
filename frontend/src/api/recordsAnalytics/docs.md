@@ -6,14 +6,14 @@ Records & analytics (§12, §13, §17, §18, §22, §25): customer health, contr
 
 | File | What it is |
 | --- | --- |
-| `alerts.ts` | Metric anomaly watches (§22): watches, their points and the anomalies they raise. |
-| `contracts.ts` | Contracts and renewals (§13): the board, list, forecast, calendar and files. |
-| `format.ts` | Formatting shared by the records-analytics pages. |
-| `grid.ts` | The bulk-edit grid (§18): many rows, each with its own changes. |
-| `health.ts` | Customer health (§12): the portfolio, one customer's score and the scoring model. |
-| `index.ts` | Records & analytics (§12, §13, §17, §18, §22, §25): customer health, contracts and renewals, record version history, metric anomaly watches and public dashboard links. |
-| `links.ts` | Public dashboard links (§25): the owner's side and the anonymous viewer's side. |
-| `versions.ts` | Record version history (§17): the versions of one record and restoring one. |
+| `alerts.ts` | Metric anomaly watches (§22): watches, their points and the anomalies they raise |
+| `contracts.ts` | Contracts and renewals (§13): the board, list, forecast, calendar and files |
+| `format.ts` | Formatting shared by the records-analytics pages |
+| `grid.ts` | The bulk-edit grid (§18): many rows, each with its own changes |
+| `health.ts` | Customer health (§12): the portfolio, one customer's score and the scoring model |
+| `index.ts` | Records & analytics (§12, §13, §17, §18, §22, §25): customer health, contracts and renewals, record version history, metric anomaly watches and public dashboard links |
+| `links.ts` | Public dashboard links (§25): the owner's side and the anonymous viewer's side |
+| `versions.ts` | Record version history (§17): the versions of one record and restoring one |
 
 ## Entry points and exports
 

@@ -6,8 +6,8 @@ The search-and-filter bar and glass panel over an admin list, and the table that
 
 | File | What it is |
 | --- | --- |
-| `ListBar.tsx` | The search-and-filter row above an admin list, and the glass panel the list sits in. |
-| `ResponsiveTable.tsx` | A table on a desk, a list of cards on a phone (§3). |
+| `ListBar.tsx` | The search-and-filter row above an admin list, and the glass panel the list sits in |
+| `ResponsiveTable.tsx` | A table on a desk, a list of cards on a phone (§3) |
 
 ## Tests
 

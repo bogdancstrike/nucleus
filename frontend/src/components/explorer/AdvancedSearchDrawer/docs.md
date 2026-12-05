@@ -6,9 +6,9 @@ The advanced-search workspace (§4, §51).
 
 | File | What it is |
 | --- | --- |
-| `AdvancedLesson.tsx` | What a rule and a group are, and what And, Or and Not do — the builder's two nouns and three connectives. |
-| `FindLine.tsx` | "Find [dataset] where …" — the dataset as a choice when there are others, and the way to a saved search. |
-| `index.tsx` | The advanced-search workspace (§4, §51). |
+| `AdvancedLesson.tsx` | What a rule and a group are, and what And, Or and Not do — the builder's two nouns and three connectives |
+| `FindLine.tsx` | "Find [dataset] where …" — the dataset as a choice when there are others, and the way to a saved search |
+| `index.tsx` | The advanced-search workspace (§4, §51) |
 
 ## Entry points and exports
 

@@ -6,12 +6,12 @@ The three tabs of a profile, each answering its own question (§41):
 
 | File | What it is |
 | --- | --- |
-| `AccessTab.tsx` | `records.update` → area "records", verb "update". |
-| `activityDays.ts` | Entries per day over the last 14 days, oldest first — the strip above the trail. |
-| `ActivityTab.tsx` | "When they work", already built by the page. |
-| `Highlights.tsx` | The last few things they did, from the profile payload itself. |
-| `index.ts` | The three tabs of a profile, each answering its own question (§41): - **Overview** — who this is and what they hold: where they sit, who they report to, their groups, and what they did most recently. |
-| `WhoCard.tsx` | Where they sit and how they are set up — the facts the header leaves out. |
+| `AccessTab.tsx` | `records.update` → area "records", verb "update" |
+| `activityDays.ts` | Entries per day over the last 14 days, oldest first — the strip above the trail |
+| `ActivityTab.tsx` | "When they work", already built by the page |
+| `Highlights.tsx` | The last few things they did, from the profile payload itself |
+| `index.ts` | The three tabs of a profile, each answering its own question (§41): - **Overview** — who this is and what they hold: where they sit, who they report to, their groups, and what they did most recently |
+| `WhoCard.tsx` | Where they sit and how they are set up — the facts the header leaves out |
 
 ## Entry points and exports
 

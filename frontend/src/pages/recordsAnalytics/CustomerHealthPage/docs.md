@@ -6,9 +6,9 @@ Customer health across the book (§12): how the accounts split between healthy, 
 
 | File | What it is |
 | --- | --- |
-| `HealthPanels.tsx` | How the portfolio spreads across the bands — each band a filter — and the score histogram. |
+| `HealthPanels.tsx` | How the portfolio spreads across the bands — each band a filter — and the score histogram |
 | `index.tsx` | Customer health across the book (§12): how the accounts split between healthy, at risk and critical, the shape of the scores, who moved most, who dropped a band lately — and the model behind it all, which an… |
-| `ModelDrawer.tsx` | The weights and thresholds — read by anyone, changed by `health.configure`. |
+| `ModelDrawer.tsx` | The weights and thresholds — read by anyone, changed by `health.configure` |
 | `PortfolioRows.tsx` | Exports `Movers`, `PortfolioRow`. |
 
 ## Entry points and exports

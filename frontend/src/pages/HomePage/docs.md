@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `homeCopy.tsx` | The home page's words and rules: the greeting, what is waiting, the shortcuts, the day in a word. |
-| `index.tsx` | `/home` — where a person arrives (§40, §20). |
-| `useHomePage.ts` | Everything the home page reads, and what it derives from it. |
+| `homeCopy.tsx` | The home page's words and rules: the greeting, what is waiting, the shortcuts, the day in a word |
+| `index.tsx` | `/home` — where a person arrives (§40, §20) |
+| `useHomePage.ts` | Everything the home page reads, and what it derives from it |
 
 ## Folders
 

@@ -6,9 +6,9 @@ How a change is shown: the before → after diff, a record's history timeline, a
 
 | File | What it is |
 | --- | --- |
-| `AuditDiff.tsx` | The before → after diff, field by field (§21). |
-| `AuditTimeline.tsx` | One record's history, as it appears on every entity detail page (§21, §48). |
-| `vocabulary.ts` | How an audit action is named and coloured, decided once. |
+| `AuditDiff.tsx` | The before → after diff, field by field (§21) |
+| `AuditTimeline.tsx` | One record's history, as it appears on every entity detail page (§21, §48) |
+| `vocabulary.ts` | How an audit action is named and coloured, decided once |
 
 ## Tests
 

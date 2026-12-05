@@ -6,8 +6,8 @@ What the guided page tour (`PageTour`, stops in `app/tours.ts`) needs at run tim
 
 | File | What it is |
 | --- | --- |
-| `resolveStops.ts` | Which of a tour's stops can be shown, resolved when the tour starts (§77). |
-| `useFollowTarget.ts` | Keep AntD's spotlight on its target while the tour is open. |
+| `resolveStops.ts` | Which of a tour's stops can be shown, resolved when the tour starts (§77) |
+| `useFollowTarget.ts` | Keep AntD's spotlight on its target while the tour is open |
 
 ## Tests
 

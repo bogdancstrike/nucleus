@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `useUrlParam.ts` | The value when the address has none; writing it removes the key, so the default leaves a clean address. |
+| `useUrlParam.ts` | The value when the address has none; writing it removes the key, so the default leaves a clean address |
 
 ## Tests
 

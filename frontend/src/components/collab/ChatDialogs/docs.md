@@ -6,7 +6,7 @@ Starting a conversation (§47): a new channel, or a message to one person — an
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Starting a conversation (§47): a new channel, or a message to one person — and the channel's own settings and members. |
+| `index.tsx` | Starting a conversation (§47): a new channel, or a message to one person — and the channel's own settings and members |
 | `MembersPanel.tsx` | Exports `MembersPanel`, `rank`. |
 
 ## Entry points and exports

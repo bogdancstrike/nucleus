@@ -6,14 +6,14 @@ What the task board borrows from Jira and Taiga (§18): swimlanes, WIP limits, a
 
 | File | What it is |
 | --- | --- |
-| `cardBits.tsx` | How long a card has sat in its lane, as Jira's dots: one per few days, red when stale. |
-| `index.ts` | What the task board borrows from Jira and Taiga (§18): swimlanes, WIP limits, a card's cover, points, checklist progress, flag, epic and age, an inline "add a card" in every lane, templates, and keyboard shortcuts. |
-| `laneLimits.tsx` | Set the work-in-progress limit of every lane at once. |
-| `people.ts` | Everybody's name by id, for assignee swimlanes (the directory pages by fifty). |
-| `QuickCreate.tsx` | The "+ Add a card" at the foot of a lane, which becomes an input. |
-| `shortcuts.tsx` | The board's keys: `c` adds a card, `j`/`k` walk the cards, `/` searches, `?` lists them. |
-| `swimlanes.ts` | The record field a swimlane is, so a drop across swimlanes can write it. |
-| `TemplatePicker.tsx` | Pick a template, name the copy, choose the project — and the task exists. |
+| `cardBits.tsx` | How long a card has sat in its lane, as Jira's dots: one per few days, red when stale |
+| `index.ts` | What the task board borrows from Jira and Taiga (§18): swimlanes, WIP limits, a card's cover, points, checklist progress, flag, epic and age, an inline "add a card" in every lane, templates, and keyboard shortcuts |
+| `laneLimits.tsx` | Set the work-in-progress limit of every lane at once |
+| `people.ts` | Everybody's name by id, for assignee swimlanes (the directory pages by fifty) |
+| `QuickCreate.tsx` | The "+ Add a card" at the foot of a lane, which becomes an input |
+| `shortcuts.tsx` | The board's keys: `c` adds a card, `j`/`k` walk the cards, `/` searches, `?` lists them |
+| `swimlanes.ts` | The record field a swimlane is, so a drop across swimlanes can write it |
+| `TemplatePicker.tsx` | Pick a template, name the copy, choose the project — and the task exists |
 
 ## Entry points and exports
 

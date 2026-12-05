@@ -6,8 +6,8 @@ The reader's preferences applied everywhere (`PreferencesProvider`) and feature 
 
 | File | What it is |
 | --- | --- |
-| `features.ts` | Feature flags, read (§27). |
-| `PreferencesProvider.tsx` | The reader's own settings, applied everywhere without being asked for (§40). |
+| `features.ts` | Feature flags, read (§27) |
+| `PreferencesProvider.tsx` | The reader's own settings, applied everywhere without being asked for (§40) |
 
 ## Tests
 

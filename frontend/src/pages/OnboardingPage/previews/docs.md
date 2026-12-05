@@ -6,34 +6,34 @@ The live previews on the tour's stops: each a small, real rendering of the page'
 
 | File | What it is |
 | --- | --- |
-| `ActivityPreview.tsx` | The activity feed: the real feed card, grouped by day. |
-| `AdminPreview.tsx` | Administration: the real admin home — its area map, filtered to what this reader may open. |
-| `AnalyticsPreview.tsx` | Analytics: the real stat cards and chart cards over a period. |
-| `ApprovalsPreview.tsx` | The approvals inbox: the real queue rows, each with approve and reject. |
-| `AuditPreview.tsx` | The audit log: who changed what, each entry opening to the real diff. |
-| `CalendarPreview.tsx` | The calendar: the real month grid, sample events on their days. |
-| `ChartBuilderPreview.tsx` | The chart builder: the question as one bar, the real chart card drawing the answer. |
-| `ChatPreview.tsx` | Team chat: the real channel rail beside a channel's real messages. |
-| `FilesPreview.tsx` | Files: the real file table, with sample files in a folder. |
+| `ActivityPreview.tsx` | The activity feed: the real feed card, grouped by day |
+| `AdminPreview.tsx` | Administration: the real admin home — its area map, filtered to what this reader may open |
+| `AnalyticsPreview.tsx` | Analytics: the real stat cards and chart cards over a period |
+| `ApprovalsPreview.tsx` | The approvals inbox: the real queue rows, each with approve and reject |
+| `AuditPreview.tsx` | The audit log: who changed what, each entry opening to the real diff |
+| `CalendarPreview.tsx` | The calendar: the real month grid, sample events on their days |
+| `ChartBuilderPreview.tsx` | The chart builder: the question as one bar, the real chart card drawing the answer |
+| `ChatPreview.tsx` | Team chat: the real channel rail beside a channel's real messages |
+| `FilesPreview.tsx` | Files: the real file table, with sample files in a folder |
 | `FixedQueries.tsx` | A real component that reads its own query, given fixed data instead: the cache is seeded under the component's own keys and never refetches, so the component draws exactly as on its page and asks the server for… |
-| `FormPreview.tsx` | A published form, drawn by the real form renderer. |
-| `HealthPreview.tsx` | System health: each service's state beside the real latency chart. |
-| `ImportPreview.tsx` | An import: the real column mapping and the real preview, a bad row marked before anything is written. |
-| `index.tsx` | The live previews on the tour's stops: each a small, real rendering of the page's key component — the rule builder, an insight, a widget grid, a board, a workflow graph — fed static sample data from beside it. |
-| `InsightPreview.tsx` | An insight page: the real insight blocks — KPIs, a chart, a ranking and a map. |
-| `KanbanPreview.tsx` | A kanban board: the real lanes and the real card tiles, with sample cards. |
-| `NotificationsPreview.tsx` | The notification centre: the real list, grouped by day, with unread marked. |
-| `PalettePreview.tsx` | The command palette as Ctrl K opens it: the real entries this reader would get — pages, actions, settings — drawn with the palette's own parts. |
-| `PreviewStage.tsx` | A page region drawn at the width it has on a desk, then scaled to fit the stop — so a preview looks like the page rather than a squeezed copy of it. |
-| `RecordsPreview.tsx` | A records page — customers here — with its headline numbers and the real results table. |
-| `ReportPreview.tsx` | A report: its chart and its table, as the report page lays them out, on a schedule. |
-| `RolesPreview.tsx` | Roles and permissions: the real matrix, roles against permissions. |
-| `RulesPreview.tsx` | The Data Explorer: the real rule builder holding a saved question, and the real results under it. |
-| `sample.ts` | Sample data shared by more than one preview. |
-| `SearchPreview.tsx` | Global search: the real results list, grouped by dataset, the term marked where it matched. |
-| `WidgetsPreview.tsx` | My dashboards: the real widget grid, each widget the real card it draws. |
-| `WorkflowPreview.tsx` | A workflow on the real canvas: a trigger, a branch and two actions. |
-| `WorldMapPreview.tsx` | Maps: the real world map, records pinned by city and sized by what is measured. |
+| `FormPreview.tsx` | A published form, drawn by the real form renderer |
+| `HealthPreview.tsx` | System health: each service's state beside the real latency chart |
+| `ImportPreview.tsx` | An import: the real column mapping and the real preview, a bad row marked before anything is written |
+| `index.tsx` | The live previews on the tour's stops: each a small, real rendering of the page's key component — the rule builder, an insight, a widget grid, a board, a workflow graph — fed static sample data from beside it |
+| `InsightPreview.tsx` | An insight page: the real insight blocks — KPIs, a chart, a ranking and a map |
+| `KanbanPreview.tsx` | A kanban board: the real lanes and the real card tiles, with sample cards |
+| `NotificationsPreview.tsx` | The notification centre: the real list, grouped by day, with unread marked |
+| `PalettePreview.tsx` | The command palette as Ctrl K opens it: the real entries this reader would get — pages, actions, settings — drawn with the palette's own parts |
+| `PreviewStage.tsx` | A page region drawn at the width it has on a desk, then scaled to fit the stop — so a preview looks like the page rather than a squeezed copy of it |
+| `RecordsPreview.tsx` | A records page — customers here — with its headline numbers and the real results table |
+| `ReportPreview.tsx` | A report: its chart and its table, as the report page lays them out, on a schedule |
+| `RolesPreview.tsx` | Roles and permissions: the real matrix, roles against permissions |
+| `RulesPreview.tsx` | The Data Explorer: the real rule builder holding a saved question, and the real results under it |
+| `sample.ts` | Sample data shared by more than one preview |
+| `SearchPreview.tsx` | Global search: the real results list, grouped by dataset, the term marked where it matched |
+| `WidgetsPreview.tsx` | My dashboards: the real widget grid, each widget the real card it draws |
+| `WorkflowPreview.tsx` | A workflow on the real canvas: a trigger, a branch and two actions |
+| `WorldMapPreview.tsx` | Maps: the real world map, records pinned by city and sized by what is measured |
 
 ## Tests
 

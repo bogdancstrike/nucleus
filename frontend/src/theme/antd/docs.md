@@ -6,12 +6,12 @@ The AntD theme, derived from `tokens.ts`.
 
 | File | What it is |
 | --- | --- |
-| `appearance.ts` | The design's dark accent — lavender on plum — and the ink written on it. |
-| `componentTokens.ts` | Layout, navigation, tables and buttons — the components with structural tokens. |
-| `cssVariables.ts` | The tokens the stylesheet needs as CSS custom properties. |
-| `globalTokens.ts` | The global tokens: colours, type, radii, heights and shadows for one mode and density. |
-| `index.ts` | The AntD theme, derived from `tokens.ts`. |
-| `modeVariables.ts` | The custom properties that differ between the two modes, as two tables rather than a condition per line — a value is looked up, not decided. |
+| `appearance.ts` | The design's dark accent — lavender on plum — and the ink written on it |
+| `componentTokens.ts` | Layout, navigation, tables and buttons — the components with structural tokens |
+| `cssVariables.ts` | The tokens the stylesheet needs as CSS custom properties |
+| `globalTokens.ts` | The global tokens: colours, type, radii, heights and shadows for one mode and density |
+| `index.ts` | The AntD theme, derived from `tokens.ts` |
+| `modeVariables.ts` | The custom properties that differ between the two modes, as two tables rather than a condition per line — a value is looked up, not decided |
 
 ## Entry points and exports
 

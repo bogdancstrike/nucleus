@@ -6,10 +6,10 @@ The analytics page's sections: header, query bar, headline strip and charts.
 
 | File | What it is |
 | --- | --- |
-| `AnalysisCharts.tsx` | The trend, the breakdown and the composition. |
-| `AnalyticsHeader.tsx` | The title and the actions: open in the explorer, save as a report. |
-| `HeadlineStrip.tsx` | The dataset's headline numbers. |
-| `QueryBar.tsx` | The question: which dataset, grouped how, over what period. |
+| `AnalysisCharts.tsx` | The trend, the breakdown and the composition |
+| `AnalyticsHeader.tsx` | The title and the actions: open in the explorer, save as a report |
+| `HeadlineStrip.tsx` | The dataset's headline numbers |
+| `QueryBar.tsx` | The question: which dataset, grouped how, over what period |
 
 ## Entry points and exports
 

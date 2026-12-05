@@ -6,10 +6,10 @@ A card, opened (§18, §36).
 
 | File | What it is |
 | --- | --- |
-| `CardChecklist.tsx` | A checklist is a field on the card, audited with every other edit — a "checklist API" would be a second set of rules about who may tick a box. |
-| `CardFields.tsx` | Lane, priority, assignee, points, parent and labels — each written as soon as it changes. |
-| `index.tsx` | A card, opened (§18, §36). |
-| `useCardDrawer.ts` | The card behind the drawer, and every write the drawer makes to it. |
+| `CardChecklist.tsx` | A checklist is a field on the card, audited with every other edit — a "checklist API" would be a second set of rules about who may tick a box |
+| `CardFields.tsx` | Lane, priority, assignee, points, parent and labels — each written as soon as it changes |
+| `index.tsx` | A card, opened (§18, §36) |
+| `useCardDrawer.ts` | The card behind the drawer, and every write the drawer makes to it |
 
 ## Entry points and exports
 

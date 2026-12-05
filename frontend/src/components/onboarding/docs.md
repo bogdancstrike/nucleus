@@ -6,8 +6,8 @@ The getting-started card on Home and the guide an empty page shows (§38).
 
 | File | What it is |
 | --- | --- |
-| `EmptyGuide.tsx` | The guide an empty page shows (§38): what the page is for, the first thing to do, and — for an administrator — a tagged sample dataset to explore with, removable from Getting started. |
-| `OnboardingCard.tsx` | Getting started, on Home (§38): progress through this person's checklist and the next few steps, dismissible. |
+| `EmptyGuide.tsx` | The guide an empty page shows (§38): what the page is for, the first thing to do, and — for an administrator — a tagged sample dataset to explore with, removable from Getting started |
+| `OnboardingCard.tsx` | Getting started, on Home (§38): progress through this person's checklist and the next few steps, dismissible |
 
 ## Entry points and exports
 

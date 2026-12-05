@@ -6,8 +6,8 @@ The collection picker, a collection row and the chosen collection's detail.
 
 | File | What it is |
 | --- | --- |
-| `CollectionDetail.tsx` | The chosen collection: its header, its tabs, its documents and its questions. |
-| `CollectionPicker.tsx` | The collections: a select on a phone, a list beside the detail elsewhere. |
+| `CollectionDetail.tsx` | The chosen collection: its header, its tabs, its documents and its questions |
+| `CollectionPicker.tsx` | The collections: a select on a phone, a list beside the detail elsewhere |
 | `CollectionRow.tsx` | Exports `CollectionRow`. |
 
 ## Entry points and exports

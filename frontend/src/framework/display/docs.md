@@ -6,7 +6,7 @@ Money, numbers and dates in the reader's own formats.
 
 | File | What it is |
 | --- | --- |
-| `formats.tsx` | An amount of money as text, in the reader's number format. |
+| `formats.tsx` | An amount of money as text, in the reader's number format |
 
 ## Tests
 

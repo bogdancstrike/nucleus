@@ -6,11 +6,11 @@ Uploading and managing a collection's files: the drop zone, upload tray, documen
 
 | File | What it is |
 | --- | --- |
-| `DocumentRow.tsx` | The reading's stages, in order, as a reader names them. |
-| `DropZone.tsx` | Where files are dropped — larger, and saying what it is for, while the collection is empty. |
-| `uploads.ts` | The converter's own ceiling; the server refuses above it too. |
-| `UploadTray.tsx` | Each file on its way in: its progress, then what happened, with cancel, retry and dismiss. |
-| `useDocumentActions.ts` | What can be done to a document already in the collection: read it again, remove it, rename its file. |
+| `DocumentRow.tsx` | The reading's stages, in order, as a reader names them |
+| `DropZone.tsx` | Where files are dropped — larger, and saying what it is for, while the collection is empty |
+| `uploads.ts` | The converter's own ceiling; the server refuses above it too |
+| `UploadTray.tsx` | Each file on its way in: its progress, then what happened, with cancel, retry and dismiss |
+| `useDocumentActions.ts` | What can be done to a document already in the collection: read it again, remove it, rename its file |
 
 ## Entry points and exports
 

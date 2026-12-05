@@ -6,13 +6,13 @@ SLA policies: which tickets, what targets, whose hours, what happens when a tick
 
 | File | What it is |
 | --- | --- |
-| `CalendarCard.tsx` | One business calendar: its zone, its open hours per day, and who uses it. |
-| `CalendarModal.tsx` | A calendar's stored spans as one open–close range per day, for the pickers. |
-| `index.tsx` | SLA policies: which tickets, what targets, whose hours, what happens when a ticket is running late. |
-| `PolicyCard.tsx` | One policy: its rank, the tickets it matches, its targets, and what happens when they slip. |
-| `PolicyDrawer.tsx` | Add or change a policy: the tickets it matches, its targets, hours and escalation steps. |
-| `slaCopy.ts` | Which tickets a policy matches, as the pills on its card. |
-| `useSlaPage.ts` | The policies and calendars, the open policy, and applying, reordering and toggling. |
+| `CalendarCard.tsx` | One business calendar: its zone, its open hours per day, and who uses it |
+| `CalendarModal.tsx` | A calendar's stored spans as one open–close range per day, for the pickers |
+| `index.tsx` | SLA policies: which tickets, what targets, whose hours, what happens when a ticket is running late |
+| `PolicyCard.tsx` | One policy: its rank, the tickets it matches, its targets, and what happens when they slip |
+| `PolicyDrawer.tsx` | Add or change a policy: the tickets it matches, its targets, hours and escalation steps |
+| `slaCopy.ts` | Which tickets a policy matches, as the pills on its card |
+| `useSlaPage.ts` | The policies and calendars, the open policy, and applying, reordering and toggling |
 
 ## Entry points and exports
 

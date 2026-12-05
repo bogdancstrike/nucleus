@@ -1,7 +1,5 @@
 /** System log lines and background jobs. */
 
-
-
 /**
  * The system log (§22).
  *

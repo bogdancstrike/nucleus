@@ -6,7 +6,7 @@ Editing your own details (§40); the profile tabs are in `ProfileTabs/`.
 
 | File | What it is |
 | --- | --- |
-| `EditProfileDrawer.tsx` | Correcting your own details (§40). |
+| `EditProfileDrawer.tsx` | Correcting your own details (§40) |
 
 ## Folders
 

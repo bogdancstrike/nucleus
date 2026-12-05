@@ -7,12 +7,12 @@ A block's editor in the wiki page editor (§48): a registry from block kind to e
 | File | What it is |
 | --- | --- |
 | `DataBlockSettings.tsx` | Exports `CHARTS`, `ChartSettings`, `ReportSettings`. |
-| `dataEditors.tsx` | Editors for the blocks that point at something: images, charts, reports, records and actions. |
+| `dataEditors.tsx` | Editors for the blocks that point at something: images, charts, reports, records and actions |
 | `ImageSettings.tsx` | Exports `ImageSettings`. |
-| `index.tsx` | A block's editor in the wiki page editor (§48): a registry from block kind to editor. |
-| `registry.ts` | Which editor a block kind gets — one entry per kind, so adding a kind is adding a line here and a component, not a case in a growing switch. |
+| `index.tsx` | A block's editor in the wiki page editor (§48): a registry from block kind to editor |
+| `registry.ts` | Which editor a block kind gets — one entry per kind, so adding a kind is adding a line here and a component, not a case in a growing switch |
 | `TableEditor.tsx` | Exports `TableEditor`. |
-| `textEditors.tsx` | Editors for the blocks that are words: headings, prose, callouts, code, lists and checklists. |
+| `textEditors.tsx` | Editors for the blocks that are words: headings, prose, callouts, code, lists and checklists |
 
 ## Entry points and exports
 

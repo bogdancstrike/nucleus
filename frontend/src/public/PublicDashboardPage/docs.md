@@ -6,11 +6,11 @@ A dashboard shared by link (§25): `/share/dashboards/<token>`, outside the sign
 
 | File | What it is |
 | --- | --- |
-| `access.ts` | The origin of the page framing this one, when it is framed. |
-| `index.tsx` | A dashboard shared by link (§25): `/share/dashboards/<token>`, outside the signed-in application — no navigation, no session. |
-| `LockForm.tsx` | A protected dashboard asks for its password. |
-| `usePublicDashboard.ts` | Loading the shared dashboard, and unlocking it with a password when it asks for one. |
-| `WidgetData.tsx` | One shared widget's data, drawn by the kind of payload the server sent — a registry from payload type to renderer. |
+| `access.ts` | The origin of the page framing this one, when it is framed |
+| `index.tsx` | A dashboard shared by link (§25): `/share/dashboards/<token>`, outside the signed-in application — no navigation, no session |
+| `LockForm.tsx` | A protected dashboard asks for its password |
+| `usePublicDashboard.ts` | Loading the shared dashboard, and unlocking it with a password when it asks for one |
+| `WidgetData.tsx` | One shared widget's data, drawn by the kind of payload the server sent — a registry from payload type to renderer |
 
 ## Entry points and exports
 

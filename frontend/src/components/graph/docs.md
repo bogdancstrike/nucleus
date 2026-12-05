@@ -6,8 +6,8 @@ Records and entity types as force-directed graphs (§50); the drawing itself is 
 
 | File | What it is |
 | --- | --- |
-| `EgoGraph.tsx` | One record and everything around it, as a force graph (§50). |
-| `EntityGraph.tsx` | The platform's entity types and how they link, as a force graph (§50). |
+| `EgoGraph.tsx` | One record and everything around it, as a force graph (§50) |
+| `EntityGraph.tsx` | The platform's entity types and how they link, as a force graph (§50) |
 
 ## Folders
 

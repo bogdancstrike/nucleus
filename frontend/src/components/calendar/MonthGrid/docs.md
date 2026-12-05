@@ -6,9 +6,9 @@ A month, six weeks of it (§19, §20).
 
 | File | What it is |
 | --- | --- |
-| `EventChip.tsx` | What each arrow key moves a focused chip by, in days. |
-| `hours.ts` | Occurrences bucketed by the day they belong to. |
-| `index.tsx` | A month, six weeks of it (§19, §20). |
+| `EventChip.tsx` | What each arrow key moves a focused chip by, in days |
+| `hours.ts` | Occurrences bucketed by the day they belong to |
+| `index.tsx` | A month, six weeks of it (§19, §20) |
 
 ## Entry points and exports
 

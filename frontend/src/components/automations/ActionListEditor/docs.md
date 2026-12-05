@@ -6,10 +6,10 @@ What a rule does when it fires (§49, §76).
 
 | File | What it is |
 | --- | --- |
-| `ActionCard.tsx` | Merge changes into this action. |
-| `actionRules.ts` | Placeholders an action's wording may use, stated where somebody types it. |
+| `ActionCard.tsx` | Merge changes into this action |
+| `actionRules.ts` | Placeholders an action's wording may use, stated where somebody types it |
 | `Field.tsx` | Exports `Field`. |
-| `index.tsx` | What a rule does when it fires (§49, §76). |
+| `index.tsx` | What a rule does when it fires (§49, §76) |
 
 ## Entry points and exports
 

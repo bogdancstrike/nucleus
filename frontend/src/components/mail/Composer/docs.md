@@ -6,9 +6,9 @@ Writing a message (§16).
 
 | File | What it is |
 | --- | --- |
-| `compose.ts` | Which placeholders a body still carries. |
-| `index.tsx` | Writing a message (§16). |
-| `useComposerActions.ts` | The composer's behaviour: reset on every open (new, reply or draft), fill from a template on the server, and save — as a draft, or sent to the Outbox. |
+| `compose.ts` | Which placeholders a body still carries |
+| `index.tsx` | Writing a message (§16) |
+| `useComposerActions.ts` | The composer's behaviour: reset on every open (new, reply or draft), fill from a template on the server, and save — as a draft, or sent to the Outbox |
 
 ## Entry points and exports
 

@@ -6,26 +6,26 @@ The data behind the mocked API: what each endpoint answers, the in-memory stores
 
 | File | What it is |
 | --- | --- |
-| `analysisAndReports.ts` | The analysis catalogue and results, and saved reports. |
-| `announcementsAndKanban.ts` | Announcements and kanban boards, lanes and cards. |
-| `automationsAndCalendar.ts` | Automation rules and runs, and calendar events. |
-| `clientsAndIntegrations.ts` | API clients and their credentials, and integrations. |
-| `dashboardsAndFiles.ts` | Saved dashboards and stored files, with their seeds and resets. |
-| `documentsAndComments.ts` | Report document shapes, tags, saved documents, record comments, the connection map and the record network. |
-| `explorerCatalogue.ts` | The Data Explorer's catalogue, per-dataset rows and facets. |
-| `explorerResults.ts` | Query results, dataset insights and global search answers. |
-| `exports.ts` | Exports somebody asked for. |
-| `groupsAndOrgs.ts` | Groups and organisations, departments and teams. |
-| `imports.ts` | Import runs: files, mappings and preview rows. |
-| `logsAndJobs.ts` | System log lines and background jobs. |
-| `mailSettingsFlags.ts` | Mail threads, system settings and feature flags. |
-| `notificationsAndAudit.ts` | Notifications and the audit log. |
-| `peopleAndMaps.ts` | The people directory and the maps catalogue and places. |
-| `records.ts` | One record fixture per type, by the type a route asks for. |
-| `rolesUsersActivity.ts` | Roles, users, the tag vocabulary and the activity feed. |
-| `securityAndFavorites.ts` | The security page's sessions and events, and favourites and recents. |
-| `session.ts` | The session the mocked API answers for: app metadata, health, the signed-in user, and the echo helper that returns the correlation id. |
-| `views.ts` | Saved views and the organisation dashboard's summary. |
+| `analysisAndReports.ts` | The analysis catalogue and results, and saved reports |
+| `announcementsAndKanban.ts` | Announcements and kanban boards, lanes and cards |
+| `automationsAndCalendar.ts` | Automation rules and runs, and calendar events |
+| `clientsAndIntegrations.ts` | API clients and their credentials, and integrations |
+| `dashboardsAndFiles.ts` | Saved dashboards and stored files, with their seeds and resets |
+| `documentsAndComments.ts` | Report document shapes, tags, saved documents, record comments, the connection map and the record network |
+| `explorerCatalogue.ts` | The Data Explorer's catalogue, per-dataset rows and facets |
+| `explorerResults.ts` | Query results, dataset insights and global search answers |
+| `exports.ts` | Exports somebody asked for |
+| `groupsAndOrgs.ts` | Groups and organisations, departments and teams |
+| `imports.ts` | Import runs: files, mappings and preview rows |
+| `logsAndJobs.ts` | System log lines and background jobs |
+| `mailSettingsFlags.ts` | Mail threads, system settings and feature flags |
+| `notificationsAndAudit.ts` | Notifications and the audit log |
+| `peopleAndMaps.ts` | The people directory and the maps catalogue and places |
+| `records.ts` | One record fixture per type, by the type a route asks for |
+| `rolesUsersActivity.ts` | Roles, users, the tag vocabulary and the activity feed |
+| `securityAndFavorites.ts` | The security page's sessions and events, and favourites and recents |
+| `session.ts` | The session the mocked API answers for: app metadata, health, the signed-in user, and the echo helper that returns the correlation id |
+| `views.ts` | Saved views and the organisation dashboard's summary |
 
 ## Entry points and exports
 

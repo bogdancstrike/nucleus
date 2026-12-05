@@ -7,8 +7,8 @@ Collections of documents to ask (§44): `useDocumentsPage` reads and derives, `m
 | File | What it is |
 | --- | --- |
 | `index.tsx` | Default export `DocumentsPage`. |
-| `model.tsx` | The knowledge page's helpers. |
-| `useDocumentsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `model.tsx` | The knowledge page's helpers |
+| `useDocumentsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

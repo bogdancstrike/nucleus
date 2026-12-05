@@ -6,13 +6,13 @@ The assistant's chat (General and Data modes, streamed answers), its launcher on
 
 | File | What it is |
 | --- | --- |
-| `AssistantChat.tsx` | One conversation with the assistant: the messages, a General / Data toggle, and a composer that streams the answer in as it is written (§41). |
-| `AssistantLauncher.tsx` | The assistant, one press away on every page (§41): a floating button and ⌘J / Ctrl-J open a side panel holding the same chat as `/assistant`. |
-| `DailyBrief.tsx` | The daily brief on Home (§45): the AI version of "what is waiting on you". |
-| `DescribeFilters.tsx` | Natural-language filters for the Data Explorer (§23, §42). |
-| `Markdown.tsx` | The Markdown the assistant writes, as React elements. |
-| `PageAsk.tsx` | "Ask about this page" — the adaptive half of the page tour (§46). |
-| `SourcePicker.tsx` | "Records · 2 collections" — what the button says the turn will read. |
+| `AssistantChat.tsx` | One conversation with the assistant: the messages, a General / Data toggle, and a composer that streams the answer in as it is written (§41) |
+| `AssistantLauncher.tsx` | The assistant, one press away on every page (§41): a floating button and ⌘J / Ctrl-J open a side panel holding the same chat as `/assistant` |
+| `DailyBrief.tsx` | The daily brief on Home (§45): the AI version of "what is waiting on you" |
+| `DescribeFilters.tsx` | Natural-language filters for the Data Explorer (§23, §42) |
+| `Markdown.tsx` | The Markdown the assistant writes, as React elements |
+| `PageAsk.tsx` | "Ask about this page" — the adaptive half of the page tour (§46) |
+| `SourcePicker.tsx` | "Records · 2 collections" — what the button says the turn will read |
 
 ## Folders
 

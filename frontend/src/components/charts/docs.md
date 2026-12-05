@@ -6,11 +6,11 @@ Every chart in the product is drawn through here: the ECharts option builders pe
 
 | File | What it is |
 | --- | --- |
-| `ChartKindStrip.tsx` | How shall this be drawn — as a strip of icons in the chart's own header. |
-| `ChartPreview.tsx` | A chart on its own, in a theme it is told to use. |
-| `data.ts` | Lossless table/CSV projection shared by all chart kinds. |
-| `options.ts` | ECharts options, one builder per chart kind (§28, §44). |
-| `shapes.ts` | What each chart kind *needs*, declared beside the renderer that needs it (§28, §44). |
+| `ChartKindStrip.tsx` | How shall this be drawn — as a strip of icons in the chart's own header |
+| `ChartPreview.tsx` | A chart on its own, in a theme it is told to use |
+| `data.ts` | Lossless table/CSV projection shared by all chart kinds |
+| `options.ts` | ECharts options, one builder per chart kind (§28, §44) |
+| `shapes.ts` | What each chart kind *needs*, declared beside the renderer that needs it (§28, §44) |
 
 ## Folders
 

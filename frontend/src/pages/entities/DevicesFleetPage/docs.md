@@ -6,10 +6,10 @@ Devices as a fleet monitor (§7, §65).
 
 | File | What it is |
 | --- | --- |
-| `DeviceCard.tsx` | How stale a reading is, as the three words an operator would use. |
-| `FleetSummary.tsx` | The fleet before any unit: what is down, what is about to be, what is out on purpose — then the fleet by state, kind and site. |
-| `index.tsx` | Devices as a fleet monitor (§7, §65). |
-| `types.ts` | The fields the fleet asks for, and the row they come back as. |
+| `DeviceCard.tsx` | How stale a reading is, as the three words an operator would use |
+| `FleetSummary.tsx` | The fleet before any unit: what is down, what is about to be, what is out on purpose — then the fleet by state, kind and site |
+| `index.tsx` | Devices as a fleet monitor (§7, §65) |
+| `types.ts` | The fields the fleet asks for, and the row they come back as |
 
 ## Entry points and exports
 

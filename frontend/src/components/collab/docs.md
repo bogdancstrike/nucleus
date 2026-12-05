@@ -6,11 +6,11 @@ Chat and record conversations (§47): the channel rail, conversation view, compo
 
 | File | What it is |
 | --- | --- |
-| `ConversationBits.tsx` | The small furniture of a conversation (§47): who has seen it, who is typing, where a day begins, and where the unread part starts. |
-| `MarkdownLite.tsx` | Markdown-lite (§47): what people actually type in a chat box, and no more. |
-| `presence.tsx` | Live presence (§47): the green and amber dots. |
-| `RecordBacklinks.tsx` | "Pages about this record" (§48): the wiki pages that link here, above the record's conversation. |
-| `useConversation.ts` | One conversation — a channel's or a record's — as the page sees it (§36, §47). |
+| `ConversationBits.tsx` | The small furniture of a conversation (§47): who has seen it, who is typing, where a day begins, and where the unread part starts |
+| `MarkdownLite.tsx` | Markdown-lite (§47): what people actually type in a chat box, and no more |
+| `presence.tsx` | Live presence (§47): the green and amber dots |
+| `RecordBacklinks.tsx` | "Pages about this record" (§48): the wiki pages that link here, above the record's conversation |
+| `useConversation.ts` | One conversation — a channel's or a record's — as the page sees it (§36, §47) |
 
 ## Folders
 

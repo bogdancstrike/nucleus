@@ -6,14 +6,14 @@ The parts every entity page keeps in common (§7).
 
 | File | What it is |
 | --- | --- |
-| `EntityFilters.tsx` | Search plus one select per faceted field. |
-| `EntityHeader.tsx` | Title, live count, export and the escape hatch to the Data Explorer. |
-| `EntityStates.tsx` | Which of the four things a list with no rows should say (§34). |
-| `EntityTools.tsx` | The right-hand side of a list's toolbar: refresh, saved views, clear, the wider question, the grid and the export — the same on every entity list. |
-| `formatMetric.ts` | A declared metric as a number a person can read. |
-| `index.ts` | The parts every entity page keeps in common (§7). |
-| `MetricStrip.tsx` | The dataset's declared headline numbers, over the rows currently in view. |
-| `QualityChip.tsx` | "3 data issues", beside the count, on every list (§65). |
+| `EntityFilters.tsx` | Search plus one select per faceted field |
+| `EntityHeader.tsx` | Title, live count, export and the escape hatch to the Data Explorer |
+| `EntityStates.tsx` | Which of the four things a list with no rows should say (§34) |
+| `EntityTools.tsx` | The right-hand side of a list's toolbar: refresh, saved views, clear, the wider question, the grid and the export — the same on every entity list |
+| `formatMetric.ts` | A declared metric as a number a person can read |
+| `index.ts` | The parts every entity page keeps in common (§7) |
+| `MetricStrip.tsx` | The dataset's declared headline numbers, over the rows currently in view |
+| `QualityChip.tsx` | "3 data issues", beside the count, on every list (§65) |
 
 ## Entry points and exports
 

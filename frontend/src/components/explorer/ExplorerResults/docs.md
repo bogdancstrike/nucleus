@@ -6,9 +6,9 @@ The four ways to read a result set (§6).
 
 | File | What it is |
 | --- | --- |
-| `cells.tsx` | The star on one row. |
-| `grouping.ts` | How many the whole result holds, from the facet counts. |
-| `index.tsx` | The four ways to read a result set (§6). |
+| `cells.tsx` | The star on one row |
+| `grouping.ts` | How many the whole result holds, from the facet counts |
+| `index.tsx` | The four ways to read a result set (§6) |
 
 ## Entry points and exports
 

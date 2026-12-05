@@ -6,9 +6,9 @@ Tickets as a table (§7, §62, §63).
 
 | File | What it is |
 | --- | --- |
-| `columns.tsx` | How an SLA standing reads in a column, where there is room for two words. |
-| `index.tsx` | Tickets as a table (§7, §62, §63). |
-| `types.ts` | The fields the queue asks for, and the row they come back as. |
+| `columns.tsx` | How an SLA standing reads in a column, where there is room for two words |
+| `index.tsx` | Tickets as a table (§7, §62, §63) |
+| `types.ts` | The fields the queue asks for, and the row they come back as |
 
 ## Entry points and exports
 

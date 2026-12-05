@@ -6,9 +6,9 @@ Two or more records side by side, with the differences marked (§47).
 
 | File | What it is |
 | --- | --- |
-| `columns.tsx` | A column for the field names, then one per record — each cell its value, marked where the records disagree. |
-| `compare.ts` | What the reader is looking at, in one sentence. |
-| `index.tsx` | Two or more records side by side, with the differences marked (§47). |
+| `columns.tsx` | A column for the field names, then one per record — each cell its value, marked where the records disagree |
+| `compare.ts` | What the reader is looking at, in one sentence |
+| `index.tsx` | Two or more records side by side, with the differences marked (§47) |
 
 ## Entry points and exports
 

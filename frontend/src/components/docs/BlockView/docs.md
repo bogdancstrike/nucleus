@@ -8,7 +8,7 @@ A wiki block as a reader sees it (§48).
 | --- | --- |
 | `ActionView.tsx` | Exports `ActionView`. |
 | `ImageBlock.tsx` | Exports `asReportBlock`, `ImageBlock`. |
-| `index.tsx` | A wiki block as a reader sees it (§48). |
+| `index.tsx` | A wiki block as a reader sees it (§48) |
 
 ## Entry points and exports
 

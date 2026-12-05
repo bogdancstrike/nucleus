@@ -6,14 +6,14 @@
 
 | File | What it is |
 | --- | --- |
-| `Branch.tsx` | One department and everything under it. |
-| `index.tsx` | `/admin/organizations` — the shape of the company (§42). |
-| `NewDepartmentModal.tsx` | Where it goes: `parentId` null for the top level; the modal is open while set. |
-| `OrgList.tsx` | The tenants, the chosen one pressed. |
-| `OrgSummary.tsx` | The tenant's own figures and facts, above its tree. |
-| `orgTree.ts` | Every department in a tree, flattened with its depth. |
-| `Structure.tsx` | One organisation: its own details, its unplaced people, and its tree. |
-| `useOrganizationsPage.ts` | The tenants, the chosen one's tree, and the moves and retirements on it. |
+| `Branch.tsx` | One department and everything under it |
+| `index.tsx` | `/admin/organizations` — the shape of the company (§42) |
+| `NewDepartmentModal.tsx` | Where it goes: `parentId` null for the top level; the modal is open while set |
+| `OrgList.tsx` | The tenants, the chosen one pressed |
+| `OrgSummary.tsx` | The tenant's own figures and facts, above its tree |
+| `orgTree.ts` | Every department in a tree, flattened with its depth |
+| `Structure.tsx` | One organisation: its own details, its unplaced people, and its tree |
+| `useOrganizationsPage.ts` | The tenants, the chosen one's tree, and the moves and retirements on it |
 
 ## Entry points and exports
 

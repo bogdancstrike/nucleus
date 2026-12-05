@@ -1,16 +1,16 @@
-import { useState, type ReactNode } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { App as AntApp, Button, Space, Tooltip, Typography } from "antd";
-import { ColumnWidthOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import { Link } from "react-router-dom";
-
 import type { BulkAction, BulkSelection } from "@/api/bulk";
 import type { ExplorerRequest, ExplorerResource } from "@/api/explorer";
+import { useAuth } from "@/auth/AuthProvider";
 import { BulkDialog, settableFields } from "@/components/records/BulkDialog";
 import { formatNumber } from "@/lib/formats";
 import { refreshRecordViews } from "@/lib/refresh";
 import { FEATURES, useFeature } from "@/settings/features";
-import { useAuth } from "@/auth/AuthProvider";
+import { ColumnWidthOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { useQueryClient } from "@tanstack/react-query";
+import { App as AntApp, Button, Space, Tooltip, Typography } from "antd";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { BULK_REFUSAL, nameOf, updateRefusal } from "./bulkRows";
 
 /**
  * The most records a comparison may hold — `compare.MAX_RECORDS` on the server.
@@ -258,57 +258,4 @@ export function useBulk(
   };
 }
 
-/**
- * Whether a click on a table row means "open this record".
- *
- * It does not when the click landed on a control: a checkbox, a button, a link
- * or a menu trigger. Adding row selection to a table whose rows navigate on
- * click made ticking a box *open the record* — the click bubbled to the row
- * and the reader lost the page they were selecting on. Found by the first test
- * that tried to tick one.
- *
- * Read off the DOM rather than by stopping propagation in every cell: a table
- * has one row handler and a dozen kinds of control in it, and the rule "a
- * control's click belongs to the control" is one sentence in one place.
- *
- * Takes the *target* rather than the event: AntD types `onRow`'s handler with
- * `MouseEvent<any>`, and a parameter narrower than that is an unsafe argument.
- * The target is all this needs, and it is typed.
- */
-export function opensRecord(target: EventTarget | null): boolean {
-  return !(target instanceof Element
-    ? target.closest(
-        ".ant-table-selection-column, .ant-checkbox-wrapper, button, a, [role='button']",
-      )
-    : null);
-}
-
-/**
- * What to call one row out loud.
- *
- * The *reference* first, where a dataset has one: "Select TIC-00042" is what
- * somebody would say, and it is short enough to hear twenty-five times. The
- * declared title is the fallback, and the order after that mirrors the
- * server's own `label_for` so the spoken name and the audited name agree.
- */
-function nameOf(row: Record<string, unknown>, resource: ExplorerResource | undefined): string {
-  for (const name of [
-    resource?.subtitle_field,
-    "reference",
-    "code",
-    resource?.title_field,
-    "name",
-  ]) {
-    const value = name ? row[name] : undefined;
-    if (typeof value === "string" && value) return value;
-  }
-  return "this row";
-}
-
-const BULK_REFUSAL = "Your role does not include records.bulk";
-
-/** Why the change button is off — the permission, or the dataset (§76). */
-function updateRefusal(resource: ExplorerResource | undefined): string {
-  if (!resource?.can_edit) return "Your role does not include records.update";
-  return `${resource.label} has no field a bulk change can set`;
-}
+export { opensRecord } from "./bulkRows";

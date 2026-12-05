@@ -6,13 +6,13 @@ Customer health, metric watches and their previews, public dashboard links, tren
 
 | File | What it is |
 | --- | --- |
-| `CustomerHealthPanel.tsx` | A customer's health (§12) on their own page: the score and band, how it moved, the trend, and — the point of it — *why*: each signal with its weight, its score and the facts that produced it. |
-| `parts.tsx` | Small pieces the Records & analytics pages share: the health band pill, a movement figure, a score ring, a KPI tile and an SVG sparkline. |
-| `PublicLinksDrawer.tsx` | Publish a dashboard by link (§25): read-only token links with an optional password, an expiry, revoke, a view count, and an iframe snippet for the origins allowed to embed it. |
-| `TrendChart.tsx` | One line over time, optionally with an expected band and marked points — the health trend (§12) and a watched metric with its anomalies (§22) are both this picture. |
-| `WatchForm.tsx` | Define a metric watch (§22): dataset, measure, filters and granularity; detection method, sensitivity and direction; who is told and how. |
-| `watchParts.tsx` | How a metric watch and one of its anomalies read in a row — shared by the alerts page and a watch's own page. |
-| `WatchPreview.tsx` | What the detector would flag over the last thirty buckets with the settings as they stand. |
+| `CustomerHealthPanel.tsx` | A customer's health (§12) on their own page: the score and band, how it moved, the trend, and — the point of it — *why*: each signal with its weight, its score and the facts that produced it |
+| `parts.tsx` | Small pieces the Records & analytics pages share: the health band pill, a movement figure, a score ring, a KPI tile and an SVG sparkline |
+| `PublicLinksDrawer.tsx` | Publish a dashboard by link (§25): read-only token links with an optional password, an expiry, revoke, a view count, and an iframe snippet for the origins allowed to embed it |
+| `TrendChart.tsx` | One line over time, optionally with an expected band and marked points — the health trend (§12) and a watched metric with its anomalies (§22) are both this picture |
+| `WatchForm.tsx` | Define a metric watch (§22): dataset, measure, filters and granularity; detection method, sensitivity and direction; who is told and how |
+| `watchParts.tsx` | How a metric watch and one of its anomalies read in a row — shared by the alerts page and a watch's own page |
+| `WatchPreview.tsx` | What the detector would flag over the last thirty buckets with the settings as they stand |
 
 ## Folders
 

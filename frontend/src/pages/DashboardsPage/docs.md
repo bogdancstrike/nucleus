@@ -6,10 +6,10 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/dashboards` — the reader's own dashboards, and the ones shared with them (§45, §67). |
-| `useDashboardsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
-| `useDashboardWrites.ts` | Every write the dashboards page makes: the board, its widgets, its layout, a copy. |
-| `widgetMoves.ts` | The keyboard and menu moves on a dashboard's widgets, written as whole layouts. |
+| `index.tsx` | `/dashboards` — the reader's own dashboards, and the ones shared with them (§45, §67) |
+| `useDashboardsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
+| `useDashboardWrites.ts` | Every write the dashboards page makes: the board, its widgets, its layout, a copy |
+| `widgetMoves.ts` | The keyboard and menu moves on a dashboard's widgets, written as whole layouts |
 
 ## Folders
 

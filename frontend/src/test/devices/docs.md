@@ -6,7 +6,7 @@ Every page, on the devices the design draws (§3).
 
 | File | What it is |
 | --- | --- |
-| `devices.tsx` | Every page, on the devices the design draws (§3). |
+| `devices.tsx` | Every page, on the devices the design draws (§3) |
 
 ## Tests
 

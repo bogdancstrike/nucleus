@@ -6,9 +6,9 @@ The header bell, the notification centre's digest, and how a notification is dra
 
 | File | What it is |
 | --- | --- |
-| `NotificationBell.tsx` | The header bell (§17): the count always, the newest few on demand. |
-| `NotificationDigest.tsx` | The four questions somebody opens the notification centre with (§17). |
-| `presentation.tsx` | How a notification is drawn, decided in one place. |
+| `NotificationBell.tsx` | The header bell (§17): the count always, the newest few on demand |
+| `NotificationDigest.tsx` | The four questions somebody opens the notification centre with (§17) |
+| `presentation.tsx` | How a notification is drawn, decided in one place |
 
 ## Tests
 

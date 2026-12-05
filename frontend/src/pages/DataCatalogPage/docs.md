@@ -6,8 +6,8 @@ The data catalogue (§65, §71) — what the platform holds, and how good it is.
 
 | File | What it is |
 | --- | --- |
-| `DatasetParts.tsx` | Below this, a field is sparse enough that a filter on it hides rows twice. |
-| `index.tsx` | The data catalogue (§65, §71) — what the platform holds, and how good it is. |
+| `DatasetParts.tsx` | Below this, a field is sparse enough that a filter on it hides rows twice |
+| `index.tsx` | The data catalogue (§65, §71) — what the platform holds, and how good it is |
 
 ## Entry points and exports
 

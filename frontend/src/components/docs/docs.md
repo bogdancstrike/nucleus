@@ -6,12 +6,12 @@ Wiki pages (§48): blocks and their editor/view (subfolders), the page tree, his
 
 | File | What it is |
 | --- | --- |
-| `blocks.tsx` | What each wiki block *is* (§48): its name, what it is for, and how a new one starts. |
-| `HistoryDrawer.tsx` | A page's history (§48): every save, newest first, any of which can be read and made current again. |
+| `blocks.tsx` | What each wiki block *is* (§48): its name, what it is for, and how a new one starts |
+| `HistoryDrawer.tsx` | A page's history (§48): every save, newest first, any of which can be read and made current again |
 | `MeetingNotes.tsx` | Meeting notes on a calendar event (§49): the pages taken in it, and "Take notes", which opens the existing page or files a new one in the Meetings space — pre-filled with who was invited and what the event says it is… |
-| `NewPageModal.tsx` | A new page (§48): where it goes, what it starts from, and what it is called. |
-| `PageTree.tsx` | A space's pages as a tree (§48), dragged to reorder or nest. |
-| `RecordPicker.tsx` | Find a record to mention or link (§48) — through global search, so it finds whatever the reader would find on `/find/global` and nothing they could not. |
+| `NewPageModal.tsx` | A new page (§48): where it goes, what it starts from, and what it is called |
+| `PageTree.tsx` | A space's pages as a tree (§48), dragged to reorder or nest |
+| `RecordPicker.tsx` | Find a record to mention or link (§48) — through global search, so it finds whatever the reader would find on `/find/global` and nothing they could not |
 
 ## Folders
 

@@ -6,12 +6,13 @@ What every entity page (tasks, tickets, customers, orders, projects, devices) sh
 
 | File | What it is |
 | --- | --- |
-| `analysisDraft.ts` | The question an analysis screen is composing, as it lives in the URL (§28, §44, §69, §72). |
-| `delivery.ts` | Whether a project is where it should be (§8, §48). |
-| `drilldown.ts` | The way back from a drill-down (§44, §72). |
-| `SavedViewMenu.tsx` | The saved views of one entity list (§46). |
-| `sla.ts` | Where a ticket stands against the clock it is measured on (§8, §48). |
-| `useEntityView.ts` | The data layer every entity page shares (§7, §71). |
+| `analysisDraft.ts` | The question an analysis screen is composing, as it lives in the URL (§28, §44, §69, §72) |
+| `delivery.ts` | Whether a project is where it should be (§8, §48) |
+| `drilldown.ts` | The way back from a drill-down (§44, §72) |
+| `entityViewParams.ts` | A saved view as an address: which keys belong to a view, the params a view sets, whether it fits a list, and the default one |
+| `SavedViewMenu.tsx` | The saved views of one entity list (§46) |
+| `sla.ts` | Where a ticket stands against the clock it is measured on (§8, §48) |
+| `useEntityView.ts` | The data layer every entity page shares (§7, §71) |
 
 ## Folders
 
@@ -28,9 +29,10 @@ What every entity page (tasks, tickets, customers, orders, projects, devices) sh
 - `analysisDraft.ts` — `DRAFT_KEYS`, `readDraft`, `draftDimensions`, `draftMeasures`, `draftIsRunnable`
 - `delivery.ts` — `behindOn`, `projectStanding`
 - `drilldown.ts` — `withOrigin`, `readOrigin`, `describeOrigin`
+- `entityViewParams.ts` — `VIEW_KEYS`, `statesItsOwnView`, `paramsForView`, `fitsAList`, `defaultView`
 - `SavedViewMenu.tsx` — `nearestPageSize`, `snapshotOf`, `describeSnapshot`, `SavedViewMenu`
 - `sla.ts` — `slaStanding`, `duration`
-- `useEntityView.ts` — `statesItsOwnView`, `paramsForView`, `fitsAList`, `defaultView`, `useEntityView`
+- `useEntityView.ts` — `useEntityView`, `defaultView`, `fitsAList`, `paramsForView`, `statesItsOwnView`
 
 ## Neighbours
 

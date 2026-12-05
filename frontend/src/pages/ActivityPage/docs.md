@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/activity` — what has been going on (§35, §48). |
-| `model.tsx` | The activity feed's vocabulary and helpers: periods, kind colours, the period summary, and a row of the feed. |
-| `useActivityPage.ts` | What the page reads, what it keeps in the address, and what it derives. |
+| `index.tsx` | `/activity` — what has been going on (§35, §48) |
+| `model.tsx` | The activity feed's vocabulary and helpers: periods, kind colours, the period summary, and a row of the feed |
+| `useActivityPage.ts` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

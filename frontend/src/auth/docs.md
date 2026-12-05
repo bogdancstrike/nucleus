@@ -6,9 +6,9 @@ The session: the Keycloak adapter configured at run time, `AuthProvider` (who is
 
 | File | What it is |
 | --- | --- |
-| `AuthProvider.tsx` | Whether this browser has painted the app before, and so remembers a density. |
-| `ImpersonationProvider.tsx` | Acting as somebody else (§12). |
-| `keycloak.ts` | Runtime-configured Keycloak adapter. |
+| `AuthProvider.tsx` | Whether this browser has painted the app before, and so remembers a density |
+| `ImpersonationProvider.tsx` | Acting as somebody else (§12) |
+| `keycloak.ts` | Runtime-configured Keycloak adapter |
 
 ## Tests
 

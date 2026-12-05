@@ -6,10 +6,10 @@ The ask box, the saved-insight gallery and card, the insight panel and its saved
 
 | File | What it is |
 | --- | --- |
-| `AskBox.tsx` | The question box: ask, pick the data, generate. |
+| `AskBox.tsx` | The question box: ask, pick the data, generate |
 | `InsightCard.tsx` | Exports `InsightCard`. |
-| `InsightGallery.tsx` | The saved insights, by scope. |
-| `InsightPanel.tsx` | The insight being read: its title, its actions and its components. |
+| `InsightGallery.tsx` | The saved insights, by scope |
+| `InsightPanel.tsx` | The insight being read: its title, its actions and its components |
 | `SavedActions.tsx` | Exports `SavedActions`. |
 
 ## Entry points and exports

@@ -6,10 +6,10 @@
 
 | File | What it is |
 | --- | --- |
-| `ConfirmAction.tsx` | The button's label. |
-| `DataTable.tsx` | A column's key, or its `dataIndex` joined with dots — what the server is told to sort by. |
-| `QueryBoundary.tsx` | The default test for "nothing to show": an empty list, or an `items` list that is empty. |
-| `useTableState.ts` | A server-paged table's position, as the API is asked for it. |
+| `ConfirmAction.tsx` | The button's label |
+| `DataTable.tsx` | A column's key, or its `dataIndex` joined with dots — what the server is told to sort by |
+| `QueryBoundary.tsx` | The default test for "nothing to show": an empty list, or an `items` list that is empty |
+| `useTableState.ts` | A server-paged table's position, as the API is asked for it |
 
 ## Tests
 

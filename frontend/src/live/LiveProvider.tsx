@@ -1,24 +1,21 @@
+import { accessToken } from "@/api/client";
+import type { Notification } from "@/api/notifications";
+import { queryKeys } from "@/lib/queryKeys";
+import { usePreferences } from "@/settings/PreferencesProvider";
 import { useQueryClient } from "@tanstack/react-query";
 import { App as AntApp } from "antd";
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type ReactNode,
+  type ReactNode
 } from "react";
-
-import { accessToken } from "@/api/client";
-import type { Notification } from "@/api/notifications";
-import { isRefusal, socketUrl } from "./socket";
-import { usePreferences } from "@/settings/PreferencesProvider";
-import { queryKeys } from "@/lib/queryKeys";
-
+import { BACKOFF, LiveContext, SILENCE_LIMIT_MS, type LiveContextValue, type LiveListener, type LiveStatus } from "./liveContext";
 import { popUp } from "./popups";
 import { createPresence } from "./presence";
+import { isRefusal, socketUrl } from "./socket";
 
 /**
  * The live channel (§17): one WebSocket for the whole application.
@@ -39,44 +36,6 @@ import { createPresence } from "./presence";
  *   optimistic mark-read in flight — every one of those is a chance for a
  *   hand-merged cache to drift from what the server would answer.
  */
-export type LiveStatus = "connecting" | "live" | "polling";
-
-/** Any message the server sent: a notification, or a hint (§47). */
-export interface LiveMessage {
-  type?: string;
-  [key: string]: unknown;
-}
-
-type LiveListener = (message: LiveMessage) => void;
-
-interface LiveContextValue {
-  status: LiveStatus;
-  /** True while the socket is not carrying updates, so callers must poll. */
-  shouldPoll: boolean;
-  /** How many messages this session has delivered — diagnostics and tests. */
-  received: number;
-  /**
-   * Hear every message on the channel — chat's new lines, reactions, typing
-   * and presence ride the same socket as notifications. Returns the
-   * unsubscribe. A listener gets the parsed message and decides for itself
-   * whether it is one it cares about.
-   */
-  subscribe: (listener: LiveListener) => () => void;
-}
-
-const LiveContext = createContext<LiveContextValue>({
-  status: "polling",
-  shouldPoll: true,
-  received: 0,
-  subscribe: () => () => undefined,
-});
-
-/** Reconnect delays, in milliseconds. The last one repeats. */
-const BACKOFF = [1_000, 2_000, 5_000, 10_000, 30_000];
-
-/** Cap on how long a socket may stay silent before it is treated as dead. */
-const SILENCE_LIMIT_MS = 90_000;
-
 export function LiveProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const { notification: toast } = AntApp.useApp();
@@ -299,30 +258,5 @@ export function LiveProvider({ children }: { children: ReactNode }) {
   return <LiveContext.Provider value={value}>{children}</LiveContext.Provider>;
 }
 
-export function useLive(): LiveContextValue {
-  return useContext(LiveContext);
-}
-
-/**
- * Run `handler` for every live message, for as long as the caller is mounted.
- *
- * The handler is read through a ref, so an inline arrow does not resubscribe
- * on every render — and a message arriving mid-render reaches the newest one.
- */
-export function useLiveEvents(handler: (message: LiveMessage) => void): void {
-  const { subscribe } = useContext(LiveContext);
-  const current = useRef(handler);
-  current.current = handler;
-  useEffect(() => subscribe((message) => current.current(message)), [subscribe]);
-}
-
-/**
- * How often a query should poll, given the live channel's state.
- *
- * `false` while the socket is carrying updates — polling on top of a working
- * socket is the same data fetched twice — and the given interval when it is not.
- */
-export function usePollInterval(whenPolling: number): number | false {
-  const { shouldPoll } = useLive();
-  return shouldPoll ? whenPolling : false;
-}
+export { type LiveMessage, type LiveStatus } from "./liveContext";
+export { useLive, useLiveEvents, usePollInterval } from "./useLive";

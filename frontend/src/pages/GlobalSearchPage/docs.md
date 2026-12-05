@@ -6,11 +6,11 @@ Global search (§32) — one term, every dataset, ranked against each other.
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Global search (§32) — one term, every dataset, ranked against each other. |
-| `SearchBar.tsx` | The search box and the dataset chips, with the keyboard hint. |
-| `searchConsts.ts` | Matches MIN_TERM in services/search.py. |
-| `SearchResults.tsx` | The hits, grouped by dataset — the cursor's row marked. |
-| `useGlobalSearch.tsx` | Global search's state: the term and dataset filter in the address, the grouped results, and the keyboard cursor that walks them. |
+| `index.tsx` | Global search (§32) — one term, every dataset, ranked against each other |
+| `SearchBar.tsx` | The search box and the dataset chips, with the keyboard hint |
+| `searchConsts.ts` | Matches MIN_TERM in services/search.py |
+| `SearchResults.tsx` | The hits, grouped by dataset — the cursor's row marked |
+| `useGlobalSearch.tsx` | Global search's state: the term and dataset filter in the address, the grouped results, and the keyboard cursor that walks them |
 
 ## Entry points and exports
 

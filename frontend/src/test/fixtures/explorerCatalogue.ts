@@ -2,7 +2,6 @@
 
 import type { ExplorerCatalogue, ExplorerField, FieldKind } from "@/api/explorer";
 
-
 export const explorerCatalogue: ExplorerCatalogue = {
   items: [{
     key: "task",

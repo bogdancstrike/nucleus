@@ -6,11 +6,11 @@ Edits on a condition tree, by node id, as plain JSON.
 
 | File | What it is |
 | --- | --- |
-| `edit.ts` | The tree with ids on every node and `children1` as an id-keyed map. |
-| `index.ts` | Edits on a condition tree, by node id, as plain JSON. |
-| `read.ts` | Builder operators that take no value at all. |
-| `reducer.ts` | Every edit the condition builder makes, as an action on the tree. |
-| `words.ts` | The words an operator is read as in the builder. |
+| `edit.ts` | The tree with ids on every node and `children1` as an id-keyed map |
+| `index.ts` | Edits on a condition tree, by node id, as plain JSON |
+| `read.ts` | Builder operators that take no value at all |
+| `reducer.ts` | Every edit the condition builder makes, as an action on the tree |
+| `words.ts` | The words an operator is read as in the builder |
 
 ## Entry points and exports
 

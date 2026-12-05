@@ -6,11 +6,11 @@ Relationship explorer (§44, §50) — follow a record to the ones around it.
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Relationship explorer (§44, §50) — follow a record to the ones around it. |
-| `RelationList.tsx` | The record's neighbours, grouped by relation — each a step further along the trail. |
-| `StartHere.tsx` | The starting point: an analysis, with search over the top of it. |
-| `trail.ts` | One step of the exploration: enough to name it and go back to it. |
-| `useRelationshipExplorer.tsx` | The explorer's walk: the record in the address and the trail that led to it, its neighbours, and stepping forward and back. |
+| `index.tsx` | Relationship explorer (§44, §50) — follow a record to the ones around it |
+| `RelationList.tsx` | The record's neighbours, grouped by relation — each a step further along the trail |
+| `StartHere.tsx` | The starting point: an analysis, with search over the top of it |
+| `trail.ts` | One step of the exploration: enough to name it and go back to it |
+| `useRelationshipExplorer.tsx` | The explorer's walk: the record in the address and the trail that led to it, its neighbours, and stepping forward and back |
 
 ## Entry points and exports
 

@@ -7,10 +7,10 @@
 | File | What it is |
 | --- | --- |
 | `ChannelHeader.tsx` | Exports `ChannelHeader`. |
-| `ChatPane.tsx` | The open conversation — or why it cannot be shown, or the invitation to pick one. |
-| `index.tsx` | `/chat` — team chat (§47). |
+| `ChatPane.tsx` | The open conversation — or why it cannot be shown, or the invitation to pick one |
+| `index.tsx` | `/chat` — team chat (§47) |
 | `ThreadPanel.tsx` | Exports `ThreadPanel`. |
-| `useChatPage.tsx` | Chat's state: the channel in the address and its thread overlay, the channel list and the open channel kept live, the search, and joining, leaving and muting. |
+| `useChatPage.tsx` | Chat's state: the channel in the address and its thread overlay, the channel list and the open channel kept live, the search, and joining, leaving and muting |
 
 ## Entry points and exports
 

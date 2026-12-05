@@ -6,8 +6,8 @@ Composed report documents (§28): what each block is and how it looks on paper; 
 
 | File | What it is |
 | --- | --- |
-| `blocks.tsx` | What each block of a report document *is*, in one place (§28). |
-| `DocumentBlocks.tsx` | What each block of a report document is, and what it looks like on paper (§28). |
+| `blocks.tsx` | What each block of a report document *is*, in one place (§28) |
+| `DocumentBlocks.tsx` | What each block of a report document is, and what it looks like on paper (§28) |
 
 ## Folders
 

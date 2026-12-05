@@ -6,11 +6,11 @@ The canvas's pure half: ports, layout, labels and edits on a workflow graph.
 
 | File | What it is |
 | --- | --- |
-| `edits.ts` | Edits on a workflow graph, each returning a new graph, and the rules a connection follows. |
-| `geometry.ts` | Where an output sits on its node, relative to the node's top-left. |
-| `index.ts` | The canvas's pure half: ports, layout, labels and edits on a workflow graph. |
-| `layout.ts` | Layered top-to-bottom layout: each step one row below the deepest step that leads to it, siblings spread around their parents' centre. |
-| `nodeTypes.ts` | What each kind of step is: its outputs, its icon, what a fresh one starts with, and how its card summarises it. |
+| `edits.ts` | Edits on a workflow graph, each returning a new graph, and the rules a connection follows |
+| `geometry.ts` | Where an output sits on its node, relative to the node's top-left |
+| `index.ts` | The canvas's pure half: ports, layout, labels and edits on a workflow graph |
+| `layout.ts` | Layered top-to-bottom layout: each step one row below the deepest step that leads to it, siblings spread around their parents' centre |
+| `nodeTypes.ts` | What each kind of step is: its outputs, its icon, what a fresh one starts with, and how its card summarises it |
 
 ## Entry points and exports
 

@@ -6,9 +6,9 @@ One column of a board: its header, its cards, and the ways to change it (§18).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | One column of a board: its header, its cards, and the ways to change it (§18). |
-| `LaneDialogs.tsx` | Rename, limit and remove — each seeded from the lane when it opens. |
-| `LaneHeader.tsx` | The lane's name, its done mark, its count against its limit, and its menu. |
+| `index.tsx` | One column of a board: its header, its cards, and the ways to change it (§18) |
+| `LaneDialogs.tsx` | Rename, limit and remove — each seeded from the lane when it opens |
+| `LaneHeader.tsx` | The lane's name, its done mark, its count against its limit, and its menu |
 
 ## Entry points and exports
 

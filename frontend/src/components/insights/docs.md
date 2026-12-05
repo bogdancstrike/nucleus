@@ -6,11 +6,11 @@ Generated insights (§43): `InsightView` draws a bound spec with the registry's 
 
 | File | What it is |
 | --- | --- |
-| `InsightView.tsx` | An insight, drawn from its bound spec with the registry's components (§43). |
-| `InsightWidgetBody.tsx` | A saved insight on a dashboard (§43): the page as composed, with its numbers re-read for this viewer each time the dashboard is drawn — never the owner's stored copy, which may hold rows this viewer may not see. |
-| `registry.tsx` | The insight UI-spec registry: which component draws each node type (§43). |
-| `spec.ts` | The insight registry on the client (§43): what each component is, checked at the boundary. |
-| `specTypes.ts` | The insight node types (§43): what each registry component carries once its data is bound. |
+| `InsightView.tsx` | An insight, drawn from its bound spec with the registry's components (§43) |
+| `InsightWidgetBody.tsx` | A saved insight on a dashboard (§43): the page as composed, with its numbers re-read for this viewer each time the dashboard is drawn — never the owner's stored copy, which may hold rows this viewer may not see |
+| `registry.tsx` | The insight UI-spec registry: which component draws each node type (§43) |
+| `spec.ts` | The insight registry on the client (§43): what each component is, checked at the boundary |
+| `specTypes.ts` | The insight node types (§43): what each registry component carries once its data is bound |
 
 ## Folders
 

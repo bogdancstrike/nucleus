@@ -6,12 +6,13 @@ Pieces every record page uses: editing and the record form, bulk changes, tags, 
 
 | File | What it is |
 | --- | --- |
-| `BreakdownPanels.tsx` | The glass design's breakdown panels for the record lists (§7). |
-| `FavoriteStar.tsx` | Starring anything, from wherever it is (§38). |
-| `TagPicker.tsx` | The tags on one record, and changing them (§37). |
-| `useBulk.tsx` | The most records a comparison may hold — `compare.MAX_RECORDS` on the server. |
-| `useRecordEditing.tsx` | Creating, editing and deleting a record, from any page (§9, §43, §73). |
-| `useRecordPage.tsx` | The half three work pages share: one record, loaded, and written a field at a time (§8, §9, §73). |
+| `BreakdownPanels.tsx` | The glass design's breakdown panels for the record lists (§7) |
+| `bulkRows.ts` | Reading a row for a bulk action: whether a click opens it, what to call it, and why a change is refused |
+| `FavoriteStar.tsx` | Starring anything, from wherever it is (§38) |
+| `TagPicker.tsx` | The tags on one record, and changing them (§37) |
+| `useBulk.tsx` | The most records a comparison may hold — `compare.MAX_RECORDS` on the server |
+| `useRecordEditing.tsx` | Creating, editing and deleting a record, from any page (§9, §43, §73) |
+| `useRecordPage.tsx` | The half three work pages share: one record, loaded, and written a field at a time (§8, §9, §73) |
 
 ## Folders
 
@@ -25,6 +26,7 @@ Pieces every record page uses: editing and the record form, bulk changes, tags, 
 ## Entry points and exports
 
 - `BreakdownPanels.tsx` — `BarPanel`, `StatePanel`, `TriageTile`
+- `bulkRows.ts` — `opensRecord`, `nameOf`, `BULK_REFUSAL`, `updateRefusal`
 - `FavoriteStar.tsx` — `FavoriteStar`
 - `TagPicker.tsx` — `TagPicker`, `TagChip`
 - `useBulk.tsx` — `useBulk`, `opensRecord`

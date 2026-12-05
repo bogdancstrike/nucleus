@@ -1,0 +1,200 @@
+/* ═══ Record form: a centred glass sheet, two columns ═════════════════════ */
+.nx-rec-formmodal .ant-modal-content { border-radius: 32px; padding: 26px 26px 18px; }
+.nx-rec-formtitle { display: flex; flex-direction: column; gap: 4px; }
+.nx-rec-formtitle > span { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+.nx-rec-formtitle small { font-size: 13px; font-weight: 500; color: var(--nu-text-tertiary); letter-spacing: 0; }
+.nx-rec-formmodal .ant-modal-body { max-height: calc(100vh - 260px); overflow-y: auto; margin: 0 -26px; padding: 0 26px; }
+.nx-rec-form.ant-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.nx-rec-form.ant-form .ant-form-item { margin-bottom: 16px; min-width: 0; }
+.nx-rec-form.ant-form .ant-form-item.is-wide { grid-column: 1 / -1; }
+.nx-rec-form .ant-input, .nx-rec-form .ant-input-number, .nx-rec-form .ant-picker, .nx-rec-form .ant-select-selector { min-height: 44px; border-radius: 22px !important; }
+.nx-rec-form .ant-input-number { width: 100%; }
+.nx-rec-form .ant-input-number-input { height: 42px; padding-inline: 16px; }
+.nx-rec-form .ant-select-single .ant-select-selector { padding-inline: 16px !important; align-items: center; }
+.nx-rec-form input.ant-input, .nx-rec-form .ant-picker { padding-inline: 16px; }
+.nx-rec-form textarea.ant-input { border-radius: 20px !important; }
+@media (max-width: 767px) {
+  .nx-rec-form.ant-form { grid-template-columns: minmax(0, 1fr); }
+  .nx-rec-formmodal.ant-modal { max-width: calc(100vw - 16px); margin: 8px auto; }
+  .nx-rec-formmodal .ant-modal-content { padding: 20px 18px 14px; border-radius: 28px; }
+  .nx-rec-formtitle > span { font-size: 22px; }
+}
+
+/* ═══ Bulk bar: the selection as a dark ink strip ═════════════════════════ */
+.nu-bulkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; padding: 6px 6px 6px 18px !important; margin-bottom: 12px; border-radius: 26px !important; border: 0 !important;
+  background: var(--nu-text) !important; color: var(--nu-on-ink) !important; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); animation: nxRise 0.4s var(--nx-ease) both; }
+.nu-bulkbar .ant-typography { color: var(--nu-on-ink) !important; }
+.nu-bulkbar .ant-btn { height: 40px; border-radius: 20px !important; padding-inline: 14px; font-size: 13px; font-weight: 700; border: 0 !important; box-shadow: none !important; }
+.nu-bulkbar .ant-btn-link, .nu-bulkbar [data-testid="bulk-select-all"] { background: transparent !important; color: var(--nu-on-ink) !important; opacity: 0.85; text-decoration: underline; }
+.nu-bulkbar [data-testid="bulk-update"] { background: var(--nu-accent) !important; color: var(--nu-on-accent) !important; }
+.nu-bulkbar [data-testid="bulk-delete"], .nu-bulkbar .ant-btn-dangerous { background: #c8372b !important; color: #fff !important; }
+.nu-bulkbar [data-testid="bulk-compare"] .ant-btn, .nu-bulkbar [data-testid="bulk-compare"].ant-btn { background: rgba(255, 255, 255, 0.14) !important; color: var(--nu-on-ink) !important; }
+:root[data-theme="dark"] .nu-bulkbar [data-testid="bulk-compare"] .ant-btn { background: rgba(0, 0, 0, 0.12) !important; }
+.nu-bulkbar [data-testid="bulk-clear"] { background: rgba(255, 255, 255, 0.14) !important; color: var(--nu-on-ink) !important; }
+:root[data-theme="dark"] .nu-bulkbar [data-testid="bulk-clear"] { background: rgba(0, 0, 0, 0.12) !important; }
+.nu-bulkbar .ant-btn:disabled { opacity: 0.5; }
+.nu-bulkbar { justify-content: space-between; }
+.nx-rec-bulkmodal .ant-select { height: 44px; width: 100%; } .nx-rec-bulkmodal .ant-select-selector { border-radius: 22px !important; padding-inline: 16px !important; font-weight: 600; }
+
+/* ═══ Calendar: the side column, hours with a now-line, a slot to create ═══ */
+.nx-cal-layout { display: grid !important; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.nx-app--tablet .nx-cal-layout, .nx-app--phone .nx-cal-layout { grid-template-columns: minmax(0, 1fr); }
+.nx-cal-aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nx-app--tablet .nx-cal-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.nx-app--tablet .nx-cal-aside-top { grid-column: 1 / -1; }
+.nx-cal-aside-top { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+.nx-cal-side { padding: 14px 16px 16px !important; gap: 10px !important; }
+.nx-cal-side-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--nu-text); cursor: pointer; text-align: left; }
+.nx-cal-side-head h2 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.nx-cal-side-head .anticon { font-size: 11px; color: var(--nu-text-tertiary); transition: transform 0.25s var(--nx-ease); }
+.nx-cal-side-head .anticon.is-open { transform: rotate(90deg); }
+.nx-cal-badge { height: 20px; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--nu-accent); color: var(--nu-on-accent); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.nx-cal-mini { display: flex; flex-direction: column; gap: 4px; }
+.nx-cal-mini-nav { display: flex; justify-content: flex-end; gap: 2px; margin-top: -34px; }
+.nx-cal-mini-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.nx-cal-mini-wd { font-size: 10.5px; font-weight: 700; color: var(--nu-text-tertiary); padding: 4px 0; }
+.nx-cal-mini-day { position: relative; aspect-ratio: 1; border: 0; border-radius: 999px; background: transparent; color: var(--nu-text); font: 600 12px var(--nu-font); cursor: pointer; font-variant-numeric: tabular-nums; }
+.nx-cal-mini-day:hover { background: rgba(var(--nu-ink-rgb), 0.06); }
+.nx-cal-mini-day.is-outside { color: var(--nu-text-tertiary); opacity: 0.6; }
+.nx-cal-mini-day.is-busy::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 2px; background: var(--nu-accent); opacity: 0.7; }
+.nx-cal-mini-day.is-today { box-shadow: inset 0 0 0 1.5px var(--nu-accent); color: var(--nu-accent-ink); }
+.nx-cal-mini-day.is-on { background: var(--nu-accent); color: var(--nu-on-accent); }
+.nx-cal-mini-day.is-on::after { background: var(--nu-on-accent); }
+.nx-cal-invites { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.nx-cal-invites li { padding: 12px; border-radius: 20px; background: rgba(var(--nu-ink-rgb), 0.045); display: flex; flex-direction: column; gap: 3px; }
+.nx-cal-invite-title { padding: 0; border: 0; background: transparent; color: var(--nu-text); font: 700 14px var(--nu-font); text-align: left; cursor: pointer; }
+.nx-cal-invite-meta { font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-cal-invite-actions { margin-top: 8px; }
+.nx-cal-invite-actions .ant-btn { height: 34px; border-radius: 17px; padding-inline: 14px; }
+.nx-cal-invite-actions .ant-btn-default { background: rgba(var(--nu-ink-rgb), 0.07) !important; border: 0; }
+.nx-cal-kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-cal-kinds button { width: 100%; height: 38px; padding: 0 8px; border: 0; border-radius: 12px; background: transparent; color: var(--nu-text-tertiary); font: 600 13.5px var(--nu-font); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.nx-cal-kinds button.is-on { color: var(--nu-text); }
+.nx-cal-kinds button:hover, .nx-cal-kinds button[aria-pressed="true"] { background: rgba(var(--nu-ink-rgb), 0.05); }
+.nx-cal-kinds i { width: 16px; height: 16px; border-radius: 5px; flex-shrink: 0; opacity: 0.35; }
+.nx-cal-kinds button.is-on i { opacity: 1; }
+.nx-cal-kinds span { flex: 1; text-align: left; }
+.nx-cal-kinds b { font-size: 12px; color: var(--nu-text-tertiary); font-variant-numeric: tabular-nums; }
+
+.nu-weekhours { border: 0 !important; border-radius: 0 !important; }
+.nu-weekhours-head, .nu-weekhours-allday, .nu-weekhours-row { grid-template-columns: 64px repeat(var(--days, 7), minmax(0, 1fr)) !important; }
+.nu-weekhours-head { background: transparent !important; border-bottom: 1px solid rgba(var(--nu-ink-rgb), 0.08) !important; }
+.nu-weekhours-day { border: 0 !important; padding: 8px !important; font-size: 13px !important; }
+.nu-weekhours-day--today { background: transparent !important; color: var(--nu-accent-ink); }
+.nu-weekhours-day--today .ant-typography:last-child { background: var(--nu-accent); color: var(--nu-on-accent) !important; border-radius: 12px; padding: 1px 8px; }
+.nu-weekhours-allday { background: rgba(var(--nu-ink-rgb), 0.03) !important; border-bottom: 1px solid rgba(var(--nu-ink-rgb), 0.08) !important; }
+.nu-weekhours-body { grid-auto-rows: minmax(52px, auto) !important; }
+.nu-weekhours-row { border-bottom: 1px solid rgba(var(--nu-ink-rgb), 0.06) !important; }
+.nu-weekhours-axis { font-size: 11.5px !important; padding-top: 2px !important; }
+.nu-weekhours-cell { position: relative; border-inline-start: 1px solid rgba(var(--nu-ink-rgb), 0.06) !important; gap: 3px !important; }
+.nu-weekhours-cell--today { background: rgba(var(--nu-glow-rgb), 0.05) !important; }
+.nx-cal-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--nu-bad-fill); z-index: 2; pointer-events: none; }
+.nx-cal-now::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 5px; background: var(--nu-bad-fill); }
+.nx-cal-slot { flex: 1 1 auto; min-height: 12px; border: 0; border-radius: 10px; background: transparent; cursor: copy; }
+.nx-cal-slot:hover { background: rgba(var(--nu-glow-rgb), 0.1); box-shadow: inset 0 0 0 1.5px rgba(var(--nu-glow-rgb), 0.45); }
+.nu-weekhours .nu-event-chip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-cal-mini-nav { margin-right: 22px; }
+.nu-weekhours-body { display: block !important; }
+.nu-weekhours-row { min-height: 52px; }
+.nu-weekhours-cell { min-height: 52px; height: auto !important; overflow: visible !important; }
+.nu-weekhours-cell > .nu-event-chip { flex: 0 0 auto !important; }
+.nu-mailrail-headrow { display: flex; align-items: center; justify-content: space-between; margin: 2px 4px 4px 0; }
+.nu-mailrail-fold { border: 0; background: transparent; cursor: pointer; padding: 0; text-align: left; color: var(--nu-text-tertiary); font-family: var(--nu-font); display: block; margin: 14px 14px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.nu-mailrail-headrow .nu-mailrail-fold { margin: 6px 14px; }
+.nu-mailrail-fold::after { content: "▾"; margin-left: 6px; letter-spacing: 0; }
+.nu-mailrail-fold[aria-expanded="false"]::after { content: "▸"; }
+.nu-mailrail-fold:hover { color: var(--nu-text); }
+
+/* ═══ Phone: two-up metrics, folder chips, a calendar of dots ═════════════ */
+.nx-app--phone .nu-metric-strip { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+.nx-app--phone .nu-metric-strip .nu-statcard .ant-card-body { padding: 12px !important; }
+.nx-app--phone .nu-metric-strip .nu-statcard-number { font-size: 22px; }
+.nx-app--phone .nu-mailrail { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+.nx-app--phone .nu-mailrail-headrow, .nx-app--phone .nu-mailrail-fold { display: none; }
+.nx-app--phone .nu-mailrail-row { flex: 0 0 auto; min-height: 40px; background: rgba(var(--nu-ink-rgb), 0.06); }
+.nx-app--phone .nu-mailrail-row--active { background: var(--nu-text) !important; color: var(--nu-on-ink) !important; box-shadow: none; }
+.nx-app--phone .nu-mailrail-row--active .nu-mailrail-total { color: var(--nu-on-ink) !important; }
+.nx-app--phone .nu-month-cell-body { display: none !important; }
+.nx-app--phone .nu-month-grid { grid-template-rows: repeat(6, 52px) !important; gap: 4px !important; }
+.nx-app--phone .nu-month-cell { border-radius: 14px; align-items: center; justify-content: center; padding: 4px !important; }
+.nx-app--phone .nu-month-cell-head { justify-content: center !important; }
+.nx-app--phone .nu-month-cell-add { display: none; }
+.nx-app--phone .nu-month-more { font-size: 10px; padding: 0 !important; text-align: center; }
+.nx-app--phone .nx-cal-layout .nu-cal-bar { flex-wrap: wrap; gap: 8px; }
+.nx-app--phone .nu-cal-title.ant-typography { font-size: 22px !important; }
+.nx-app--phone .nx-rec-table .ant-table { font-size: 13px; }
+@media (max-width: 1100px) { .nu-mail { grid-template-columns: minmax(0, 1fr) !important; } .nu-mail > * { min-width: 0; } }
+.nx-app--phone .nu-page-actions .ant-space, .nx-app--phone .nu-page-actions.ant-space { flex-wrap: wrap; }
+.nx-app--phone .nu-page-actions .ant-space-item { max-width: 100%; }
+/* An action that takes the whole row on a phone from the first frame — a
+   picker sized to its text grew when its long value arrived and pushed the
+   buttons beside it, and the page, down a row. */
+.nx-app--phone .nu-page-actions .ant-space-item:has(> .nu-actions-fill) { flex-basis: 100%; }
+.nx-app--phone .nx-rec-table.ant-table-wrapper, .nx-app--phone .nu-split > * { min-width: 0; max-width: 100%; }
+.nx-app--phone .nx-rec-table .ant-table-container { overflow-x: auto; }
+.nx-app--phone .nx-rec-kboard { margin-inline: -14px; padding-inline: 14px; scroll-snap-type: x proximity; }
+.nx-app--phone .nx-rec-klane { scroll-snap-align: start; }
+
+/* Audit B: the account/device name is the card's real link (keyboard, new tab). */
+.nu-card-link, .ant-typography .nu-card-link, a.nu-card-link:link, a.nu-card-link:visited { color: inherit; text-decoration: none; }
+.nu-card-link:hover, .ant-typography .nu-card-link:hover { color: var(--nu-accent-ink); text-decoration: underline; }
+.nu-card-link:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 2px; border-radius: 4px; }
+
+/* Audit B: when a record table scrolls sideways, the pinned edge must hide
+   what passes under it. The translucent glass let "€14,707.55" read as
+   "€14,707." with a ghost "55" behind the actions. Opaque, matching the
+   panel, with a soft edge — the same answer the Data Explorer uses. */
+.nx-rec-table { --rec-pin: #fbfbfc; }
+:root[data-theme="dark"] .nx-rec-table { --rec-pin: #221b26; }
+.nx-rec-table.ant-table-wrapper .ant-table-ping-left .ant-table-tbody .ant-table-cell-fix-left,
+.nx-rec-table.ant-table-wrapper .ant-table-ping-right .ant-table-tbody .ant-table-cell-fix-right { background: var(--rec-pin) !important; }
+.nx-rec-table.ant-table-wrapper .ant-table-ping-right .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right,
+.nx-rec-table.ant-table-wrapper .ant-table-ping-left .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-left { background: var(--nu-raised) !important; }
+:root[data-theme="dark"] .nx-rec-table.ant-table-wrapper .ant-table-ping-right .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right,
+:root[data-theme="dark"] .nx-rec-table.ant-table-wrapper .ant-table-ping-left .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-left { background: #2c2431 !important; }
+.nx-rec-table .ant-table-ping-right .ant-table-cell-fix-right-first { box-shadow: -10px 0 12px -10px rgba(var(--nu-ink-rgb), 0.18); }
+.nx-rec-table .ant-table-ping-left .ant-table-cell-fix-left-last { box-shadow: 10px 0 12px -10px rgba(var(--nu-ink-rgb), 0.18); }
+/* The mini month's ‹ › sat on top of its full-width fold button, so two
+   controls shared the same pixels (audit A). The fold button shrinks to the
+   title and its chevron; the arrows get the rest of the row. */
+.nx-cal-side:has(.nx-cal-mini-nav) .nx-cal-side-head { width: auto; max-width: calc(100% - 84px); }
+.nx-cal-side:has(.nx-cal-mini-nav) .nx-cal-side-head h2 { flex: 0 1 auto; }
+.nx-cal-side .nx-cal-mini-nav { margin-right: 0; }
+
+/* Tablet: the aside drops under the calendar, so the layout is two rows in a
+   pane-filling box — and the calendar's row was squeezed to whatever the
+   aside left, one week tall (audit A). Below desktop the layout takes its
+   content's height and the page scrolls instead. */
+.nx-app--tablet .nx-cal-layout.nu-fill { flex: none !important; height: auto !important; min-height: 0; }
+.nx-app--tablet .nx-cal-layout > .ant-card { flex: none; }
+.nx-app--tablet .nx-cal-layout > .ant-card > .ant-card-body { flex: none; overflow: visible; }
+
+/* The icon strip (1101–1280px): its headings showed as "FOLD" and "LABE…"
+   because the glass rules above out-rank the global stylesheet's hiding (audit A). In a
+   56px rail the icons are the whole story. */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .nu-mail .nu-mailrail-headrow,
+  .nu-mail .nu-mailrail-heading,
+  .nu-mail .nu-mailrail-heading.ant-typography { display: none !important; }
+  .nu-mail .nu-mailrail-row { padding: 0 !important; justify-content: center; }
+}
+
+/* Audit B: the account card's head. Name, status, health band and the actions
+   menu shared one row, and the name — the thing the card is about — was
+   squeezed to "G…". The name takes the first row; the pills wrap beneath it;
+   the menu stays top right. */
+.nx-rec-book .nu-account-head { flex-wrap: wrap; row-gap: 6px; position: relative; padding-inline-end: 36px; }
+.nx-rec-book .nu-account-head > .nu-account-name { flex: 1 0 calc(100% - 50px); }
+.nx-rec-book .nu-account-head > :last-child { position: absolute; top: 0; inset-inline-end: 0; }
+
+/* Audit B: on a phone the saved-views menu ran past the screen edge with a
+   long view name; it keeps inside the viewport and ellipsises names. */
+.nu-views-menu { max-width: calc(100vw - 24px); }
+.nu-views-menu .nu-view-item { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.nu-views-menu .nu-view-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Audit B: on a phone a record's five tabs overflow and AntD adds a "more"
+   button inside the tablist — not a tab, so the list stops being one for a
+   screen reader (axe aria-required-children), and it hides tabs behind a
+   menu. The strip swipes instead (AntD scrolls it on touch, with edge fades). */
+.nx-app--phone #nu-main .ant-tabs-top > .ant-tabs-nav .ant-tabs-nav-operations { display: none !important; }

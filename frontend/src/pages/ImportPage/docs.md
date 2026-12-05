@@ -6,17 +6,17 @@
 
 | File | What it is |
 | --- | --- |
-| `DiscardRun.tsx` | Discard an import, or remove its record once the file is gone. |
-| `History.tsx` | Earlier imports, so a draft can be picked up and a result looked at. |
-| `importCopy.ts` | How often to look again while an execute is in flight. |
-| `index.tsx` | `/import` — loading a spreadsheet somebody exported from something else (§29). |
-| `MappingCard.tsx` | One control per column of the file, with its samples, choosing the field it fills. |
-| `PreviewCard.tsx` | The checked rows, their counts, the problems as a file, and the import itself. |
-| `PreviewTable.tsx` | The rows as the file has them, with each row's problems on the row. |
-| `Start.tsx` | Step one: which dataset, and which file. |
-| `useImportPage.ts` | The open run in the address, the local column mapping, and the four things done to a run. |
-| `useRunMutations.ts` | The dataset a new file goes into. |
-| `Wizard.tsx` | Steps two to four: map, check, run. |
+| `DiscardRun.tsx` | Discard an import, or remove its record once the file is gone |
+| `History.tsx` | Earlier imports, so a draft can be picked up and a result looked at |
+| `importCopy.ts` | How often to look again while an execute is in flight |
+| `index.tsx` | `/import` — loading a spreadsheet somebody exported from something else (§29) |
+| `MappingCard.tsx` | One control per column of the file, with its samples, choosing the field it fills |
+| `PreviewCard.tsx` | The checked rows, their counts, the problems as a file, and the import itself |
+| `PreviewTable.tsx` | The rows as the file has them, with each row's problems on the row |
+| `Start.tsx` | Step one: which dataset, and which file |
+| `useImportPage.ts` | The open run in the address, the local column mapping, and the four things done to a run |
+| `useRunMutations.ts` | The dataset a new file goes into |
+| `Wizard.tsx` | Steps two to four: map, check, run |
 
 ## Entry points and exports
 

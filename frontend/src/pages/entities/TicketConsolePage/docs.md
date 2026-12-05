@@ -6,13 +6,13 @@
 
 | File | What it is |
 | --- | --- |
-| `AccountCard.tsx` | The account's history is a filter, not an embedded list: the newest few of its other tickets, and a link to the rest. |
-| `FilingCard.tsx` | The filing. |
-| `HandlingCard.tsx` | One moment in the handling of a ticket: when it happened, and how long after the one before it. |
-| `index.tsx` | `/tickets/:id` — a support console, not a record with its columns stacked (§8, §36, §48). |
-| `SlaBanner.tsx` | The domain's word for severity, in AntD's vocabulary. |
-| `useTicketAccount.ts` | The fields the account panel reads of a sibling ticket. |
-| `words.ts` | How the console says counts and enums. |
+| `AccountCard.tsx` | The account's history is a filter, not an embedded list: the newest few of its other tickets, and a link to the rest |
+| `FilingCard.tsx` | The filing |
+| `HandlingCard.tsx` | One moment in the handling of a ticket: when it happened, and how long after the one before it |
+| `index.tsx` | `/tickets/:id` — a support console, not a record with its columns stacked (§8, §36, §48) |
+| `SlaBanner.tsx` | The domain's word for severity, in AntD's vocabulary |
+| `useTicketAccount.ts` | The fields the account panel reads of a sibling ticket |
+| `words.ts` | How the console says counts and enums |
 
 ## Entry points and exports
 

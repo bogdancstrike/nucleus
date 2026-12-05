@@ -7,10 +7,10 @@
 | File | What it is |
 | --- | --- |
 | `healthParts.tsx` | Exports `DependencyTable`, `ErrorPanel`. |
-| `HistoryCard.tsx` | What each dependency has been doing over the window. |
-| `index.tsx` | §24 — the dependency snapshot, and what each dependency has been doing. |
-| `useSystemPage.tsx` | How each window is named on the control. |
-| `WindowPicker.tsx` | A named window, or a custom one — never both, or the page could not say which it drew. |
+| `HistoryCard.tsx` | What each dependency has been doing over the window |
+| `index.tsx` | §24 — the dependency snapshot, and what each dependency has been doing |
+| `useSystemPage.tsx` | How each window is named on the control |
+| `WindowPicker.tsx` | A named window, or a custom one — never both, or the page could not say which it drew |
 
 ## Entry points and exports
 

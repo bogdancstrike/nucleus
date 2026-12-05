@@ -6,9 +6,9 @@ What the relationship explorer shows before a record has been chosen (§50).
 
 | File | What it is |
 | --- | --- |
-| `HubRecords.tsx` | The records with the most links: explore from one, or open it. |
-| `index.tsx` | What the relationship explorer shows before a record has been chosen (§50). |
-| `RelationStrength.tsx` | The relations that carry the most links, and how many of their rows carry one; a row selects it on the graph. |
+| `HubRecords.tsx` | The records with the most links: explore from one, or open it |
+| `index.tsx` | What the relationship explorer shows before a record has been chosen (§50) |
+| `RelationStrength.tsx` | The relations that carry the most links, and how many of their rows carry one; a row selects it on the graph |
 
 ## Entry points and exports
 

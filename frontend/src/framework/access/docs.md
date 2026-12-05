@@ -6,9 +6,9 @@ Permission, role and feature gates for controls and routes: `useAccess`/`useCan`
 
 | File | What it is |
 | --- | --- |
-| `gates.tsx` | What to draw instead when the reader may not have it. |
-| `RouteGuard.tsx` | A route the reader may only open when they meet `requirement`. |
-| `useAccess.ts` | One permission or role, or several. |
+| `gates.tsx` | What to draw instead when the reader may not have it |
+| `RouteGuard.tsx` | A route the reader may only open when they meet `requirement` |
+| `useAccess.ts` | One permission or role, or several |
 
 ## Tests
 

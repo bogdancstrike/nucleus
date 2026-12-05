@@ -6,9 +6,9 @@ Every entity detail page, from one component (§8).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Every entity detail page, from one component (§8). |
-| `Overview.tsx` | Every declared field, in two columns, with the identifiers last. |
-| `RecordFailure.tsx` | A record that would not open: what went wrong, a retry when one could help, and the way back. |
+| `index.tsx` | Every entity detail page, from one component (§8) |
+| `Overview.tsx` | Every declared field, in two columns, with the identifiers last |
+| `RecordFailure.tsx` | A record that would not open: what went wrong, a retry when one could help, and the way back |
 
 ## Entry points and exports
 

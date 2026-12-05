@@ -6,18 +6,18 @@ The widgets that are *pages of this product*, drawn small (§45).
 
 | File | What it is |
 | --- | --- |
-| `AnnouncementsBody.tsx` | What has been announced, pinned first — the order the page itself uses. |
-| `CalendarBody.tsx` | What is coming up, grouped by the day it lands on. |
-| `ExplorerBody.tsx` | The questions this reader saved, ready to be asked again. |
-| `FavoritesBody.tsx` | The places this reader keeps coming back to. |
-| `FilesBody.tsx` | What has been uploaded lately, largest facts first: name, size, when. |
-| `index.ts` | The widgets that are *pages of this product*, drawn small (§45). |
-| `MailBody.tsx` | What is waiting in the inbox. |
-| `NotificationsBody.tsx` | What the platform has told this reader, newest first. |
-| `ProjectsBody.tsx` | Delivery, project by project. |
-| `RelationshipsBody.tsx` | The records everything else hangs off. |
-| `shared.tsx` | What every module widget body shares: its props, its loading and empty states, and the link to its page. |
-| `TasksBody.tsx` | Work in flight — either one kanban board's lanes, or the task dataset. |
+| `AnnouncementsBody.tsx` | What has been announced, pinned first — the order the page itself uses |
+| `CalendarBody.tsx` | What is coming up, grouped by the day it lands on |
+| `ExplorerBody.tsx` | The questions this reader saved, ready to be asked again |
+| `FavoritesBody.tsx` | The places this reader keeps coming back to |
+| `FilesBody.tsx` | What has been uploaded lately, largest facts first: name, size, when |
+| `index.ts` | The widgets that are *pages of this product*, drawn small (§45) |
+| `MailBody.tsx` | What is waiting in the inbox |
+| `NotificationsBody.tsx` | What the platform has told this reader, newest first |
+| `ProjectsBody.tsx` | Delivery, project by project |
+| `RelationshipsBody.tsx` | The records everything else hangs off |
+| `shared.tsx` | What every module widget body shares: its props, its loading and empty states, and the link to its page |
+| `TasksBody.tsx` | Work in flight — either one kanban board's lanes, or the task dataset |
 
 ## Entry points and exports
 

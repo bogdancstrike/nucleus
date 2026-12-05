@@ -6,8 +6,8 @@ One contract (§13): its terms and dates, where it is in the renewal pipeline (e
 
 | File | What it is |
 | --- | --- |
-| `ContractFiles.tsx` | The contract's documents, and attaching one into the contract's own folder. |
-| `ContractOverview.tsx` | The contract's terms, and what the customer's health means for this renewal. |
+| `ContractFiles.tsx` | The contract's documents, and attaching one into the contract's own folder |
+| `ContractOverview.tsx` | The contract's terms, and what the customer's health means for this renewal |
 | `index.tsx` | One contract (§13): its terms and dates, where it is in the renewal pipeline (each step a button that moves it), its customer's health, its documents, and its full history — versions that can be compared and restored… |
 
 ## Entry points and exports

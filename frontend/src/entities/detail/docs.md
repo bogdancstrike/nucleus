@@ -6,10 +6,10 @@ Pieces every record's own page shares; the layout stays with each page.
 
 | File | What it is |
 | --- | --- |
-| `Field.tsx` | A labelled control in a record page's side panel. |
-| `index.ts` | Pieces every record's own page shares; the layout stays with each page. |
-| `RecordButtons.tsx` | The Edit and Delete buttons on a record's own page (§7, §76). |
-| `RecordFields.tsx` | The two controls a record page's side panel is mostly made of: a declared choice written as soon as it is picked, and a person. |
+| `Field.tsx` | A labelled control in a record page's side panel |
+| `index.ts` | Pieces every record's own page shares; the layout stays with each page |
+| `RecordButtons.tsx` | The Edit and Delete buttons on a record's own page (§7, §76) |
+| `RecordFields.tsx` | The two controls a record page's side panel is mostly made of: a declared choice written as soon as it is picked, and a person |
 
 ## Entry points and exports
 

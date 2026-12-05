@@ -6,15 +6,15 @@ Pieces of the time and decisions area shared across pages: the form renderer, SL
 
 | File | What it is |
 | --- | --- |
-| `AskForAccess.tsx` | "Ask for access" on a forbidden page: a request for the permission the page needed, routed to the people who grant permissions, in the approvals inbox. |
-| `EntryModal.tsx` | A manual time entry: a duration, or a start and an end, on a day. |
-| `FormRenderer.tsx` | An intake form as the person answering it sees it — the public page, an internal form and the designer's preview all render through this, so the preview is the form rather than a picture of it. |
-| `held.ts` | A record edit a change rule held back comes back with `pending_approval` instead of being applied (Time & decisions). |
-| `RecordTimer.tsx` | Start/stop on a task or a ticket, beside its Edit button. |
-| `SubjectPicker.tsx` | "task:<uuid>" — one string so a Select can hold a subject of any kind. |
-| `TicketSlaCard.tsx` | The ticket's SLA, as its policy computes it — shared by the card and the banner. |
-| `TimerPill.tsx` | The header's timer: the running clock from any page, and the way to start or stop one without going to the timesheet. |
-| `useTimer.ts` | The one running timer, wherever it is shown — the header pill, a task, a ticket. |
+| `AskForAccess.tsx` | "Ask for access" on a forbidden page: a request for the permission the page needed, routed to the people who grant permissions, in the approvals inbox |
+| `EntryModal.tsx` | A manual time entry: a duration, or a start and an end, on a day |
+| `FormRenderer.tsx` | An intake form as the person answering it sees it — the public page, an internal form and the designer's preview all render through this, so the preview is the form rather than a picture of it |
+| `held.ts` | A record edit a change rule held back comes back with `pending_approval` instead of being applied (Time & decisions) |
+| `RecordTimer.tsx` | Start/stop on a task or a ticket, beside its Edit button |
+| `SubjectPicker.tsx` | "task:<uuid>" — one string so a Select can hold a subject of any kind |
+| `TicketSlaCard.tsx` | The ticket's SLA, as its policy computes it — shared by the card and the banner |
+| `TimerPill.tsx` | The header's timer: the running clock from any page, and the way to start or stop one without going to the timesheet |
+| `useTimer.ts` | The one running timer, wherever it is shown — the header pill, a task, a ticket |
 
 ## Tests
 

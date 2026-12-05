@@ -6,17 +6,18 @@ What the showcase documents and how: the component and framework registries, the
 
 | File | What it is |
 | --- | --- |
-| `CodeBlock.tsx` | Code, highlighted, with one-click copy (§60). |
-| `DemoFrame.tsx` | One live demo, with its code a toggle away (§60). |
-| `frameworkRegistry.ts` | The page framework's entries in the component documentation (§framework). |
-| `highlight.tsx` | A very small TSX highlighter (§60). |
-| `registry.ts` | What the component documentation documents, and in what order (§60). |
-| `sources.ts` | The demos and their source, from the same files (§60). |
-| `templateRegistry.ts` | The starter page templates (§61) — each a file in `./templates`, rendered live as its own thumbnail and shown as its own code, so the picture, the skeleton and the copy are one thing. |
+| `CodeBlock.tsx` | Code, highlighted, with one-click copy (§60) |
+| `DemoFrame.tsx` | One live demo, with its code a toggle away (§60) |
+| `frameworkRegistry.ts` | The page framework's entries in the component documentation (§framework) |
+| `highlight.tsx` | A very small TSX highlighter (§60) |
+| `registry.ts` | What the component documentation documents, and in what order (§60) |
+| `sources.ts` | The demos and their source, from the same files (§60) |
+| `templateRegistry.ts` | The starter page templates (§61) — each a file in `./templates`, rendered live as its own thumbnail and shown as its own code, so the picture, the skeleton and the copy are one thing |
 
 ## Folders
 
 - [`src/pages/showcase/docs/demos`](demos/docs.md) — Component demos
+- [`src/pages/showcase/docs/entries`](entries/docs.md) — Component documentation entries
 - [`src/pages/showcase/docs/templates`](templates/docs.md) — Starter page templates
 
 ## Tests

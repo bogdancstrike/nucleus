@@ -1,0 +1,121 @@
+.nx-in {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── asking ──────────────────────────────────────────────────────────── */
+.nx-in-ask {
+  border-radius: 28px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nx-in-ask-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 10px;
+  border-radius: 999px;
+  background: var(--nu-field);
+  border: 1px solid var(--nu-glass-border);
+}
+.nx-in-ask-row .ant-input {
+  font-size: 15px;
+}
+.nx-in-ask-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--nu-tint);
+  color: var(--nu-accent);
+  flex: none;
+}
+.nx-in-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nx-in-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--nu-glass-border);
+  background: var(--nu-raised);
+  color: var(--nu-text);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+.nx-in-chip:hover:not(:disabled) {
+  border-color: var(--nu-accent);
+}
+.nx-in-chip:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.nx-in-chip-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--nu-tint);
+  color: var(--nu-accent-ink);
+  flex: none;
+}
+
+/* ── the page an insight is ──────────────────────────────────────────── */
+.nx-in-panel {
+  border-radius: 28px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nx-in-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.nx-in-head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.nx-in-head-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--nu-text);
+}
+.nx-in-head-question {
+  font-size: 14px;
+}
+.nx-in-head-meta {
+  font-size: 12px;
+}
+.nx-in-actions {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.nx-in-summary {
+  margin: 0;
+  color: var(--nu-text-secondary);
+  max-width: 900px;
+}
+.nx-in-warnings ul {
+  margin: 0;
+  padding-left: 18px;
+}

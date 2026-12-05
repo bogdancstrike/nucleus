@@ -6,8 +6,8 @@ Saved searches, as a module of the search screen rather than a page (§5).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Saved searches, as a module of the search screen rather than a page (§5). |
-| `SavedSearchCard.tsx` | `preset`, not `color`: AntD preset names, whose ink the global stylesheet (`styles/global`) fixes. |
+| `index.tsx` | Saved searches, as a module of the search screen rather than a page (§5) |
+| `SavedSearchCard.tsx` | `preset`, not `color`: AntD preset names, whose ink the global stylesheet (`styles/global`) fixes |
 
 ## Entry points and exports
 

@@ -6,9 +6,9 @@ Confirming a change to many records, and reading what happened (§43, §75).
 
 | File | What it is |
 | --- | --- |
-| `BulkParts.tsx` | The §75 half: how many, which, and what will be left alone. |
-| `bulkWords.ts` | The fields a bulk edit offers: a closed vocabulary, and nothing else. |
-| `index.tsx` | Confirming a change to many records, and reading what happened (§43, §75). |
+| `BulkParts.tsx` | The §75 half: how many, which, and what will be left alone |
+| `bulkWords.ts` | The fields a bulk edit offers: a closed vocabulary, and nothing else |
+| `index.tsx` | Confirming a change to many records, and reading what happened (§43, §75) |
 
 ## Entry points and exports
 

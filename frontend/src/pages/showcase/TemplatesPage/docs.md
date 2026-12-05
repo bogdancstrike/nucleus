@@ -6,15 +6,15 @@
 
 | File | What it is |
 | --- | --- |
-| `CreateCard.tsx` | One create shape, with the flows that use it. |
-| `index.tsx` | `/showcase/templates` — the page shapes this template offers (§61). |
+| `CreateCard.tsx` | One create shape, with the flows that use it |
+| `index.tsx` | `/showcase/templates` — the page shapes this template offers (§61) |
 | `LayoutCard.tsx` | Exports `LayoutCard`. |
-| `SplitPreview.tsx` | The split view, in miniature (§62). |
-| `StarterCard.tsx` | Whether the element has come near the viewport — once true, it stays true. |
-| `StarterGallery.tsx` | The starter templates: a group filter, a card per starter, and the open one full size. |
-| `StarterModal.tsx` | The template, full size, with its source and a copy. |
-| `templateCopy.ts` | How a route reads as a link label — the address, which is what somebody types. |
-| `Wireframe.tsx` | A layout's shape, drawn from its declaration. |
+| `SplitPreview.tsx` | The split view, in miniature (§62) |
+| `StarterCard.tsx` | Whether the element has come near the viewport — once true, it stays true |
+| `StarterGallery.tsx` | The starter templates: a group filter, a card per starter, and the open one full size |
+| `StarterModal.tsx` | The template, full size, with its source and a copy |
+| `templateCopy.ts` | How a route reads as a link label — the address, which is what somebody types |
+| `Wireframe.tsx` | A layout's shape, drawn from its declaration |
 
 ## Entry points and exports
 

@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `builderHooks.ts` | The chart builder's smaller hooks: the preview's height, and what the palette can do here. |
-| `index.tsx` | `/charts/builder` — pick the picture first, and let it tell you what it needs (§28, §44). |
-| `useChartBuilderPage.ts` | What the page reads, what it keeps in the address, and what it derives. |
+| `builderHooks.ts` | The chart builder's smaller hooks: the preview's height, and what the palette can do here |
+| `index.tsx` | `/charts/builder` — pick the picture first, and let it tell you what it needs (§28, §44) |
+| `useChartBuilderPage.ts` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

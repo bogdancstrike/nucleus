@@ -6,11 +6,11 @@ The audit explorer (§21).
 
 | File | What it is |
 | --- | --- |
-| `auditColumns.tsx` | When, who (and through whom), what, to what, how much changed, and how it ended. |
-| `AuditFilters.tsx` | Search, action, result, resource type, dates and impersonation — every filter in the address. |
-| `EntryDrawer.tsx` | One entry in full: who, what, to what, from where, and exactly what changed. |
-| `index.tsx` | The audit explorer (§21). |
-| `useAuditPage.ts` | The ledger's filters, sort and page in the address, the open entry, and the reads. |
+| `auditColumns.tsx` | When, who (and through whom), what, to what, how much changed, and how it ended |
+| `AuditFilters.tsx` | Search, action, result, resource type, dates and impersonation — every filter in the address |
+| `EntryDrawer.tsx` | One entry in full: who, what, to what, from where, and exactly what changed |
+| `index.tsx` | The audit explorer (§21) |
+| `useAuditPage.ts` | The ledger's filters, sort and page in the address, the open entry, and the reads |
 
 ## Entry points and exports
 

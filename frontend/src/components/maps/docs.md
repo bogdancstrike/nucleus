@@ -6,10 +6,10 @@ Records on a world map (§44, §61): the component, its ECharts option, marker c
 
 | File | What it is |
 | --- | --- |
-| `cluster.ts` | Markers that would sit on top of each other, merged into one (§50). |
-| `registerWorld.ts` | The world outline, registered with ECharts once per page load, and the modules the map draws with. |
-| `WorldMap.tsx` | Where the records are (§44, §61). |
-| `worldMapOption.ts` | The ECharts option for the world map: shaded countries, single markers and cluster bubbles. |
+| `cluster.ts` | Markers that would sit on top of each other, merged into one (§50) |
+| `registerWorld.ts` | The world outline, registered with ECharts once per page load, and the modules the map draws with |
+| `WorldMap.tsx` | Where the records are (§44, §61) |
+| `worldMapOption.ts` | The ECharts option for the world map: shaded countries, single markers and cluster bubbles |
 
 ## Tests
 

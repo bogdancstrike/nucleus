@@ -6,13 +6,13 @@ Drag a card between lanes — by pointer, by touch, and by keyboard (§18, §54)
 
 | File | What it is |
 | --- | --- |
-| `dom.ts` | What the engine reads from and writes to the page: lanes, cards, scrolling edges, the lifted copy. |
-| `DropGap.tsx` | The gap a carried card will land in. |
-| `index.tsx` | Drag a card between lanes — by pointer, by touch, and by keyboard (§18, §54). |
-| `keyboardGesture.ts` | "In review, position 2 of 5". |
-| `pointerGesture.ts` | What a gesture needs from the engine. |
-| `renderLane.tsx` | A lane's cards with the gap opened where the carried card would land. |
-| `types.ts` | The drag engine's shapes: where a card would land, the drag in progress, and what a board tells the engine. |
+| `dom.ts` | What the engine reads from and writes to the page: lanes, cards, scrolling edges, the lifted copy |
+| `DropGap.tsx` | The gap a carried card will land in |
+| `index.tsx` | Drag a card between lanes — by pointer, by touch, and by keyboard (§18, §54) |
+| `keyboardGesture.ts` | "In review, position 2 of 5" |
+| `pointerGesture.ts` | What a gesture needs from the engine |
+| `renderLane.tsx` | A lane's cards with the gap opened where the carried card would land |
+| `types.ts` | The drag engine's shapes: where a card would land, the drag in progress, and what a board tells the engine |
 
 ## Entry points and exports
 

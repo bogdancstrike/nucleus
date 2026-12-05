@@ -6,12 +6,12 @@ The condition builder of the Data Explorer (§4) — rules and nested AND / OR g
 
 | File | What it is |
 | --- | --- |
-| `context.ts` | What every node of the builder shares: the tree, the fields, the edit dispatch and the drag in progress. |
-| `fieldMeta.ts` | `IN_PROGRESS` is a database value; `In progress` is what a person reads. |
-| `GroupBox.tsx` | One group, as a box: a header line — **All of / Any of**, a **Not** box, and on the right **+ Condition**, **Group** and (nested) a red bin — then one row per condition or nested group. |
+| `context.ts` | What every node of the builder shares: the tree, the fields, the edit dispatch and the drag in progress |
+| `fieldMeta.ts` | `IN_PROGRESS` is a database value; `In progress` is what a person reads |
+| `GroupBox.tsx` | One group, as a box: a header line — **All of / Any of**, a **Not** box, and on the right **+ Condition**, **Group** and (nested) a red bin — then one row per condition or nested group |
 | `index.tsx` | The condition builder of the Data Explorer (§4) — rules and nested AND / OR groups, drawn the way the glass design draws them: a root card, rules as white pill rows, nested groups as tinted brackets with a coloured… |
-| `moveItems.ts` | "Move up" / "Move down" / "Move out" menu items — the keyboard's drag and drop. |
-| `RuleRow.tsx` | One filter on one line: [field] [operator] [value] [⋯] [×]. |
+| `moveItems.ts` | "Move up" / "Move down" / "Move out" menu items — the keyboard's drag and drop |
+| `RuleRow.tsx` | One filter on one line: [field] [operator] [value] [⋯] [×] |
 | `ValueEditor.tsx` | Exports `ValueEditor`. |
 
 ## Entry points and exports

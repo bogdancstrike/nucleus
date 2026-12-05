@@ -7,8 +7,8 @@ Everything addressed to the reader (§17): `useNotificationsPage` reads and keep
 | File | What it is |
 | --- | --- |
 | `index.tsx` | Default export `NotificationsPage`. |
-| `model.tsx` | The notification centre's vocabulary: read states, severity colours, and the read-state helper. |
-| `useNotificationsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `model.tsx` | The notification centre's vocabulary: read states, severity colours, and the read-state helper |
+| `useNotificationsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

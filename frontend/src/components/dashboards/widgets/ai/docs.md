@@ -6,10 +6,10 @@ The AI widget kinds (§41): a briefing over the facts the other widgets drew, a 
 
 | File | What it is |
 | --- | --- |
-| `AiChartBody.tsx` | AI chart: an OpenUI program the assistant composed once from a description. |
-| `AskBody.tsx` | Ask the assistant: a question box answered in place, in Data mode (it reads the records this reader may read), with rich answers. |
-| `BriefBody.tsx` | AI briefing: what the other widgets on this dashboard show, said in a few lines. |
-| `facts.ts` | What the AI briefing reads: the numbers the other widgets already drew. |
+| `AiChartBody.tsx` | AI chart: an OpenUI program the assistant composed once from a description |
+| `AskBody.tsx` | Ask the assistant: a question box answered in place, in Data mode (it reads the records this reader may read), with rich answers |
+| `BriefBody.tsx` | AI briefing: what the other widgets on this dashboard show, said in a few lines |
+| `facts.ts` | What the AI briefing reads: the numbers the other widgets already drew |
 
 ## Tests
 

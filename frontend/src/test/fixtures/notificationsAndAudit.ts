@@ -1,6 +1,5 @@
 /** Notifications and the audit log. */
 
-
 /** Six notifications for the signed-in user, three of them unread. */
 export const notificationRows = [
   {

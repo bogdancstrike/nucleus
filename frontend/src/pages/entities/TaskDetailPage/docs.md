@@ -6,8 +6,8 @@
 
 | File | What it is |
 | --- | --- |
-| `ChecklistCard.tsx` | One line of the card's to-do list, as the record stores it. |
-| `index.tsx` | `/tasks/:id` — a work page, not a field dump (§8, §18, §36, §48). |
+| `ChecklistCard.tsx` | One line of the card's to-do list, as the record stores it |
+| `index.tsx` | `/tasks/:id` — a work page, not a field dump (§8, §18, §36, §48) |
 
 ## Entry points and exports
 

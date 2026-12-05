@@ -32,7 +32,13 @@ import typescript from "typescript-eslint";
 const OVERSIZED = JSON.parse(readFileSync(new URL("./eslint.oversized.json", import.meta.url), "utf8"));
 
 /** Above the limit on purpose: data tables whose entries are the content. */
-const DATA_TABLES = ["src/app/tours.ts", "src/pages/showcase/docs/registry.ts", "src/pages/showcase/docs/frameworkRegistry.ts"];
+const DATA_TABLES = [
+  "src/app/tours.ts",
+  "src/app/tourStops/**",
+  "src/pages/showcase/docs/registry.ts",
+  "src/pages/showcase/docs/entries/**",
+  "src/pages/showcase/docs/frameworkRegistry.ts",
+];
 
 const TESTS = ["**/*.test.{ts,tsx}", "e2e/**"];
 const LINES = { skipBlankLines: true, skipComments: true };

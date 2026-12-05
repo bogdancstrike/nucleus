@@ -6,10 +6,10 @@ The platform's notices: the banner the shell shows, and the editor (fields and v
 
 | File | What it is |
 | --- | --- |
-| `AnnouncementBanner.tsx` | The platform's own voice, in the shell (§17). |
-| `AnnouncementEditor.tsx` | Writing a notice (§10, §17). |
-| `AnnouncementFields.tsx` | The editor's fields, in the order somebody writes a notice. |
-| `editorValues.ts` | The announcement editor's vocabulary and values: what the form offers, how it starts, what it sends. |
+| `AnnouncementBanner.tsx` | The platform's own voice, in the shell (§17) |
+| `AnnouncementEditor.tsx` | Writing a notice (§10, §17) |
+| `AnnouncementFields.tsx` | The editor's fields, in the order somebody writes a notice |
+| `editorValues.ts` | The announcement editor's vocabulary and values: what the form offers, how it starts, what it sends |
 
 ## Tests
 

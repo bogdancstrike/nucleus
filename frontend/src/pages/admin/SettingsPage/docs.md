@@ -6,10 +6,10 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/admin/settings` — runtime configuration (§11, §20). |
-| `settingControls.tsx` | The control each kind of setting is edited with — a registry keyed by the kind `controlFor` derives from the setting's declared type. |
-| `SettingRow.tsx` | One setting, with the control its own declaration asks for. |
-| `useSettingsPage.ts` | The settings, the category and search in the address, and writing or resetting one. |
+| `index.tsx` | `/admin/settings` — runtime configuration (§11, §20) |
+| `settingControls.tsx` | The control each kind of setting is edited with — a registry keyed by the kind `controlFor` derives from the setting's declared type |
+| `SettingRow.tsx` | One setting, with the control its own declaration asks for |
+| `useSettingsPage.ts` | The settings, the category and search in the address, and writing or resetting one |
 
 ## Entry points and exports
 

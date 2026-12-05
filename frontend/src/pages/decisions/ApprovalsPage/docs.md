@@ -6,19 +6,19 @@ One queue for every "needs a decision" item: timesheets, access requests, edits 
 
 | File | What it is |
 | --- | --- |
-| `ApprovalDrawer.tsx` | The open request, from the address; its footer decides or withdraws it. |
-| `approvalKinds.tsx` | The icon a provider names for its kind: the time-and-decisions set first, the design set otherwise. |
-| `ApprovalRow.tsx` | One request in the queue, with its quick approve and reject. |
-| `askDecision.tsx` | Confirm a decision, asking for a comment. |
-| `describeRule.ts` | A rule as the sentence a reader checks it against. |
-| `DetailBody.tsx` | One request in full: who asked, about what, what its provider sent, and its history. |
-| `detailSections.tsx` | What a request's provider sent beyond the common facts, drawn by kind of detail rather than by kind of request. |
-| `index.tsx` | One queue for every "needs a decision" item: timesheets, access requests, edits a rule held back, reports somebody wants to publish. |
-| `Queue.tsx` | One scope of the inbox: filters, the requests, and the bulk bar once some are selected. |
-| `QueueFilters.tsx` | Search, kind, requester and age — the queue's filters, in the address. |
-| `RuleModal.tsx` | Add or change a rule: a dataset, a field and the condition that holds an edit back. |
-| `RulesView.tsx` | The change rules: which edits are held back for a decision. |
-| `useApprovalQueue.ts` | One scope of the queue: its filters, page, selection, and the decisions made from the list. |
+| `ApprovalDrawer.tsx` | The open request, from the address; its footer decides or withdraws it |
+| `approvalKinds.tsx` | The icon a provider names for its kind: the time-and-decisions set first, the design set otherwise |
+| `ApprovalRow.tsx` | One request in the queue, with its quick approve and reject |
+| `askDecision.tsx` | Confirm a decision, asking for a comment |
+| `describeRule.ts` | A rule as the sentence a reader checks it against |
+| `DetailBody.tsx` | One request in full: who asked, about what, what its provider sent, and its history |
+| `detailSections.tsx` | What a request's provider sent beyond the common facts, drawn by kind of detail rather than by kind of request |
+| `index.tsx` | One queue for every "needs a decision" item: timesheets, access requests, edits a rule held back, reports somebody wants to publish |
+| `Queue.tsx` | One scope of the inbox: filters, the requests, and the bulk bar once some are selected |
+| `QueueFilters.tsx` | Search, kind, requester and age — the queue's filters, in the address |
+| `RuleModal.tsx` | Add or change a rule: a dataset, a field and the condition that holds an edit back |
+| `RulesView.tsx` | The change rules: which edits are held back for a decision |
+| `useApprovalQueue.ts` | One scope of the queue: its filters, page, selection, and the decisions made from the list |
 
 ## Entry points and exports
 

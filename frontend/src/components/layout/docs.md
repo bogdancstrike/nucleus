@@ -6,8 +6,8 @@ Small layout components: a glass panel's header row and the settings rail.
 
 | File | What it is |
 | --- | --- |
-| `PanelHeader.tsx` | The heading row of a glass panel: a title on the left, and whatever acts on or counts the panel's content (a segmented filter, a "12 in total", an Attach button) on the right, wrapping under it when the panel is narrow. |
-| `SettingsNav.tsx` | The design's settings rail: the page's sections, the current one lit. |
+| `PanelHeader.tsx` | The heading row of a glass panel: a title on the left, and whatever acts on or counts the panel's content (a segmented filter, a "12 in total", an Attach button) on the right, wrapping under it when the panel is narrow |
+| `SettingsNav.tsx` | The design's settings rail: the page's sections, the current one lit |
 
 ## Tests
 

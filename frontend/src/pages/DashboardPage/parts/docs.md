@@ -6,11 +6,11 @@ The organisation dashboard's sections: header, alert strip, KPI grid, chart grid
 
 | File | What it is |
 | --- | --- |
-| `AlertStrip.tsx` | Only what is actually wrong, each one clickable (§66). |
-| `ChartGrid.tsx` | The charts (§2, §44), packed so every row is full, with recent activity as the last cell. |
-| `DashboardHeader.tsx` | The title, how fresh the numbers are, and the period they cover. |
-| `KpiGrid.tsx` | The KPI row (§2), as many equal columns as the width allows and the count divides into. |
-| `QuietPanels.tsx` | The panels with nothing in this period, named in one quiet line. |
+| `AlertStrip.tsx` | Only what is actually wrong, each one clickable (§66) |
+| `ChartGrid.tsx` | The charts (§2, §44), packed so every row is full, with recent activity as the last cell |
+| `DashboardHeader.tsx` | The title, how fresh the numbers are, and the period they cover |
+| `KpiGrid.tsx` | The KPI row (§2), as many equal columns as the width allows and the count divides into |
+| `QuietPanels.tsx` | The panels with nothing in this period, named in one quiet line |
 
 ## Entry points and exports
 

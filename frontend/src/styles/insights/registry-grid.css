@@ -1,0 +1,239 @@
+/* ── the registry's layout: a 12-column grid, widths as thirds and halves ─ */
+.nx-in-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+.nx-in-w-full {
+  grid-column: span 12;
+}
+.nx-in-w-half {
+  grid-column: span 6;
+}
+.nx-in-w-third {
+  grid-column: span 4;
+}
+.nx-app--tablet .nx-in-w-third {
+  grid-column: span 6;
+}
+.nx-app--phone .nx-in-grid > *,
+.nx-in-grid.is-compact > .nx-in-w-half {
+  grid-column: span 12;
+}
+.nx-app--phone .nx-in-grid > .nx-in-kpi.nx-in-w-third {
+  grid-column: span 6;
+}
+.nx-in-card {
+  background: var(--nu-raised);
+  border: 1px solid var(--nu-glass-border);
+  border-radius: 20px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.nx-in-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--nu-text);
+}
+.nx-in-error {
+  font-size: 13px;
+}
+.nx-in-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-in-section-title {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nx-in-kpi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nx-in-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nu-text-secondary);
+}
+.nx-in-kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--nu-text);
+  line-height: 1.1;
+}
+.nx-in-kpi-foot {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.nx-in-delta {
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.nx-in-delta.is-up {
+  color: var(--nu-ok);
+  background: var(--nu-ok-bg);
+}
+.nx-in-delta.is-down {
+  color: var(--nu-bad);
+  background: var(--nu-bad-bg);
+}
+
+.nx-in-callout {
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid transparent;
+}
+.nx-in-callout.is-info {
+  background: var(--nu-tint);
+  color: var(--nu-accent-ink);
+}
+.nx-in-callout.is-success {
+  background: var(--nu-ok-bg);
+  border-color: var(--nu-ok-fill);
+}
+.nx-in-callout.is-warning {
+  background: var(--nu-warn-bg);
+  border-color: var(--nu-warn-fill);
+}
+.nx-in-callout.is-danger {
+  background: var(--nu-bad-bg);
+  border-color: var(--nu-bad-fill);
+}
+.nx-in-md {
+  color: var(--nu-text);
+}
+
+.nx-in-table-wrap {
+  overflow-x: auto;
+}
+.nx-in-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 13px;
+}
+.nx-in-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nu-text-tertiary);
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.nx-in-table td {
+  padding: 8px 10px;
+  background: rgba(var(--nu-ink-rgb), 0.03);
+  white-space: nowrap;
+  text-transform: none;
+}
+.nx-in-table td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+.nx-in-table td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+.nx-in-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-in-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nx-in-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(var(--nu-ink-rgb), 0.03);
+}
+.nx-in-list-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.nx-in-list-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-in-list-sub {
+  font-size: 12px;
+  color: var(--nu-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-in-list-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-in-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-in-compare {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-in-compare li {
+  display: grid;
+  grid-template-columns: minmax(80px, 30%) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.nx-in-compare-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(var(--nu-ink-rgb), 0.06);
+  overflow: hidden;
+}
+.nx-in-compare-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--nu-accent);
+  animation: nxGrow 0.5s ease both;
+  transform-origin: left;
+}
+.nx-in-compare-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nx-in-timeline {
+  margin-top: 6px;
+}
+.nx-in-timeline-date {
+  font-size: 12px;
+}

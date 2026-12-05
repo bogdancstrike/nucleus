@@ -7,7 +7,7 @@ The list of conversations (§47): channels, then direct messages, each with its 
 | File | What it is |
 | --- | --- |
 | `ChannelRow.tsx` | Exports `ChannelRow`. |
-| `index.tsx` | The list of conversations (§47): channels, then direct messages, each with its unread count — and, while somebody is searching, the messages that matched instead. |
+| `index.tsx` | The list of conversations (§47): channels, then direct messages, each with its unread count — and, while somebody is searching, the messages that matched instead |
 
 ## Entry points and exports
 

@@ -6,16 +6,16 @@ The route table, one module per area of the navigation (§1).
 
 | File | What it is |
 | --- | --- |
-| `accountRoutes.tsx` | Data in and out, the template showcase, the reader's own account. |
-| `adminRoutes.tsx` | Administration, including the SLA and intake-form editors. |
-| `analyseRoutes.tsx` | Analyse: the builders, and the records-analytics pages (§12, §13, §22). |
-| `findRoutes.tsx` | Find: the explorer, search, relationships, the catalogue and favourites. |
-| `index.ts` | The route table, one module per area of the navigation (§1). |
-| `lazyPage.tsx` | What a route shows while its page's chunk downloads. |
-| `overviewRoutes.tsx` | Overview and AI: where a reader lands, and the assistant (§40, §41, §43, §44). |
-| `recordRoutes.tsx` | Six datasets, six pages (§7). |
-| `RouteHelpers.tsx` | A problem page as a route (§34). |
-| `workRoutes.tsx` | Work: the tools people spend the day in, plus time and approvals. |
+| `accountRoutes.tsx` | Data in and out, the template showcase, the reader's own account |
+| `adminRoutes.tsx` | Administration, including the SLA and intake-form editors |
+| `analyseRoutes.tsx` | Analyse: the builders, and the records-analytics pages (§12, §13, §22) |
+| `findRoutes.tsx` | Find: the explorer, search, relationships, the catalogue and favourites |
+| `index.ts` | The route table, one module per area of the navigation (§1) |
+| `lazyPage.tsx` | What a route shows while its page's chunk downloads |
+| `overviewRoutes.tsx` | Overview and AI: where a reader lands, and the assistant (§40, §41, §43, §44) |
+| `recordRoutes.tsx` | Six datasets, six pages (§7) |
+| `RouteHelpers.tsx` | A problem page as a route (§34) |
+| `workRoutes.tsx` | Work: the tools people spend the day in, plus time and approvals |
 
 ## Entry points and exports
 

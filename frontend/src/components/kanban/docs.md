@@ -6,9 +6,9 @@ Boards of cards in lanes (§18): the gallery, the card tile, the new-board modal
 
 | File | What it is |
 | --- | --- |
-| `BoardGallery.tsx` | What a reader sees when the address names no board (§18, §45). |
-| `KanbanCardTile.tsx` | One card on a board (§18). |
-| `NewBoardModal.tsx` | Creating a board (§10, §18). |
+| `BoardGallery.tsx` | What a reader sees when the address names no board (§18, §45) |
+| `KanbanCardTile.tsx` | One card on a board (§18) |
+| `NewBoardModal.tsx` | Creating a board (§10, §18) |
 
 ## Folders
 

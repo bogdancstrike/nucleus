@@ -6,7 +6,7 @@ Work planning pages: the timeline (Gantt) here, sprints in `SprintsPage/`.
 
 | File | What it is |
 | --- | --- |
-| `TimelinePage.tsx` | `/timeline` — the work queue as a Gantt chart (§18). |
+| `TimelinePage.tsx` | `/timeline` — the work queue as a Gantt chart (§18) |
 
 ## Folders
 

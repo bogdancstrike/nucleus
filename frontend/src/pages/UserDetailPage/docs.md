@@ -6,13 +6,13 @@ One person (§12).
 
 | File | What it is |
 | --- | --- |
-| `AccessTab.tsx` | Why this person can do what they can: role, plus groups, plus the union. |
-| `index.tsx` | One person (§12). |
+| `AccessTab.tsx` | Why this person can do what they can: role, plus groups, plus the union |
+| `index.tsx` | One person (§12) |
 | `ProfileTab.tsx` | Exports `ProfileTab`. |
 | `SecurityTab.tsx` | Exports `SecurityTab`. |
-| `UserControls.tsx` | Role and status, saved on change for a manager; MFA; and their own profile page. |
-| `UserHeader.tsx` | The person, their status, role and MFA, and — where allowed — viewing the platform as them. |
-| `useUserDetailPage.ts` | One person: the account, the roles to choose from, changing role or status, and impersonating. |
+| `UserControls.tsx` | Role and status, saved on change for a manager; MFA; and their own profile page |
+| `UserHeader.tsx` | The person, their status, role and MFA, and — where allowed — viewing the platform as them |
+| `useUserDetailPage.ts` | One person: the account, the roles to choose from, changing role or status, and impersonating |
 
 ## Entry points and exports
 

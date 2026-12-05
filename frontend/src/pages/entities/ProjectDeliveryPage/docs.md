@@ -6,12 +6,12 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/projects/:id` — a delivery review, not a row with its columns stacked (§8, §44, §48). |
-| `ProjectWork.tsx` | The soonest few: what, its state, when, how far along. |
-| `ReviewPanel.tsx` | The review panel: the fields a delivery review changes, and the dates and money it reads. |
-| `StandingCard.tsx` | The verdict's colour — the readable ink, not the fill. |
-| `types.ts` | What the project page reads of its own work queue. |
-| `useProjectWork.ts` | The project's work, rolled up and soonest-first, and the account it is for. |
+| `index.tsx` | `/projects/:id` — a delivery review, not a row with its columns stacked (§8, §44, §48) |
+| `ProjectWork.tsx` | The soonest few: what, its state, when, how far along |
+| `ReviewPanel.tsx` | The review panel: the fields a delivery review changes, and the dates and money it reads |
+| `StandingCard.tsx` | The verdict's colour — the readable ink, not the fill |
+| `types.ts` | What the project page reads of its own work queue |
+| `useProjectWork.ts` | The project's work, rolled up and soonest-first, and the account it is for |
 
 ## Entry points and exports
 

@@ -6,7 +6,7 @@ Libraries replaced for jsdom — ECharts draws nothing there.
 
 | File | What it is |
 | --- | --- |
-| `echarts-for-react.tsx` | ECharts, stubbed for jsdom. |
+| `echarts-for-react.tsx` | ECharts, stubbed for jsdom |
 
 ## Entry points and exports
 

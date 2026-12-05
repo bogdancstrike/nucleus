@@ -6,12 +6,12 @@ A person's own page, and a colleague's (§40, §41).
 
 | File | What it is |
 | --- | --- |
-| `IdentityCard.tsx` | The person: avatar, job, role, team, contact, when they joined, their hours and last sign-in. |
-| `index.tsx` | A person's own page, and a colleague's (§40, §41). |
-| `OverviewTab.tsx` | The numbers, the charts, and the two digests. |
-| `ProfileActions.tsx` | Your own page: edit, preferences, security. |
-| `profilePanels.ts` | Monday first, because that is how every other calendar here is drawn. |
-| `useProfilePage.ts` | Whose profile, the tab and edit drawer in the address, the profile, and their activity trail. |
+| `IdentityCard.tsx` | The person: avatar, job, role, team, contact, when they joined, their hours and last sign-in |
+| `index.tsx` | A person's own page, and a colleague's (§40, §41) |
+| `OverviewTab.tsx` | The numbers, the charts, and the two digests |
+| `ProfileActions.tsx` | Your own page: edit, preferences, security |
+| `profilePanels.ts` | Monday first, because that is how every other calendar here is drawn |
+| `useProfilePage.ts` | Whose profile, the tab and edit drawer in the address, the profile, and their activity trail |
 
 ## Entry points and exports
 

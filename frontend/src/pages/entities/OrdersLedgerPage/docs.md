@@ -6,10 +6,10 @@ Orders as a ledger (§7, §3).
 
 | File | What it is |
 | --- | --- |
-| `columns.tsx` | The ledger's columns: money read down the right, the two chased states each their own. |
-| `index.tsx` | Orders as a ledger (§7, §3). |
-| `LedgerTotal.tsx` | The ledger's foot: revenue across the filtered set, as the server counted it. |
-| `types.ts` | The fields the ledger asks for, and the row they come back as. |
+| `columns.tsx` | The ledger's columns: money read down the right, the two chased states each their own |
+| `index.tsx` | Orders as a ledger (§7, §3) |
+| `LedgerTotal.tsx` | The ledger's foot: revenue across the filtered set, as the server counted it |
+| `types.ts` | The fields the ledger asks for, and the row they come back as |
 
 ## Entry points and exports
 

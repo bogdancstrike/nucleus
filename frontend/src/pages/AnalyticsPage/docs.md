@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/analytics` — one question asked of any dataset (§2, §44, §53, §71). |
-| `model.tsx` | The analytics page's helpers: the breakdown kinds, the analysis query, and how its numbers and labels read. |
-| `useAnalyticsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `index.tsx` | `/analytics` — one question asked of any dataset (§2, §44, §53, §71) |
+| `model.tsx` | The analytics page's helpers: the breakdown kinds, the analysis query, and how its numbers and labels read |
+| `useAnalyticsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

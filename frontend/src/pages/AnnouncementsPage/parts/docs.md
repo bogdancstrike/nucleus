@@ -6,10 +6,10 @@ The announcements page's sections: header, the reader's noticeboard, a notice, a
 
 | File | What it is |
 | --- | --- |
-| `AnnouncementsHeader.tsx` | The title, the reader/author switch and the write action. |
-| `AuthoringTable.tsx` | The author's view: every notice whatever its state, and how far it got. |
-| `Notice.tsx` | One notice, as prose. |
-| `ReadView.tsx` | The reader's noticeboard: the category strip, the notices, and the history switch. |
+| `AnnouncementsHeader.tsx` | The title, the reader/author switch and the write action |
+| `AuthoringTable.tsx` | The author's view: every notice whatever its state, and how far it got |
+| `Notice.tsx` | One notice, as prose |
+| `ReadView.tsx` | The reader's noticeboard: the category strip, the notices, and the history switch |
 
 ## Entry points and exports
 

@@ -6,13 +6,13 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/admin/jobs` — what ran, what failed, and what can be tried again (§23). |
-| `JobAction.tsx` | One control, disabled with its reason rather than hidden. |
-| `jobColumns.tsx` | The queue's columns; the controls only for a reader with `jobs.manage`. |
-| `JobDetailPane.tsx` | One job in full. |
-| `jobFormat.ts` | The three things `jobs.manage` can do to a job. |
-| `StatusStrip.tsx` | The whole queue by status. |
-| `useJobsPage.ts` | The queue's filters and page in the address, its reads, and the three things done to a job. |
+| `index.tsx` | `/admin/jobs` — what ran, what failed, and what can be tried again (§23) |
+| `JobAction.tsx` | One control, disabled with its reason rather than hidden |
+| `jobColumns.tsx` | The queue's columns; the controls only for a reader with `jobs.manage` |
+| `JobDetailPane.tsx` | One job in full |
+| `jobFormat.ts` | The three things `jobs.manage` can do to a job |
+| `StatusStrip.tsx` | The whole queue by status |
+| `useJobsPage.ts` | The queue's filters and page in the address, its reads, and the three things done to a job |
 
 ## Entry points and exports
 

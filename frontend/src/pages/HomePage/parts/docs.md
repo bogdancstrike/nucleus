@@ -6,14 +6,14 @@ Home's cards: the hero, what is waiting, today, work, notices, recents, activity
 
 | File | What it is |
 | --- | --- |
-| `ActivityCard.tsx` | The week's activity feed. |
-| `HomeHero.tsx` | The greeting: who is signed in, what day it is, and one sentence about it. |
-| `NoticesCard.tsx` | The live notices. |
-| `RecentsCard.tsx` | Where the reader has been lately. |
-| `ShortcutsCard.tsx` | The doors out of the lobby the reader may open. |
-| `TodayCard.tsx` | Today's calendar, when the reader may see one. |
-| `WaitingStrip.tsx` | Only what is actually waiting, each one a link to the rows it counted. |
-| `WorkCard.tsx` | The reader's assigned tasks, soonest due first. |
+| `ActivityCard.tsx` | The week's activity feed |
+| `HomeHero.tsx` | The greeting: who is signed in, what day it is, and one sentence about it |
+| `NoticesCard.tsx` | The live notices |
+| `RecentsCard.tsx` | Where the reader has been lately |
+| `ShortcutsCard.tsx` | The doors out of the lobby the reader may open |
+| `TodayCard.tsx` | Today's calendar, when the reader may see one |
+| `WaitingStrip.tsx` | Only what is actually waiting, each one a link to the rows it counted |
+| `WorkCard.tsx` | The reader's assigned tasks, soonest due first |
 
 ## Entry points and exports
 

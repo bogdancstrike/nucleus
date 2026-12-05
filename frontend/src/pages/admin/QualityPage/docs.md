@@ -6,11 +6,11 @@ Data quality — what is wrong with the records, and where to go and fix it (§6
 
 | File | What it is |
 | --- | --- |
-| `FindingCard.tsx` | One check with something in it: why it matters, what to do, and the rows. |
-| `index.tsx` | Data quality — what is wrong with the records, and where to go and fix it (§65). |
-| `qualityRank.ts` | Severity → the AntD tag preset that carries it. |
-| `QualityReport.tsx` | The failing checks first, then the ones that came back empty — drawn, not omitted. |
-| `QualityTotals.tsx` | The four headline numbers over every dataset. |
+| `FindingCard.tsx` | One check with something in it: why it matters, what to do, and the rows |
+| `index.tsx` | Data quality — what is wrong with the records, and where to go and fix it (§65) |
+| `qualityRank.ts` | Severity → the AntD tag preset that carries it |
+| `QualityReport.tsx` | The failing checks first, then the ones that came back empty — drawn, not omitted |
+| `QualityTotals.tsx` | The four headline numbers over every dataset |
 
 ## Entry points and exports
 

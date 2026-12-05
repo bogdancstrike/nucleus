@@ -1,0 +1,45 @@
+/* ── the public form: the sign-in page's glass ─────────────────────── */
+.nx-td-public {
+  min-height: 100vh; min-height: 100dvh; display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(16px, 6vh, 72px) 16px 48px; background: var(--nu-page-bg, var(--nu-bg));
+  background-attachment: fixed; font-family: var(--nu-font); color: var(--nu-text);
+}
+.nx-td-public-card {
+  width: 100%; max-width: 600px; padding: clamp(22px, 4vw, 40px); border-radius: 30px;
+  background: var(--nu-glass); border: 1px solid var(--nu-glass-border); box-shadow: var(--nu-glass-shadow);
+  backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  animation: nxRise 420ms ease both;
+}
+.nx-td-public-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-weight: 700; font-size: 16px; }
+.nx-td-public-title { margin: 0 0 6px; font-size: clamp(24px, 4vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.nx-td-public-lede { margin: 0 0 22px; color: var(--nu-text-secondary); }
+.nx-td-public h3 { margin: 18px 0 8px; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nu-text-tertiary); }
+.nx-td-public .ant-form-item { margin-bottom: 16px; }
+.nx-td-public-foot { margin-top: 20px; font-size: 12px; color: var(--nu-text-tertiary); text-align: center; }
+.nx-td-honey { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.nx-td-done { text-align: center; padding: 16px 0 4px; }
+.nx-td-done-mark {
+  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--nu-ok-bg); color: var(--nu-ok);
+}
+
+/* A segmented filter wider than a phone scrolls inside itself, never the page. */
+.nx-td-bar .ant-segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.nx-td-bar .ant-segmented::-webkit-scrollbar { display: none; }
+
+/* Audit B: on a phone the policy's switch, order arrows and Edit wrap under the
+   title — beside it they squeezed "Strategic accounts — premium" to one word a line. */
+.nx-app--phone .nx-td-policy-head { flex-wrap: wrap; }
+.nx-app--phone .nx-td-policy-head > div { flex-basis: calc(100% - 46px) !important; }
+.nx-app--phone .nx-td-policy-head > .ant-space { margin-inline-start: 46px; }
+
+/* Audit B: the field's selectable area is a real button now; it keeps the look. */
+button.nx-td-field-main {
+  flex: 1 1 auto; text-align: start; background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; cursor: pointer; border-radius: 8px;
+}
+button.nx-td-field-main:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 3px; }
+
+/* ── the designer's preview: the public card inside a modal ─────────── */
+.nx-td-preview-card { max-width: none; animation: none; box-shadow: none; }
+.nx-td-preview .ant-modal-body { max-height: calc(100vh - 200px); overflow-y: auto; }

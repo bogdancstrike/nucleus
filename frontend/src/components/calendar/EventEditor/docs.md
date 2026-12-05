@@ -6,9 +6,9 @@ Writing an event (§9, §19).
 
 | File | What it is |
 | --- | --- |
-| `eventForm.ts` | The unit an interval counts, per repeat. |
-| `index.tsx` | Writing an event (§9, §19). |
-| `RepeatDetail.tsx` | How often a repeating event repeats, on which days, and until when. |
+| `eventForm.ts` | The unit an interval counts, per repeat |
+| `index.tsx` | Writing an event (§9, §19) |
+| `RepeatDetail.tsx` | How often a repeating event repeats, on which days, and until when |
 
 ## Entry points and exports
 

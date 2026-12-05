@@ -6,7 +6,7 @@ Condition → action automations (§49): the run report here, the wizard, drawer
 
 | File | What it is |
 | --- | --- |
-| `RunReport.tsx` | One evaluation, rendered (§49). |
+| `RunReport.tsx` | One evaluation, rendered (§49) |
 
 ## Folders
 

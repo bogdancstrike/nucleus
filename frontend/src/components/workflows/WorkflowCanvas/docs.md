@@ -6,14 +6,14 @@ The node canvas (§49): pan, zoom, drag steps, drag from an output to connect.
 
 | File | What it is |
 | --- | --- |
-| `CanvasControls.tsx` | Present when a connection is selected and may be removed. |
-| `CanvasEdges.tsx` | The connections, their port labels and run counts, and the wire being drawn. |
-| `CanvasNode.tsx` | One step on the canvas: its icon, title and detail, problems, badges, and output ports. |
-| `geometry.ts` | Where a wire leaves a node's output, in graph coordinates. |
-| `index.tsx` | The node canvas (§49): pan, zoom, drag steps, drag from an output to connect. |
-| `Minimap.tsx` | The same geometry drawn small, with the view's rectangle; a press re-centres the view there. |
-| `types.ts` | Per-node badges: counts from run history, or a test run's states. |
-| `useCanvasView.ts` | Keep receiving a gesture's moves outside the element; absent in jsdom. |
+| `CanvasControls.tsx` | Present when a connection is selected and may be removed |
+| `CanvasEdges.tsx` | The connections, their port labels and run counts, and the wire being drawn |
+| `CanvasNode.tsx` | One step on the canvas: its icon, title and detail, problems, badges, and output ports |
+| `geometry.ts` | Where a wire leaves a node's output, in graph coordinates |
+| `index.tsx` | The node canvas (§49): pan, zoom, drag steps, drag from an output to connect |
+| `Minimap.tsx` | The same geometry drawn small, with the view's rectangle; a press re-centres the view there |
+| `types.ts` | Per-node badges: counts from run history, or a test run's states |
+| `useCanvasView.ts` | Keep receiving a gesture's moves outside the element; absent in jsdom |
 
 ## Entry points and exports
 

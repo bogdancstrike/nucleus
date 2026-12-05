@@ -6,10 +6,13 @@ The design tokens, the AntD theme built from them (`antd/`), the ECharts theme, 
 
 | File | What it is |
 | --- | --- |
-| `AppearanceProvider.tsx` | Appearance and density, applied to AntD and to the stylesheet at once. |
-| `conventions.ts` | The rules a control on a page follows, declared once (§60). |
-| `echarts.ts` | The ECharts theme, from the same tokens as everything else. |
-| `tokens.ts` | The design tokens. |
+| `AppearanceProvider.tsx` | Appearance and density, applied to AntD and to the stylesheet at once |
+| `conventions.ts` | The rules a control on a page follows, declared once (§60) |
+| `echarts.ts` | The ECharts theme, from the same tokens as everything else |
+| `metrics.ts` | Shape and size: radii, fonts, densities, layout widths and shadows |
+| `palette.ts` | The colours: neutrals, ink, paper, the logo, the accent, the semantic tones and the chart series |
+| `statusColors.ts` | The colour a status word gets, wherever it is shown: the vocabulary, the lookups, and a category's colour by position |
+| `tokens.ts` | Exports `NEUTRAL`, `INK`, `PAPER`, `LOGO`, `ACCENT`, `SEMANTIC`…. |
 
 ## Folders
 
@@ -24,6 +27,9 @@ The design tokens, the AntD theme built from them (`antd/`), the ECharts theme, 
 - `AppearanceProvider.tsx` — `THEME_COOKIE`, `shareAppearance`, `sharedAppearance`, `AppearanceProvider`, `useAppearance`
 - `conventions.ts` — `FORBIDDEN_BUTTON_TYPES`, `DENSE_BY_CONSTRUCTION`, `EMPTY_STATE`, `ONE_OF_N`, `IN_PROSE_NAVIGATION`
 - `echarts.ts` — `buildChartTheme`
+- `metrics.ts` — `RADIUS`, `FONT`, `DENSITY`, `DENSITY_ZOOM`, `DENSITY_LABEL`, `LAYOUT`, `SHADOW`, `SHADOW_DARK`
+- `palette.ts` — `NEUTRAL`, `INK`, `PAPER`, `LOGO`, `ACCENT`, `SEMANTIC`, `AVATAR_GROUND`, `SEMANTIC_INK`…
+- `statusColors.ts` — `STATUS_COLORS`, `statusColor`, `knownStatusColor`, `categoryColor`
 - `tokens.ts` — `NEUTRAL`, `INK`, `PAPER`, `LOGO`, `ACCENT`, `SEMANTIC`, `AVATAR_GROUND`, `SEMANTIC_INK`…
 
 ## Neighbours

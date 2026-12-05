@@ -6,16 +6,16 @@ What every unit test runs on: jsdom setup, the MSW server and the mocked API (`h
 
 | File | What it is |
 | --- | --- |
-| `collabLive.ts` | A stand-in for the live channel in component tests (§47): pages subscribe through `useLiveEvents`, and a test plays the server with `emitLive`. |
-| `decisions.ts` | The fixture administrator with the Time & decisions permissions added. |
-| `environment.ts` | jsdom, with Node's own abort primitives left in place. |
-| `handlers.ts` | The mocked API. |
-| `pointerShim.ts` | jsdom has no PointerEvent, and without one `fireEvent.pointer*` builds a bare Event that loses clientX/clientY — so a drag test would drag nowhere. |
-| `render.tsx` | The render helper every component test uses. |
+| `collabLive.ts` | A stand-in for the live channel in component tests (§47): pages subscribe through `useLiveEvents`, and a test plays the server with `emitLive` |
+| `decisions.ts` | The fixture administrator with the Time & decisions permissions added |
+| `environment.ts` | Jsdom, with Node's own abort primitives left in place |
+| `handlers.ts` | The mocked API |
+| `pointerShim.ts` | Jsdom has no PointerEvent, and without one `fireEvent.pointer*` builds a bare Event that loses clientX/clientY — so a drag test would drag nowhere |
+| `render.tsx` | The render helper every component test uses |
 | `server.ts` | Exports `server`. |
 | `setup.ts` | Vitest setup: jest-dom matchers, the MSW server started and reset around every test. |
-| `sources.ts` | The shipped source files, for the tests that assert a rule about *all* of them. |
-| `viewport.ts` | A pretend window width, for the tests that are about a layout. |
+| `sources.ts` | The shipped source files, for the tests that assert a rule about *all* of them |
+| `viewport.ts` | A pretend window width, for the tests that are about a layout |
 
 ## Folders
 
@@ -26,7 +26,7 @@ What every unit test runs on: jsdom setup, the MSW server and the mocked API (`h
 
 ## Tests
 
-`a11y.test.ts`, `docs.test.ts`, `isolation.test.ts`, `stylesheets.test.ts`.
+`a11y.test.ts`, `docs.test.ts`, `fileSize.test.ts`, `isolation.test.ts`, `stylesheets.test.ts`.
 
 ## Entry points and exports
 

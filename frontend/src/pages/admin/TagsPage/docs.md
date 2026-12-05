@@ -6,11 +6,11 @@ The tag vocabulary (§37).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | The tag vocabulary (§37). |
-| `tagColumns.tsx` | The vocabulary's columns; the actions only for a reader who may curate it. |
-| `TagForm.tsx` | Add or change one tag. |
-| `useTagsPage.ts` | The vocabulary, the category in the address, and removing a tag. |
-| `vocabulary.ts` | The categories the manager groups by — `services/tags.CATEGORIES`. |
+| `index.tsx` | The tag vocabulary (§37) |
+| `tagColumns.tsx` | The vocabulary's columns; the actions only for a reader who may curate it |
+| `TagForm.tsx` | Add or change one tag |
+| `useTagsPage.ts` | The vocabulary, the category in the address, and removing a tag |
+| `vocabulary.ts` | The categories the manager groups by — `services/tags.CATEGORIES` |
 
 ## Entry points and exports
 

@@ -32,12 +32,12 @@ One live demo per file, named `<component>.<variant>.tsx`; the showcase renders 
 | `filter-bar.pills.tsx` | Default export `FilterBarPills`. |
 | `form.basic.tsx` | Default export `FormBasic`. |
 | `framework.confirm-action.tsx` | Default export `FrameworkConfirmAction`. |
-| `framework.data-table.tsx` | A stand-in for the server: sorts and pages what it is asked for. |
-| `framework.form-drawer.tsx` | A stand-in for a mutation: the server refuses an unsafe link on its field. |
+| `framework.data-table.tsx` | A stand-in for the server: sorts and pages what it is asked for |
+| `framework.form-drawer.tsx` | A stand-in for a mutation: the server refuses an unsafe link on its field |
 | `framework.formats.tsx` | Default export `FrameworkFormats`. |
 | `framework.gates.tsx` | Default export `FrameworkGates`. |
 | `framework.page-scaffold.tsx` | Default export `FrameworkPageScaffold`. |
-| `framework.query-boundary.tsx` | A stand-in for `useQuery(...)`, so every state can be shown. |
+| `framework.query-boundary.tsx` | A stand-in for `useQuery(...)`, so every state can be shown |
 | `framework.route-guard.tsx` | In the router it wraps the routes it guards: <Route element={<RouteGuard permissions="audit.view" />}> <Route path="admin/audit" element={<AuditExplorerPage />} /> </Route> Here, a route nobody may open, so the… |
 | `framework.url-param.tsx` | Default export `FrameworkUrlParam`. |
 | `glass-panel.basic.tsx` | Default export `GlassPanelBasic`. |

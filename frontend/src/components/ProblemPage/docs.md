@@ -6,15 +6,15 @@ One surface for every way the platform can fail to show a page (§34).
 
 | File | What it is |
 | --- | --- |
-| `artPieces.tsx` | The pieces the problem illustrations are drawn from (see `ProblemArt`). |
-| `failureDetail.ts` | A failure, said in one line a person can read. |
-| `index.tsx` | One surface for every way the platform can fail to show a page (§34). |
-| `parts.tsx` | The correlation id, rendered so it can leave the screen. |
-| `ProblemActions.tsx` | Try again when it could help, always a way home, and the kind's own way forward. |
-| `ProblemArt.tsx` | The illustration beside each problem page — flat, in the product's palette. |
-| `problems.ts` | Every way a page can fail to appear, declared: what happened, what to do next, and whether a retry could help. |
-| `ReconnectPanel.tsx` | The live half of "the platform is not answering": what is happening right now, and that nothing is asked of the reader. |
-| `useReconnect.ts` | Waiting for the platform to come back, so the reader does not have to. |
+| `artPieces.tsx` | The pieces the problem illustrations are drawn from (see `ProblemArt`) |
+| `failureDetail.ts` | A failure, said in one line a person can read |
+| `index.tsx` | One surface for every way the platform can fail to show a page (§34) |
+| `parts.tsx` | The correlation id, rendered so it can leave the screen |
+| `ProblemActions.tsx` | Try again when it could help, always a way home, and the kind's own way forward |
+| `ProblemArt.tsx` | The illustration beside each problem page — flat, in the product's palette |
+| `problems.ts` | Every way a page can fail to appear, declared: what happened, what to do next, and whether a retry could help |
+| `ReconnectPanel.tsx` | The live half of "the platform is not answering": what is happening right now, and that nothing is asked of the reader |
+| `useReconnect.ts` | Waiting for the platform to come back, so the reader does not have to |
 
 ## Tests
 

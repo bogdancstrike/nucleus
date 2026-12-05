@@ -6,21 +6,21 @@ The components more than one page uses. Single files here are the product-wide p
 
 | File | What it is |
 | --- | --- |
-| `AutoRefresh.tsx` | "Refreshed a minute ago", and how often to do it again (§53). |
-| `ChartCard.tsx` | A chart that can always be read as a table. |
-| `CollapseAllToggle.tsx` | One small control that folds or unfolds every section of a side menu. |
-| `EdgeTag.tsx` | A chip whose colour is *data*, drawn so the label stays readable (§55). |
-| `EmptyState.tsx` | The state a data view spends more time in than anyone expects (§34). |
-| `ExportButton.tsx` | "Export" on any list (§30). |
-| `FailureAlert.tsx` | The failure state, once, for every data view that has one (§34, §76). |
-| `HighlightedText.tsx` | Marks where a search term occurs in a value (§6). |
-| `NameModal.tsx` | The plain modal, for a create whose whole decision is one word (§33, §10). |
-| `NxIcon.tsx` | The design's stroke icons (Claude Design "Nucleus app shell"). |
-| `PageHeader.tsx` | One header for every page: title, one line of context, actions on the right. |
-| `PeoplePicker.tsx` | Pick colleagues by name, from the directory rather than from a list of ids. |
-| `PersonAvatar.tsx` | A person's face, or their initials (§64). |
-| `StatCard.tsx` | Whether a movement should read as good news. |
-| `StatusTag.tsx` | A record's state, coloured in a way that can be read (§55, §59). |
+| `AutoRefresh.tsx` | "Refreshed a minute ago", and how often to do it again (§53) |
+| `ChartCard.tsx` | A chart that can always be read as a table |
+| `CollapseAllToggle.tsx` | One small control that folds or unfolds every section of a side menu |
+| `EdgeTag.tsx` | A chip whose colour is *data*, drawn so the label stays readable (§55) |
+| `EmptyState.tsx` | The state a data view spends more time in than anyone expects (§34) |
+| `ExportButton.tsx` | "Export" on any list (§30) |
+| `FailureAlert.tsx` | The failure state, once, for every data view that has one (§34, §76) |
+| `HighlightedText.tsx` | Marks where a search term occurs in a value (§6) |
+| `NameModal.tsx` | The plain modal, for a create whose whole decision is one word (§33, §10) |
+| `NxIcon.tsx` | The design's stroke icons (Claude Design "Nucleus app shell") |
+| `PageHeader.tsx` | One header for every page: title, one line of context, actions on the right |
+| `PeoplePicker.tsx` | Pick colleagues by name, from the directory rather than from a list of ids |
+| `PersonAvatar.tsx` | A person's face, or their initials (§64) |
+| `StatCard.tsx` | Whether a movement should read as good news |
+| `StatusTag.tsx` | A record's state, coloured in a way that can be read (§55, §59) |
 
 ## Folders
 

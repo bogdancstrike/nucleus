@@ -7,8 +7,8 @@ Asking for and reading insights (§43): `useInsightsPage` reads and derives, `mo
 | File | What it is |
 | --- | --- |
 | `index.tsx` | Default export `InsightsPage`. |
-| `model.tsx` | The insights page's scopes. |
-| `useInsightsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `model.tsx` | The insights page's scopes |
+| `useInsightsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

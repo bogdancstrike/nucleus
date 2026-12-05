@@ -2,7 +2,6 @@
 
 import { expect } from "@playwright/test";
 
-
 /** The table's real rows: AntD's empty state is a `tbody tr` too. */
 export function rows(page: import("@playwright/test").Page) {
   return page.getByTestId("jobs-table").locator("tbody tr[data-row-key]");

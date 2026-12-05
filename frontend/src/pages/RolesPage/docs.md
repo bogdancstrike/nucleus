@@ -6,12 +6,12 @@ The permission matrix (§13).
 
 | File | What it is |
 | --- | --- |
-| `CustomRoles.tsx` | The roles this installation added, with the one destructive control on the page. |
-| `index.tsx` | The permission matrix (§13). |
-| `matrix.ts` | Permissions that may not be taken from your own role; the server agrees. |
-| `matrixColumns.tsx` | The permission column, then one column per role. |
-| `RoleActions.tsx` | New role, discard the staged changes, and apply them — confirmed, with their size. |
-| `useRolesPage.ts` | The matrix, the staged toggles (§73: a permission change is seen whole, then confirmed), the folded groups, and saving or removing roles. |
+| `CustomRoles.tsx` | The roles this installation added, with the one destructive control on the page |
+| `index.tsx` | The permission matrix (§13) |
+| `matrix.ts` | Permissions that may not be taken from your own role; the server agrees |
+| `matrixColumns.tsx` | The permission column, then one column per role |
+| `RoleActions.tsx` | New role, discard the staged changes, and apply them — confirmed, with their size |
+| `useRolesPage.ts` | The matrix, the staged toggles (§73: a permission change is seen whole, then confirmed), the folded groups, and saving or removing roles |
 
 ## Entry points and exports
 

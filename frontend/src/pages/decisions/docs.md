@@ -6,10 +6,10 @@ Approvals, SLA policies, time tracking and intake forms: the form list and desig
 
 | File | What it is |
 | --- | --- |
-| `FormDesignerPage.tsx` | The form designer: drag fields in from the palette, drag them into order, map each onto a field of the record it creates, set who can answer and what they are told — and read what came in. |
-| `FormsPage.tsx` | Intake forms: what each one creates, who can answer it, and how it is doing. |
-| `publicEntry.tsx` | `/f/<slug>`, outside the signed-in application. |
-| `PublicFormPage.tsx` | A published intake form, outside the application — the sign-in page's glass, no sidebar, no account needed for a PUBLIC one. |
+| `FormDesignerPage.tsx` | The form designer: drag fields in from the palette, drag them into order, map each onto a field of the record it creates, set who can answer and what they are told — and read what came in |
+| `FormsPage.tsx` | Intake forms: what each one creates, who can answer it, and how it is doing |
+| `publicEntry.tsx` | `/f/<slug>`, outside the signed-in application |
+| `PublicFormPage.tsx` | A published intake form, outside the application — the sign-in page's glass, no sidebar, no account needed for a PUBLIC one |
 
 ## Folders
 

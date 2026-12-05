@@ -7,8 +7,8 @@ The organisation dashboard: KPIs, charts, alerts and activity over a period (§2
 | File | What it is |
 | --- | --- |
 | `index.tsx` | Default export `DashboardPage`. |
-| `model.tsx` | The organisation dashboard's vocabulary: icons, chart shapes, drill-downs, severities, and the width hook. |
-| `useDashboardPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `model.tsx` | The organisation dashboard's vocabulary: icons, chart shapes, drill-downs, severities, and the width hook |
+| `useDashboardPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

@@ -6,11 +6,11 @@ The create and edit form every entity shares (§9).
 
 | File | What it is |
 | --- | --- |
-| `FieldControl.tsx` | How one declared field is drawn. |
-| `fields.ts` | The declaration one control is built from, whichever endpoint published it. |
-| `index.tsx` | The create and edit form every entity shares (§9). |
-| `RecordPicker.tsx` | Pick a record from the dataset a foreign key points at. |
-| `StructuredValue.tsx` | A structured field, edited as the JSON it is. |
+| `FieldControl.tsx` | How one declared field is drawn |
+| `fields.ts` | The declaration one control is built from, whichever endpoint published it |
+| `index.tsx` | The create and edit form every entity shares (§9) |
+| `RecordPicker.tsx` | Pick a record from the dataset a foreign key points at |
+| `StructuredValue.tsx` | A structured field, edited as the JSON it is |
 
 ## Entry points and exports
 

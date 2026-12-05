@@ -6,10 +6,10 @@ Which body draws each widget kind (`registry.tsx`), with the shared fitting, sub
 
 | File | What it is |
 | --- | --- |
-| `Fit.tsx` | A chart as tall as the card has room for. |
-| `registry.tsx` | Which body draws each widget kind (§45). |
-| `subject.ts` | Whether a widget yet knows *what* it is about. |
-| `WidgetError.tsx` | Why this one card is empty, in place. |
+| `Fit.tsx` | A chart as tall as the card has room for |
+| `registry.tsx` | Which body draws each widget kind (§45) |
+| `subject.ts` | Whether a widget yet knows *what* it is about |
+| `WidgetError.tsx` | Why this one card is empty, in place |
 
 ## Folders
 

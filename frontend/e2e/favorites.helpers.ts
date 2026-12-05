@@ -3,7 +3,6 @@
 import { apiAs, namespaced } from "./api";
 import { type Persona } from "./auth";
 
-
 export const OWNER: Persona = "analyst";
 
 /** `/favorites` and `/recents` live beside `/notifications`. */

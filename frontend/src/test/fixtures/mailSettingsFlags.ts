@@ -1,7 +1,5 @@
 /** Mail threads, system settings and feature flags. */
 
-
-
 /**
  * A mailbox (§14–§16).
  *

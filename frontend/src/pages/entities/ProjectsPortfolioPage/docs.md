@@ -6,9 +6,9 @@ Projects as a portfolio table (§7, §48).
 
 | File | What it is |
 | --- | --- |
-| `columns.tsx` | What the derived standing is called, and how loudly. |
-| `index.tsx` | Projects as a portfolio table (§7, §48). |
-| `types.ts` | The fields the list asks for, and the row they come back as. |
+| `columns.tsx` | What the derived standing is called, and how loudly |
+| `index.tsx` | Projects as a portfolio table (§7, §48) |
+| `types.ts` | The fields the list asks for, and the row they come back as |
 
 ## Entry points and exports
 

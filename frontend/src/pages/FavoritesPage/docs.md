@@ -6,12 +6,12 @@
 
 | File | What it is |
 | --- | --- |
-| `BookmarksCard.tsx` | The bookmarks, by kind, in the reader's own order. |
-| `favorites.ts` | What a resource type is called in a sentence. |
-| `index.tsx` | `/favorites` — the things you kept, and the things you happened to visit (§38, §39). |
-| `KindPill.tsx` | A record type as a soft pill with a dot — the design's "Type" cell. |
-| `RecentsCard.tsx` | What the reader opened lately, with a star to keep it. |
-| `useFavoritesPage.tsx` | Favourites' state: the bookmarks and the recent visits, the kind filter, and removing, reordering, starring and clearing. |
+| `BookmarksCard.tsx` | The bookmarks, by kind, in the reader's own order |
+| `favorites.ts` | What a resource type is called in a sentence |
+| `index.tsx` | `/favorites` — the things you kept, and the things you happened to visit (§38, §39) |
+| `KindPill.tsx` | A record type as a soft pill with a dot — the design's "Type" cell |
+| `RecentsCard.tsx` | What the reader opened lately, with a star to keep it |
+| `useFavoritesPage.tsx` | Favourites' state: the bookmarks and the recent visits, the kind filter, and removing, reordering, starring and clearing |
 
 ## Entry points and exports
 

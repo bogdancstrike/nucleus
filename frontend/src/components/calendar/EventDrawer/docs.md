@@ -6,8 +6,8 @@ An event, opened (§19, §36).
 
 | File | What it is |
 | --- | --- |
-| `Attendees.tsx` | Who was invited and what each answered — in words, never only a colour. |
-| `index.tsx` | An event, opened (§19, §36). |
+| `Attendees.tsx` | Who was invited and what each answered — in words, never only a colour |
+| `index.tsx` | An event, opened (§19, §36) |
 
 ## Entry points and exports
 

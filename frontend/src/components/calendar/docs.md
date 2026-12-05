@@ -6,9 +6,9 @@ The calendar's pieces (§19): the month grid, the event drawer and editor (subfo
 
 | File | What it is |
 | --- | --- |
-| `CalendarAside.tsx` | The column beside the calendar (§19): a month to jump through, the invitations waiting on an answer, and the kinds of event as toggles. |
-| `ResponseButtons.tsx` | Answering an invitation (§19, §64). |
-| `weekdays.ts` | Weekday codes, in the order a week runs (§19). |
+| `CalendarAside.tsx` | The column beside the calendar (§19): a month to jump through, the invitations waiting on an answer, and the kinds of event as toggles |
+| `ResponseButtons.tsx` | Answering an invitation (§19, §64) |
+| `weekdays.ts` | Weekday codes, in the order a week runs (§19) |
 
 ## Folders
 

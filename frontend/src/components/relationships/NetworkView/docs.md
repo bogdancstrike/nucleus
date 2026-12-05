@@ -6,10 +6,10 @@ Community analysis over the record graph (§50).
 
 | File | What it is |
 | --- | --- |
-| `ChosenRecord.tsx` | The record the reader clicked, with the two things they can do with it. |
-| `Clusters.tsx` | The clusters, named, with what each is made of and how many links leave it; a row lights it on the graph. |
-| `describe.ts` | One sentence describing the whole picture, for a reader who cannot see it. |
-| `index.tsx` | Community analysis over the record graph (§50). |
+| `ChosenRecord.tsx` | The record the reader clicked, with the two things they can do with it |
+| `Clusters.tsx` | The clusters, named, with what each is made of and how many links leave it; a row lights it on the graph |
+| `describe.ts` | One sentence describing the whole picture, for a reader who cannot see it |
+| `index.tsx` | Community analysis over the record graph (§50) |
 | `NetworkError.tsx` | Exports `NetworkError`. |
 
 ## Entry points and exports

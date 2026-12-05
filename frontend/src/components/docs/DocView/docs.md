@@ -7,11 +7,11 @@ One wiki page, read or edited (§48–49).
 | File | What it is |
 | --- | --- |
 | `AddBlock.tsx` | Exports `AddBlock`. |
-| `DocBody.tsx` | The blocks — drawn, or each with its editor and its rail while editing. |
-| `DocSide.tsx` | The side column: the meeting it notes, its action items, its links and the page facts. |
-| `DocToolbar.tsx` | Where the page sits, whether it is saved, and edit, history, summarise and delete. |
-| `index.tsx` | One wiki page, read or edited (§48–49). |
-| `useDocView.ts` | A wiki page's state: the page, the draft being edited (saved a moment after the last change, refused if somebody else saved first), linking, summarising, turning action items into tasks, and deleting the page. |
+| `DocBody.tsx` | The blocks — drawn, or each with its editor and its rail while editing |
+| `DocSide.tsx` | The side column: the meeting it notes, its action items, its links and the page facts |
+| `DocToolbar.tsx` | Where the page sits, whether it is saved, and edit, history, summarise and delete |
+| `index.tsx` | One wiki page, read or edited (§48–49) |
+| `useDocView.ts` | A wiki page's state: the page, the draft being edited (saved a moment after the last change, refused if somebody else saved first), linking, summarising, turning action items into tasks, and deleting the page |
 
 ## Entry points and exports
 

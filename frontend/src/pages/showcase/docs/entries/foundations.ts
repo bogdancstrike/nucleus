@@ -1,0 +1,182 @@
+/** Showcase entries for the foundations, layout and navigation components. */
+
+import type { DocEntry } from "@/pages/showcase/docs/registry";
+
+export const foundationsEntries: DocEntry[] = [
+  // ── Foundations ─────────────────────────────────────────────────────────
+  {
+    id: "colours",
+    name: "Colour tokens",
+    group: "Foundations",
+    purpose: "Every colour is a CSS custom property that follows light and dark — never a hex in a page.",
+    when: [
+      "Reach for a variable, e.g. `var(--nu-accent)` or `rgba(var(--nu-ink-rgb), 0.06)` for a soft fill.",
+      "A hex outside `src/theme` fails `palette.test.ts`; add a token there instead.",
+    ],
+    demos: [{ id: "tokens.colours", title: "Swatches", note: "Switch the stage to Dark to see the same names resolve differently." }],
+    importLine: 'import { SEMANTIC, SERIES, ACCENT } from "@/theme/tokens";',
+  },
+  {
+    id: "type",
+    name: "Type scale",
+    group: "Foundations",
+    purpose: "One typeface — Inter — from page titles to captions; headings are heavy and tightly tracked.",
+    when: [
+      "Page titles come from PageHeader; the emphasised word is an `<em>` in the accent, upright.",
+      "Numbers that line up (KPIs, tables) use tabular figures.",
+    ],
+    demos: [{ id: "tokens.type", title: "The scale" }],
+    importLine: 'import { FONT } from "@/theme/tokens";',
+  },
+  {
+    id: "shape",
+    name: "Radii & shadows",
+    group: "Foundations",
+    purpose: "Soft corners that grow with the surface, and shadows that lift rather than outline.",
+    when: ["Controls are pills; cards 28; modals 30. A hovered row lifts with `--nu-lift`."],
+    demos: [{ id: "tokens.shape", title: "Radii and elevation" }],
+    importLine: 'import { RADIUS, SHADOW } from "@/theme/tokens";',
+  },
+  {
+    id: "density",
+    name: "Density",
+    group: "Foundations",
+    purpose: "Compact, Normal and Relaxed scale text and controls together, per account.",
+    when: ["Never set a component size to get density — it is the reader's choice, and the theme applies it."],
+    demos: [{ id: "tokens.density", title: "Try each density" }],
+    importLine: 'import { useAppearance } from "@/theme/AppearanceProvider";',
+  },
+  {
+    id: "icons",
+    name: "NxIcon",
+    group: "Foundations",
+    purpose: "The design's stroke icons, drawn at the current text colour.",
+    when: ["Navigation, icon tiles and toolbar glyphs. Click an icon to copy its JSX."],
+    demos: [{ id: "icons.gallery", title: "Icon gallery", note: "Click to copy." }],
+    importLine: 'import { NxIcon, NxLogo } from "@/components/NxIcon";',
+    component: "NxIcon",
+    api: [
+      { name: "name", type: "NxIconName", description: "Which icon — one of the keys of NX_ICONS." },
+      { name: "size", type: "number", default: "18", description: "Width and height in pixels." },
+      { name: "stroke", type: "number", default: "1.9", description: "Stroke width." },
+      { name: "className", type: "string", description: "Extra class on the svg." },
+      { name: "style", type: "CSSProperties", description: "Inline style on the svg." },
+    ],
+  },
+
+  // ── Layout ─────────────────────────────────────────────────────────────
+  {
+    id: "page-header",
+    name: "PageHeader",
+    group: "Layout",
+    purpose: "The one header every page has: title, one line of context, actions on the right.",
+    when: [
+      "At the top of every routed page — exactly once.",
+      "Put one primary action last in `actions`; secondary verbs before it.",
+      "A drill-down's way back is added automatically from `?from=`.",
+    ],
+    demos: [
+      { id: "page-header.basic", title: "List page", note: "Emphasised word, secondary and primary action." },
+      { id: "page-header.detail", title: "Detail page", note: "Back button, status tags beside the title." },
+    ],
+    importLine: 'import { PageHeader } from "@/components/PageHeader";',
+    component: "PageHeader",
+    api: [
+      { name: "title", type: "ReactNode", description: "The page's name. Wrap one word in <em> for the accent." },
+      { name: "subtitle", type: "ReactNode", description: "One line of context: counts, scope, freshness." },
+      { name: "actions", type: "ReactNode", description: "Buttons on the right; the primary one last." },
+      { name: "tag", type: "ReactNode", description: "A status or count that belongs beside the title." },
+      { name: "onBack", type: "() => void", description: "Shows a back button before the title." },
+    ],
+  },
+  {
+    id: "glass",
+    name: "Glass panel",
+    group: "Layout",
+    purpose: "The frosted surface every panel, bar and sheet is built from.",
+    when: ["Use a Card for a titled panel; `.nx-glass` for a bare surface you compose yourself."],
+    demos: [{ id: "glass-panel.basic", title: ".nx-glass and .nx-glass--strong" }],
+    importLine: '<div className="nx-glass">…</div>',
+  },
+  {
+    id: "card",
+    name: "Card",
+    group: "Layout",
+    purpose: "A titled glass panel. Nested cards become soft fills rather than panels on panels.",
+    when: ["Group one subject on a page. Prefer one card with sections over many tiny cards."],
+    demos: [{ id: "card.basic", title: "Card and inner card" }],
+    importLine: 'import { Card } from "antd";',
+  },
+
+  // ── Navigation ─────────────────────────────────────────────────────────
+  {
+    id: "tabs",
+    name: "Tabs",
+    group: "Navigation",
+    purpose: "Switch between views of one subject; keep the chosen tab in the address.",
+    when: ["Pill tabs (`className=\"nx-ad-tabs\"`) under a page header; line tabs inside a card."],
+    demos: [
+      { id: "tabs.pill", title: "Pill tabs" },
+      { id: "tabs.line", title: "Line tabs", note: "With a disabled tab." },
+    ],
+    importLine: 'import { Tabs } from "antd";',
+  },
+  {
+    id: "segmented",
+    name: "Segmented",
+    group: "Navigation",
+    purpose: "Choose one of a few — a period, a view, a mode.",
+    when: ["Two to six options that are all worth seeing. More than that is a Select.", "Never a strip of radio buttons."],
+    demos: [
+      { id: "segmented.basic", title: "Windows", note: "With a disabled option." },
+      { id: "segmented.icons", title: "Icons, small and block" },
+    ],
+    importLine: 'import { Segmented } from "antd";',
+  },
+  {
+    id: "steps",
+    name: "Steps",
+    group: "Navigation",
+    purpose: "Where a wizard is, and what is left.",
+    when: ["A task with an order that cannot be skipped (import, onboarding). Not for tabs."],
+    demos: [
+      { id: "steps.wizard", title: "Wizard", note: "Back and Continue drive it." },
+      { id: "steps.vertical", title: "Vertical with an error" },
+    ],
+    importLine: 'import { Steps } from "antd";',
+  },
+  {
+    id: "dropdown",
+    name: "Dropdown menu",
+    group: "Navigation",
+    purpose: "More actions than fit, behind one control.",
+    when: ["Row actions beyond the first; destructive items last, marked danger."],
+    demos: [{ id: "dropdown.menu", title: "Menu and an icon trigger" }],
+    importLine: 'import { Dropdown } from "antd";',
+  },
+  {
+    id: "collapse-all",
+    name: "CollapseAllToggle",
+    group: "Navigation",
+    purpose: "One control that folds or unfolds every section of a side menu.",
+    when: ["At the end of the heading row of any side menu with collapsible sections. The menu owns which are open."],
+    demos: [{ id: "collapse-all.basic", title: "A menu's heading row" }],
+    importLine: 'import { CollapseAllToggle } from "@/components/CollapseAllToggle";',
+    component: "CollapseAllToggle",
+    api: [
+      { name: "allCollapsed", type: "boolean", description: "True when every section is folded; the button then offers to unfold." },
+      { name: "onToggle", type: "(collapse: boolean) => void", description: "Fold or unfold them all." },
+      { name: "label", type: "string", default: '"sections"', description: "What the sections are called, for the accessible name." },
+      { name: "className", type: "string", description: "Extra class." },
+    ],
+  },
+  {
+    id: "pagination",
+    name: "Pagination",
+    group: "Navigation",
+    purpose: "Pages of a server-side list; the active page is an ink pill.",
+    when: ["Under every table that pages on the server. The total counts the whole dataset."],
+    demos: [{ id: "pagination.basic", title: "Full and simple" }],
+    importLine: 'import { Pagination } from "antd";',
+  },
+];

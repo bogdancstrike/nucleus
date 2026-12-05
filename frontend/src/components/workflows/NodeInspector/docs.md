@@ -6,12 +6,12 @@ The selected step, edited (§49).
 
 | File | What it is |
 | --- | --- |
-| `actionEditors.tsx` | The settings of each action kind — a registry from kind to editor, the inspector's half of the node-type registry in `graph/nodeTypes.ts`. |
-| `Field.tsx` | A one-line text setting, with the placeholders the wording may use. |
-| `index.tsx` | The selected step, edited (§49). |
-| `NextSteps.tsx` | One picker per output: everything the canvas does by dragging a wire, without a pointer. |
-| `TriggerFields.tsx` | What starts the workflow: the event, the dataset, and the event's own settings. |
-| `types.ts` | What every step editor is handed: the step's data, the setter, and the catalogues it picks from. |
+| `actionEditors.tsx` | The settings of each action kind — a registry from kind to editor, the inspector's half of the node-type registry in `graph/nodeTypes.ts` |
+| `Field.tsx` | A one-line text setting, with the placeholders the wording may use |
+| `index.tsx` | The selected step, edited (§49) |
+| `NextSteps.tsx` | One picker per output: everything the canvas does by dragging a wire, without a pointer |
+| `TriggerFields.tsx` | What starts the workflow: the event, the dataset, and the event's own settings |
+| `types.ts` | What every step editor is handed: the step's data, the setter, and the catalogues it picks from |
 
 ## Entry points and exports
 

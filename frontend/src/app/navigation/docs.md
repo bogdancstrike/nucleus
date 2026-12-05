@@ -6,10 +6,10 @@ The navigation (§1): the menu as data (`navGroups.tsx`), its types, and the hel
 
 | File | What it is |
 | --- | --- |
-| `index.ts` | The navigation (§1): the menu as data (`navGroups.tsx`), its types, and the helpers that resolve a path against it (`navPaths.ts`). |
-| `navGroups.tsx` | The menu, in order: each group and the pages under it (§1). |
-| `navPaths.ts` | Flattened, for resolving the selected key and for the command palette. |
-| `types.ts` | The navigation, grouped by what somebody came here to do rather than by the data model (§1). |
+| `index.ts` | The navigation (§1): the menu as data (`navGroups.tsx`), its types, and the helpers that resolve a path against it (`navPaths.ts`) |
+| `navGroups.tsx` | The menu, in order: each group and the pages under it (§1) |
+| `navPaths.ts` | Flattened, for resolving the selected key and for the command palette |
+| `types.ts` | The navigation, grouped by what somebody came here to do rather than by the data model (§1) |
 
 ## Entry points and exports
 

@@ -7,17 +7,17 @@ One component per insight node type — KPI, chart, comparison, table, list, ran
 | File | What it is |
 | --- | --- |
 | `Chart.tsx` | Exports `Chart`. |
-| `chartKinds.ts` | ECharts options for the charts beyond bar/line/area/pie (§43). |
+| `chartKinds.ts` | ECharts options for the charts beyond bar/line/area/pie (§43) |
 | `chartOption.ts` | Exports `chartOption`. |
 | `Comparison.tsx` | Exports `Comparison`. |
 | `DataList.tsx` | Exports `DataList`. |
 | `DataTable.tsx` | Exports `DataTable`. |
 | `Kpi.tsx` | Exports `Kpi`. |
-| `MapBlock.tsx` | The `map` node: pins numbered by rank (largest first, as the server sorts them), and beside the map the top places with their values — a map alone cannot be read for "how much". |
-| `PlaceMap.tsx` | Places on a real map (Leaflet over OpenStreetMap tiles). |
+| `MapBlock.tsx` | The `map` node: pins numbered by rank (largest first, as the server sorts them), and beside the map the top places with their values — a map alone cannot be read for "how much" |
+| `PlaceMap.tsx` | Places on a real map (Leaflet over OpenStreetMap tiles) |
 | `ProgressBlock.tsx` | Exports `ProgressBlock`. |
-| `Rankings.tsx` | Ranked categories, first place marked. |
-| `Scalars.tsx` | A dial for a share of a known total; a bullet for actual against target. |
+| `Rankings.tsx` | Ranked categories, first place marked |
+| `Scalars.tsx` | A dial for a share of a known total; a bullet for actual against target |
 | `TimelineBlock.tsx` | Exports `TimelineBlock`. |
 
 ## Entry points and exports

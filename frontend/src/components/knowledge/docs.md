@@ -6,12 +6,12 @@ Document collections (§44): the ask panel with cited answers, the documents pan
 
 | File | What it is |
 | --- | --- |
-| `AskPanel.tsx` | The conversation with one collection (§44): a question, an answer whose every claim carries a numbered citation, and the sources listed beneath it. |
-| `CollectionModal.tsx` | The colours a collection may wear — the design's series inks. |
-| `DocumentsPanel.tsx` | The files of one collection (§44): drop several at once, watch each one upload (cancel or retry it), then watch it being read — queued, reading, splitting, indexing, ready — or see why it failed and read it again. |
-| `MiniMarkdown.tsx` | The small Markdown a model writes — paragraphs, bullet and numbered lists, headings, **bold**, _italic_ and `code` — rendered as React elements (§43, §44). |
-| `passage.tsx` | A text file's body with the cited passage marked (§44). |
-| `PdfPageHighlight.tsx` | One page of a PDF, drawn with pdf.js, with the cited passage marked (§44). |
+| `AskPanel.tsx` | The conversation with one collection (§44): a question, an answer whose every claim carries a numbered citation, and the sources listed beneath it |
+| `CollectionModal.tsx` | The colours a collection may wear — the design's series inks |
+| `DocumentsPanel.tsx` | The files of one collection (§44): drop several at once, watch each one upload (cancel or retry it), then watch it being read — queued, reading, splitting, indexing, ready — or see why it failed and read it again |
+| `MiniMarkdown.tsx` | The small Markdown a model writes — paragraphs, bullet and numbered lists, headings, **bold**, _italic_ and `code` — rendered as React elements (§43, §44) |
+| `passage.tsx` | A text file's body with the cited passage marked (§44) |
+| `PdfPageHighlight.tsx` | One page of a PDF, drawn with pdf.js, with the cited passage marked (§44) |
 
 ## Folders
 

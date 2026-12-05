@@ -232,7 +232,6 @@ test.describe("what the six pages share", () => {
   });
 });
 
-
 test.describe("every one of the six lists is legible and keyboard-reachable", () => {
   /**
    * The audit none of these pages had (§55, §56, §59).

@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `CommentThread.tsx` | The conversation on a record (§36, §47). |
+| `CommentThread.tsx` | The conversation on a record (§36, §47) |
 
 ## Entry points and exports
 

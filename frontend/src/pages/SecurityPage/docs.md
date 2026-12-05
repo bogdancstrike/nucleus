@@ -6,15 +6,15 @@
 
 | File | What it is |
 | --- | --- |
-| `EventsCard.tsx` | What the platform noticed about the account. |
-| `historyColumns.tsx` | Who signed in, or tried to, and from where. |
-| `index.tsx` | `/settings/security` — your own sessions, sign-ins and warnings (§41). |
-| `SecurityActions.tsx` | Refresh, and sign out every other device. |
-| `securityCopy.ts` | The sentence the page opens with. |
-| `sessionColumns.tsx` | The device, where from, its state and when it was last seen. |
-| `SessionsCard.tsx` | Every session on the account, this one marked. |
-| `SignInsCard.tsx` | The account's sign-ins, with a filter for the failures. |
-| `useSecurityPage.ts` | The overview, sessions, sign-ins and events, and what the reader can do about them. |
+| `EventsCard.tsx` | What the platform noticed about the account |
+| `historyColumns.tsx` | Who signed in, or tried to, and from where |
+| `index.tsx` | `/settings/security` — your own sessions, sign-ins and warnings (§41) |
+| `SecurityActions.tsx` | Refresh, and sign out every other device |
+| `securityCopy.ts` | The sentence the page opens with |
+| `sessionColumns.tsx` | The device, where from, its state and when it was last seen |
+| `SessionsCard.tsx` | Every session on the account, this one marked |
+| `SignInsCard.tsx` | The account's sign-ins, with a filter for the failures |
+| `useSecurityPage.ts` | The overview, sessions, sign-ins and events, and what the reader can do about them |
 
 ## Entry points and exports
 

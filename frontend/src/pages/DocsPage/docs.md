@@ -6,11 +6,11 @@
 
 | File | What it is |
 | --- | --- |
-| `DocsHome.tsx` | The spaces are still being read: their tiles' places are held. |
-| `DocsRail.tsx` | The space picker, search, the page tree and New page. |
-| `index.tsx` | `/docs` and `/docs/<page>` — the wiki (§48–49). |
+| `DocsHome.tsx` | The spaces are still being read: their tiles' places are held |
+| `DocsRail.tsx` | The space picker, search, the page tree and New page |
+| `index.tsx` | `/docs` and `/docs/<page>` — the wiki (§48–49) |
 | `NewSpaceModal.tsx` | Exports `NewSpaceModal`. |
-| `useDocsPage.tsx` | The wiki's state: the open page and space, the tree, recent pages and search results, moving a page, and the palette commands. |
+| `useDocsPage.tsx` | The wiki's state: the open page and space, the tree, recent pages and search results, moving a page, and the palette commands |
 
 ## Entry points and exports
 

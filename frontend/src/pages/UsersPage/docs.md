@@ -6,10 +6,10 @@ The people directory (§12).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | The people directory (§12). |
-| `userColumns.tsx` | Who they are, what they may do, whether the account is live, and when it was last used. |
-| `UserFilters.tsx` | `SUSPENDED` → "Suspended", for the quick-filter chips. |
-| `useUsersPage.ts` | The directory's page, sort and filters in the address, the debounced search, and the read. |
+| `index.tsx` | The people directory (§12) |
+| `userColumns.tsx` | Who they are, what they may do, whether the account is live, and when it was last used |
+| `UserFilters.tsx` | `SUSPENDED` → "Suspended", for the quick-filter chips |
+| `useUsersPage.ts` | The directory's page, sort and filters in the address, the debounced search, and the read |
 
 ## Entry points and exports
 

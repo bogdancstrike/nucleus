@@ -6,10 +6,10 @@ The chart builder's sections: header, the question side, the preview, and a gall
 
 | File | What it is |
 | --- | --- |
-| `BuilderHeader.tsx` | The title and the save actions. |
-| `BuilderPreview.tsx` | The chosen picture, as large as the window allows, and on request in both themes. |
-| `BuilderSide.tsx` | The question and the pictures it can be drawn as. |
-| `Thumbnail.tsx` | One kind in the gallery: the picture, its name, and why it is unavailable. |
+| `BuilderHeader.tsx` | The title and the save actions |
+| `BuilderPreview.tsx` | The chosen picture, as large as the window allows, and on request in both themes |
+| `BuilderSide.tsx` | The question and the pictures it can be drawn as |
+| `Thumbnail.tsx` | One kind in the gallery: the picture, its name, and why it is unavailable |
 
 ## Entry points and exports
 

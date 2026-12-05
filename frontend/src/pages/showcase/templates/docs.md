@@ -6,11 +6,11 @@ The page layouts this template offers, and which pages use each (§61).
 
 | File | What it is |
 | --- | --- |
-| `collectionLayouts.ts` | Lists, split views, matrices, boards and grids: pages that show many things. |
-| `edgeLayouts.ts` | The problem page and the redirect: what a route is when it is not a page. |
-| `index.ts` | The page layouts this template offers, and which pages use each (§61). |
-| `types.ts` | One region of a layout's wireframe. |
-| `workLayouts.ts` | Wizards, builders, canvases, search, settings, records, consoles, findings and indexes: pages that do one thing. |
+| `collectionLayouts.ts` | Lists, split views, matrices, boards and grids: pages that show many things |
+| `edgeLayouts.ts` | The problem page and the redirect: what a route is when it is not a page |
+| `index.ts` | The page layouts this template offers, and which pages use each (§61) |
+| `types.ts` | One region of a layout's wireframe |
+| `workLayouts.ts` | Wizards, builders, canvases, search, settings, records, consoles, findings and indexes: pages that do one thing |
 
 ## Entry points and exports
 

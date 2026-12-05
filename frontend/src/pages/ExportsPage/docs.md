@@ -6,13 +6,13 @@
 
 | File | What it is |
 | --- | --- |
-| `exportColumns.tsx` | What a row is and where it stands — the columns that act on nothing. |
-| `exportCopy.ts` | How often to look again while something is still being produced. |
-| `ExportDetail.tsx` | One export, in full. |
-| `index.tsx` | `/exports` — the exports you asked for, and the files they became (§30). |
-| `NewExportDrawer.tsx` | Ask for an export: a dataset and a format, with the count answered before anything is queued. |
-| `useExportMutations.ts` | Queue the composed export, ask for one again, discard one, or fetch its file. |
-| `useExportsPage.ts` | The exports, the open one and the filter in the address, the new-export choices, and what is done to a row. |
+| `exportColumns.tsx` | What a row is and where it stands — the columns that act on nothing |
+| `exportCopy.ts` | How often to look again while something is still being produced |
+| `ExportDetail.tsx` | One export, in full |
+| `index.tsx` | `/exports` — the exports you asked for, and the files they became (§30) |
+| `NewExportDrawer.tsx` | Ask for an export: a dataset and a format, with the count answered before anything is queued |
+| `useExportMutations.ts` | Queue the composed export, ask for one again, discard one, or fetch its file |
+| `useExportsPage.ts` | The exports, the open one and the filter in the address, the new-export choices, and what is done to a row |
 
 ## Entry points and exports
 

@@ -6,10 +6,10 @@ A role of this installation's own (§13, §10).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | A role of this installation's own (§13, §10). |
-| `PermissionPicker.tsx` | The role the set was copied from, while it has not been changed. |
-| `roleCode.ts` | The code a name produces. |
-| `RoleIdentityFields.tsx` | Starting from another role resets any adjusted permissions. |
+| `index.tsx` | A role of this installation's own (§13, §10) |
+| `PermissionPicker.tsx` | The role the set was copied from, while it has not been changed |
+| `roleCode.ts` | The code a name produces |
+| `RoleIdentityFields.tsx` | Starting from another role resets any adjusted permissions |
 
 ## Entry points and exports
 

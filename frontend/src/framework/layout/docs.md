@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `PageScaffold.tsx` | The page's name. |
+| `PageScaffold.tsx` | The page's name |
 
 ## Tests
 

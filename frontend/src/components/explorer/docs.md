@@ -6,16 +6,17 @@ Searching any dataset (§4): the condition builder and its tree, simple and adva
 
 | File | What it is |
 | --- | --- |
-| `AdvancedQueryBuilder.tsx` | The nested condition editor of §4 — `CONDITION AND ( CONDITION OR … )`. |
-| `ConditionChips.tsx` | The question on screen, read back as a row of chips (§4, §69). |
-| `ExplorerSearch.tsx` | The explorer's search box: this dataset, and everywhere else (§4, §32). |
-| `queryBuilderConfig.ts` | The bridge between the backend field catalogue and the query builder. |
-| `queryTree.ts` | Plain-JSON operations on a query-builder tree. |
-| `RecordContent.tsx` | Read long-form text as prose and structured attributes as labelled values. |
-| `RecordPreview.tsx` | Fetch a complete record beside its search results (§64). |
-| `RecordReadError.tsx` | A record or its relationships, when the read failed (§34). |
-| `RecordRelations.tsx` | What is attached to one record — as a picture, and as a list (§50, §64). |
-| `SimpleSearch.tsx` | One box across every searchable field, with what you asked before (§4). |
+| `AdvancedQueryBuilder.tsx` | The nested condition editor of §4 — `CONDITION AND ( CONDITION OR … )` |
+| `ConditionChips.tsx` | The question on screen, read back as a row of chips (§4, §69) |
+| `ExplorerSearch.tsx` | The explorer's search box: this dataset, and everywhere else (§4, §32) |
+| `queryBuilderConfig.ts` | The bridge between the backend field catalogue and the query builder |
+| `queryBuilderOperators.ts` | How the platform's filter operators map onto the query builder's, per field kind |
+| `queryTree.ts` | Plain-JSON operations on a query-builder tree |
+| `RecordContent.tsx` | Read long-form text as prose and structured attributes as labelled values |
+| `RecordPreview.tsx` | Fetch a complete record beside its search results (§64) |
+| `RecordReadError.tsx` | A record or its relationships, when the read failed (§34) |
+| `RecordRelations.tsx` | What is attached to one record — as a picture, and as a list (§50, §64) |
+| `SimpleSearch.tsx` | One box across every searchable field, with what you asked before (§4) |
 
 ## Folders
 
@@ -35,7 +36,8 @@ Searching any dataset (§4): the condition builder and its tree, simple and adva
 - `AdvancedQueryBuilder.tsx` — `AdvancedQueryBuilder`
 - `ConditionChips.tsx` — `ConditionChips`
 - `ExplorerSearch.tsx` — `ExplorerSearch`
-- `queryBuilderConfig.ts` — `BUILDER_TYPE`, `builderOperator`, `builderOperators`, `queryBuilderConfig`
+- `queryBuilderConfig.ts` — `queryBuilderConfig`, `BUILDER_TYPE`, `builderOperator`, `builderOperators`
+- `queryBuilderOperators.ts` — `BUILDER_TYPE`, `PRESENCE_AS_EMPTY`, `PRESENCE_AS_NULL`, `EQUALITY`, `ORDERING`, `MEMBERSHIP`, `OPERATOR_BY_TYPE`, `builderOperator`…
 - `queryTree.ts` — `QueryNode`, `emptyTree`, `isEmptyTree`, `countRules`, `duplicateNode`
 - `RecordContent.tsx` — `RecordContent`
 - `RecordPreview.tsx` — `RecordPreview`

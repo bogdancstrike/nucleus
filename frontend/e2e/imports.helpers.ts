@@ -4,7 +4,6 @@ import { expect } from "@playwright/test";
 import { apiAs, endpoint, namespaced } from "./api";
 import { type Persona } from "./auth";
 
-
 export const OWNER: Persona = "manager";
 
 /** `/imports` lives beside `/notifications`, so it takes `namespaced`. */

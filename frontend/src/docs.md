@@ -6,8 +6,8 @@ The React single-page application: `main.tsx` mounts it, `App.tsx` routes every 
 
 | File | What it is |
 | --- | --- |
-| `App.tsx` | The application: every page inside the shell. |
-| `config.ts` | Build-time constants. |
+| `App.tsx` | The application: every page inside the shell |
+| `config.ts` | Build-time constants |
 | `main.tsx` | The entry point: mounts `App` with its providers into `#root`. |
 | `vite-env.d.ts` | Type declarations for the build. |
 

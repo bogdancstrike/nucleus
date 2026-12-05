@@ -6,8 +6,8 @@ The details step and the review step of `CreateDashboardWizard`.
 
 | File | What it is |
 | --- | --- |
-| `DetailsStep.tsx` | Step one: what the dashboard is called, what it is for, and who sees it. |
-| `ReviewStep.tsx` | The last step: what will be made, before it is. |
+| `DetailsStep.tsx` | Step one: what the dashboard is called, what it is for, and who sees it |
+| `ReviewStep.tsx` | The last step: what will be made, before it is |
 
 ## Entry points and exports
 

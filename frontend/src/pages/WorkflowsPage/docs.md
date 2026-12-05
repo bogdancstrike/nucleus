@@ -6,10 +6,10 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/workflows` — condition → action automation (§49). |
-| `ruleColumns.tsx` | What a rule watches, how loud it is, what it does, how quiet it stays, and whether it works. |
-| `ruleCopy.ts` | How a rule is doing, in words. |
-| `useWorkflowsPage.ts` | The automations, the open one in the address, and switching, rehearsing, withdrawing and building one. |
+| `index.tsx` | `/workflows` — condition → action automation (§49) |
+| `ruleColumns.tsx` | What a rule watches, how loud it is, what it does, how quiet it stays, and whether it works |
+| `ruleCopy.ts` | How a rule is doing, in words |
+| `useWorkflowsPage.ts` | The automations, the open one in the address, and switching, rehearsing, withdrawing and building one |
 
 ## Entry points and exports
 

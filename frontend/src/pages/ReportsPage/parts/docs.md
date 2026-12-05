@@ -6,9 +6,9 @@ The saved-report list, the chosen report's detail and the header.
 
 | File | What it is |
 | --- | --- |
-| `ReportDetail.tsx` | The chosen report, answered: its picture, its table, its actions. |
-| `ReportList.tsx` | The saved reports, one row each, searchable. |
-| `ReportsHeader.tsx` | The title, the counts and the build action. |
+| `ReportDetail.tsx` | The chosen report, answered: its picture, its table, its actions |
+| `ReportList.tsx` | The saved reports, one row each, searchable |
+| `ReportsHeader.tsx` | The title, the counts and the build action |
 
 ## Entry points and exports
 

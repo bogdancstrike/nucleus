@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Settings pages (preferences, security) — a rail and one column of cards
+   ═══════════════════════════════════════════════════════════════════════ */
+.nx-fd-settings { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
+.nx-fd-setnav {
+  position: sticky; top: 0; border-radius: 28px; padding: 8px; display: flex; flex-direction: column; gap: 2px;
+  animation: nxRise 0.6s var(--nx-ease) both;
+}
+.nx-fd-setnav a {
+  height: 42px; padding: 0 14px; border-radius: 21px; display: flex; align-items: center;
+  font-size: 14px; font-weight: 500; color: var(--nu-text-secondary); transition: background 0.15s ease;
+}
+.nx-fd-setnav a:hover { background: rgba(var(--nu-ink-rgb), 0.05); color: var(--nu-text); }
+.nx-fd-setnav a.is-on { background: var(--nu-raised); color: var(--nu-text); font-weight: 700; box-shadow: var(--nu-lift); }
+.nx-fd-setcol.nu-prefs, .nx-fd-setcol { columns: auto !important; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.nx-fd-setcol > * { margin-bottom: 0 !important; }
+.nx-fd-setcol .ant-card { scroll-margin-top: 16px; }
+.nx-fd-setcol .ant-card-head { padding: 8px 24px 0; min-height: 56px; }
+.nx-fd-setcol .ant-card-head-title { font-size: 16px; }
+.nx-fd-setcol .ant-card-body { padding: 4px 24px 18px; }
+.nx-fd-setcol .ant-space-vertical { gap: 0 !important; }
+.nx-fd-setcol .nu-setting { align-items: center; padding: 16px 0; border-bottom: 0; flex-wrap: nowrap; }
+.nx-fd-setcol .ant-space-item + .ant-space-item > .nu-setting,
+.nx-fd-setcol .ant-space-item + .ant-space-item > * { border-top: 1px solid rgba(var(--nu-ink-rgb), 0.07); }
+.nx-fd-setcol .nu-setting-text { max-width: 58%; }
+.nx-fd-setcol .nu-setting-text > .ant-typography:first-child { font-size: 14px; }
+.nx-fd-setcol .nu-setting-hint { font-size: 12.5px; }
+.nx-fd-setcol .nu-setting-control .ant-segmented { border-radius: 22px; }
+.nx-fd-setcol .nu-setting-control .ant-segmented-item { border-radius: 19px; }
+.nx-fd-setcol .nu-setting-control .ant-select { min-width: 200px; }
+.nx-app--tablet .nx-fd-settings { grid-template-columns: 200px minmax(0, 1fr); }
+.nx-app--phone .nx-fd-settings { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.nx-app--phone .nx-fd-setnav {
+  position: sticky; top: 0; z-index: 4; flex-direction: row; overflow-x: auto; scrollbar-width: none; border-radius: 26px; padding: 6px;
+}
+.nx-app--phone .nx-fd-setnav a { flex: none; height: 40px; white-space: nowrap; }
+.nx-app--phone .nx-fd-setcol .ant-card-head, .nx-app--phone .nx-fd-setcol .ant-card-body { padding-inline: 16px; }
+.nx-app--phone .nx-fd-setcol .nu-setting { flex-direction: column; align-items: flex-start !important; gap: 10px; text-align: left; }
+.nx-app--phone .nx-fd-setcol .nu-setting-text { align-items: flex-start; text-align: left; }
+.nx-app--phone .nx-fd-setcol .nu-setting-text { max-width: none; flex: 1 1 100%; }
+.nx-app--phone .nx-fd-setcol .nu-setting-control { max-width: 100%; overflow-x: auto; }
+.nx-fd-sec .nx-fd-setcol .ant-card-body { padding: 4px 14px 14px; }
+.nx-fd-sec .nu-sec-headline { margin: 0; }
+.nx-fd-sec .nu-sec-agent { display: block; max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.nx-fd-sec .nu-sec-ip { white-space: nowrap; font-family: var(--nu-font-mono); font-size: 12.5px; }
+.nx-fd-sec .nu-sec-where { display: flex; flex-direction: column; white-space: nowrap; }
+.nx-fd-sec .ant-table-tbody > tr:first-child > td { background: var(--nu-raised); }
+.nx-app--phone .nx-fd-sec .nu-sec-agent { max-width: 200px; }
+
+.nx-app--phone .nx-fd-explore { gap: 12px; }
+.nx-app--phone .nx-fd-bar.is-start { padding: 16px; gap: 12px; }
+.nx-app--phone .nx-fd-bar-row { flex-wrap: wrap; }
+.nx-app--phone .nx-fd-q { flex: 1 1 100%; order: -1; }
+.nx-app--phone .nx-fd-go.ant-btn { flex: 1 1 auto; height: 48px; }
+.nx-app--phone .nx-fd-bar.is-start .nx-fd-rulesbtn.ant-btn { height: 48px; }
+.nx-app--phone .nx-fd-try { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.nx-app--phone .nx-fd-quick { flex-wrap: nowrap; overflow-x: auto; max-height: none; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+.nx-app--phone .nx-fd-quickgroup { flex-wrap: nowrap; }
+.nx-app--phone .nx-fd-results { padding: 10px 8px; border-radius: 24px; }
+.nx-app--phone .nx-fd-restools { width: 100%; }
+.nx-app--phone .nx-fd-sort { flex: 1 1 140px; }
+.nx-app--phone .nx-fd-chips { padding: 0; }
+.nx-app--phone .nx-fd-chiprule { white-space: normal; height: auto; min-height: 34px; }
+.nx-app--phone .nx-fd-explore--results .nu-page-actions .ant-btn-default { width: 44px; padding: 0; }
+.nx-app--phone .nx-fd-explore--results .nu-page-actions .ant-btn-default > span:not(.ant-btn-icon) { display: none; }
+.nx-fd-advbody .ant-collapse-ghost > .ant-collapse-item > .ant-collapse-header { background: transparent; }
+.nx-fd-advbody .nu-advanced-help { background: transparent !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Problem pages — one glass card, the orbit and the code
+   ═══════════════════════════════════════════════════════════════════════ */
+.nx-fd-problem-wrap { display: flex; justify-content: center; align-items: center; min-height: 70vh; padding: 24px 0; }
+.nx-fd-problem {
+  width: 100%; max-width: 560px; box-sizing: border-box; border-radius: 24px; padding: 40px 40px 28px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+  animation: nxRise 0.6s var(--nx-ease) both;
+}
+.nx-fd-problem-mark { width: 104px; height: 104px; color: var(--nu-accent); margin-bottom: -4px; }
+.nx-fd-problem-code { font: 700 38px var(--nu-font); letter-spacing: -0.04em; fill: var(--nu-accent); }
+.nx-fd-problem-title { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; color: var(--nu-text); text-wrap: balance; }
+.nx-fd-problem-text.nu-problem-text { text-align: center; max-width: 30em; color: var(--nu-text-secondary); font-size: 14px; line-height: 1.6; }
+.nx-fd-problem-text p { margin: 0 0 4px; }
+.nx-fd-problem-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.nx-fd-problem-actions .ant-btn { height: 40px; padding-inline: 20px; border-radius: 20px; font-size: 14px; }
+.nx-fd-problem-actions .ant-btn-default { background: rgba(var(--nu-ink-rgb), 0.06) !important; border-color: transparent !important; }
+.nx-fd-problem-where { font: 12px var(--nu-font-mono); color: var(--nu-text-tertiary); }
+.nx-fd-problem .nu-problem-ref { justify-content: center; flex-wrap: wrap; max-width: 100%; }
+.nx-fd-problem .nu-problem-ref code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
+/* The live reconnect line on the "not answering" page. */
+.nx-reconnect {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 400px; box-sizing: border-box;
+  padding: 10px 10px 10px 14px; border-radius: 14px; text-align: left;
+  background: rgba(var(--nu-ink-rgb), 0.04); border: 1px solid rgba(var(--nu-ink-rgb), 0.08);
+}
+.nx-reconnect-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.35; }
+.nx-reconnect-text strong { font-size: 13px; font-weight: 600; color: var(--nu-text); }
+.nx-reconnect-text span { font-size: 12px; color: var(--nu-text-tertiary); font-variant-numeric: tabular-nums; }
+.nx-reconnect-dot { position: relative; width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--nu-warning, #d97706); }
+.nx-reconnect-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid currentColor;
+  color: var(--nu-warning, #d97706); opacity: 0; animation: nxPing 1.6s ease-out infinite;
+}
+.nx-reconnect.is-checking .nx-reconnect-dot { background: var(--nu-accent); }
+.nx-reconnect.is-checking .nx-reconnect-dot::after { color: var(--nu-accent); }
+.nx-reconnect.is-back .nx-reconnect-dot { background: var(--nu-success, #16a34a); }
+.nx-reconnect.is-back .nx-reconnect-dot::after { animation: none; }
+@keyframes nxPing { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-reconnect-dot::after { animation: none; } }
+.nx-fd-problem-details { width: 100%; max-width: 400px; font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-fd-problem-details summary { cursor: pointer; list-style-position: inside; }
+.nx-fd-problem-details .nu-problem-detail {
+  margin-top: 6px; padding: 8px 10px; border-radius: 8px; text-align: left; overflow-wrap: anywhere;
+  font: 12px var(--nu-font-mono); background: rgba(var(--nu-ink-rgb), 0.04);
+}
+.nx-app--phone .nx-fd-problem-wrap { min-height: 60vh; padding: 8px 0; }
+.nx-app--phone .nx-fd-problem { padding: 32px 20px 26px; border-radius: 28px; }
+.nx-app--phone .nx-fd-problem-title { font-size: 24px; }
+.nx-app--phone .nx-fd-problem-actions { flex-direction: column; width: 100%; }
+.nx-app--phone .nx-fd-problem-actions > *, .nx-app--phone .nx-fd-problem-actions .ant-btn { width: 100%; }
+
+
+/* ── explorer: one slim toolbar (Rules · search · Search) ───────────── */
+.nx-fd-bar.nx-fd-slim { padding: 8px; gap: 6px; border-radius: 26px; }
+.nx-fd-slim .nx-fd-bar-row { gap: 8px; }
+.nx-fd-slim .nx-fd-rulesbtn.ant-btn { height: 44px; border-radius: 22px; padding-inline: 16px; flex: none; max-width: 46%; }
+.nx-fd-slim .nx-fd-rulesbtn .nx-fd-rulesds { font-weight: 700; }
+.nx-fd-slim .nx-fd-rulesbtn .nx-fd-rulesn { font-weight: 500; color: inherit; opacity: 0.8; margin-left: 4px; }
+.nx-fd-slim .nx-fd-go.ant-btn { height: 44px; border-radius: 22px; padding-inline: 18px; font-size: 14px; flex: none; }
+.nx-fd-try--slim { gap: 6px; padding: 0 6px 2px; flex-wrap: nowrap; overflow: hidden; }
+.nx-fd-try--slim .nx-fd-eyebrow { font-size: 10px; }
+.nx-fd-try--slim .nx-fd-trychip { height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; color: var(--nu-text-tertiary); background: rgba(var(--nu-ink-rgb), 0.045); }
+.nx-app--phone .nx-fd-slim .nx-fd-bar-row { flex-wrap: wrap; }
+.nx-app--phone .nx-fd-slim .nx-fd-q { order: -1; flex: 1 1 100%; }
+.nx-app--phone .nx-fd-slim .nx-fd-rulesbtn.ant-btn { flex: 1 1 auto; max-width: none; }
+.nx-app--phone .nx-fd-try--slim { overflow-x: auto; scrollbar-width: none; }
+
+/* ── profile tabs: the nav has no rectangle behind its rounded pill ──── */
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav,
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-wrap,
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-operations {
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::before,
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::after { display: none !important; }
+
+/* ── profile tab content ─────────────────────────────────────────────── */
+.nx-fd-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.nx-fd-pcard .ant-card-body { padding: 4px 18px 16px; }
+.nx-fd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; }
+.nx-fd-facts dt { font-size: 12.5px; color: var(--nu-text-tertiary); }
+.nx-fd-facts dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--nu-text); }
+.nx-fd-pgroups { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.nx-fd-chipline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.nx-fd-plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nx-fd-plist > li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(var(--nu-ink-rgb), 0.06); }
+.nx-fd-plist > li:first-child { border-top: 0; }
+.nx-fd-plist .nx-fd-grow { display: flex; flex-direction: column; gap: 2px; }
+.nx-fd-ptext { font-size: 14px; color: var(--nu-text); }
+.nx-fd-pdot { width: 8px; height: 8px; margin-top: 7px; border-radius: 4px; background: var(--nu-accent); flex: none; }
+.nx-fd-ptime { width: 64px; flex: none; font-size: 12.5px; color: var(--nu-text-tertiary); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.nx-fd-plist .nx-fd-pill { flex: none; margin-top: 1px; }
+.nx-fd-pactivity, .nx-fd-paccess { display: flex; flex-direction: column; gap: 12px; }
+.nx-fd-pdays { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; height: 72px; align-items: end; margin: 6px 0 14px; }
+.nx-fd-pday { height: 100%; display: flex; align-items: flex-end; }
+.nx-fd-pbar { width: 100%; border-radius: 6px 6px 3px 3px; background: var(--nu-accent); opacity: 0.85; transform-origin: bottom; animation: nxGrow 0.6s var(--nx-ease) both; }
+.nx-fd-pbar[data-empty="true"] { background: rgba(var(--nu-ink-rgb), 0.1); }
+.nx-fd-pdaygroup + .nx-fd-pdaygroup { margin-top: 14px; }
+.nx-fd-pdaygroup h3 { margin: 6px 0 2px; }
+.nx-fd-areas { margin: 0 0 12px; display: flex; flex-direction: column; }
+.nx-fd-areas > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid rgba(var(--nu-ink-rgb), 0.06); align-items: baseline; }
+.nx-fd-areas > div:first-child { border-top: 0; }
+.nx-fd-areas dt { font-size: 13.5px; font-weight: 600; color: var(--nu-text); }
+.nx-fd-areas dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-app--phone .nx-fd-pgrid { grid-template-columns: minmax(0, 1fr); }
+.nx-app--phone .nx-fd-areas > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.nx-app--phone .nx-fd-pdays { gap: 3px; }
+.nx-app--phone .nx-fd-ptime { width: 52px; }
+/* AntD clips the tab strip (overflow: hidden on the wrap), which cut the
+   pill's glass shadow into a square — the rectangle behind the rounded nav. */
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-wrap { overflow: visible !important; }
+.nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-list { overflow: visible; box-shadow: 0 6px 18px rgba(40, 35, 60, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important; }
+:root[data-theme="dark"] .nx-fd-profile .nu-profile-tabs > .ant-tabs-nav .ant-tabs-nav-list { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important; }
+.nx-fd-pgrid--fill { align-items: stretch; }
+.nx-fd-pgrid--fill > * { min-width: 0; }
+.nx-fd-pgrid--fill > .ant-card { height: 100%; }
+.nx-fd-pcol { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nx-fd-pcol > :last-child { flex: 1 1 auto; }
+.nx-fd-pcol .nu-profile-digests { grid-template-columns: 1fr 1fr; flex: 1 1 auto; }
+.nx-fd-pcol .nu-profile-digests > .ant-card { height: 100%; }
+.nx-fd-pgrid--fill .nx-fd-plist { max-height: 420px; overflow: auto; }
+.nx-app--phone .nx-fd-pcol .nu-profile-digests { grid-template-columns: 1fr; }
+
+/* Audit B: on a phone the favourites lists keep the name and the actions —
+   the kind, the date and the visit count squeezed names to a word a line. */
+.nx-app--phone .nx-fd-wide-only { display: none !important; }
+
+/* Audit B: the dataset chooser that stands in for Rules when the rule builder is off. */
+.nx-fd-datasetsel { min-width: 150px; flex: none; }

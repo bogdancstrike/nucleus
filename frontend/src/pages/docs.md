@@ -6,8 +6,8 @@ One folder (or file) per route. A page folder holds `index.tsx`, a `use…Page` 
 
 | File | What it is |
 | --- | --- |
-| `AssistantPage.tsx` | `/assistant` — the chatbot, with the history of past conversations (§41). |
-| `DevelopersPage.tsx` | `/developers` — the developer portal (§31). |
+| `AssistantPage.tsx` | `/assistant` — the chatbot, with the history of past conversations (§41) |
+| `DevelopersPage.tsx` | `/developers` — the developer portal (§31) |
 
 ## Folders
 

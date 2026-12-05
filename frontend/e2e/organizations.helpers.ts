@@ -3,7 +3,6 @@
 import { expect } from "@playwright/test";
 import { apiAs, namespaced } from "./api";
 
-
 /**
  * Press a confirmation once its popover has stopped moving.
  *

@@ -6,9 +6,9 @@ Naming, describing, sharing and handing over a saved search (§5).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | Naming, describing, sharing and handing over a saved search (§5). |
-| `scopes.ts` | Who can see a saved search, in words; and the initials a person without an avatar is drawn with. |
-| `TransferOwnership.tsx` | Handing a saved search to somebody else — permanent, so it asks first. |
+| `index.tsx` | Naming, describing, sharing and handing over a saved search (§5) |
+| `scopes.ts` | Who can see a saved search, in words; and the initials a person without an avatar is drawn with |
+| `TransferOwnership.tsx` | Handing a saved search to somebody else — permanent, so it asks first |
 
 ## Entry points and exports
 

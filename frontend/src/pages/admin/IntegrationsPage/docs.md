@@ -6,12 +6,12 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/admin/integrations` — what this platform talks to (§26). |
-| `integrationColumns.tsx` | The integrations table's columns; the switch writes through `toggle`. |
-| `integrationCopy.ts` | The tone a state earns. |
-| `IntegrationFilters.tsx` | The category filter, and every state counted beside it. |
-| `IntegrationPanel.tsx` | One integration: what it needs, what it has, and what a check established. |
-| `useIntegrationsPage.ts` | The integrations, the open one, and switching, checking and configuring it. |
+| `index.tsx` | `/admin/integrations` — what this platform talks to (§26) |
+| `integrationColumns.tsx` | The integrations table's columns; the switch writes through `toggle` |
+| `integrationCopy.ts` | The tone a state earns |
+| `IntegrationFilters.tsx` | The category filter, and every state counted beside it |
+| `IntegrationPanel.tsx` | One integration: what it needs, what it has, and what a check established |
+| `useIntegrationsPage.ts` | The integrations, the open one, and switching, checking and configuring it |
 
 ## Entry points and exports
 

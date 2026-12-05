@@ -3,7 +3,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { signIn } from "./auth";
 
-
 /**
  * Where each card was before this file moved it.
  *

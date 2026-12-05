@@ -6,11 +6,11 @@ The command palette (§31) — fast search and fast actions, on `cmdk`.
 
 | File | What it is |
 | --- | --- |
-| `CommandTrigger.tsx` | The sidebar trigger, under the logo (§31). |
-| `index.tsx` | The command palette (§31) — fast search and fast actions, on `cmdk`. |
-| `palette.ts` | Where selecting a record goes. |
-| `paletteEntries.tsx` | What a row draws and does. |
-| `paletteHooks.tsx` | Matching records, from the server, while the palette is open. |
+| `CommandTrigger.tsx` | The sidebar trigger, under the logo (§31) |
+| `index.tsx` | The command palette (§31) — fast search and fast actions, on `cmdk` |
+| `palette.ts` | Where selecting a record goes |
+| `paletteEntries.tsx` | What a row draws and does |
+| `paletteHooks.tsx` | Matching records, from the server, while the palette is open |
 
 ## Entry points and exports
 

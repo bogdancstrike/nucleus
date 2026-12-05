@@ -6,11 +6,11 @@
 
 | File | What it is |
 | --- | --- |
-| `draftEditing.ts` | Editing the draft in memory: the page, and adding, changing, moving and removing blocks. |
-| `index.tsx` | `/reports/builder` — composing a *document*, not a chart (§28). |
-| `model.tsx` | The report builder's vocabulary: block kinds, paper, and how a block is described in the outline. |
-| `useDocumentWrites.ts` | Every write the report builder makes: create, compose, save, copy, export. |
-| `useReportBuilder.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `draftEditing.ts` | Editing the draft in memory: the page, and adding, changing, moving and removing blocks |
+| `index.tsx` | `/reports/builder` — composing a *document*, not a chart (§28) |
+| `model.tsx` | The report builder's vocabulary: block kinds, paper, and how a block is described in the outline |
+| `useDocumentWrites.ts` | Every write the report builder makes: create, compose, save, copy, export |
+| `useReportBuilder.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

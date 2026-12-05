@@ -6,15 +6,15 @@ One body per data widget kind, each reading the endpoint that owns its question:
 
 | File | What it is |
 | --- | --- |
-| `ActivityBody.tsx` | The activity feed, from the same summary the home page reads. |
-| `AlertsBody.tsx` | The alert strip the home dashboard already computes. |
-| `ChartBody.tsx` | A grouped analysis, drawn by the renderer every chart in the product uses. |
-| `MapBody.tsx` | Records on a map, from the endpoint `/maps` reads. |
-| `MetricBody.tsx` | A headline number from the dataset's own declared metrics. |
-| `MetricStripBody.tsx` | Every number a dataset declares about itself, the way `/analytics` opens. |
-| `ReportBody.tsx` | A saved report, drawn as the report itself says it should be. |
-| `RowsBody.tsx` | The newest few records of a dataset, as a list or as a table. |
-| `SearchBody.tsx` | A saved search, answered here. |
+| `ActivityBody.tsx` | The activity feed, from the same summary the home page reads |
+| `AlertsBody.tsx` | The alert strip the home dashboard already computes |
+| `ChartBody.tsx` | A grouped analysis, drawn by the renderer every chart in the product uses |
+| `MapBody.tsx` | Records on a map, from the endpoint `/maps` reads |
+| `MetricBody.tsx` | A headline number from the dataset's own declared metrics |
+| `MetricStripBody.tsx` | Every number a dataset declares about itself, the way `/analytics` opens |
+| `ReportBody.tsx` | A saved report, drawn as the report itself says it should be |
+| `RowsBody.tsx` | The newest few records of a dataset, as a list or as a table |
+| `SearchBody.tsx` | A saved search, answered here |
 
 ## Entry points and exports
 

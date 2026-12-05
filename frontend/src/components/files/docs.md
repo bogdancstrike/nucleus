@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `FilePreview.tsx` | One file, shown rather than downloaded (§20, §64). |
+| `FilePreview.tsx` | One file, shown rather than downloaded (§20, §64) |
 
 ## Tests
 

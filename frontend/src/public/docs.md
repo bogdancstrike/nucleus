@@ -6,7 +6,7 @@ Pages outside the signed-in app: a dashboard shared by link, and the entry that 
 
 | File | What it is |
 | --- | --- |
-| `publicDashboardEntry.tsx` | `/share/dashboards/<token>` → the token, or null for any other address. |
+| `publicDashboardEntry.tsx` | `/share/dashboards/<token>` → the token, or null for any other address |
 
 ## Folders
 

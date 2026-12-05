@@ -6,8 +6,8 @@ The wiki and meeting notes (§48–49): spaces, the page tree, pages, revisions,
 
 | File | What it is |
 | --- | --- |
-| `index.ts` | The wiki and meeting notes (§48–49): spaces, the page tree, pages, revisions, links and notes. |
-| `types.ts` | The wiki and meeting notes (§48–49). |
+| `index.ts` | The wiki and meeting notes (§48–49): spaces, the page tree, pages, revisions, links and notes |
+| `types.ts` | The wiki and meeting notes (§48–49) |
 
 ## Entry points and exports
 

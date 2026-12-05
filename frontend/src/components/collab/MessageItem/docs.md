@@ -8,7 +8,7 @@ One line of a conversation (§36, §47) — a chat message or a record comment.
 | --- | --- |
 | `AttachmentList.tsx` | Exports `AttachmentList`. |
 | `format.ts` | Exports `initials`, `clockTime`. |
-| `index.tsx` | One line of a conversation (§36, §47) — a chat message or a record comment. |
+| `index.tsx` | One line of a conversation (§36, §47) — a chat message or a record comment |
 | `Reactions.tsx` | Exports `ReactionBar`, `ReactionPicker`. |
 
 ## Entry points and exports

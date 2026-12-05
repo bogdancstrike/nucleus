@@ -6,9 +6,9 @@ Work planning (§18): the timeline, sprints and backlog, templates and recurring
 
 | File | What it is |
 | --- | --- |
-| `index.ts` | Work planning (§18): the timeline, sprints and backlog, templates and recurring tasks. |
-| `timeline.ts` | The shapes of the timeline: bars, groups, dependencies and scheduling results. |
-| `work.ts` | The shapes of sprints, the backlog, task planning, templates and lanes. |
+| `index.ts` | Work planning (§18): the timeline, sprints and backlog, templates and recurring tasks |
+| `timeline.ts` | The shapes of the timeline: bars, groups, dependencies and scheduling results |
+| `work.ts` | The shapes of sprints, the backlog, task planning, templates and lanes |
 
 ## Entry points and exports
 

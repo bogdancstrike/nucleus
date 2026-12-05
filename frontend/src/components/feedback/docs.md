@@ -6,7 +6,7 @@ The description shown under a failed-request alert: the permissions a refusal na
 
 | File | What it is |
 | --- | --- |
-| `apiErrorDetails.tsx` | The description under an alert about a failed request: the permissions the refusal named, and the correlation id a support ticket needs. |
+| `apiErrorDetails.tsx` | The description under an alert about a failed request: the permissions the refusal named, and the correlation id a support ticket needs |
 
 ## Entry points and exports
 

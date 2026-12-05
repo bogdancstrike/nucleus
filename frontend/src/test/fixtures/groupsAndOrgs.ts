@@ -1,6 +1,5 @@
 /** Groups and organisations, departments and teams. */
 
-
 /**
  * Groups (§11).
  *

@@ -1,6 +1,5 @@
 /** Report document shapes, tags, saved documents, record comments, the connection map and the record network. */
 
-
 /** The paper a document gets when nobody has said — the server's own default. */
 export function documentPage(): Record<string, unknown> {
   return {

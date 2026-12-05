@@ -6,7 +6,7 @@ The maintenance page, previewed (§34).
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | The maintenance page, previewed (§34). |
+| `index.tsx` | The maintenance page, previewed (§34) |
 
 ## Entry points and exports
 

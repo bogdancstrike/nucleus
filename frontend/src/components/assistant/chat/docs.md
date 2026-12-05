@@ -6,10 +6,10 @@ The parts of a conversation: its data hook (`useAssistantChat`), the empty threa
 
 | File | What it is |
 | --- | --- |
-| `EmptyThread.tsx` | A conversation with nothing in it yet: what to ask, by mode. |
-| `LiveAnswer.tsx` | The answer being written: the question, the tools it is using, the text so far. |
+| `EmptyThread.tsx` | A conversation with nothing in it yet: what to ask, by mode |
+| `LiveAnswer.tsx` | The answer being written: the question, the tools it is using, the text so far |
 | `MessageBubble.tsx` | Exports `MessageBubble`. |
-| `useAssistantChat.ts` | One conversation as data: its messages, its mode and sources (held locally until the first message creates it), the answer streaming in, and the actions — send a turn, regenerate, stop, change mode or sources. |
+| `useAssistantChat.ts` | One conversation as data: its messages, its mode and sources (held locally until the first message creates it), the answer streaming in, and the actions — send a turn, regenerate, stop, change mode or sources |
 
 ## Tests
 

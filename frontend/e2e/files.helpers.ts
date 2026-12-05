@@ -2,9 +2,7 @@
 
 import { expect, type Page } from "@playwright/test";
 
-
 export const CONTENT = "# Playwright upload\n\nWritten straight to object storage.\n";
-
 
 /**
  * Open the first folder the rail says has files in it.

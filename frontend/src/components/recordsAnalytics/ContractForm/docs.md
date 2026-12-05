@@ -6,8 +6,8 @@ The contract form (§13), for a new contract and for an edit. A drawer whose ope
 
 | File | What it is |
 | --- | --- |
-| `CustomerPicker.tsx` | Customers by name, from the explorer — the same list the customers page reads. |
-| `index.tsx` | The contract form (§13), for a new contract and for an edit. |
+| `CustomerPicker.tsx` | Customers by name, from the explorer — the same list the customers page reads |
+| `index.tsx` | The contract form (§13), for a new contract and for an edit |
 
 ## Entry points and exports
 

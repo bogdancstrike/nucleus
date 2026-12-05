@@ -6,16 +6,16 @@ The fields of the add/configure widget modal: the kind tiles and select, the dat
 
 | File | What it is |
 | --- | --- |
-| `AiFields.tsx` | What an AI widget is told. |
-| `configFor.ts` | The configure form's values: whatever the fields hold, by name. |
-| `DatasetFields.tsx` | Every picture a `CHART` widget may name — the chart builder's own list. |
-| `KindSelect.tsx` | The kind, still changeable on the form: one dropdown, grouped by family. |
-| `KindTiles.tsx` | The first step of adding a widget: the kinds as a grid of tiles, shelf by shelf. |
-| `ModalTitle.tsx` | The modal's heading: the widget being configured, or which step of adding one. |
-| `ModuleFields.tsx` | The module options, per kind. |
-| `SavedSubjectField.tsx` | What the reader has already made, for the kinds that draw one. |
-| `WidgetFields.tsx` | The configure form's fields: the name first, then the kind, then whatever that kind asks — its subject, the question put to a dataset, or the options of the page a module mirrors. |
-| `WidgetPreview.tsx` | A card in a preview cannot be moved, so the moves are refused rather than absent: `WidgetCard` takes them whether or not it is editable, and passing handlers that quietly do nothing would be a control that looks live. |
+| `AiFields.tsx` | What an AI widget is told |
+| `configFor.ts` | The configure form's values: whatever the fields hold, by name |
+| `DatasetFields.tsx` | Every picture a `CHART` widget may name — the chart builder's own list |
+| `KindSelect.tsx` | The kind, still changeable on the form: one dropdown, grouped by family |
+| `KindTiles.tsx` | The first step of adding a widget: the kinds as a grid of tiles, shelf by shelf |
+| `ModalTitle.tsx` | The modal's heading: the widget being configured, or which step of adding one |
+| `ModuleFields.tsx` | The module options, per kind |
+| `SavedSubjectField.tsx` | What the reader has already made, for the kinds that draw one |
+| `WidgetFields.tsx` | The configure form's fields: the name first, then the kind, then whatever that kind asks — its subject, the question put to a dataset, or the options of the page a module mirrors |
+| `WidgetPreview.tsx` | A card in a preview cannot be moved, so the moves are refused rather than absent: `WidgetCard` takes them whether or not it is editable, and passing handlers that quietly do nothing would be a control that looks live |
 
 ## Entry points and exports
 

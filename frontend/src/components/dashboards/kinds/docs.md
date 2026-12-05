@@ -6,14 +6,14 @@ What each widget kind is, in one place (§45).
 
 | File | What it is |
 | --- | --- |
-| `ai.tsx` | The AI kinds (§41): the assistant on the grid. |
-| `charts.tsx` | The chart kinds: a shape, from a dataset the reader may read. |
-| `index.ts` | What each widget kind is, in one place (§45). |
-| `modules.tsx` | The module kinds: a page of the product, in miniature. |
-| `numbers.tsx` | The number kinds: one figure, read at a glance. |
-| `records.tsx` | The record kinds: the rows themselves, a few at a time. |
-| `saved.tsx` | The saved kinds: something the reader already made, drawn as they left it. |
-| `spec.ts` | What a widget kind is: its families and the facts every surface needs about one. |
+| `ai.tsx` | The AI kinds (§41): the assistant on the grid |
+| `charts.tsx` | The chart kinds: a shape, from a dataset the reader may read |
+| `index.ts` | What each widget kind is, in one place (§45) |
+| `modules.tsx` | The module kinds: a page of the product, in miniature |
+| `numbers.tsx` | The number kinds: one figure, read at a glance |
+| `records.tsx` | The record kinds: the rows themselves, a few at a time |
+| `saved.tsx` | The saved kinds: something the reader already made, drawn as they left it |
+| `spec.ts` | What a widget kind is: its families and the facts every surface needs about one |
 
 ## Entry points and exports
 

@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/announcements` — what the platform has told everybody (§17, §34). |
-| `model.tsx` | The noticeboard's vocabulary and helpers. |
-| `useAnnouncementsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `index.tsx` | `/announcements` — what the platform has told everybody (§17, §34) |
+| `model.tsx` | The noticeboard's vocabulary and helpers |
+| `useAnnouncementsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

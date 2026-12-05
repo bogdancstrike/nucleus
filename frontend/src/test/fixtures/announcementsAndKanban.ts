@@ -1,6 +1,5 @@
 /** Announcements and kanban boards, lanes and cards. */
 
-
 /**
  * Announcements (§17).
  *

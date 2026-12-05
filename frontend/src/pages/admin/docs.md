@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `AdminHomePage.tsx` | `/admin` — the administration area's own index (§11, §20). |
+| `AdminHomePage.tsx` | `/admin` — the administration area's own index (§11, §20) |
 
 ## Folders
 

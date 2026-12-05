@@ -6,15 +6,15 @@ Personal and shared dashboards (§45): the widget grid and card, the widget moda
 
 | File | What it is |
 | --- | --- |
-| `AddToDashboard.tsx` | Putting something already saved onto a dashboard, from wherever it lives (§45). |
-| `CreateDashboardWizard.tsx` | Creating a dashboard, in three steps (§10, §45). |
-| `DashboardCard.tsx` | One dashboard in the gallery (§45). |
-| `ShareDrawer.tsx` | Who can see this dashboard, and how they get to it (§45). |
-| `WidgetBody.tsx` | What one widget shows, fetched from the endpoint that owns the question (§45). |
-| `WidgetCard.tsx` | One widget on the grid: its frame, its controls, and its place (§45). |
-| `WidgetGrid.tsx` | The grid a dashboard is laid out on (§45). |
-| `WidgetKindPicker.tsx` | Choosing what a dashboard will hold, before it exists (§45). |
-| `WidgetModal.tsx` | Choosing what a widget shows — with the widget drawn beside the form (§45). |
+| `AddToDashboard.tsx` | Putting something already saved onto a dashboard, from wherever it lives (§45) |
+| `CreateDashboardWizard.tsx` | Creating a dashboard, in three steps (§10, §45) |
+| `DashboardCard.tsx` | One dashboard in the gallery (§45) |
+| `ShareDrawer.tsx` | Who can see this dashboard, and how they get to it (§45) |
+| `WidgetBody.tsx` | What one widget shows, fetched from the endpoint that owns the question (§45) |
+| `WidgetCard.tsx` | One widget on the grid: its frame, its controls, and its place (§45) |
+| `WidgetGrid.tsx` | The grid a dashboard is laid out on (§45) |
+| `WidgetKindPicker.tsx` | Choosing what a dashboard will hold, before it exists (§45) |
+| `WidgetModal.tsx` | Choosing what a widget shows — with the widget drawn beside the form (§45) |
 
 ## Folders
 

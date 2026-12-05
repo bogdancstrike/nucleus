@@ -6,9 +6,9 @@ The header with bulk actions, the filters and the list.
 
 | File | What it is |
 | --- | --- |
-| `NotificationFilters.tsx` | Read state, category, severity, grouping and search. |
-| `NotificationList.tsx` | The notifications themselves, or why there are none, with paging. |
-| `NotificationsHeader.tsx` | The title, the unread count and the bulk actions. |
+| `NotificationFilters.tsx` | Read state, category, severity, grouping and search |
+| `NotificationList.tsx` | The notifications themselves, or why there are none, with paging |
+| `NotificationsHeader.tsx` | The title, the unread count and the bulk actions |
 
 ## Entry points and exports
 

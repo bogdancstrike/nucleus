@@ -6,11 +6,11 @@ The message box (§47): markdown-lite, @mentions from the directory, emoji, and 
 
 | File | What it is |
 | --- | --- |
-| `ComposerParts.tsx` | The files on their way with the message: progress, an error, or ready — each removable. |
-| `index.tsx` | The message box (§47): markdown-lite, @mentions from the directory, emoji, and files. |
-| `mentions.ts` | The directory matches anywhere in a name; a mention picker should offer the people whose name *starts* with what was typed first — "@Mar" is Mara before it is Adrian from Marketing. |
-| `useAttachments.ts` | Files attached to the message being written: each uploaded straight away, with its progress or its error. |
-| `useMentionSuggestions.ts` | The people an "@name" being typed could mean, best match first. |
+| `ComposerParts.tsx` | The files on their way with the message: progress, an error, or ready — each removable |
+| `index.tsx` | The message box (§47): markdown-lite, @mentions from the directory, emoji, and files |
+| `mentions.ts` | The directory matches anywhere in a name; a mention picker should offer the people whose name *starts* with what was typed first — "@Mar" is Mara before it is Adrian from Marketing |
+| `useAttachments.ts` | Files attached to the message being written: each uploaded straight away, with its progress or its error |
+| `useMentionSuggestions.ts` | The people an "@name" being typed could mean, best match first |
 
 ## Entry points and exports
 

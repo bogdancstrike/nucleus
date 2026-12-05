@@ -6,16 +6,16 @@
 
 | File | What it is |
 | --- | --- |
-| `CanvasActions.tsx` | Live or paused, discard the draft, and publish. |
-| `canvasOverlays.ts` | What a test-run step state looks like on its node. |
-| `index.tsx` | `/workflows/:ruleId/canvas` — an automation as a node graph (§49). |
-| `palette.ts` | The steps the palette offers: the two logic steps, then the catalogue's actions and flow steps. |
-| `StageBars.tsx` | Edit, test or history; adding a step on a narrow screen; tidying; and whether the draft is saved. |
-| `StepPalette.tsx` | The steps, grouped, to drag onto the canvas or click to add after the selected one. |
-| `useWorkflowCanvasPage.ts` | The canvas page's state: the draft, the catalogues, the mode, the selection, and adding a step. |
-| `useWorkflowDraft.ts` | The workflow's draft: loaded once, then the canvas's own state is the truth. |
-| `useWorkflowTest.ts` | Test mode: a sample record to search for, and the dry run that walks it through the draft. |
-| `WorkflowPanel.tsx` | With no step selected: the workflow's name, a test's path, what to fix, its webhook and its versions. |
+| `CanvasActions.tsx` | Live or paused, discard the draft, and publish |
+| `canvasOverlays.ts` | What a test-run step state looks like on its node |
+| `index.tsx` | `/workflows/:ruleId/canvas` — an automation as a node graph (§49) |
+| `palette.ts` | The steps the palette offers: the two logic steps, then the catalogue's actions and flow steps |
+| `StageBars.tsx` | Edit, test or history; adding a step on a narrow screen; tidying; and whether the draft is saved |
+| `StepPalette.tsx` | The steps, grouped, to drag onto the canvas or click to add after the selected one |
+| `useWorkflowCanvasPage.ts` | The canvas page's state: the draft, the catalogues, the mode, the selection, and adding a step |
+| `useWorkflowDraft.ts` | The workflow's draft: loaded once, then the canvas's own state is the truth |
+| `useWorkflowTest.ts` | Test mode: a sample record to search for, and the dry run that walks it through the draft |
+| `WorkflowPanel.tsx` | With no step selected: the workflow's name, a test's path, what to fix, its webhook and its versions |
 
 ## Entry points and exports
 

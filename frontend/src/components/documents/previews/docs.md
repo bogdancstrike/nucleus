@@ -6,12 +6,12 @@ The block registry and one preview per data block kind (chart, metrics, report, 
 
 | File | What it is |
 | --- | --- |
-| `ChartBlock.tsx` | A chart the block composed itself. |
-| `MetricsBlock.tsx` | A dataset's own declared headline numbers, as a strip. |
-| `registry.tsx` | The report-document block registry: how each block kind previews (§28). |
-| `ReportBlock.tsx` | A saved report, drawn the way the report itself says it should be. |
-| `shared.tsx` | What every data block's preview shares: the chart handle the export reads, and the unfinished and refused states. |
-| `TableBlock.tsx` | Rows of a dataset, through the query every list in the product uses. |
+| `ChartBlock.tsx` | A chart the block composed itself |
+| `MetricsBlock.tsx` | A dataset's own declared headline numbers, as a strip |
+| `registry.tsx` | The report-document block registry: how each block kind previews (§28) |
+| `ReportBlock.tsx` | A saved report, drawn the way the report itself says it should be |
+| `shared.tsx` | What every data block's preview shares: the chart handle the export reads, and the unfinished and refused states |
+| `TableBlock.tsx` | Rows of a dataset, through the query every list in the product uses |
 
 ## Entry points and exports
 

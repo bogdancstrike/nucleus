@@ -6,8 +6,8 @@ Pure layout rules for the widget grid: closing gaps and packing rows, and each k
 
 | File | What it is |
 | --- | --- |
-| `arrange.ts` | Rearranging a dashboard's grid: closing the gaps, and packing the rows. |
-| `sizes.ts` | How big a widget may be: the grid's row height, each kind's starting and smallest size, and the one-press presets. |
+| `arrange.ts` | Rearranging a dashboard's grid: closing the gaps, and packing the rows |
+| `sizes.ts` | How big a widget may be: the grid's row height, each kind's starting and smallest size, and the one-press presets |
 
 ## Entry points and exports
 

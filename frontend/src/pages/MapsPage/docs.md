@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/maps` — where the business actually is (§44, §61). |
-| `model.tsx` | The maps page's vocabulary and helpers. |
-| `useMapsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `index.tsx` | `/maps` — where the business actually is (§44, §61) |
+| `model.tsx` | The maps page's vocabulary and helpers |
+| `useMapsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

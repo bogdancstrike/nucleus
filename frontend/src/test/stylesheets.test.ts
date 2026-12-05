@@ -29,13 +29,23 @@ function bootSheets(): Set<string> {
   return new Set([...index.matchAll(/@import\s+"\.\/([\w-]+\.css)"/g)].map((m) => m[1]!));
 }
 
+/**
+ * A sheet's rules, with the parts it `@import`s read in: a long area sheet is
+ * split into a folder of parts and keeps only the imports, and its classes are
+ * still its own.
+ */
+function sheetText(path: string): string {
+  const css = readFileSync(path, "utf8");
+  return css.replace(/@import\s+"(\.\/[\w/-]+\.css)";/g, (_, part: string) => sheetText(resolve(dirname(path), part)));
+}
+
 /** Area sheet → the `nx-xx-` prefix most of its rules use. */
 function areaPrefixes(): Map<string, string> {
   const boot = bootSheets();
   const counts = new Map<string, Map<string, number>>();
   for (const entry of readdirSync(STYLES)) {
     if (!entry.endsWith(".css") || boot.has(entry) || entry === "index.css") continue;
-    const css = readFileSync(join(STYLES, entry), "utf8");
+    const css = sheetText(join(STYLES, entry));
     const tally = new Map<string, number>();
     for (const match of css.matchAll(/\.(nx-[a-z]+-)/g)) {
       tally.set(match[1]!, (tally.get(match[1]!) ?? 0) + 1);

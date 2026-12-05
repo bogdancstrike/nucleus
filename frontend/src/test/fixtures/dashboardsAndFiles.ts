@@ -1,7 +1,5 @@
 /** Saved dashboards and stored files, with their seeds and resets. */
 
-
-
 /**
  * Dashboards and their widgets, in the shape `services/dashboards.py`
  * publishes them (§45, §67).

@@ -1,6 +1,5 @@
 /** The people directory and the maps catalogue and places. */
 
-
 /** The colleagues a picker can offer, as the directory publishes them. */
 export const people = [
   {

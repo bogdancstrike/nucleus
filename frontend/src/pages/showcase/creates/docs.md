@@ -6,11 +6,11 @@ How a "create" opens, and why that shape (§10, §33).
 
 | File | What it is |
 | --- | --- |
-| `collaborationAndBuilderFlows.ts` | Creates in chat, the assistant, documents, docs, decisions and the builders. |
-| `index.ts` | How a "create" opens, and why that shape (§10, §33). |
-| `recordAndAdminFlows.ts` | Creates on the record lists, the administration pages and the dashboards. |
+| `collaborationAndBuilderFlows.ts` | Creates in chat, the assistant, documents, docs, decisions and the builders |
+| `index.ts` | How a "create" opens, and why that shape (§10, §33) |
+| `recordAndAdminFlows.ts` | Creates on the record lists, the administration pages and the dashboards |
 | `shapes.ts` | Exports `CREATE_SHAPES`. |
-| `types.ts` | The five ways a create opens. |
+| `types.ts` | The five ways a create opens |
 
 ## Entry points and exports
 

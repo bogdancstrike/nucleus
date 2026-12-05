@@ -6,12 +6,12 @@
 
 | File | What it is |
 | --- | --- |
-| `BoardActions.tsx` | The board picker, the board menu (add a lane, archive, delete) and New board. |
-| `BoardFilters.tsx` | Search, kind, label and assignee — each in the address — and Clear. |
-| `BoardLanes.tsx` | The lanes, the add-lane tile, and what the board says when it has nothing on it. |
-| `index.tsx` | `/kanban` — boards whose columns are somebody's own (§18). |
-| `useKanbanPage.tsx` | The address keys that are places rather than adjustments (§history). |
-| `withCardMoved.ts` | The board as it will be once a move lands, for the optimistic update. |
+| `BoardActions.tsx` | The board picker, the board menu (add a lane, archive, delete) and New board |
+| `BoardFilters.tsx` | Search, kind, label and assignee — each in the address — and Clear |
+| `BoardLanes.tsx` | The lanes, the add-lane tile, and what the board says when it has nothing on it |
+| `index.tsx` | `/kanban` — boards whose columns are somebody's own (§18) |
+| `useKanbanPage.tsx` | The address keys that are places rather than adjustments (§history) |
+| `withCardMoved.ts` | The board as it will be once a move lands, for the optimistic update |
 
 ## Entry points and exports
 

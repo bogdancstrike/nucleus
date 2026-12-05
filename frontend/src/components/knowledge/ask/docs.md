@@ -7,9 +7,9 @@ The conversation with one collection: its data hook, turns, thread bar and welco
 | File | What it is |
 | --- | --- |
 | `AnswerTurn.tsx` | Exports `AnswerTurn`. |
-| `ThreadBar.tsx` | The conversations of a collection: pick one, forget this one, or start anew. |
-| `useAsk.ts` | One collection's conversation as data: the thread's turns and the other threads, the suggested questions, and asking and forgetting — with the question in flight and the last failure kept so it can be retried. |
-| `Welcome.tsx` | What an empty conversation opens on: suggested questions, or why there is nothing to ask yet. |
+| `ThreadBar.tsx` | The conversations of a collection: pick one, forget this one, or start anew |
+| `useAsk.ts` | One collection's conversation as data: the thread's turns and the other threads, the suggested questions, and asking and forgetting — with the question in flight and the last failure kept so it can be retried |
+| `Welcome.tsx` | What an empty conversation opens on: suggested questions, or why there is nothing to ask yet |
 
 ## Entry points and exports
 

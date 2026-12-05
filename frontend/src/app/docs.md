@@ -6,13 +6,13 @@ What every page sits in: the shell (`AppShell`, sidebar, header, phone and table
 
 | File | What it is |
 | --- | --- |
-| `AppShell.tsx` | The application shell (§1), in the glass design. |
-| `bootProbe.ts` | What the boot page waits for, when the boot failed. |
-| `ErrorBoundary.tsx` | What stands between one component throwing and a white page (§34). |
-| `history.tsx` | "Back" that does what back means. |
-| `PageTour.tsx` | The Help button, doing something (§77). |
-| `records.ts` | The datasets whose *records* have a page of their own (§8). |
-| `tours.ts` | The guided tour of whichever page a reader is on (§77). |
+| `AppShell.tsx` | The application shell (§1), in the glass design |
+| `bootProbe.ts` | What the boot page waits for, when the boot failed |
+| `ErrorBoundary.tsx` | What stands between one component throwing and a white page (§34) |
+| `history.tsx` | "Back" that does what back means |
+| `PageTour.tsx` | The Help button, doing something (§77) |
+| `records.ts` | The datasets whose *records* have a page of their own (§8) |
+| `tours.ts` | The guided tour of whichever page a reader is on (§77) |
 
 ## Folders
 
@@ -20,6 +20,7 @@ What every page sits in: the shell (`AppShell`, sidebar, header, phone and table
 - [`src/app/routes`](routes/docs.md) — routes
 - [`src/app/shell`](shell/docs.md) — The shell's parts
 - [`src/app/tour`](tour/docs.md) — Page-tour helpers
+- [`src/app/tourStops`](tourStops/docs.md) — Tour stops by area
 
 ## Tests
 

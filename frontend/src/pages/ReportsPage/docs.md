@@ -6,9 +6,9 @@
 
 | File | What it is |
 | --- | --- |
-| `index.tsx` | `/reports` — the questions worth asking again (§28). |
-| `model.tsx` | The reports page's vocabulary and helpers. |
-| `useReportsPage.tsx` | What the page reads, what it keeps in the address, and what it derives. |
+| `index.tsx` | `/reports` — the questions worth asking again (§28) |
+| `model.tsx` | The reports page's vocabulary and helpers |
+| `useReportsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
 

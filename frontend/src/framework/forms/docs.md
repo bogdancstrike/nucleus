@@ -6,7 +6,7 @@
 
 | File | What it is |
 | --- | --- |
-| `FormDrawer.tsx` | Called when the drawer should go — after a save, or a confirmed discard. |
+| `FormDrawer.tsx` | Called when the drawer should go — after a save, or a confirmed discard |
 
 ## Tests
 
