@@ -55,8 +55,12 @@ export default function SprintsPage() {
               optionFilterProp="label"
               aria-label="Project"
               data-testid="sprints-project"
+              className="nu-actions-fill"
               placeholder="Choose a project"
-              style={{ minWidth: screens.md ? 260 : 170 }}
+              // The whole row on a small screen: sized to its text, it grew
+              // when the chosen project's long name arrived and pushed the
+              // button — and the page — down a row.
+              style={screens.md ? { minWidth: 260 } : { width: "100%" }}
               loading={projects.isLoading}
               value={project || undefined}
               onChange={(value: string) => set({ project: value, sprint: null })}

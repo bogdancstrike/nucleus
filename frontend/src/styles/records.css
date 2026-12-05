@@ -641,6 +641,10 @@ body.nx-dragging, body.nx-dragging * { cursor: grabbing !important; user-select:
 @media (max-width: 1100px) { .nu-mail { grid-template-columns: minmax(0, 1fr) !important; } .nu-mail > * { min-width: 0; } }
 .nx-app--phone .nu-page-actions .ant-space, .nx-app--phone .nu-page-actions.ant-space { flex-wrap: wrap; }
 .nx-app--phone .nu-page-actions .ant-space-item { max-width: 100%; }
+/* An action that takes the whole row on a phone from the first frame — a
+   picker sized to its text grew when its long value arrived and pushed the
+   buttons beside it, and the page, down a row. */
+.nx-app--phone .nu-page-actions .ant-space-item:has(> .nu-actions-fill) { flex-basis: 100%; }
 .nx-app--phone .nx-rec-table.ant-table-wrapper, .nx-app--phone .nu-split > * { min-width: 0; max-width: 100%; }
 .nx-app--phone .nx-rec-table .ant-table-container { overflow-x: auto; }
 .nx-app--phone .nx-rec-kboard { margin-inline: -14px; padding-inline: 14px; scroll-snap-type: x proximity; }
