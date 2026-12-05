@@ -212,6 +212,7 @@ export function Gantt({
                       onEnd={beginDrag(row.bar, "end")}
                       onLinkStart={beginLink(row.bar)}
                       onKeyDown={onKey(row.bar)}
+                      windowWidth={width}
                     />
                   </div>
                 </div>

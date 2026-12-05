@@ -33,6 +33,7 @@ export function Bar({
   onEnd,
   onLinkStart,
   onKeyDown,
+  windowWidth = Number.POSITIVE_INFINITY,
 }: {
   bar: TimelineBar;
   preview: Preview | null;
@@ -46,10 +47,21 @@ export function Bar({
   onEnd: (event: ReactPointerEvent<HTMLElement>) => void;
   onLinkStart: (event: ReactPointerEvent<HTMLElement>) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
+  /** The drawn window's width: a bar is cut to it, so a bar that started
+   * before the window still shows its title at the window's left edge
+   * instead of hiding it beneath the label column. */
+  windowWidth?: number;
 }) {
   const start = preview?.start ?? bar.start;
   const end = preview?.end ?? bar.end;
-  const { x, width } = geometry(start, end, from, zoom);
+  const full = geometry(start, end, from, zoom);
+  const cutStart = !bar.is_milestone && full.x < 0;
+  const cutEnd = !bar.is_milestone && full.x + full.width > windowWidth;
+  const x = cutStart ? 0 : full.x;
+  const width = Math.max(0, (cutEnd ? windowWidth : full.x + full.width) - x);
+  // Progress is a share of the whole bar; only the part inside the window is drawn.
+  const filled = (full.width * Math.min(100, bar.progress)) / 100 - (x - full.x);
+  const fill = width > 0 ? Math.max(0, Math.min(100, (filled / width) * 100)) : 0;
   const tone = bar.cover_color ?? knownStatusColor(bar.status) ?? "var(--nu-accent)";
   const label = `${bar.reference} ${bar.title}, ${shortDate(start)} to ${shortDate(end)}`;
   const classes = [
@@ -62,6 +74,8 @@ export function Bar({
     linkTarget ? "is-link-target" : "",
     bar.scheduled ? "" : "is-unscheduled",
     canEdit ? "is-editable" : "",
+    cutStart ? "is-cut-start" : "",
+    cutEnd ? "is-cut-end" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -70,7 +84,7 @@ export function Bar({
     return (
       <div
         className={classes}
-        style={{ left: x + Math.max(0, width / 2 - 9), ["--nx-pl-tone" as string]: tone }}
+        style={{ left: full.x + Math.max(0, full.width / 2 - 9), ["--nx-pl-tone" as string]: tone }}
         data-bar-id={bar.id}
         data-testid={`gantt-bar-${bar.reference}`}
         role="button"
@@ -97,12 +111,21 @@ export function Bar({
       onPointerDown={onMove}
       onKeyDown={onKeyDown}
     >
-      <i className="nx-pl-bar-fill" style={{ width: `${Math.min(100, bar.progress)}%` }} />
-      <span className="nx-pl-bar-text">{width > 70 ? bar.title : ""}</span>
+      <i className="nx-pl-bar-fill" style={{ width: `${fill}%` }} />
+      <span className="nx-pl-bar-text">
+        {cutStart && width > 70 && (
+          <span className="nx-pl-bar-earlier" title={`Started ${shortDate(start)}`} aria-hidden>
+            ‹{" "}
+          </span>
+        )}
+        {width > 70 ? bar.title : ""}
+      </span>
       {canEdit && (
         <>
-          <span className="nx-pl-grip is-start" onPointerDown={onStart} aria-hidden data-testid={`gantt-start-${bar.reference}`} />
-          <span className="nx-pl-grip is-end" onPointerDown={onEnd} aria-hidden data-testid={`gantt-end-${bar.reference}`} />
+          {/* A cut end is not the bar's real end: resizing it there would
+              move a date the reader cannot see. */}
+          {!cutStart && <span className="nx-pl-grip is-start" onPointerDown={onStart} aria-hidden data-testid={`gantt-start-${bar.reference}`} />}
+          {!cutEnd && <span className="nx-pl-grip is-end" onPointerDown={onEnd} aria-hidden data-testid={`gantt-end-${bar.reference}`} />}
           <span
             className="nx-pl-connector"
             onPointerDown={onLinkStart}

@@ -67,6 +67,11 @@
 .nx-pl-bar-text { position: relative; padding: 0 10px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .nx-pl-bar-outside { position: absolute; left: calc(100% + 8px); font-size: 12px; color: var(--nu-text-secondary); white-space: nowrap; pointer-events: none; }
 .nx-pl-bar.is-done { opacity: 0.62; }
+/* A bar cut by the window's edge: square on that side, and a ‹ before the title. */
+.nx-pl-bar.is-cut-start { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-style: dashed; }
+.nx-pl-bar.is-cut-start .nx-pl-bar-fill { border-radius: 0; }
+.nx-pl-bar.is-cut-end { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-style: dashed; }
+.nx-pl-bar-earlier { font-weight: 700; opacity: 0.7; }
 .nx-pl-bar.is-unscheduled { border-style: dashed; }
 .nx-pl-bar.is-critical { box-shadow: 0 0 0 2px var(--nu-bad); }
 .nx-pl-bar.is-dragging { z-index: 5; box-shadow: 0 12px 26px rgba(40, 35, 60, 0.25); cursor: grabbing; }

@@ -48,6 +48,24 @@ describe("the Gantt chart", () => {
     expect(screen.getByRole("button", { name: /TSK-00001 Design the schema, 1 Sep to 3 Sep/ })).toBeInTheDocument();
   });
 
+  it("cuts a bar that starts before the window to its left edge, keeping its title and its real dates", () => {
+    // TSK-00002 runs 4–8 Sep; a window from 5 Sep used to place it at a
+    // negative left, under the label column, title and all.
+    const props = draw({ from: "2026-09-05", to: "2026-09-07" });
+    const bar = screen.getByTestId("gantt-bar-TSK-00002");
+    expect(bar).toHaveClass("is-cut-start", "is-cut-end");
+    expect(parseFloat(bar.style.left)).toBe(0);
+    expect(parseFloat(bar.style.width)).toBe(3 * px);
+    expect(bar).toHaveTextContent("Build the API");
+    expect(bar).toHaveAccessibleName(/4 Sep to 8 Sep/);
+    // The cut ends are not the real ends, so they offer no resize handle.
+    expect(screen.queryByTestId("gantt-start-TSK-00002")).toBeNull();
+    expect(screen.queryByTestId("gantt-end-TSK-00002")).toBeNull();
+    // Moving still moves the real dates.
+    fireEvent.keyDown(bar, { key: "ArrowRight" });
+    expect(props.onSchedule).toHaveBeenCalledWith(expect.objectContaining({ id: "t-b" }), "2026-09-05", "2026-09-09");
+  });
+
   it("moves a bar by whole days, previewing the dates and the link it breaks", () => {
     const props = draw();
     const target = screen.getByTestId("gantt-bar-TSK-00001");
