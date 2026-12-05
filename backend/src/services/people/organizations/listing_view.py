@@ -16,10 +16,9 @@ from src.services.people.organizations.common import (
     MAX_DEPTH,
     VIEW_PERMISSION,
     _fields,
-    _people_by_organization,
     _statement,
-    summarise,
 )
+from src.services.people.organizations.org_summary import _people_by_organization, summarise
 
 
 def catalogue(session, *, principal) -> dict[str, Any]:

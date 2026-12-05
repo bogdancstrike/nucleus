@@ -19,11 +19,8 @@ from src.core.query import (
     facets_for,
 )
 from src.models.identity import LoginEvent
-from src.services.people.security.sessions_view import (
-    HISTORY_DAYS,
-    _own_session,
-    _session,
-)
+from src.services.people.security.sessions_view import HISTORY_DAYS, _session
+from src.services.people.security.revocation import _own_session
 
 
 def trust(session, ident: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:

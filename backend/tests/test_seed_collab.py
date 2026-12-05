@@ -11,11 +11,9 @@ from tests.seed_support import (  # noqa: F401
     scratch_database,
     world,
 )
-
 import pytest
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
-
 from tests.patching import patch_package
 
 pytestmark = pytest.mark.database
@@ -35,14 +33,8 @@ def scratch(engine):
 
 
 def test_the_seed_builds_everything_once(scratch):
-    from src.models.collab import (
-        ChatChannel,
-        DocLink,
-        DocPage,
-        DocRevision,
-        DocSpace,
-        ThreadRead,
-    )
+    from src.models.collab import ChatChannel, ThreadRead
+    from src.models.docs import DocLink, DocPage, DocRevision, DocSpace
     from src.models.content import Comment
     from src.seed import collab
 

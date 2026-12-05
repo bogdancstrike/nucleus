@@ -117,6 +117,7 @@ def _install_websocket(app: Flask) -> None:
 
         from src.api.collaboration.websocket import register
         from src.services.collaboration import live
+        from src.services.collaboration import redis_relay
 
         # Two options, and the second one is load-bearing:
         #
@@ -136,6 +137,6 @@ def _install_websocket(app: Flask) -> None:
         )
         sock = Sock(app)
         register(app, sock)
-        live.start_relay()
+        redis_relay.start_relay()
     except ImportError as exc:
         log.warning(f"live: websockets unavailable ({exc}); clients will poll", "yellow")

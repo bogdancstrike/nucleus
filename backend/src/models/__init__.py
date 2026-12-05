@@ -27,15 +27,8 @@ from src.models.business import (  # noqa: F401
     Task,
     Ticket,
 )
-from src.models.collab import (  # noqa: F401
-    ChatChannel,
-    ChatMember,
-    DocLink,
-    DocPage,
-    DocRevision,
-    DocSpace,
-    ThreadRead,
-)
+from src.models.collab import ChatChannel, ChatMember, ThreadRead
+from src.models.docs import DocLink, DocPage, DocRevision, DocSpace
 from src.models.content import (  # noqa: F401
     Comment,
     EmailAttachment,

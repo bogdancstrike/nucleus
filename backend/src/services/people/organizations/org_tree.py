@@ -6,13 +6,8 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from src.services.people.organizations.common import (
-    MANAGE_PERMISSION,
-    MAX_DEPTH,
-    VIEW_PERMISSION,
-    _people_by_department,
-    summarise,
-)
+from src.services.people.organizations.common import MANAGE_PERMISSION, MAX_DEPTH, VIEW_PERMISSION
+from src.services.people.organizations.org_summary import _people_by_department, summarise
 from src.services.people.organizations.listing_view import _organization
 
 

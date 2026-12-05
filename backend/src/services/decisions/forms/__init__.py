@@ -11,10 +11,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "MAX_FILE_BYTES", "HONEYPOT", "CHALLENGE_TTL", "REFERENCE_PREFIX", "DEFAULT_SETTINGS",
         "_writable", "targets_catalogue", "_checked_fields", "_refuse", "_FieldChecker",
     ),
-    "public_side": (
-        "_sign", "challenge", "_check_challenge", "_live", "public_form", "_visible",
-        "_clean_answers", "_store_file",
-    ),
+    "public_side": ("_sign", "challenge", "_check_challenge", "_live", "public_form"),
+    "answer_cleaning": ("_visible", "_clean_answers", "_store_file"),
     "submissions_admin": ("submissions", "_record_path", "_submission_body", "retry", "_convert"),
     "forms_admin": (
         "_checked_settings", "_body", "listing", "_row", "entry", "_slug_from", "save",

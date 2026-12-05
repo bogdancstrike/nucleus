@@ -13,5 +13,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "derived": ("_resync", "_resync_everything_tagged", "_recount"),
     "tag_admin": ("MANAGE_PERMISSION", "APPLY_PERMISSION", "vocabulary", "create", "update"),
-    "tagging": ("remove", "on_record", "apply"),
+    "tagging": ("remove", "on_record"),
+    "applying": ("apply",),
 })

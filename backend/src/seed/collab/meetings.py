@@ -15,7 +15,7 @@ from src.seed.collab.wiki_pages import SPACES, _links_for, _wiki_pages
 
 
 def seed_wiki(session, personas) -> dict[str, int]:
-    from src.models.collab import DocPage, DocRevision, DocSpace
+    from src.models.docs import DocPage, DocRevision, DocSpace
     from src.services.collaboration import docs
 
     moment = now()
@@ -88,7 +88,7 @@ NOTES = (
 def seed_meetings(session, personas) -> int:
     """Notes on the most recent past meetings, with action items — some already tasks."""
     from src.models.business import CalendarEvent, Task
-    from src.models.collab import DocLink, DocPage, DocRevision
+    from src.models.docs import DocLink, DocPage, DocRevision
     from src.services.collaboration import docs
 
     moment = now()

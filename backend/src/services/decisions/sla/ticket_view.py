@@ -16,7 +16,8 @@ from src.services.decisions.sla.business_hours import (
     business_minutes_between,
     is_open_now,
 )
-from src.services.decisions.sla.clocks import _percent, _target, compute
+from src.services.decisions.sla.clocks import compute
+from src.services.decisions.sla.escalation import _percent, _target
 
 
 def _clock(calendar, due: datetime | None, done: datetime | None, moment: datetime,

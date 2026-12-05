@@ -85,6 +85,7 @@ def register(app, sock) -> None:
     from src.core.auth.tokens import verify_token
     from src.core.auth.users import principal_from_claims
     from src.services.collaboration import live, presence
+    from src.services.collaboration import redis_relay
 
     route = f"{Config.API_PREFIX.rstrip('/')}/live"
 
@@ -154,4 +155,4 @@ def register(app, sock) -> None:
 def health() -> dict[str, Any]:
     from src.services.collaboration import live
 
-    return live.health()
+    return redis_relay.health()

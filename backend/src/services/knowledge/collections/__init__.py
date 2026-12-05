@@ -18,9 +18,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "document_intake": ("add_documents", "storage_extension", "start_pending"),
     "document_views": ("_stalled", "serialize_document"),
     "retrieval": ("passage", "search", "_STOP", "_terms", "_source"),
-    "asking": (
-        "SYSTEM_PROMPT", "ask", "_thread", "_prompt", "_MARKER", "cite", "_citation",
-        "_strip_markers", "_extractive", "serialize_question",
-    ),
+    "asking": ("SYSTEM_PROMPT", "ask", "_thread", "_prompt", "serialize_question"),
+    "citations": ("_MARKER", "cite", "_citation", "_strip_markers", "_extractive"),
     "threads": ("history", "forget_thread", "suggestions"),
 })

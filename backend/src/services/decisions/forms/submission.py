@@ -19,12 +19,8 @@ from src.services.decisions.forms.field_checks import (
     HONEYPOT,
     REFERENCE_PREFIX,
 )
-from src.services.decisions.forms.public_side import (
-    _check_challenge,
-    _clean_answers,
-    _live,
-    _spend_challenge,
-)
+from src.services.decisions.forms.public_side import _check_challenge, _live, _spend_challenge
+from src.services.decisions.forms.answer_cleaning import _clean_answers
 from src.services.decisions.forms.submissions_admin import _convert, _record_path
 
 

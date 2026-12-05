@@ -14,9 +14,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "serializers": ("state", "_bands", "_card", "_detail"),
     "pipeline": ("_filtered", "listing", "_summary", "board", "_quarter"),
     "forecasting": ("forecast", "calendar", "get", "load"),
-    "changes": (
-        "_next_reference", "create", "_rank_at_end", "_refuse_lost_race", "apply", "update",
-        "move",
-    ),
+    "changes": ("_next_reference", "create", "_rank_at_end", "_refuse_lost_race", "apply", "update"),
+    "stage_moves": ("move",),
     "lifecycle": ("remove", "_rescore", "files", "ensure_folder", "_catch_up"),
 })

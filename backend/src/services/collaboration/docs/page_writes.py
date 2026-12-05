@@ -25,7 +25,7 @@ from src.services.collaboration.docs.wiki_spaces import _space
 
 
 def _next_position(session, space_id, parent_id) -> float:
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     top = session.scalar(
         select(func.max(DocPage.position)).where(
@@ -38,7 +38,7 @@ def _next_position(session, space_id, parent_id) -> float:
 
 
 def create_page(session, payload: dict[str, Any], *, principal, event_id: UUID | None = None) -> dict[str, Any]:
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     principal.require(EDIT)
     payload = payload or {}
@@ -74,7 +74,7 @@ def create_page(session, payload: dict[str, Any], *, principal, event_id: UUID |
 
 def _revise(session, row, principal, *, note: str | None = None, force: bool = False) -> None:
     """Record the page as it now stands — or fold this save into the last one."""
-    from src.models.collab import DocRevision
+    from src.models.docs import DocRevision
 
     latest = session.scalars(
         select(DocRevision).where(DocRevision.page_id == row.id).order_by(DocRevision.version.desc()).limit(1)

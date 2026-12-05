@@ -2,17 +2,14 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
 from datetime import timedelta
 from typing import Any
 
 from sqlalchemy import func, select
 
 from src.core import audit
-from src.core.clock import iso, now
+from src.core.clock import now
 from src.core.errors import ConflictError, ValidationError
-from src.core.pagination import parse_uuid
-from src.core.repository import get_or_404
 from src.models.timekeeping import TimeEntry, Timesheet
 from src.services.decisions import approvals
 from src.services.decisions.approvals import Provider
@@ -26,6 +23,11 @@ from src.services.decisions.timekeeping.common import (
 )
 from src.services.decisions.timekeeping.timer import _running
 from src.services.decisions.timekeeping.weekly import week
+from src.services.decisions.timekeeping.approval_hooks import (
+    _apply_timesheet,
+    _describe_timesheet,
+    _withdraw_timesheet,
+)
 
 
 def submit_week(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -88,95 +90,6 @@ def submit_week(session, payload: dict[str, Any], *, principal) -> dict[str, Any
                  resource_label=f"{principal.full_name} {start.isoformat()}", principal=principal,
                  after={"total_minutes": sheet.total_minutes}, message=f"submitted the week of {start.isoformat()}")
     return week(session, {"week": start.isoformat()}, principal=principal)
-
-
-def _apply_timesheet(session, row, *, approved: bool, principal, comment: str) -> None:
-    sheet = get_or_404(
-        session,
-        Timesheet,
-        parse_uuid((row.payload or {}).get("timesheet_id"), field="timesheet_id"),
-        "The timesheet no longer exists.",
-    )
-    sheet.status = "APPROVED" if approved else "REJECTED"
-    sheet.decided_at = now()
-    sheet.decided_by_id = principal.user_id
-    sheet.decision_comment = comment or None
-
-
-def _withdraw_timesheet(session, row) -> None:
-    sheet = session.get(Timesheet, parse_uuid((row.payload or {}).get("timesheet_id"), field="timesheet_id"))
-    if sheet is not None and sheet.status == "SUBMITTED":
-        sheet.status = "DRAFT"
-        sheet.submitted_at = None
-
-
-def _describe_timesheet(session, row) -> dict[str, Any]:
-    payload = row.payload or {}
-    start = _day(payload.get("week_start"), field="week_start")
-    end = start + timedelta(days=6)
-    entries = session.scalars(
-        select(TimeEntry).where(TimeEntry.user_id == row.requester_id, TimeEntry.work_date >= start,
-                                TimeEntry.work_date <= end)
-    ).unique().all()
-    per_day = defaultdict(int)
-    per_subject: dict[str, int] = defaultdict(int)
-    for entry in entries:
-        per_day[entry.work_date.isoformat()] += entry.minutes
-        per_subject[entry.subject_label or "—"] += entry.minutes
-    return {
-        "facts": [
-            {"label": "Week", "value": f"{start.isoformat()} → {end.isoformat()}"},
-            {"label": "Total", "value": f"{payload.get('total_minutes', 0) / 60:.1f} h"},
-            {"label": "Billable", "value": f"{payload.get('billable_minutes', 0) / 60:.1f} h"},
-        ],
-        "days": [{"date": (start + timedelta(days=i)).isoformat(),
-                  "minutes": per_day.get((start + timedelta(days=i)).isoformat(), 0)} for i in range(7)],
-        "subjects": [{"label": label, "minutes": minutes}
-                     for label, minutes in sorted(per_subject.items(), key=lambda item: -item[1])[:8]],
-    }
-
-
-def team(session, args, *, principal) -> dict[str, Any]:
-    """Every person's week at a glance, for the approver."""
-    principal.require(APPROVE)
-    from src.models.identity import User
-
-    start = week_start(_day(args.get("week") or now().date(), field="week"))
-    end = start + timedelta(days=6)
-    sums = {
-        user_id: (int(total), int(bill))
-        for user_id, total, bill in session.execute(
-            select(TimeEntry.user_id, func.sum(TimeEntry.minutes),
-                   func.coalesce(func.sum(TimeEntry.minutes).filter(TimeEntry.billable.is_(True)), 0))
-            .where(TimeEntry.work_date >= start, TimeEntry.work_date <= end)
-            .group_by(TimeEntry.user_id)
-        ).all()
-    }
-    sheets = {
-        sheet.user_id: sheet
-        for sheet in session.scalars(select(Timesheet).where(Timesheet.week_start == start)).unique()
-    }
-    ids = set(sums) | set(sheets)
-    people = session.scalars(select(User).where(User.id.in_(ids))).unique().all() if ids else []
-    rows = []
-    for person in people:
-        sheet = sheets.get(person.id)
-        total, bill = sums.get(person.id, (0, 0))
-        rows.append({
-            "user": {"id": str(person.id), "name": person.full_name, "avatar_url": person.avatar_url,
-                     "job_title": person.job_title},
-            "total_minutes": total, "billable_minutes": bill,
-            "status": sheet.status if sheet else "DRAFT",
-            "approval_id": str(sheet.approval_id) if sheet and sheet.approval_id else None,
-            "submitted_at": iso(sheet.submitted_at) if sheet else None,
-        })
-    rows.sort(key=lambda item: ({"SUBMITTED": 0, "REJECTED": 1, "DRAFT": 2, "APPROVED": 3}[item["status"]],
-                                item["user"]["name"]))
-    counts = defaultdict(int)
-    for row in rows:
-        counts[row["status"]] += 1
-    return {"week_start": start.isoformat(), "previous_week": (start - timedelta(days=7)).isoformat(),
-            "next_week": (start + timedelta(days=7)).isoformat(), "items": rows, "counts": dict(counts)}
 
 
 approvals.register(Provider(

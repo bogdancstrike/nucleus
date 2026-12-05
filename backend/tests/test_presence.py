@@ -12,10 +12,11 @@ import json
 import time
 
 import pytest
+from tests.patching import patch_package
 
 from src.core import cache
 from src.services.collaboration import live, presence
-from tests.patching import patch_package
+from src.services.collaboration import redis_relay
 
 
 class FakeRedis:
@@ -150,10 +151,10 @@ def test_a_broadcast_reaches_every_socket_and_skips_its_own_echo(monkeypatch):
         assert body["user_id"] == live.EVERYONE and body["origin"] == live.ORIGIN
 
         # The copy of our own publish that comes back is not delivered twice…
-        assert live.relay(body) == 0
+        assert redis_relay.relay(body) == 0
         # …but one from another worker is, to everybody or to one person.
-        assert live.relay({**body, "origin": "elsewhere"}) >= 2
-        assert live.relay({"user_id": "a", "payload": {"type": "x"}, "origin": "elsewhere"}) == 1
+        assert redis_relay.relay({**body, "origin": "elsewhere"}) >= 2
+        assert redis_relay.relay({"user_id": "a", "payload": {"type": "x"}, "origin": "elsewhere"}) == 1
         assert first.sent[-1] == {"type": "x"}
     finally:
         live.unsubscribe("a", first)

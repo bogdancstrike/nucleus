@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -20,6 +19,7 @@ from src.services.knowledge.collections.access import (
     _collection,
 )
 from src.services.knowledge.collections.retrieval import search
+from src.services.knowledge.collections.citations import _extractive, _strip_markers, cite
 
 SYSTEM_PROMPT = """You answer questions using ONLY the numbered sources provided from the user's documents.
 Rules:
@@ -111,64 +111,6 @@ def _prompt(question: str, sources: list[dict[str, Any]]) -> str:
         heading = f" — {source['heading']}" if source["heading"] else ""
         blocks.append(f"[{source['n']}] ({where}{heading})\n{source['text']}")
     return "Sources:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}"
-
-
-_MARKER = re.compile(r"\[(\d{1,2})\]")
-
-
-def cite(text: str, sources: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
-    """Keep the markers that name a real source, renumbered by first appearance."""
-    by_n = {source["n"]: source for source in sources}
-    order: dict[int, int] = {}
-    for match in _MARKER.finditer(text or ""):
-        n = int(match.group(1))
-        if n in by_n and n not in order:
-            order[n] = len(order) + 1
-
-    def renumber(match: re.Match) -> str:
-        n = int(match.group(1))
-        return f"[{order[n]}]" if n in order else ""
-
-    answer = _MARKER.sub(renumber, text or "").strip()
-    citations = []
-    for original, new in order.items():
-        source = by_n[original]
-        citations.append({**_citation(source), "n": new})
-    return answer, citations
-
-
-def _citation(source: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "n": source["n"],
-        "chunk_id": source["chunk_id"],
-        "document_id": source["document_id"],
-        "file_id": source["file_id"],
-        "file_name": source["file_name"],
-        "extension": source["extension"],
-        "page": source["page"],
-        "heading": source["heading"],
-        "quote": source["text"][:600],
-        "boxes": source["boxes"],
-        "score": source["score"],
-    }
-
-
-def _strip_markers(text: str) -> str:
-    return _MARKER.sub("", text)
-
-
-def _extractive(sources: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
-    """The no-model answer: the best passages' opening sentences, cited.
-
-    What a key-less installation (and the test suite) answers with — honest
-    about being extractive, and still exercising citations end to end.
-    """
-    lines = []
-    for source in sources[:2]:
-        first = re.split(r"(?<=[.!?])\s+", source["text"].strip())[0][:280]
-        lines.append(f"- {first} [{source['n']}]")
-    text = "From the documents (extractive answer, no AI model configured):\n\n" + "\n".join(lines)
-    return cite(text, sources)
 
 
 def serialize_question(row) -> dict[str, Any]:

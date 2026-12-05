@@ -13,7 +13,6 @@ from datetime import UTC, date, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
-
 from tests.patching import patch_package
 
 # ── clock ────────────────────────────────────────────────────────────────
@@ -231,10 +230,14 @@ class _Socket:
 
 @pytest.fixture()
 def live(monkeypatch):
+    """The live channel with the relay's entry points beside it, both reset."""
     from src.services.collaboration import live as module
+    from src.services.collaboration import redis_relay
 
     monkeypatch.setattr(module, "_subscribers", type(module._subscribers)(set))
-    monkeypatch.setattr(module, "_relay_started", False)
+    monkeypatch.setattr(redis_relay, "_relay_started", False)
+    for name in ("health", "start_relay"):
+        monkeypatch.setattr(module, name, getattr(redis_relay, name), raising=False)
     return module
 
 

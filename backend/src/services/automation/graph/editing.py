@@ -14,13 +14,8 @@ from src.models.platform import AlertRule
 from src.services.automation.graph.checks import problems
 from src.services.automation.graph.legacy import apply_form_edit, linear
 from src.services.automation.graph.shape import PERMISSION, normalize
-from src.services.automation.graph.storage import (
-    _install,
-    _require_own,
-    _rule,
-    detail,
-    ensure,
-)
+from src.services.automation.graph.storage import _require_own, _rule, detail, ensure
+from src.services.automation.graph.publishing import _install
 
 
 def restore(session, rule_id: Any, payload: dict[str, Any] | None, *, principal) -> dict[str, Any]:

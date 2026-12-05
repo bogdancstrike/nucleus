@@ -16,7 +16,7 @@ from src.services.collaboration.docs.page_writes import _revise
 
 
 def revisions(session, page_id: Any, *, principal) -> dict[str, Any]:
-    from src.models.collab import DocRevision
+    from src.models.docs import DocRevision
 
     principal.require(VIEW)
     row = _page(session, page_id)
@@ -35,7 +35,7 @@ def revisions(session, page_id: Any, *, principal) -> dict[str, Any]:
 
 
 def _revision(session, page_row, revision_id):
-    from src.models.collab import DocRevision
+    from src.models.docs import DocRevision
 
     item = session.get(DocRevision, parse_uuid(revision_id, field="revision_id"))
     if item is None or item.page_id != page_row.id:

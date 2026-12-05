@@ -2,7 +2,14 @@
 
 from __future__ import annotations
 
+from uuid import UUID
+
 from sqlalchemy import select
+
+from src.core.auth.principal import Principal
+from src.core.auth.roles import DEFAULT_ROLE_CODE
+from src.core.errors import ForbiddenError
+from src.core.auth.users import permissions_for
 
 IMPERSONATE_PERMISSION = "users.impersonate"
 
@@ -38,3 +45,48 @@ def _role_rank(session, code: str | None) -> int | None:
 
     row = session.scalars(select(Role).where(Role.code == code)).first()
     return row.rank if row else None
+
+
+def impersonate(admin: Principal, target: str) -> Principal:
+    from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
+
+    from src.core.db import session_scope
+    from src.core.errors import NotFoundError
+    from src.models.identity import User
+
+    with session_scope() as session:
+        try:
+            clause = User.id == UUID(target)
+        except (TypeError, ValueError):
+            clause = User.email == str(target).lower()
+        user = session.scalars(
+            select(User).options(selectinload(User.groups), selectinload(User.role)).where(clause)
+        ).first()
+        if user is None or user.deleted_at is not None:
+            raise NotFoundError("The user to impersonate does not exist.")
+        # The same checks `/admin/users/<id>/impersonate` makes before the UI
+        # starts: the header is only the transport, and without them every
+        # header-carrying request skipped the rank and status rules.
+        from src.core.errors import ForbiddenError
+        from src.core.auth.impersonation import _may_impersonate
+
+        allowed, reason = _may_impersonate(session, admin, user)
+        if not allowed:
+            raise ForbiddenError(reason, details={"user_id": str(user.id)})
+        role_code = user.role.code if user.role else DEFAULT_ROLE_CODE
+        return Principal(
+            user_id=user.id,
+            subject=user.external_id or "",
+            email=user.email,
+            username=user.username,
+            full_name=user.full_name,
+            role_code=role_code,
+            permissions=frozenset(permissions_for(session, user, role_code)),
+            organization_id=user.organization_id,
+            department_id=user.department_id,
+            session_id=admin.session_id,
+            impersonator_id=admin.user_id,
+            impersonator_label=admin.full_name,
+            groups=tuple(group.name for group in user.groups),
+        )

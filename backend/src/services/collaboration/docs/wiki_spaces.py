@@ -15,7 +15,7 @@ from src.services.collaboration.docs.blocks import EDIT, VIEW, _text
 
 
 def _space(session, space_id: Any):
-    from src.models.collab import DocSpace
+    from src.models.docs import DocSpace
 
     row = get_or_404(
         session,
@@ -41,7 +41,7 @@ def _space_dict(row, pages: int = 0) -> dict[str, Any]:
 
 
 def spaces(session, *, principal) -> dict[str, Any]:
-    from src.models.collab import DocPage, DocSpace
+    from src.models.docs import DocPage, DocSpace
 
     principal.require(VIEW)
     counts = dict(
@@ -66,7 +66,7 @@ def _space_key(raw: Any) -> str:
 
 
 def create_space(session, payload: dict[str, Any], *, principal) -> dict[str, Any]:
-    from src.models.collab import DocSpace
+    from src.models.docs import DocSpace
 
     principal.require(EDIT)
     payload = payload or {}
@@ -117,7 +117,7 @@ def delete_space(session, space_id: Any, *, principal) -> dict[str, Any]:
 
 def tree(session, space_id: Any, *, principal) -> dict[str, Any]:
     """Every page in a space, flat, with its parent — the browser builds the tree."""
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     principal.require(VIEW)
     space = _space(session, space_id)

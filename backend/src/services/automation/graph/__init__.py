@@ -25,10 +25,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "engine": ("_walk", "_run_action"),
     "runs": ("evaluate",),
     "preview": ("trace", "samples"),
-    "storage": (
-        "ensure", "_rule", "_require_own", "detail", "save_draft", "publish", "_install",
-        "node_stats",
-    ),
+    "storage": ("ensure", "_rule", "_require_own", "detail", "save_draft", "node_stats"),
+    "publishing": ("publish", "_install"),
     "editing": ("restore", "create_with_graph", "after_form_edit", "check_form_edit"),
     "triggers": ("on_record_write", "_event_matches", "fire_webhook"),
     "waits": ("resume", "_resume_on_decision", "pending_waits"),

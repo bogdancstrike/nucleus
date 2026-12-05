@@ -23,7 +23,7 @@ def _snippet(text: str, term: str) -> str:
 
 
 def search(session, args, *, principal) -> dict[str, Any]:
-    from src.models.collab import DocPage, DocSpace
+    from src.models.docs import DocPage, DocSpace
 
     principal.require(VIEW)
     term = str(args.get("q") or "").strip()
@@ -56,7 +56,7 @@ def search(session, args, *, principal) -> dict[str, Any]:
 
 
 def recent(session, *, principal) -> dict[str, Any]:
-    from src.models.collab import DocPage, DocSpace
+    from src.models.docs import DocPage, DocSpace
 
     principal.require(VIEW)
     rows = session.execute(

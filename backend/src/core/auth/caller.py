@@ -7,6 +7,7 @@ from typing import Any
 from flask import g, request
 
 from src.core.auth import tokens, users
+from src.core.auth import impersonation
 from src.core.auth.api_keys import principal_for_key
 from src.core.auth.principal import Principal
 from src.core.auth.fingerprint import client_address
@@ -49,7 +50,7 @@ def principal_from_request(*, required: bool = True) -> Principal | None:
     # records both sides. Only an admin may set it.
     target = request.headers.get("X-Impersonate-User")
     if target and principal.can("users.impersonate"):
-        principal = users.impersonate(principal, target)
+        principal = impersonation.impersonate(principal, target)
 
     g.principal = principal
     return principal

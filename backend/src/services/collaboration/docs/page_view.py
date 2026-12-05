@@ -14,7 +14,7 @@ from src.services.collaboration.docs.wiki_spaces import _space, _space_dict
 
 
 def _page(session, page_id: Any):
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     row = get_or_404(
         session,
@@ -33,7 +33,7 @@ def _person(user) -> dict[str, Any] | None:
 
 
 def _breadcrumbs(session, row) -> list[dict[str, Any]]:
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     trail: list[dict[str, Any]] = []
     parent_id = row.parent_id
@@ -49,7 +49,7 @@ def _breadcrumbs(session, row) -> list[dict[str, Any]]:
 
 
 def _links(session, page_id) -> list[dict[str, Any]]:
-    from src.models.collab import DocLink
+    from src.models.docs import DocLink
 
     rows = session.scalars(
         select(DocLink).where(DocLink.page_id == page_id).order_by(DocLink.created_at)

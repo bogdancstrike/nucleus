@@ -132,8 +132,26 @@ does not.
 | `reports.manage` — Build and save reports | ✓ | ✓ | — | ✓ | — |
 | `dashboards.manage` — Customise dashboards | ✓ | ✓ | ✓ | ✓ | — |
 | `searches.share` — Share saved searches and views | ✓ | ✓ | — | ✓ | — |
+| `chat.use` — Use team chat | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `docs.view` — Read the wiki and meeting notes | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `docs.edit` — Write wiki pages and meeting notes | ✓ | ✓ | ✓ | ✓ | — |
+| **AI** |  |  |  |  |  |
+| `ai.use` — Use the AI assistant | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `knowledge.manage` — Create document collections and add files to them | ✓ | ✓ | ✓ | ✓ | — |
+| **Time & decisions** |  |  |  |  |  |
+| `time.track` — Track and submit own time | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `time.approve` — Approve timesheets and see everybody's time | ✓ | ✓ | — | — | — |
+| `approvals.decide` — Decide change and publishing requests | ✓ | ✓ | — | — | — |
+| `sla.manage` — Edit SLA policies and business calendars | ✓ | — | — | — | — |
+| `forms.manage` — Build and publish intake forms | ✓ | ✓ | — | — | — |
+| **Records & analytics** |  |  |  |  |  |
+| `contracts.manage` — Create, edit and move contracts and renewals | ✓ | ✓ | ✓ | — | — |
+| `health.configure` — Change the customer health model | ✓ | ✓ | — | — | — |
+| `alerts.manage` — Create and silence metric anomaly watches | ✓ | ✓ | — | ✓ | — |
+| `dashboards.publish` — Publish dashboards as public or embeddable links | ✓ | ✓ | — | ✓ | — |
+| `records.restore` — Restore earlier versions of records | ✓ | ✓ | ✓ | — | — |
 
-*37 permissions across 4 areas, generated from `backend/src/core/auth.py` by `scripts/render-rbac-matrix.py`.*
+*52 permissions across 7 areas, generated from `backend/src/core/auth.py` by `scripts/render-rbac-matrix.py`.*
 
 <!-- /generated:permission-matrix -->
 

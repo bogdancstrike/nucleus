@@ -14,7 +14,7 @@ from src.services.collaboration.docs.wiki_spaces import _space
 
 
 def _descendants(session, page_id) -> list[Any]:
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     found: list[Any] = []
     frontier = [page_id]
@@ -29,7 +29,7 @@ def _descendants(session, page_id) -> list[Any]:
 
 def delete_page(session, page_id: Any, *, principal) -> dict[str, Any]:
     """Withdraw a page and everything under it. Soft: history stays readable."""
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     principal.require(EDIT)
     row = _page(session, page_id)
@@ -47,7 +47,7 @@ def move_page(session, page_id: Any, payload: dict[str, Any], *, principal) -> d
     `before_id` / `after_id` name the sibling it lands next to; the position
     becomes the midpoint, so a drag writes one row.
     """
-    from src.models.collab import DocPage
+    from src.models.docs import DocPage
 
     principal.require(EDIT)
     row = _page(session, page_id)

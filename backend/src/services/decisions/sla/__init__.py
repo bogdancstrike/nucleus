@@ -11,11 +11,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "_zone", "_parse_hm", "_spans", "add_business_minutes", "business_minutes_between",
         "is_open_now",
     ),
-    "clocks": (
-        "_policies", "matches", "policy_for", "_target", "_state", "compute", "clock_start",
-        "_percent", "_escalate",
-    ),
-    "escalation": ("sweep",),
+    "clocks": ("_policies", "matches", "policy_for", "_state", "compute"),
+    "escalation": ("sweep", "_target", "clock_start", "_percent", "_escalate"),
     "ticket_view": ("_clock", "for_ticket"),
     "policy_reads": (
         "_calendar_body", "_policy_body", "catalogue", "policies", "policy", "_policy_row",

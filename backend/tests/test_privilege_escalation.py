@@ -152,7 +152,7 @@ def test_an_api_client_is_changed_only_by_its_owner_or_an_administrator(app, cli
 
 
 def test_the_impersonation_header_obeys_the_rank_rule(app):
-    from src.core.auth.users import impersonate
+    from src.core.auth.impersonation import impersonate
 
     manager = principal(app, "manager")
     manager = dataclasses.replace(manager, permissions=manager.permissions | {"users.impersonate"})

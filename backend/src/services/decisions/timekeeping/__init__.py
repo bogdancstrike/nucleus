@@ -14,9 +14,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "timer": ("_running", "current", "_close", "start", "stop"),
     "entries": ("_load", "_owned", "listing", "_apply_times", "create", "update", "delete"),
     "weekly": ("_sheet_body", "week", "set_cell"),
-    "timesheets": (
-        "submit_week", "_apply_timesheet", "_withdraw_timesheet", "_describe_timesheet", "team",
-    ),
+    "timesheets": ("submit_week",),
+    "approval_hooks": ("_apply_timesheet", "_withdraw_timesheet", "_describe_timesheet"),
+    "team_view": ("team",),
     "reports": ("GROUPS", "_report_clauses", "report"),
     "report_export": ("EXPORT_COLUMNS", "export"),
     "subject_totals": ("subjects", "on_subject"),

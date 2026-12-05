@@ -10,6 +10,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "MAX_FAVORITES", "MAX_RECENTS", "_EXTRA_TYPES", "bookmarkable", "is_favorite_of",
         "favorite_ids", "set_favorite", "_refuse_if_full", "_next_position",
     ),
-    "favorites_page": ("_serialise", "listing", "add", "remove", "arrange"),
+    "favorites_page": ("_serialise", "listing", "remove"),
+    "favorite_writes": ("add", "arrange"),
     "recent_items": ("recents", "visit", "_trim_recents", "clear_recents"),
 })

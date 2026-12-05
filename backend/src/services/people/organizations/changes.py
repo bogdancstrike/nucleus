@@ -14,10 +14,9 @@ from src.services.people.organizations.common import (
     VIEW_PERMISSION,
     _checked_code,
     _checked_name,
-    _people_by_organization,
     _slug,
-    summarise,
 )
+from src.services.people.organizations.org_summary import _people_by_organization, summarise
 from src.services.people.organizations.listing_view import _department, _organization
 
 
