@@ -69,7 +69,7 @@ describe("Money, NumberValue and DateValue", () => {
     );
     expect(screen.getByTestId("date").querySelector("time")).toHaveAttribute("dateTime", "2026-03-04T10:20:30.000Z");
     expect(screen.getByTestId("date").textContent).toMatch(/2026/);
-    expect(screen.getByTestId("dt").textContent!.length).toBeGreaterThan(screen.getByTestId("date").textContent!.length);
+    expect(screen.getByTestId("dt").textContent.length).toBeGreaterThan(screen.getByTestId("date").textContent.length);
     expect(screen.getByTestId("rel")).toHaveTextContent(/3 hours? ago|3h/);
     expect(screen.getByTestId("none")).toHaveTextContent("—");
     expect(screen.getByTestId("bad")).toHaveTextContent("unknown");

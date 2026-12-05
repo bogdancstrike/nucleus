@@ -99,7 +99,7 @@ function Paged({ prefix }: { prefix?: string }) {
 describe("useTableState", () => {
   it("reads the address, ignoring nonsense", () => {
     renderWithProviders(<Paged />, { route: "/jobs?page=4&size=abc&sort=runs&order=sideways" });
-    expect(JSON.parse(screen.getByTestId("state").textContent!)).toEqual({ page: 4, pageSize: 20, sort: "runs", order: null });
+    expect(JSON.parse(screen.getByTestId("state").textContent)).toEqual({ page: 4, pageSize: 20, sort: "runs", order: null });
   });
 
   it("writes pages, goes back to page one on a new sort or size, and leaves defaults out of the address", async () => {
