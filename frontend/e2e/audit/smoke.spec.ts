@@ -45,6 +45,7 @@ for (const route of ROUTES) {
 
       const layout = await measure(page);
       expect.soft(layout.horizontalOverflow, "horizontal overflow").toBeNull();
+      expect.soft(layout.spills, "content running out of its card").toEqual([]);
       expect.soft(await axe(page), "axe").toEqual([]);
       expect.soft(found.console, "console").toEqual([]);
       expect.soft(found.requests, "failed requests").toEqual([]);

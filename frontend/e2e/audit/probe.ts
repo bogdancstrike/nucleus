@@ -181,6 +181,8 @@ export type Layout = {
   small: string[];
   overlaps: string[];
   corners: string[];
+  /** Content that runs out of the bottom of the card or glass panel it sits in. */
+  spills: string[];
   cls: number;
   shifts: string[];
 };
@@ -192,7 +194,8 @@ export type Layout = {
  * - text clipped without an ellipsis (an ellipsis is a decision; a cut is a bug);
  * - interactive controls smaller than 24×24 (WCAG 2.5.8), inline links in prose excepted;
  * - two interactive controls painted on top of each other;
- * - a square child painting into a rounded card's cut-off corner.
+ * - a square child painting into a rounded card's cut-off corner;
+ * - content running out of the bottom of a card that does not clip it.
  */
 export async function measure(page: Page, scope = "body", includeFloating = false): Promise<Layout> {
   return page.evaluate(([scopeSelector, withFloating]) => {
@@ -333,6 +336,37 @@ export async function measure(page: Page, scope = "body", includeFloating = fals
       }
     }
 
+    // Content running out of the bottom of its card: a card or glass panel
+    // that does not clip (overflow visible) and is shorter than what it holds
+    // draws its rows on the bare background below it — the jobs list ended
+    // its glass after ten rows at 2560×907. Only content in the normal flow
+    // counts (a badge or a popup positioned outside is a decision), and a
+    // descendant that scrolls is measured by its own box, not its content.
+    const spills: string[] = [];
+    const CARDS = ".ant-card, .nx-glass, .nu-pane, .nx-ad-panel, .ant-modal-content, .ant-drawer-content";
+    for (const card of root.querySelectorAll<HTMLElement>(CARDS)) {
+      if (!visible(card)) continue;
+      const cs = getComputedStyle(card);
+      if (cs.overflowY !== "visible") continue;
+      const bottom = card.getBoundingClientRect().bottom;
+      let worst: { el: Element; by: number } | null = null;
+      const walk = (el: Element) => {
+        for (const child of el.children) {
+          const s = getComputedStyle(child);
+          if (s.display === "none" || s.position === "absolute" || s.position === "fixed") continue;
+          const r = child.getBoundingClientRect();
+          if (r.height > 0 && r.bottom - bottom > 4 && (!worst || r.bottom - bottom > worst.by)) worst = { el: child, by: r.bottom - bottom };
+          if (s.overflowY === "visible" && s.overflowX === "visible") walk(child);
+        }
+      };
+      walk(card);
+      if (worst) {
+        const found = worst as { el: Element; by: number };
+        spills.push(`${describe(card).slice(0, 60)} ends ${Math.round(found.by)}px above its content (${describe(found.el).slice(0, 60)})`);
+      }
+      if (spills.length > 12) break;
+    }
+
     const w = window as unknown as { __cls?: number; __shifts?: string[] };
     return {
       horizontalOverflow,
@@ -340,6 +374,7 @@ export async function measure(page: Page, scope = "body", includeFloating = fals
       small: [...new Set(small)].slice(0, 30),
       overlaps,
       corners: [...new Set(corners)],
+      spills: [...new Set(spills)],
       cls: Math.round((w.__cls ?? 0) * 1000) / 1000,
       shifts: (w.__shifts ?? []).slice(0, 8),
     };

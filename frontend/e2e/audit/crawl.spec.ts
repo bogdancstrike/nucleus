@@ -139,6 +139,7 @@ async function interact(page: Page, tag: string, url: string, log: Finding[], us
         ...layout.clipped,
         ...layout.overlaps.map((o) => `overlap ${o}`),
         ...layout.corners,
+        ...layout.spills,
       ].filter(Boolean);
       // A select: pick the second option and see the page survive it.
       // Never on a record's own page, where choosing an option *saves* it.
