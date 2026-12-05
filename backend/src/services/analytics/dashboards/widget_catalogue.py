@@ -61,7 +61,14 @@ WIDGET_KINDS = frozenset({
     "RELATIONSHIPS",
     "FAVORITES",
     "CALENDAR",
+    # AI (§41): a briefing on the other widgets, a chart composed once from a description, a question box.
+    *("AI_BRIEF", "AI_CHART", "AI_ASK"),
 })
+
+
+#: Offered to, and added by, people with `ai.use` only (`widget_ai`). An AI chart's
+#: program re-reads its data as each viewer, so a viewer without the assistant still sees it.
+AI_KINDS = frozenset({"AI_BRIEF", "AI_CHART", "AI_ASK"})
 
 
 #: Widgets that are a window onto a module rather than a question about a
@@ -115,7 +122,7 @@ MODULE_OPTIONS: dict[str, dict[str, str]] = {
 #: the modules take their subject from the module, and the two that reference a
 #: saved thing take their dataset from it — so the entity is required of these
 #: rather than of all of them.
-DATASET_KINDS = WIDGET_KINDS - {"ACTIVITY", "ALERTS", "REPORT", "SEARCH", "INSIGHT"} - MODULE_KINDS
+DATASET_KINDS = WIDGET_KINDS - {"ACTIVITY", "ALERTS", "REPORT", "SEARCH", "INSIGHT"} - MODULE_KINDS - AI_KINDS
 
 
 #: What each referencing kind must name, and where that thing lives.
@@ -137,7 +144,6 @@ def _offerable(principal) -> set[str]:
     return {
         kind
         for kind in WIDGET_KINDS
-        if kind not in MODULE_PERMISSIONS
-        or MODULE_PERMISSIONS[kind] is None
-        or principal.can(MODULE_PERMISSIONS[kind])
+        if (kind not in MODULE_PERMISSIONS or MODULE_PERMISSIONS[kind] is None or principal.can(MODULE_PERMISSIONS[kind]))
+        and (kind not in AI_KINDS or principal.can("ai.use"))
     }

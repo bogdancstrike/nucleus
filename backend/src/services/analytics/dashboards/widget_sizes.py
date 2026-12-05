@@ -51,6 +51,9 @@ DEFAULT_SIZES: dict[str, tuple[int, int]] = {
     "RELATIONSHIPS": (4, 2),
     "FAVORITES": (3, 2),
     "CALENDAR": (4, 3),
+    "AI_BRIEF": (6, 3),
+    "AI_CHART": (6, 3),
+    "AI_ASK": (6, 3),
 }
 
 
@@ -84,6 +87,9 @@ _TITLES: dict[str, str] = {
     "RELATIONSHIPS": "Most connected",
     "FAVORITES": "Favourites",
     "CALENDAR": "What is coming up",
+    "AI_BRIEF": "What this dashboard says",
+    "AI_CHART": "AI chart",
+    "AI_ASK": "Ask the assistant",
 }
 
 

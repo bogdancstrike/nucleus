@@ -22,6 +22,9 @@ from src.services.ai import (
 from src.services.ai import (
     usage as ai,
 )
+from src.services.ai import (
+    widgets as ai_widgets,
+)
 
 AI = ai.AI_PERMISSION
 
@@ -114,3 +117,19 @@ def page_action(call: Call):
     """Record that a proposed action was confirmed and run."""
     with session_scope() as session:
         return page_help.confirm(session, call.body, principal=me()), 200
+
+
+@requires(AI)
+@endpoint
+def widget_brief(call: Call):
+    """A dashboard briefing on the facts its widgets drew for this reader."""
+    with session_scope() as session:
+        return ai_widgets.brief(session, call.body, principal=me()), 200
+
+
+@requires("records.view", AI)
+@endpoint
+def widget_program(call: Call):
+    """A described dashboard widget, composed once into a live OpenUI program."""
+    with session_scope() as session:
+        return ai_widgets.compose(session, call.body, principal=me()), 200

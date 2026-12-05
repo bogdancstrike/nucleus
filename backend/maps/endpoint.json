@@ -2599,6 +2599,34 @@
     },
     {
       "namespace": "platform",
+      "operation_name": "assistant_widget_brief",
+      "model_name": "Empty",
+      "request_method": [
+        "POST"
+      ],
+      "api_url": "/api/assistant/widgets/brief",
+      "description": "A dashboard briefing: what the widgets beside it drew for this reader, said in a few lines (cached per person and facts).",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant",
+        "method_name": "widget_brief"
+      }
+    },
+    {
+      "namespace": "platform",
+      "operation_name": "assistant_widget_program",
+      "model_name": "Empty",
+      "request_method": [
+        "POST"
+      ],
+      "api_url": "/api/assistant/widgets/program",
+      "description": "A described dashboard widget composed once into an OpenUI program whose Query() calls read live data as each viewer.",
+      "exec_method": {
+        "module_name": "src.api.ai.assistant",
+        "method_name": "widget_program"
+      }
+    },
+    {
+      "namespace": "platform",
       "operation_name": "assistant_conversations",
       "model_name": "Empty",
       "request_method": [

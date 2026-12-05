@@ -6,7 +6,9 @@ from typing import Any
 
 from src.core.errors import ValidationError
 from src.core.pagination import parse_uuid
+from src.services.analytics.dashboards.widget_ai import clean_ai_config
 from src.services.analytics.dashboards.widget_catalogue import (
+    AI_KINDS,
     DATASET_KINDS,
     MODULE_KINDS,
     MODULE_OPTIONS,
@@ -33,6 +35,9 @@ def _config(raw: Any, *, kind: str, principal) -> dict[str, Any]:
     """
     config = dict(raw or {})
     entity = str(config.get("entity") or "").strip()
+
+    if kind in AI_KINDS:
+        return clean_ai_config(config, kind=kind, principal=principal)
 
     if kind in MODULE_KINDS:
         # A module widget is checked here as well as when it is drawn: a

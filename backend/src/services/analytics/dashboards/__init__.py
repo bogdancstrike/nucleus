@@ -8,7 +8,7 @@ from src.core.facade import lazy
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "widget_catalogue": (
         "KIND", "MANAGE_PERMISSION", "SHARE_PERMISSION", "WIDGET_KINDS", "MODULE_PERMISSIONS",
-        "MODULE_KINDS", "MODULE_OPTIONS", "DATASET_KINDS", "REFERENCE_KINDS", "_offerable",
+        "MODULE_KINDS", "MODULE_OPTIONS", "DATASET_KINDS", "REFERENCE_KINDS", "AI_KINDS", "_offerable",
     ),
     "widget_sizes": (
         "COLUMNS", "MIN_HEIGHT", "MAX_HEIGHT", "MAX_WIDGETS_AT_ONCE", "DEFAULT_SIZES", "_TITLES",
