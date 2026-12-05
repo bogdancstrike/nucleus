@@ -43,6 +43,7 @@ export function MessageItem({
   onDelete,
   onReact,
   className = "",
+  clock = false,
 }: {
   comment: RecordComment;
   /** A follow-on line from the same person: no avatar or name again. */
@@ -60,6 +61,8 @@ export function MessageItem({
   onDelete: () => void;
   onReact: (emoji: string) => void;
   className?: string;
+  /** Under a day divider: the time of day, since the divider already says which day. */
+  clock?: boolean;
 }) {
   const reactions = comment.reactions ?? [];
   const replies = comment.reply_count ?? 0;
@@ -86,7 +89,7 @@ export function MessageItem({
             <Text strong>{comment.author.name}</Text>
             <Tooltip title={absoluteTime(comment.created_at)}>
               <Text type="secondary" className="nx-co-msg-time">
-                {relativeTime(comment.created_at)}
+                {clock ? clockTime(comment.created_at) : relativeTime(comment.created_at)}
               </Text>
             </Tooltip>
             {comment.edited_at && (

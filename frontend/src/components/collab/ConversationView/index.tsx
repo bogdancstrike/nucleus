@@ -158,6 +158,7 @@ export function ConversationView({
               <MessageItem
                 comment={item}
                 compact={compact}
+                clock
                 presence={presence[item.author.id]}
                 offered={reactions}
                 canWrite={canPost}
