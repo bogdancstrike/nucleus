@@ -32,7 +32,6 @@ __all__ = [
     "REALM_ROLE_MAP",
     "ROLE_DEFAULTS",
     "SESSION_TOUCH_SECONDS",
-    "annotations",
     "auth_health",
     "authenticated",
     "device_of",
