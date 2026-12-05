@@ -25,7 +25,10 @@ import type { ReactNode } from "react";
 import { ProblemActions } from "./ProblemActions";
 import { ReconnectPanel } from "./ReconnectPanel";
 import type { Probe } from "./useReconnect";
-import { ProblemMark, Reference, emphasiseLast } from "./parts";
+import { NxLogo } from "@/components/NxIcon";
+
+import { ProblemArt } from "./ProblemArt";
+import { EYEBROW, EYEBROW_CODE, Reference, STATUS_LINE, TONE, emphasiseLast } from "./parts";
 import { ERROR_SLUGS, PROBLEMS, type ProblemKind } from "./problems";
 
 export { ERROR_SLUGS, PROBLEMS, PROBLEM_KINDS, problemFor, type ProblemKind } from "./problems";
@@ -64,44 +67,55 @@ export function ProblemPage({
   probe?: Probe;
 }) {
   const problem = PROBLEMS[kind];
-  // The marker is on a wrapper rather than on `Result`: AntD does not forward
-  // unknown props to its root, so a `data-testid` handed to it disappears.
   const body = (
-    <div className="nu-problem-wrap nx-fd-problem-wrap" data-testid={`problem-${kind}`}>
-      <section className="nu-problem nx-fd-problem nx-glass nx-glass--strong" aria-labelledby="nx-fd-problem-title">
-        <ProblemMark code={ERROR_SLUGS[kind]} />
-        <h1 id="nx-fd-problem-title" className="nx-fd-problem-title">
-          {emphasiseLast(problem.title)}
-        </h1>
-        <div className="nu-problem-text nx-fd-problem-text">
-          <p>{problem.happened}</p>
-          <p>{problem.next}</p>
-          {missing.length > 0 && (
-            // The same sentence every disabled control in the product uses,
-            // word for word. A refusal phrased one way in a tooltip and
-            // another on a page reads as two different rules.
-            <p data-testid="problem-missing">
-              Your role does not include {missing.join(" and ")}.
-            </p>
+    <div className={`nx-pp${standalone ? " is-standalone" : ""}`} data-testid={`problem-${kind}`}>
+      {standalone && (
+        <header className="nx-pp-bar">
+          <span className="nx-pp-brand"><NxLogo size={26} /> Nucleus</span>
+          <span className={`nx-pp-status is-${TONE[kind]}`}>
+            <i aria-hidden="true" /> {STATUS_LINE[kind]}
+          </span>
+        </header>
+      )}
+      <section className="nx-pp-main" aria-labelledby="nx-pp-title">
+        <div className="nx-pp-copy">
+          <span className={`nx-pp-eyebrow is-${TONE[kind]}`}>
+            <b>{EYEBROW_CODE[kind]}</b> {EYEBROW[kind]}
+          </span>
+          <h1 id="nx-pp-title" className="nx-pp-title">{emphasiseLast(problem.title)}</h1>
+          <div className="nx-pp-text">
+            <p className="nx-pp-lede">{problem.happened}</p>
+            <p>{problem.next}</p>
+            {missing.length > 0 && (
+              // The same sentence every disabled control in the product uses,
+              // word for word. A refusal phrased one way in a tooltip and
+              // another on a page reads as two different rules.
+              <p data-testid="problem-missing">
+                Your role does not include {missing.join(" and ")}.
+              </p>
+            )}
+          </div>
+          {/* Waiting for the API is the boot screen's job, not the gallery's:
+              in the shell the API is plainly up, and a ping would reload. */}
+          {standalone && kind === "maintenance" && onRetry && <ReconnectPanel onBack={onRetry} probe={probe} />}
+          <ProblemActions kind={kind} missing={missing} standalone={standalone} onRetry={onRetry} onSignIn={onSignIn} />
+          {detail && (
+            <details className="nx-pp-details" data-testid="problem-detail">
+              <summary>Technical details</summary>
+              <div className="nu-problem-detail">{detail}</div>
+            </details>
+          )}
+          {correlationId ? (
+            <Reference correlationId={correlationId} />
+          ) : (
+            <span className="nx-pp-where">
+              {typeof window !== "undefined" ? window.location.pathname : ""} · {ERROR_SLUGS[kind]}
+            </span>
           )}
         </div>
-        {/* Waiting for the API is the boot screen's job, not the gallery's:
-            in the shell the API is plainly up, and a ping would reload. */}
-        {standalone && kind === "maintenance" && onRetry && <ReconnectPanel onBack={onRetry} probe={probe} />}
-        <ProblemActions kind={kind} missing={missing} standalone={standalone} onRetry={onRetry} onSignIn={onSignIn} />
-        {detail && (
-          <details className="nx-fd-problem-details" data-testid="problem-detail">
-            <summary>Technical details</summary>
-            <div className="nu-problem-detail">{detail}</div>
-          </details>
-        )}
-        {correlationId ? (
-          <Reference correlationId={correlationId} />
-        ) : (
-          <span className="nx-fd-problem-where">
-            {typeof window !== "undefined" ? window.location.pathname : ""} · {ERROR_SLUGS[kind]}
-          </span>
-        )}
+        <div className="nx-pp-art">
+          <ProblemArt kind={kind} />
+        </div>
       </section>
     </div>
   );

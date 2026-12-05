@@ -3,6 +3,8 @@ import { Button, Typography } from "antd";
 import { CopyOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 
+import type { ProblemKind } from "./problems";
+
 /**
  * The correlation id, rendered so it can leave the screen.
  *
@@ -45,14 +47,26 @@ export function emphasiseLast(title: string): ReactNode {
   );
 }
 
-/** The Nucleus orbit with the problem's code at its centre. */
-export function ProblemMark({ code }: { code: string }) {
-  const short = code.length > 4 ? (code === "maintenance" ? "503" : "!") : code;
-  return (
-    <svg className="nx-fd-problem-mark" viewBox="-70 -70 140 140" aria-hidden="true">
-      <ellipse rx="62" ry="26" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.45" transform="rotate(-28)" />
-      <ellipse rx="62" ry="26" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.45" transform="rotate(62)" />
-      <text x="0" y="13" textAnchor="middle" className="nx-fd-problem-code">{short}</text>
-    </svg>
-  );
-}
+/** The short code in the eyebrow pill. */
+export const EYEBROW_CODE: Record<ProblemKind, string> = {
+  unauthorized: "401", forbidden: "403", not_found: "404", server: "500", maintenance: "503",
+  session_expired: "440", switched_off: "OFF",
+};
+
+/** What kind of problem it is, in two or three words. */
+export const EYEBROW: Record<ProblemKind, string> = {
+  unauthorized: "Not signed in", forbidden: "No access", not_found: "Page not found", server: "Server error",
+  maintenance: "Maintenance", session_expired: "Session expired", switched_off: "Feature switched off",
+};
+
+/** The status line in the boot screen's top bar. */
+export const STATUS_LINE: Record<ProblemKind, string> = {
+  unauthorized: "Sign-in needed", forbidden: "Access restricted", not_found: "Platform online", server: "Incident on this page",
+  maintenance: "Service interruption", session_expired: "Signed out", switched_off: "Platform online",
+};
+
+/** The colour of the eyebrow and status dot. */
+export const TONE: Record<ProblemKind, "info" | "warning" | "danger"> = {
+  unauthorized: "warning", forbidden: "warning", not_found: "info", server: "danger", maintenance: "warning",
+  session_expired: "info", switched_off: "info",
+};

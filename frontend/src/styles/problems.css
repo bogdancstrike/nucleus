@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Problem pages (§34) — copy on the left, an illustration on the right.
+   Shared by the boot screen (standalone, full page with a brand bar) and
+   the in-shell pages (403, 404, …), and by the /admin/maintenance preview.
+   ═══════════════════════════════════════════════════════════════════════ */
+.nx-pp {
+  --pp-ink: #1e1b4b;
+  --pp-surface: #ffffff;
+  --pp-chrome: #e7e9f6;
+  --pp-line: #a5acd8;
+  --pp-soft: color-mix(in srgb, var(--nu-accent, #2563eb) 16%, #ffffff);
+  --pp-soft-2: color-mix(in srgb, var(--nu-accent, #2563eb) 30%, #ffffff);
+  --pp-blob: color-mix(in srgb, var(--nu-accent, #2563eb) 9%, transparent);
+  --pp-amber: #f5b70a;
+  --pp-amber-deep: #d48806;
+  --pp-danger: #ef4444;
+  --pp-violet: #8b5cf6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 140px);
+  justify-content: center;
+  font-family: var(--nu-font, Inter, sans-serif);
+  color: var(--nu-text);
+}
+:root[data-theme="dark"] .nx-pp {
+  --pp-ink: #e8e6ff;
+  --pp-surface: #23213a;
+  --pp-chrome: #34314f;
+  --pp-line: #6d6a99;
+  --pp-soft: color-mix(in srgb, var(--nu-accent, #8b7cf6) 22%, #23213a);
+  --pp-soft-2: color-mix(in srgb, var(--nu-accent, #8b7cf6) 40%, #23213a);
+  --pp-blob: color-mix(in srgb, var(--nu-accent, #8b7cf6) 14%, transparent);
+}
+.nx-pp.is-standalone { min-height: 100dvh; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 8px; box-sizing: border-box; }
+.nu-boot--problem { padding: 20px 28px; justify-content: flex-start; }
+
+.nx-pp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 8px; }
+.nx-pp-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--nu-text); }
+.nx-pp-status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  color: var(--nu-text-secondary); background: rgba(var(--nu-ink-rgb, 15, 23, 42), 0.05);
+}
+.nx-pp-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--nu-accent); }
+.nx-pp-status.is-warning i { background: var(--pp-amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pp-amber) 25%, transparent); }
+.nx-pp-status.is-danger i { background: var(--pp-danger); }
+
+.nx-pp-main {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px;
+  padding: 24px 0 32px; animation: nxRise 0.5s var(--nx-ease, ease) both;
+}
+.nx-pp-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 520px; }
+.nx-pp-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--nu-text-secondary);
+  background: rgba(var(--nu-ink-rgb, 15, 23, 42), 0.05);
+}
+.nx-pp-eyebrow b {
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--nu-accent);
+}
+.nx-pp-eyebrow.is-warning b { background: var(--pp-amber-deep); }
+.nx-pp-eyebrow.is-danger b { background: var(--pp-danger); }
+.nx-pp-title {
+  margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em;
+  color: var(--nu-text); text-wrap: balance;
+}
+.nx-pp-title .nx-em { font-style: normal; color: var(--nu-accent); }
+.nx-pp-text { display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--nu-text-secondary); }
+.nx-pp-text p { margin: 0; }
+.nx-pp-lede { font-size: 17px; color: var(--nu-text); }
+.nx-pp .nx-fd-problem-actions { justify-content: flex-start; margin-top: 2px; }
+.nx-pp .nx-fd-problem-actions .ant-btn { height: 44px; padding-inline: 22px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+.nx-pp .nx-fd-problem-actions .ant-btn-primary { box-shadow: 0 10px 24px -10px var(--nu-accent); }
+.nx-pp-details { font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-pp-details summary { cursor: pointer; }
+.nx-pp-details .nu-problem-detail {
+  margin-top: 6px; padding: 8px 10px; border-radius: 8px; font: 12px var(--nu-font-mono, monospace);
+  background: rgba(var(--nu-ink-rgb, 15, 23, 42), 0.04); overflow-wrap: anywhere;
+}
+.nx-pp-where { font: 12px var(--nu-font-mono, monospace); color: var(--nu-text-tertiary); }
+.nx-pp .nu-problem-ref { flex-wrap: wrap; justify-content: flex-start; }
+.nx-pp .nu-problem-ref code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
+
+/* The reconnect counter — big digits, the way a countdown reads. */
+.nx-pp .nx-reconnect {
+  flex-direction: column; align-items: stretch; gap: 12px; max-width: 440px; padding: 16px; border-radius: 16px;
+  background: var(--pp-surface); border: 1px solid rgba(var(--nu-ink-rgb, 15, 23, 42), 0.08);
+  box-shadow: 0 18px 40px -28px rgba(30, 27, 75, 0.45);
+}
+.nx-reconnect-clock { display: flex; align-items: flex-start; gap: 10px; }
+.nx-reconnect-unit { display: flex; flex-direction: column; align-items: center; min-width: 58px; }
+.nx-reconnect-unit b {
+  font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: var(--pp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.nx-reconnect-unit small { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nu-text-tertiary); }
+.nx-reconnect-sep { font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--nu-text-tertiary); }
+.nx-reconnect-gap { flex: 1; }
+.nx-reconnect-line { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px dashed rgba(var(--nu-ink-rgb, 15, 23, 42), 0.12); }
+.nx-reconnect:not(:has(.nx-reconnect-clock)) .nx-reconnect-line { border-top: 0; padding-top: 0; }
+
+.nx-pp-art { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.pa { width: 100%; max-width: 560px; height: auto; overflow: visible; }
+
+/* The illustration's palette. */
+.pa-blob { fill: var(--pp-blob); }
+.pa-orbits ellipse { fill: none; stroke: var(--nu-accent); stroke-width: 1.5; opacity: 0.18; stroke-dasharray: 4 7; }
+.pa-shadow { fill: rgba(30, 27, 75, 0.08); }
+:root[data-theme="dark"] .pa-shadow { fill: rgba(0, 0, 0, 0.3); }
+.pa-dots > * { fill: var(--nu-accent); opacity: 0.28; }
+.pa-surface { fill: var(--pp-surface); }
+.pa-outline { stroke: var(--pp-line); stroke-width: 2; }
+.pa-chrome { fill: var(--pp-chrome); }
+.pa-soft { fill: var(--pp-soft); }
+.pa-soft-2 { fill: var(--pp-soft-2); }
+.pa-accent { fill: var(--nu-accent); }
+.pa-ink { fill: var(--pp-ink); }
+.pa-ink-soft { fill: color-mix(in srgb, var(--pp-ink) 55%, transparent); }
+.pa-amber { fill: var(--pp-amber); }
+.pa-amber-deep { fill: var(--pp-amber-deep); }
+.pa-danger { fill: var(--pp-danger); }
+.pa-danger-deep { fill: #b91c1c; }
+.pa-dot-a { fill: #f87171; } .pa-dot-b { fill: #fbbf24; } .pa-dot-c { fill: #34d399; }
+.pa-gear { fill: var(--nu-accent); }
+.pa-gear-teeth { fill: none; stroke: var(--nu-accent); }
+.pa-line-g path { fill: none; stroke: var(--pp-line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.pa-line-g .pa-cable { stroke: var(--pp-ink); stroke-width: 2; }
+.pa-stripe { stroke: var(--pp-ink); stroke-width: 7; }
+.pa-chart { fill: none; stroke: var(--nu-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pa-chart--down { stroke: var(--pp-danger); stroke-dasharray: 8 7; }
+.pa-bug-legs { stroke: #b91c1c; stroke-width: 3; stroke-linecap: round; }
+.pa-bug-line { stroke: #fff; stroke-width: 2; opacity: 0.7; }
+.pa-handle { stroke: var(--pp-ink); stroke-width: 9; stroke-linecap: round; }
+.pa-spark path { fill: none; stroke: var(--pp-amber); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pa-fold { fill: none; stroke: var(--pp-line); stroke-width: 1.5; }
+.pa-route { fill: none; stroke: var(--nu-accent); stroke-width: 4; stroke-dasharray: 2 10; stroke-linecap: round; }
+.pa-q { font: 800 22px var(--nu-font, Inter, sans-serif); fill: var(--nu-accent); }
+.pa-lens { fill: var(--pp-blob); stroke: var(--pp-ink); stroke-width: 7; }
+.pa-shield-in { fill: color-mix(in srgb, var(--nu-accent) 70%, #ffffff); }
+:root[data-theme="dark"] .pa-shield-in { fill: color-mix(in srgb, var(--nu-accent) 55%, #000000); }
+.pa-shackle { fill: none; stroke: var(--pp-surface); stroke-width: 11; stroke-linecap: round; }
+.pa-tick { fill: color-mix(in srgb, var(--pp-ink) 45%, transparent); }
+.pa-glass { fill: color-mix(in srgb, var(--pp-surface) 70%, transparent); stroke: var(--pp-ink); stroke-width: 3; }
+.pa-zz { font: 800 30px var(--nu-font, Inter, sans-serif); fill: var(--nu-accent); opacity: 0.55; }
+.pa-zz--s { font-size: 20px; opacity: 0.35; }
+.pa-toggle-off { fill: color-mix(in srgb, var(--pp-ink) 25%, transparent); }
+
+/* Motion, small and slow; none for readers who asked for none. */
+.pa-spin { transform-box: fill-box; transform-origin: center; animation: paSpin 9s linear infinite; }
+.pa-spin--ccw { animation-direction: reverse; animation-duration: 6s; }
+.pa-swing { transform-box: view-box; transform-origin: 300px 72px; animation: paSwing 4s ease-in-out infinite; }
+.pa-bob { animation: paBob 3.2s ease-in-out infinite; }
+@keyframes paSpin { to { transform: rotate(360deg); } }
+@keyframes paSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes paBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .pa-spin, .pa-swing, .pa-bob { animation: none; } }
+
+/* Narrower: the picture goes on top, smaller, and the copy centres. */
+@media (max-width: 900px) {
+  .nx-pp-main { grid-template-columns: 1fr; gap: 12px; padding-top: 8px; }
+  .nx-pp-art { order: -1; }
+  .pa { max-width: 340px; }
+  .nx-pp-copy { align-items: center; text-align: center; margin: 0 auto; }
+  .nx-pp .nx-fd-problem-actions, .nx-pp .nu-problem-ref { justify-content: center; }
+  .nx-pp .nx-reconnect { width: 100%; }
+}
+.nx-app--phone .nx-pp-main { grid-template-columns: 1fr; }
+.nx-app--phone .nx-pp-art { order: -1; }
+.nx-app--phone .pa { max-width: 280px; }
+.nx-app--phone .nx-pp-copy { align-items: center; text-align: center; }
+@media (max-width: 520px) {
+  .nu-boot--problem { padding: 14px 16px; }
+  .nx-pp-status { display: none; }
+  .nx-pp .nx-fd-problem-actions { flex-direction: column; width: 100%; }
+  .nx-pp .nx-fd-problem-actions > *, .nx-pp .nx-fd-problem-actions .ant-btn { width: 100%; }
+  .nx-reconnect-unit { min-width: 44px; }
+  .nx-reconnect-unit b { font-size: 28px; }
+}

@@ -1,5 +1,5 @@
 /* The maintenance-page preview (/admin/maintenance). */
-.nx-mt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.nx-mt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
 .nx-mt-frame {
   border-radius: 14px; overflow: hidden; border: 1px solid var(--nu-border);
   box-shadow: 0 8px 30px rgba(var(--nu-ink-rgb), 0.08); background: var(--nu-bg);
@@ -14,7 +14,10 @@
   font-size: 12px; color: var(--nu-text-tertiary); background: rgba(var(--nu-ink-rgb), 0.05);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.nx-mt-screen .nu-boot { min-height: 600px; }
+.nx-mt-screen .nu-boot { min-height: 640px; }
+.nx-mt-screen .nx-pp.is-standalone { min-height: 600px; }
+.nx-mt-screen .nx-pp-main { grid-template-columns: 1fr 1fr; gap: 24px; }
+.nx-mt-screen .nx-pp-title { font-size: 38px; }
 .nx-mt-screen .nx-fd-problem-wrap { min-height: 0; }
 .nx-mt-reloaded {
   min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
