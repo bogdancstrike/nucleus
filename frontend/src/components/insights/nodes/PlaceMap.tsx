@@ -39,6 +39,7 @@ export function PlaceMap({ pins, height = 280 }: { pins: Pin[]; height?: number 
     const shown = JSON.parse(key) as Pin[];
     if (!el || !shown.length) return;
     let map: import("leaflet").Map | undefined;
+    let observer: ResizeObserver | undefined;
     let cancelled = false;
     void import("leaflet").then((L) => {
       if (cancelled) return;
@@ -53,11 +54,31 @@ export function PlaceMap({ pins, height = 280 }: { pins: Pin[]; height?: number 
           .addTo(map!),
       );
       const [only] = shown;
-      if (markers.length === 1 && only) map.setView([only.lat, only.lon], 10);
-      else map.fitBounds(L.latLngBounds(shown.map((p) => [p.lat, p.lon] as [number, number])), { padding: [28, 28] });
+      const fit = () => {
+        if (!map) return;
+        map.invalidateSize();
+        if (markers.length === 1 && only) map.setView([only.lat, only.lon], 10);
+        else map.fitBounds(L.latLngBounds(shown.map((p) => [p.lat, p.lon] as [number, number])), { padding: [28, 28] });
+      };
+      fit();
+      // A map laid out before its card has a size (a grid still settling, a
+      // tab not yet shown) draws no tiles and fits the wrong zoom: re-measure
+      // whenever the box changes size.
+      if (typeof ResizeObserver !== "undefined") {
+        let last = `${el.clientWidth}x${el.clientHeight}`;
+        observer = new ResizeObserver(() => {
+          const now = `${el.clientWidth}x${el.clientHeight}`;
+          if (now !== last && el.clientWidth > 0) {
+            last = now;
+            fit();
+          }
+        });
+        observer.observe(el);
+      }
     });
     return () => {
       cancelled = true;
+      observer?.disconnect();
       map?.remove();
     };
   }, [key]);

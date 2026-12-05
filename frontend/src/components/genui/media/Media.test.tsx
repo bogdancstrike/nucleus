@@ -11,7 +11,7 @@ import { validPins } from "@/components/insights/nodes/PlaceMap";
 import { clearWikiCache, safeImage, summaryUrl } from "./wiki";
 
 const leaflet = vi.hoisted(() => {
-  const map = { setView: vi.fn(), fitBounds: vi.fn(), remove: vi.fn() };
+  const map = { setView: vi.fn(), fitBounds: vi.fn(), remove: vi.fn(), invalidateSize: vi.fn() };
   const marker = { bindPopup: vi.fn(() => marker), addTo: vi.fn(() => marker) };
   return {
     map, marker,

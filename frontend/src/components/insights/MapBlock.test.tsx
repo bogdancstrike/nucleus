@@ -7,7 +7,7 @@ import { InsightView } from "./InsightView";
 import { parseNode } from "./spec";
 
 const leaflet = vi.hoisted(() => {
-  const map = { setView: vi.fn(), fitBounds: vi.fn(), remove: vi.fn() };
+  const map = { setView: vi.fn(), fitBounds: vi.fn(), remove: vi.fn(), invalidateSize: vi.fn() };
   const marker = { bindPopup: vi.fn(() => marker), addTo: vi.fn(() => marker) };
   const L = { map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn() })), marker: vi.fn(() => marker),
     divIcon: vi.fn((o: unknown) => o), latLngBounds: vi.fn((b: unknown) => b) };
