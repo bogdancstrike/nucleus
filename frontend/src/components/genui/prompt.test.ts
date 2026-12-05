@@ -6,13 +6,21 @@ import { describe, expect, it } from "vitest";
 import { GENUI_COMPONENTS } from "./library";
 import { assistantUiPrompt } from "./prompt";
 
-const FILE = resolve(__dirname, "../../../../backend/src/services/ai/assistant/openui_prompt.txt");
+const DIR = resolve(__dirname, "../../../../backend/src/services/ai/assistant");
+const FILES = { general: `${DIR}/openui_prompt.txt`, data: `${DIR}/openui_data_prompt.txt` } as const;
 
 describe("the assistant's OpenUI prompt", () => {
-  it("is the one committed for the backend (UPDATE_OPENUI_PROMPT=1 rewrites it)", () => {
-    const prompt = assistantUiPrompt();
-    if (process.env["UPDATE_OPENUI_PROMPT"]) writeFileSync(FILE, prompt);
-    expect(readFileSync(FILE, "utf8")).toBe(prompt);
+  it.each(["general", "data"] as const)("the %s-mode prompt is the one committed for the backend (UPDATE_OPENUI_PROMPT=1 rewrites it)", (mode) => {
+    const prompt = assistantUiPrompt(mode);
+    if (process.env["UPDATE_OPENUI_PROMPT"]) writeFileSync(FILES[mode], prompt);
+    expect(readFileSync(FILES[mode], "utf8")).toBe(prompt);
+  });
+
+  it("offers live Query() over the read tools only in Data mode", () => {
+    const data = assistantUiPrompt("data");
+    for (const tool of ["run_analysis", "list_records", "map_places"]) expect(data).toContain(tool);
+    expect(data).toContain("Query(");
+    expect(assistantUiPrompt("general")).not.toContain("run_analysis");
   });
 
   it("describes every component, in inline mode", () => {

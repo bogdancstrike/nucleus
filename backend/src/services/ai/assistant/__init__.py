@@ -19,8 +19,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "begin_turn",
     ),
     "streaming": ("stream_turn",),
+    "compaction": ("compact", "_summarise", "SUMMARY_PROMPT", "compact_now"),
     "harness": (
         "STYLES", "KEEP_RECENT", "settings_of", "personalise", "estimate_tokens", "since_summary", "history",
-        "context_of", "compact", "get_conversation", "compact_now",
+        "context_of", "get_conversation",
     ),
 })

@@ -10,7 +10,7 @@ from src.core.clock import now
 from src.core.errors import ValidationError
 from src.services.ai import tools as assistant_tools
 from src.services.ai import usage as ai
-from src.services.ai.assistant import harness
+from src.services.ai.assistant import compaction, harness
 from src.services.ai.assistant.conversations import _mode, _own, _sources
 from src.services.ai.assistant.serializers import (
     DEFAULT_TITLE,
@@ -112,7 +112,7 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
             first = " ".join(content.split())
             convo.title = (first[:60].rsplit(" ", 1)[0] + "…") if len(first) > 60 else first
     settings = harness.settings_of(session, principal)
-    messages = harness.compact(session, convo, messages, settings, principal=principal)
+    messages = compaction.compact(session, convo, messages, settings, principal=principal)
     convo.last_message_at = now()
     ai.audit(session, principal, resource_type="assistant_conversation", resource_id=convo.id,
              label=f"Asked the assistant ({convo.mode})",
@@ -125,7 +125,8 @@ def begin_turn(session, conversation_id, body: dict[str, Any] | None, *, princip
         "user_message": message_dict(user_message),
         "sources": sources_of(convo),
         "history": [{"role": "system",
-                     "content": harness.personalise(_system(principal, convo.mode, sources_of(convo), session), settings)},
+                     "content": harness.personalise(_system(principal, convo.mode, sources_of(convo), session), settings,
+                                                    convo.mode)},
                     *harness.history(messages, HISTORY_TURNS)],
         "context": harness.context_of(messages, settings),
     }

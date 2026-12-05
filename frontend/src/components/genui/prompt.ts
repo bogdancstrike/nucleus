@@ -5,10 +5,12 @@
  * the zod schemas in `library.tsx`, so a component that gains an argument is
  * described correctly the moment it does. The backend cannot import this, so
  * the text is committed to `backend/src/services/ai/assistant/openui_prompt.txt`
- * and `prompt.test.ts` fails when the two differ (run it with
- * `UPDATE_OPENUI_PROMPT=1` to rewrite the file).
+ * (General mode) and `openui_data_prompt.txt` (Data mode: the same, plus
+ * `Query()` over the tools in `tools.ts`), and `prompt.test.ts` fails when
+ * they differ (run it with `UPDATE_OPENUI_PROMPT=1` to rewrite them).
  */
 import { genuiLibrary } from "./library";
+import { TOOL_SPECS } from "./tools";
 
 const PREAMBLE = `RICH ANSWERS (OpenUI): besides Markdown, you may draw live components in the answer with an
 \`\`\`openui-lang fenced block. Use one when numbers, a comparison, a trend, a plan or a short list of records
@@ -60,9 +62,28 @@ const RULES = [
   "Buttons: @Reset($a, $b) restores defaults, @Set($v, x) applies a preset, @ToAssistant(\"…\" + $v) asks a follow-up with the current values.",
 ];
 
-export function assistantUiPrompt(): string {
+const TOOL_RULES = [
+  "LIVE DATA: in a block you may read the user's records with Query(tool, args, default) — the browser runs it as the user, with their permissions, and the block updates when the data arrives. Use the dataset and field names from the catalogue; pass $variables in args for live filters (e.g. period: $period).",
+  "Prefer Query for numbers the user will look at again (a dashboard, a filterable chart); the numbers then stay current. Pluck results with dots: sales.categories, sales.series, sales.total, recs.rows, recs.columns, places.points.",
+];
+
+const TOOL_EXAMPLES = [`Orders dashboard with a live period filter:
+\`\`\`openui-lang
+root = Stack([d])
+$period = "last_90_days"
+sales = Query("run_analysis", {dataset: "order", dimensions: [{field: "placed_at", granularity: "month"}], measures: [{aggregation: "sum", field: "total"}], period: $period}, {categories: [], series: [], total: 0})
+channels = Query("run_analysis", {dataset: "order", dimensions: ["channel"], period: $period}, {categories: [], series: [], items: []})
+places = Query("map_places", {dataset: "order", metric: "revenue", period: $period}, {points: []})
+d = Dashboard("Orders", [Kpi("Revenue", sales.total, "currency")], [AreaChart("Revenue by month", sales.categories, sales.series, "currency"), DonutChart("By channel", channels.categories, channels.series), Map("Where revenue comes from", places.points)], [Choice("Period", [{value: "last_30_days", label: "30 days"}, {value: "last_90_days", label: "90 days"}, {value: "last_365_days", label: "Year"}], $period)])
+\`\`\``];
+
+/** The prompt for one assistant mode: Data mode adds live `Query()` over the platform's read tools. */
+export function assistantUiPrompt(mode: "general" | "data" = "general"): string {
+  const data = mode === "data";
   return genuiLibrary.prompt({
-    inlineMode: true, bindings: true, builtinFunctions: true, toolCalls: false,
-    preamble: PREAMBLE, additionalRules: RULES, examples: EXAMPLES,
+    inlineMode: true, bindings: true, builtinFunctions: true, toolCalls: data,
+    tools: data ? TOOL_SPECS : undefined,
+    preamble: PREAMBLE, additionalRules: data ? [...RULES, ...TOOL_RULES] : RULES,
+    examples: EXAMPLES, toolExamples: data ? [...TOOL_EXAMPLES, ...EXAMPLES] : undefined,
   }).trim() + "\n";
 }

@@ -9,6 +9,7 @@ import { loadBlockState, repairRequest, saveBlockState } from "./blockState";
 
 import { describeForm } from "./forms";
 import { genuiLibrary } from "./library";
+import { toolProvider } from "./tools";
 import "@/styles/insights.css";
 import "@/styles/genui.css";
 
@@ -57,6 +58,7 @@ export default function GenUiBlock({ code, streaming, onAsk, stateKey }: {
         onError={setErrors}
         onAction={(event) => routeAction(event, onAsk)}
         initialState={initialState}
+        toolProvider={toolProvider}
         onStateUpdate={stateKey ? onStateUpdate : undefined}
       />
       {failed && (

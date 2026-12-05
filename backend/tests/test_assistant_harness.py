@@ -7,7 +7,7 @@ from datetime import timedelta
 import pytest
 
 from src.config import Config
-from src.services.ai.assistant import harness
+from src.services.ai.assistant import compaction, harness
 from tests.assistant_support import BASE, _auth, _events, _fake_model, _new, _script  # noqa: F401 - fixture
 
 ME = f"{Config.API_PREFIX}/api/me"
@@ -26,6 +26,8 @@ def test_the_system_prompt_carries_style_instructions_and_the_component_catalogu
     assert "openui-lang" in text and "BarChart(" in text and "- Format: " in text
     plain = harness.personalise("BASE", {"style": "nonsense", "instructions": "  ", "rich_ui": False})
     assert harness.STYLES["balanced"] in plain and "openui-lang" not in plain and "<<<" not in plain
+    data = harness.personalise("BASE", {"rich_ui": True}, "data")
+    assert "run_analysis" in data and "Query(" in data and "run_analysis" not in text
 
 
 @pytest.mark.database
@@ -106,7 +108,7 @@ def test_compact_now_and_a_model_that_cannot_summarise(client, monkeypatch):
     # Autocompact off: an over-budget history is sent as it is.
     _prefs(client, h, autocompact=False, context_budget=4000)
     _fill(convo["id"], 0, 0)
-    assert harness.compact(None, None, [], {"autocompact": False}, principal=None) == []
+    assert compaction.compact(None, None, [], {"autocompact": False}, principal=None) == []
     _prefs(client, h, autocompact=True, context_budget=8000)
 
 
@@ -129,6 +131,6 @@ def test_the_extractive_fallback_when_the_model_raises(monkeypatch):
             self.added.append(row)
 
     session = Session()
-    assert harness._summarise(session, ["user: a", "assistant: b"], P()) == "- user: a\n- assistant: b"
+    assert compaction._summarise(session, ["user: a", "assistant: b"], P()) == "- user: a\n- assistant: b"
     # A failed summary is still a model call: it is metered, as an error.
     assert [(r.feature, r.status) for r in session.added] == [("chat-compact", "error")]

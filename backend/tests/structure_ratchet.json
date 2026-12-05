@@ -1,7 +1,6 @@
 {
  "src": {
-  "src/services/ai/assistant/conversations.py": 164,
-  "src/services/ai/assistant/harness.py": 158
+  "src/services/ai/assistant/conversations.py": 164
  },
  "tests": {
   "tests/test_assistant_conversations.py": 225,
