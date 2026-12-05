@@ -1,5 +1,7 @@
 import { Route } from "react-router-dom";
 
+import { RouteGuard } from "@/framework";
+
 import { lazyPage } from "./lazyPage";
 
 const RecordGridPage = lazyPage(() => import("@/pages/recordsAnalytics/RecordGridPage"));
@@ -52,7 +54,11 @@ export const recordRoutes = (
         <Route path=":id" element={entity.detail ?? <EntityDetailPage resourceKey={entity.key} />} />
       </Route>
     ))}
-    {/* Two or more records side by side (§47): one address, the dataset a parameter. */}
-    <Route path="compare" element={<ComparePage />} />
+    {/* Two or more records side by side (§47): one address, the dataset a
+        parameter. It has no navigation entry for the shell to guard, so it
+        guards itself: every dataset it compares needs records.view. */}
+    <Route element={<RouteGuard permissions="records.view" />}>
+      <Route path="compare" element={<ComparePage />} />
+    </Route>
   </>
 );
