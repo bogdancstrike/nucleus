@@ -11,6 +11,7 @@ import { Skeleton } from "antd";
 import { Markdown } from "@/components/assistant/Markdown";
 
 import { segments } from "./segments";
+import "@/styles/genui.css";
 
 const GenUiBlock = lazy(() => import("./GenUiBlock"));
 

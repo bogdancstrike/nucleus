@@ -10,6 +10,7 @@
 import { useEffect, useRef } from "react";
 
 import "leaflet/dist/leaflet.css";
+import "@/styles/genui.css";
 
 export interface Pin {
   name: string;

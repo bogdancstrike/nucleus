@@ -6,6 +6,8 @@
  * the categories, a heatmap and a sankey take series as the second dimension,
  * a scatter pairs the first two series, a radar draws one polygon per series.
  */
+import { PAPER, SEMANTIC } from "@/theme/tokens";
+
 import type { ChartNode } from "../spec";
 
 type Theme = { color: string[]; accent: string; textStyle: Record<string, unknown>; tooltip: Record<string, unknown>;
@@ -21,7 +23,7 @@ type Build = (node: ChartNode, theme: Theme, format: (v: number) => string, base
 const BUILDERS: Partial<Record<ChartNode["type"], Build>> = {
   funnel: (node, _theme, _format, base, item) => {
     return { ...base, tooltip: item, series: [{ type: "funnel", left: "6%", width: "88%", top: 8, bottom: 8, sort: "descending",
-    gap: 2, label: { show: true, position: "inside", color: "#fff", fontSize: 11 }, data: pairs(node) }] };  },
+    gap: 2, label: { show: true, position: "inside", color: PAPER, fontSize: 11 }, data: pairs(node) }] };  },
   treemap: (node, _theme, _format, base, item) => {
     return { ...base, tooltip: item, series: [{ type: "treemap", roam: false, nodeClick: false, breadcrumb: { show: false },
     width: "100%", height: "100%", label: { show: true, fontSize: 11 }, itemStyle: { borderColor: "rgba(255,255,255,0.6)", gapWidth: 2, borderRadius: 4 },
@@ -66,7 +68,7 @@ const BUILDERS: Partial<Record<ChartNode["type"], Build>> = {
     yAxis: { type: "value", ...theme.valueAxis, axisLabel: { ...theme.valueAxis.axisLabel, formatter: format } },
     series: [
       { type: "bar", stack: "w", silent: true, itemStyle: { color: "transparent" }, data: [...offsets, 0] },
-      { type: "bar", stack: "w", barMaxWidth: 36, itemStyle: { borderRadius: 4 }, data: [...values.map((v) => ({ value: Math.abs(v), itemStyle: { color: v < 0 ? "#ef4444" : theme.accent } })), { value: running, itemStyle: { color: theme.color[1] ?? theme.accent } }] },
+      { type: "bar", stack: "w", barMaxWidth: 36, itemStyle: { borderRadius: 4 }, data: [...values.map((v) => ({ value: Math.abs(v), itemStyle: { color: v < 0 ? SEMANTIC.danger : theme.accent } })), { value: running, itemStyle: { color: theme.color[1] ?? theme.accent } }] },
     ] };  },
   sankey: (node, theme, _format, base, item) => {
     const sources = node.categories.map((c) => `${c} `);

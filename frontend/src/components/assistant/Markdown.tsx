@@ -13,6 +13,8 @@ import { Link } from "react-router-dom";
 
 import { isAppPath } from "../../lib/appPath";
 
+import "@/styles/assistant.css";
+
 const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
 
 export function inline(text: string, onNavigate?: () => void): ReactNode[] {
