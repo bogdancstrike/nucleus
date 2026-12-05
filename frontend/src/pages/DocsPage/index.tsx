@@ -106,7 +106,7 @@ export default function DocsPage() {
               )}
             </Card>
           ) : (
-            <DocsHome spaces={spaceList} recent={recent.data?.items} loading={recent.isLoading} current={space} />
+            <DocsHome spaces={spaceList} recent={recent.data?.items} loading={recent.isLoading} spacesLoading={m.spaces.isLoading} current={space} />
           )}
         </div>
       </div>

@@ -12,11 +12,14 @@ export function DocsHome({
   spaces,
   recent,
   loading,
+  spacesLoading = false,
   current,
 }: {
   spaces: DocSpace[];
   recent?: Array<{ id: string; title: string; icon: string | null; space: string; updated_at: string; is_meeting?: boolean; updated_by?: { name: string } | null }>;
   loading: boolean;
+  /** The spaces are still being read: their tiles' places are held. */
+  spacesLoading?: boolean;
   current?: DocSpace;
 }) {
   const ordered = useMemo(() => [...spaces].sort((a, b) => Number(b.id === current?.id) - Number(a.id === current?.id)), [spaces, current]);
@@ -25,6 +28,14 @@ export function DocsHome({
       <section>
         <h3 className="nx-dc-section">Spaces</h3>
         <div className="nx-dc-spaces">
+          {/* Tiles shaped like spaces while they load: an empty grid filling
+              in pushed "Recently updated" down by a column of tiles. */}
+          {spacesLoading &&
+            [0, 1, 2, 3].map((index) => (
+              <div key={index} className="nx-dc-space" aria-hidden data-testid="docs-space-pending">
+                <Skeleton active title={{ width: "50%" }} paragraph={{ rows: 2 }} />
+              </div>
+            ))}
           {ordered.map((item) => (
             <Link key={item.id} to={`/docs?space=${item.id}`} className={`nx-dc-space${item.id === current?.id ? " is-on" : ""}`} style={{ ["--space" as string]: item.color }}>
               <span className="nx-dc-space-icon" aria-hidden>{item.icon ?? "📚"}</span>
