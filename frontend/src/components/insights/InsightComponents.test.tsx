@@ -98,4 +98,11 @@ describe("every insight component", () => {
     render(<AppearanceProvider><InsightView blocks={[{ type: "badges", title: "None", data: { items: [] } }]} /></AppearanceProvider>);
     expect(screen.getByText("No records match.")).toBeInTheDocument();
   });
+
+  it("links a table row only to an app path, like every other link", () => {
+    const rows = ["javascript:alert(1)", "https://evil.example", "//evil.example", "/tickets/7"]
+      .map((href, i) => ({ name: `r${i}`, href }));
+    const node = parseNode({ type: "table", data: { columns: [{ key: "name", label: "Name" }], rows } });
+    expect(node).toMatchObject({ rows: [{ href: undefined }, { href: undefined }, { href: undefined }, { href: "/tickets/7" }] });
+  });
 });

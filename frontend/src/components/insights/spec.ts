@@ -61,7 +61,8 @@ export function parseNode(raw: unknown, depth = 1): InsightNode | null {
         columns: list(data["columns"]).filter(isObject).map((c) => ({
           key: text(c["key"], 60), label: text(c["label"], 120), numeric: c["numeric"] === true,
         })),
-        rows: list(data["rows"]).filter(isObject).slice(0, 50),
+        // A row's href links its first cell: an app path or nothing, like every other link.
+        rows: list(data["rows"]).filter(isObject).slice(0, 50).map((row) => ({ ...row, href: href(row["href"]) })),
       };
     case "list":
       return {
