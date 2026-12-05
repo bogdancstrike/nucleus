@@ -35,7 +35,7 @@ export function fetchSummary(title: string, lang = "en"): Promise<WikiSummary | 
           title: typeof body.title === "string" ? body.title : title,
           image: safeImage(thumb?.source),
           extract: typeof body.extract === "string" ? body.extract : undefined,
-          url: urls?.desktop?.page,
+          url: safeImage(urls?.desktop?.page),
         };
       })
       .catch(() => null);
@@ -44,7 +44,7 @@ export function fetchSummary(title: string, lang = "en"): Promise<WikiSummary | 
   return hit;
 }
 
-/** Only https images, from Wikimedia: nothing the model writes becomes an arbitrary request. */
+/** Only https, on Wikimedia or Wikipedia — for the image, and for the page the photo links to. */
 export function safeImage(src: unknown): string | undefined {
   if (typeof src !== "string") return undefined;
   try {

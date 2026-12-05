@@ -98,6 +98,8 @@ g = Gallery("Wildlife", [{wiki: "Brown bear", caption: "Bear"}, {wiki: "Lynx"}])
     expect(safeImage("https://evil.example/a.jpg")).toBeUndefined();
     expect(safeImage("not a url")).toBeUndefined();
     expect(safeImage(3)).toBeUndefined();
+    expect(safeImage("javascript:alert(1)")).toBeUndefined();
+    expect(safeImage("https://en.wikipedia.org/wiki/Bran_Castle")).toBeTruthy();
     expect(summaryUrl("Bran Castle", "ro")).toBe("https://ro.wikipedia.org/api/rest_v1/page/summary/Bran_Castle");
     expect(summaryUrl("a/b", "javascript:")).toBe("https://en.wikipedia.org/api/rest_v1/page/summary/a%2Fb");
   });
