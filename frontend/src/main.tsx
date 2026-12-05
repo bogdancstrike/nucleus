@@ -51,15 +51,26 @@ function Boot({ error }: { error?: unknown }) {
   if (error) {
     // A sign-in failure waits for the sign-in service, not the API (`app/bootProbe`).
     const signIn = error instanceof SignInUnavailable;
+    // In the reader's theme, like the app: without the provider the page's
+    // own tokens were never written, and a dark system theme painted light
+    // text colours on the dark background (hard to read).
     return (
-      <ProblemPage
-        standalone
-        kind={signIn ? "maintenance" : problemFor(error)}
-        correlationId={error instanceof ApiError ? error.correlationId : undefined}
-        detail={signIn ? `Sign-in service not answering${failureDetail(error.cause) ? ` — ${failureDetail(error.cause)}` : ""}` : failureDetail(error) ?? undefined}
-        probe={signIn ? signInProbe(error.meta) : undefined}
-        onRetry={() => window.location.reload()}
-      />
+      <AppearanceProvider>
+        <ProblemPage
+          standalone
+          kind={signIn ? "maintenance" : problemFor(error)}
+          correlationId={
+            error instanceof ApiError ? error.correlationId : undefined
+          }
+          detail={
+            signIn
+              ? `Sign-in service not answering${failureDetail(error.cause) ? ` — ${failureDetail(error.cause)}` : ""}`
+              : (failureDetail(error) ?? undefined)
+          }
+          probe={signIn ? signInProbe(error.meta) : undefined}
+          onRetry={() => window.location.reload()}
+        />
+      </AppearanceProvider>
     );
   }
   return (
@@ -75,9 +86,12 @@ root.render(<Boot />);
 async function start() {
   // A public dashboard link (`/share/dashboards/<token>`, §25) is read by
   // people with no account: mounted instead of — and before — the sign-in.
-  const sharedDashboard = /^\/share\/dashboards\//.test(window.location.pathname);
+  const sharedDashboard = /^\/share\/dashboards\//.test(
+    window.location.pathname,
+  );
   if (sharedDashboard) {
-    const { mountPublicDashboard, sharedDashboardToken } = await import("@/public/publicDashboardEntry");
+    const { mountPublicDashboard, sharedDashboardToken } =
+      await import("@/public/publicDashboardEntry");
     const token = sharedDashboardToken(window.location.pathname);
     if (token) return mountPublicDashboard(root, token);
   }
@@ -127,11 +141,16 @@ async function start() {
 // A public intake form (`/f/<slug>`) is answered by people with no account, so
 // it is mounted before — and instead of — the sign-in (Time & decisions).
 if (window.location.pathname.startsWith("/f/")) {
-  void import("@/pages/decisions/publicEntry").then(({ mountPublicForm, publicFormSlug }) => {
-    const slug = publicFormSlug(window.location.pathname);
-    if (slug) mountPublicForm(root, slug);
-    else void start().catch((error: unknown) => root.render(<Boot error={error} />));
-  });
+  void import("@/pages/decisions/publicEntry").then(
+    ({ mountPublicForm, publicFormSlug }) => {
+      const slug = publicFormSlug(window.location.pathname);
+      if (slug) mountPublicForm(root, slug);
+      else
+        void start().catch((error: unknown) =>
+          root.render(<Boot error={error} />),
+        );
+    },
+  );
 } else {
   void start().catch((error: unknown) => root.render(<Boot error={error} />));
 }
