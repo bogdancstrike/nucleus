@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { apiAs, endpoint, namespaced } from "./api";
-import { signIn, storageStateFor, type Persona } from "./auth";
+import { apiAs, endpoint } from "./api";
+import { signIn, storageStateFor } from "./auth";
+import { MARK, OWNER, favorites, mine, recents, sweep } from "./favorites.helpers";
 
 /**
  * Favourites and recents against the real stack (§38, §39).
@@ -28,40 +29,6 @@ test.describe.configure({ mode: "serial" });
 
 /** The analyst throughout: these are personal lists, and any persona has them. */
 test.use({ storageState: storageStateFor("analyst") });
-
-const OWNER: Persona = "analyst";
-
-/** `/favorites` and `/recents` live beside `/notifications`. */
-function favorites(path = ""): string {
-  return namespaced(`/favorites${path}`);
-}
-
-function recents(path = ""): string {
-  return namespaced(`/recents${path}`);
-}
-
-/** A label only this suite writes, so its rows can be found and removed. */
-const MARK = "E2E Favourite";
-
-async function mine() {
-  const api = await apiAs(OWNER);
-  return (await (await api.get(favorites())).json()) as {
-    items: Array<Record<string, unknown>>;
-    total: number;
-    kinds: Array<{ key: string; count: number }>;
-  };
-}
-
-/** Remove every bookmark this suite made, whatever it pointed at. */
-async function sweep(): Promise<void> {
-  const api = await apiAs(OWNER);
-  const listing = await mine();
-  for (const row of listing.items) {
-    if (String(row["label"]).startsWith(MARK)) {
-      await api.delete(favorites(`/${String(row["id"])}`));
-    }
-  }
-}
 
 test("starring a saved search puts it on the favourites page", async () => {
   const api = await apiAs(OWNER);

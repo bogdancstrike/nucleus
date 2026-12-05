@@ -20,7 +20,7 @@ Pieces every record page uses: editing and the record form, bulk changes, tags, 
 
 ## Tests
 
-`BreakdownPanels.test.tsx`, `RecordForm.controls.test.tsx`, `RecordForm.test.tsx`, `RecordFormStates.test.tsx`, `useBulk.test.tsx`, `useRecordPage.serial.test.tsx`.
+`BreakdownPanels.test.tsx`, `RecordForm.controls.test.tsx`, `RecordForm.movingCardBetween.test.tsx`, `RecordForm.test.tsx`, `RecordFormStates.test.tsx`, `useBulk.approvalRuleChange.test.tsx`, `useBulk.test.tsx`, `useRecordPage.serial.test.tsx`.
 
 ## Entry points and exports
 

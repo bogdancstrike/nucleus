@@ -1,8 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { apiAs, endpoint, namespaced } from "./api";
 import { signIn, storageStateFor } from "./auth";
+import { TAG, allBox, choose, made, onlyOurs, rowBox, scratch } from "./bulk.helpers";
 
 /**
  * One change over many records, against the real stack (§43, §75).
@@ -31,12 +32,6 @@ import { signIn, storageStateFor } from "./auth";
 test.describe.configure({ mode: "serial" });
 test.use({ storageState: storageStateFor("admin") });
 
-/** A subject nothing else in the suite matches, so the filter is this test's. */
-const TAG = `zzbulk${Date.now()}`;
-
-/** Tickets this file made, removed however the test ended. */
-const made: string[] = [];
-
 test.afterEach(async () => {
   const ids = made.splice(0, made.length);
   if (ids.length === 0) return;
@@ -52,78 +47,6 @@ test.afterEach(async () => {
     await api.dispose();
   }
 });
-
-/** Three tickets sharing a subject nothing else matches. */
-async function scratch(count = 3): Promise<string[]> {
-  const api = await apiAs("admin");
-  const ids: string[] = [];
-  try {
-    for (let index = 0; index < count; index += 1) {
-      const response = await api.post(endpoint("/records/ticket"), {
-        data: {
-          subject: `${TAG} ${index}`,
-          description: "Created by the bulk end-to-end suite.",
-          status: "OPEN",
-          priority: "NORMAL",
-          severity: "MINOR",
-          category: "SUPPORT",
-          channel: "EMAIL",
-        },
-      });
-      expect(response.status(), await response.text()).toBe(201);
-      const body = (await response.json()) as { id: string };
-      ids.push(body.id);
-      made.push(body.id);
-    }
-  } finally {
-    await api.dispose();
-  }
-  return ids;
-}
-
-/**
- * The tick box on one data row, and the one in the header.
- *
- * By row rather than by `.ant-table-tbody .ant-checkbox-input`: the queue has
- * a fixed-left selection column, so that selector also matches the header's
- * "Select all" — which is then intercepted by the sticky header cell sitting
- * over it, and the failure reads as a timeout on a visible, enabled element.
- */
-function rowBox(page: Page, index = 0) {
-  return page.locator("tr.ant-table-row").nth(index).locator(".ant-checkbox-input");
-}
-
-function allBox(page: Page) {
-  return page.getByRole("checkbox", { name: "Select all" });
-}
-
-/**
- * Choose a field and a value in the bulk dialog.
- *
- * `.ant-select-item-option` filtered by text, the way every other spec here
- * picks an option: `getByRole("option")` also resolves rc-select's hidden
- * measure item, and clicking that waits sixty seconds for something that is
- * never visible.
- */
-async function choose(page: Page, field: string, value: string) {
-  await page.getByTestId("bulk-field").click();
-  await page.locator(".ant-select-item-option").filter({ hasText: field }).first().click();
-  await page.getByTestId("bulk-value").click();
-  await page.locator(".ant-select-item-option").filter({ hasText: value }).first().click();
-}
-
-/** Narrow the queue to this file's tickets and wait for the count to settle. */
-async function onlyOurs(page: Page, expected: number) {
-  await page.goto(`/tickets?q=${TAG}`);
-  await expect(page.getByTestId("ticket-queue")).toBeVisible();
-  // The header's count is the server's over the whole filtered set, which is
-  // the number the bulk bar has to agree with. It reads "3 of 53" — matched of
-  // the dataset — so only the first half is this file's to assert. It sits
-  // beside the title rather than inside the `h1` since the glass redesign.
-  await expect(page.getByTestId("entity-total")).toContainText(
-    new RegExp(`${expected} of \\d+`),
-  );
-}
 
 test("the preview counts the filtered set, not the page", async ({ page }) => {
   const ids = await scratch();

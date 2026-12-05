@@ -25,7 +25,7 @@ Personal and shared dashboards (§45): the widget grid and card, the widget moda
 
 ## Tests
 
-`AddToDashboard.test.tsx`, `ShareDrawer.test.tsx`, `WidgetBody.cov.test.tsx`, `WidgetGrid.test.ts`, `WidgetModal.test.tsx`, `WidgetModules.cov.test.tsx`.
+`AddToDashboard.test.tsx`, `ShareDrawer.test.tsx`, `WidgetBody.cov.test.tsx`, `WidgetGrid.test.ts`, `WidgetModal.test.tsx`, `WidgetModules.cov.announcements.test.tsx`, `WidgetModules.cov.test.tsx`.
 
 ## Entry points and exports
 

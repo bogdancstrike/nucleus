@@ -21,7 +21,7 @@ What every entity page (tasks, tickets, customers, orders, projects, devices) sh
 
 ## Tests
 
-`drilldown.test.ts`, `SavedViewMenu.test.tsx`, `sla.policy.test.ts`, `standing.test.ts`.
+`drilldown.test.ts`, `SavedViewMenu.menu.test.tsx`, `SavedViewMenu.test.tsx`, `sla.policy.test.ts`, `standing.test.ts`.
 
 ## Entry points and exports
 

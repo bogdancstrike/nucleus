@@ -24,7 +24,7 @@
 
 ## Tests
 
-`AdminPages.test.tsx`, `ApiClientsPage.test.tsx`, `FlagsPage.test.tsx`, `GroupsPage.test.tsx`, `IntegrationsPage.test.tsx`, `JobsPage.test.tsx`, `LogsPage.more.test.tsx`, `LogsPage.test.tsx`, `MaintenancePage.test.tsx`, `OrganizationsPage.test.tsx`, `QualityPage.test.tsx`, `SettingsPage.more.test.tsx`, `TagsPage.test.tsx`.
+`AdminPages.test.tsx`, `ApiClientsPage.oneClient.test.tsx`, `ApiClientsPage.test.tsx`, `FlagsPage.test.tsx`, `GroupsPage.grants.test.tsx`, `GroupsPage.test.tsx`, `IntegrationsPage.oneIntegration.test.tsx`, `IntegrationsPage.test.tsx`, `JobsPage.test.tsx`, `JobsPage.whatMayDone.test.tsx`, `LogsPage.more.test.tsx`, `LogsPage.oneLinesDetail.test.tsx`, `LogsPage.test.tsx`, `MaintenancePage.test.tsx`, `OrganizationsPage.changingStructure.test.tsx`, `OrganizationsPage.test.tsx`, `QualityPage.test.tsx`, `SettingsPage.more.test.tsx`, `TagsPage.test.tsx`.
 
 ## Entry points and exports
 

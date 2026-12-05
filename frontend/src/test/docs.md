@@ -20,19 +20,20 @@ What every unit test runs on: jsdom setup, the MSW server and the mocked API (`h
 ## Folders
 
 - [`src/test/devices`](devices/docs.md) — devices
+- [`src/test/fixtures`](fixtures/docs.md) — Mock API fixtures
 - [`src/test/handlers`](handlers/docs.md) — Mocked API by area
 - [`src/test/stubs`](stubs/docs.md) — Test stubs
 
 ## Tests
 
-`a11y.test.ts`, `isolation.test.ts`, `stylesheets.test.ts`.
+`a11y.test.ts`, `docs.test.ts`, `isolation.test.ts`, `stylesheets.test.ts`.
 
 ## Entry points and exports
 
 - `collabLive.ts` — `useMockLiveEvents`, `emitLive`
 - `decisions.ts` — `grantDecisions`, `onlyPermissions`
 - `environment.ts` — `default`
-- `handlers.ts` — `appMeta`, `healthSnapshot`, `currentUser`, `savedViews`, `dashboardSummary`, `explorerCatalogue`, `entityRows`, `entityResult`…
+- `handlers.ts` — `handlers`, `appMeta`, `healthSnapshot`, `currentUser`, `savedViews`, `dashboardSummary`, `explorerCatalogue`, `entityRows`…
 - `pointerShim.ts` — `pointAt`
 - `render.tsx` — `makeQueryClient`, `renderWithProviders`
 - `server.ts` — `server`
@@ -41,6 +42,6 @@ What every unit test runs on: jsdom setup, the MSW server and the mocked API (`h
 
 ## Neighbours
 
-Uses: [`src`](../docs.md), [`src/api`](../api/docs.md), [`src/auth`](../auth/docs.md), [`src/commands`](../commands/docs.md), [`src/lib`](../lib/docs.md), [`src/live`](../live/docs.md), [`src/settings`](../settings/docs.md), [`src/theme`](../theme/docs.md).
+Uses: [`src/auth`](../auth/docs.md), [`src/commands`](../commands/docs.md), [`src/live`](../live/docs.md), [`src/settings`](../settings/docs.md), [`src/theme`](../theme/docs.md).
 
 Part of [`src`](../docs.md).

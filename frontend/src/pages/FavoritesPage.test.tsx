@@ -1,18 +1,16 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { HttpResponse, http } from "msw";
-import { afterEach, describe, expect, it } from "vitest";
 import { Route, Routes } from "react-router-dom";
+import { afterEach, describe, expect, it } from "vitest";
 
+import type { Bookmark, BookmarkList } from "@/api/favorites";
+import { CommandProvider } from "@/commands/CommandContext";
 import FavoritesPage, {
   capacityNote,
   kindLabel,
   movedOrder,
 } from "@/pages/FavoritesPage";
-import type { Bookmark, BookmarkList } from "@/api/favorites";
-import { CommandProvider } from "@/commands/CommandContext";
-import { bookmarkRows, recentRows, resetFavorites } from "@/test/handlers";
-import { server } from "@/test/server";
+import { bookmarkRows, resetFavorites } from "@/test/handlers";
 import { renderWithProviders } from "@/test/render";
 
 /**
@@ -252,74 +250,5 @@ describe("keeping and unkeeping", () => {
     // unstarring belongs in the list that owns the arrangement.
     expect(await screen.findByLabelText("Printer on fire is kept")).toBeInTheDocument();
     expect(screen.queryByTestId("keep-rec-kept")).not.toBeInTheDocument();
-  });
-});
-
-describe("forgetting the trail", () => {
-  it("says the bookmarks survive, because 'clear' beside two lists is frightening", async () => {
-    const user = userEvent.setup();
-    render();
-    await screen.findByTestId("recents-table");
-
-    await user.click(screen.getByTestId("clear-recents"));
-    expect(await screen.findByText(/favourites are untouched/)).toBeInTheDocument();
-    // And that it is all or nothing: one entry removed from a trail leaves a
-    // misleading one.
-    expect(screen.getByText(/whole trail goes/)).toBeInTheDocument();
-  });
-
-  it("clears the trail and leaves the bookmarks", async () => {
-    const user = userEvent.setup();
-    render();
-    await screen.findByTestId("recents-table");
-
-    await user.click(screen.getByTestId("clear-recents"));
-    await user.click(await screen.findByRole("button", { name: "Forget it" }));
-
-    await waitFor(() => expect(recentRows).toHaveLength(0));
-    expect(bookmarkRows.length).toBeGreaterThan(0);
-  });
-
-  it("offers nothing to forget when there is nothing", async () => {
-    server.use(
-      http.get("/platform/recents", () =>
-        HttpResponse.json({ items: [], total: 0, kept: 50 }),
-      ),
-    );
-    render();
-    await waitFor(() => expect(screen.getByTestId("clear-recents")).toBeDisabled());
-  });
-});
-
-describe("the empty states", () => {
-  it("says how a bookmark is made, rather than 'no data'", async () => {
-    server.use(
-      http.get("/platform/favorites", () =>
-        HttpResponse.json({
-          items: [],
-          total: 0,
-          maximum: 100,
-          kinds: [],
-          bookmarkable: [],
-        }),
-      ),
-    );
-    render();
-    // The state a new account is in, and the one worth writing for.
-    expect(
-      await screen.findByText(/Star a record, a report or a saved search/),
-    ).toBeInTheDocument();
-  });
-
-  it("says what would appear in the trail", async () => {
-    server.use(
-      http.get("/platform/recents", () =>
-        HttpResponse.json({ items: [], total: 0, kept: 50 }),
-      ),
-    );
-    render();
-    expect(
-      await screen.findByText(/Records, reports and saved searches you open appear here/),
-    ).toBeInTheDocument();
   });
 });

@@ -13,7 +13,7 @@ One WebSocket for the whole app (§17): `LiveProvider` delivers events, notifica
 
 ## Tests
 
-`LiveEvents.test.tsx`, `LiveProvider.test.tsx`.
+`LiveEvents.test.tsx`, `LiveProvider.backsOffServer.test.tsx`, `LiveProvider.test.tsx`.
 
 ## Entry points and exports
 

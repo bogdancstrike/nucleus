@@ -1,15 +1,15 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
-import { afterEach, describe, expect, it, vi } from "vitest";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import ApiClientsPage, { credentialStory, stateTone } from "@/pages/admin/ApiClientsPage";
 import type { Credential } from "@/api/apiClients";
 import { CommandProvider } from "@/commands/CommandContext";
-import { apiClientRows, currentUser, resetApiClients } from "@/test/handlers";
-import { server } from "@/test/server";
+import ApiClientsPage, { credentialStory, stateTone } from "@/pages/admin/ApiClientsPage";
+import { currentUser, resetApiClients } from "@/test/handlers";
 import { renderWithProviders } from "@/test/render";
+import { server } from "@/test/server";
 
 /**
  * Longer than the suite's twenty seconds, for a reason worth stating.
@@ -279,151 +279,5 @@ describe("the scopes a caller may grant", () => {
     await user.click(screen.getByRole("combobox", { name: "Scopes" }));
     expect(await screen.findByTitle(/records\.view — View records/)).toBeInTheDocument();
     expect(screen.queryByTitle(/roles\.manage/)).not.toBeInTheDocument();
-  });
-});
-
-describe("one client", () => {
-  it("shows its keys, its scopes and its recent requests", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    expect(await screen.findByTestId("client-keys")).toBeInTheDocument();
-    expect(screen.getByTestId("key-nuc_live0001")).toBeInTheDocument();
-    // The revoked one is still listed: the question after a leak is when and
-    // by whom (§34).
-    expect(screen.getByTestId("key-nuc_old00001")).toBeInTheDocument();
-    expect(within(screen.getByTestId("client-scopes")).getByText("records.view")).toBeInTheDocument();
-    expect(within(screen.getByTestId("client-requests")).getByText(/records\/order/)).toBeInTheDocument();
-  });
-
-  it("labels the log window apart from the lifetime total", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    const numbers = await screen.findByTestId("client-numbers");
-    expect(within(numbers).getByText("Requests (lifetime)")).toBeInTheDocument();
-    expect(within(numbers).getByText("In the log below")).toBeInTheDocument();
-    expect(within(numbers).getByText("1 of 2 failed")).toBeInTheDocument();
-  });
-
-  it("warns when nothing can call at all", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Old importer")).toBeInTheDocument());
-    await user.click(within(table).getByText("Old importer"));
-
-    expect(await screen.findByTestId("no-live-keys")).toHaveTextContent(
-      "cannot call anything",
-    );
-  });
-
-  it("offers no rotate or revoke on a key that is already dead", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await screen.findByTestId("key-nuc_live0001");
-    expect(screen.getByTestId("rotate-nuc_live0001")).toBeInTheDocument();
-    // Nothing to rotate or revoke on the revoked one.
-    expect(screen.queryByTestId("rotate-nuc_old00001")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("revoke-nuc_old00001")).not.toBeInTheDocument();
-  });
-});
-
-describe("rotation and revocation", () => {
-  it("rotates, and says how long the old key keeps working", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await user.click(await screen.findByTestId("rotate-nuc_live0001"));
-    // Said before it happens: the grace period is the whole point.
-    expect(await screen.findByText(/keeps working for 7 days/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Rotate" }));
-
-    const modal = await screen.findByTestId("secret-modal");
-    expect(within(modal).getByText(/previous key works for 7 more days/)).toBeInTheDocument();
-  });
-
-  it("warns that revoking has no grace period", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await user.click(await screen.findByTestId("revoke-nuc_live0001"));
-    expect(
-      await screen.findByText(/no grace period — that is what rotation is for/),
-    ).toBeInTheDocument();
-  });
-
-  it("revokes, and says what stops working", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await user.click(await screen.findByTestId("revoke-nuc_live0001"));
-    await user.click(screen.getByRole("button", { name: "Revoke it" }));
-
-    expect(await screen.findByText(/Anything using it will fail now/)).toBeInTheDocument();
-  });
-
-  it("names what retiring a client costs before it happens", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await user.click(await screen.findByTestId("retire-client"));
-    expect(await screen.findByText(/1 live key.*revoked with it/s)).toBeInTheDocument();
-  });
-
-  it("retires it, and says how many keys went with it", async () => {
-    withPermissions();
-    const user = userEvent.setup();
-    render();
-
-    const table = await screen.findByTestId("clients-table");
-    await waitFor(() => expect(within(table).getByText("Warehouse sync")).toBeInTheDocument());
-    await user.click(within(table).getByText("Warehouse sync"));
-
-    await user.click(await screen.findByTestId("retire-client"));
-    await user.click(await screen.findByRole("button", { name: "Retire it" }));
-
-    await waitFor(() =>
-      expect(apiClientRows.find((row) => row["id"] === "cli-warehouse")).toBeUndefined(),
-    );
-    expect(await screen.findByText(/1 live key revoked/)).toBeInTheDocument();
   });
 });

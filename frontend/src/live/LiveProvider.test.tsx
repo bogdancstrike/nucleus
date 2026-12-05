@@ -7,7 +7,6 @@ import { setTokenProvider } from "@/api/client";
 import { makeQueryClient } from "@/test/render";
 
 import { LiveProvider, useLive, usePollInterval } from "./LiveProvider";
-import { isRefusal } from "./socket";
 
 /**
  * The live channel (§17): one socket, a status the rest of the app polls by,
@@ -260,85 +259,4 @@ describe("the live channel", () => {
     expect(FakeSocket.instances[1]!.protocols).toEqual(["bearer", "token-new"]);
     act(() => FakeSocket.instances[1]!.onopen?.());
     expect(screen.getByTestId("status")).toHaveTextContent("live");
-  });
-
-  it("backs off from a server that keeps refusing, rather than retrying every second", async () => {
-    renderLive();
-    await flush();
-    const refuse = (socket: FakeSocket) => {
-      act(() => socket.onopen?.());
-      act(() => socket.onmessage?.({ data: JSON.stringify({ type: "error", error: "unauthorized" }) }));
-      act(() => socket.close());
-    };
-    refuse(FakeSocket.instances[0]!);
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_000);
-    });
-    await flush();
-    expect(FakeSocket.instances).toHaveLength(2);
-    refuse(FakeSocket.instances[1]!);
-    // The second refusal waits the second step of the backoff, not the first.
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_000);
-    });
-    await flush();
-    expect(FakeSocket.instances).toHaveLength(2);
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_000);
-    });
-    await flush();
-    expect(FakeSocket.instances).toHaveLength(3);
-  });
-
-  it("knows a refusal frame from a notification that mentions the word", () => {
-    expect(isRefusal(JSON.stringify({ type: "error", error: "unauthorized" }))).toBe(true);
-    expect(isRefusal(notification("n-1", { title: "unauthorized" }))).toBe(false);
-    expect(isRefusal('{"unauthorized"')).toBe(false);
-    expect(isRefusal("ping")).toBe(false);
-  });
-
-  it("treats a silent socket as dead", async () => {
-    renderLive();
-    await flush();
-    const socket = FakeSocket.instances[0]!;
-    act(() => socket.onopen?.());
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(90_000);
-    });
-    expect(socket.closed).toBe(true);
-    expect(screen.getByTestId("status")).toHaveTextContent("polling");
-  });
-
-  it("polls when there is no token yet, or the socket cannot be built", async () => {
-    setTokenProvider(() => null);
-    renderLive();
-    await flush();
-    expect(screen.getByTestId("status")).toHaveTextContent("polling");
-    expect(FakeSocket.instances).toHaveLength(0);
-
-    setTokenProvider(() => "later");
-    FakeSocket.throwOnCreate = true;
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_000);
-    });
-    await flush();
-    expect(screen.getByTestId("status")).toHaveTextContent("polling");
-  });
-
-  it("closes its socket when it unmounts, without reconnecting", async () => {
-    const { unmount } = renderLive();
-    await flush();
-    const socket = FakeSocket.instances[0]!;
-    unmount();
-    expect(socket.closed).toBe(true);
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(60_000);
-    });
-    expect(FakeSocket.instances).toHaveLength(1);
-  });
-
-  it("outside the provider, says to poll", () => {
-    render(<Probe />);
-    expect(screen.getByTestId("status")).toHaveTextContent("polling");
-  });
-});
+  });});

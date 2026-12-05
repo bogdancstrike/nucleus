@@ -66,7 +66,7 @@ The components more than one page uses. Single files here are the product-wide p
 
 ## Tests
 
-`AutoRefresh.test.tsx`, `ChartCard.test.tsx`, `CommandPalette.test.tsx`, `ExportButton.test.tsx`, `FailureAlert.test.tsx`, `HighlightedText.test.tsx`, `NameModal.test.tsx`, `ProblemPage.test.tsx`, `StatusTag.test.tsx`.
+`AutoRefresh.test.tsx`, `ChartCard.test.tsx`, `CommandPalette.paletteBehaves.test.tsx`, `CommandPalette.test.tsx`, `ExportButton.test.tsx`, `FailureAlert.test.tsx`, `HighlightedText.test.tsx`, `NameModal.test.tsx`, `ProblemPage.test.tsx`, `StatusTag.test.tsx`.
 
 ## Entry points and exports
 

@@ -18,6 +18,10 @@ The MSW handlers for the larger areas, each with a little in-memory state so a t
 | `recordsAnalytics.ts` | Records & analytics (§12, §13, §17, §18, §22, §25), mocked in memory so a test can drag a contract, restore a version, paste into the grid, fire an anomaly and unlock a public dashboard and see the result come back. |
 | `workflows.ts` | The workflow canvas (§49), mocked: one branching workflow with a draft, versions, run counts, a sample record and a test trace. |
 
+## Folders
+
+- [`src/test/handlers/api`](api/docs.md) — Mock API handlers by area
+
 ## Entry points and exports
 
 - `assistant.ts` — `assistantState`, `resetAssistant`, `brief`, `filterSuggestion`, `assistantHandlers`, `meWithAi`
@@ -35,7 +39,5 @@ The MSW handlers for the larger areas, each with a little in-memory state so a t
 ## Neighbours
 
 Uses: [`src/api`](../../api/docs.md), [`src/api/docs`](../../api/docs/docs.md), [`src/api/planning`](../../api/planning/docs.md), [`src/api/recordsAnalytics`](../../api/recordsAnalytics/docs.md), [`src/test`](../docs.md).
-
-Used by: [`src/test`](../docs.md).
 
 Part of [`src/test`](../docs.md).

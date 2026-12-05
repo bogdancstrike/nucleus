@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { findStoredFile, sweepFolders } from "./api";
 import { signIn, storageStateFor } from "./auth";
+import { CONTENT, openStockedFolder } from "./files.helpers";
 
 /**
  * The file manager against the real stack, with real object storage (§20).
@@ -36,26 +37,6 @@ test.afterEach(async ({ page }) => {
     await expect(page.locator(".ant-modal-confirm")).toBeHidden();
   }
 });
-
-const CONTENT = "# Playwright upload\n\nWritten straight to object storage.\n";
-
-
-/**
- * Open the first folder the rail says has files in it.
- *
- * The page opens on the first folder, and that may hold only subfolders —
- * `/archive` keeps its files by year — so a list expected to have rows has to
- * be one that does.
- */
-async function openStockedFolder(page: Page): Promise<void> {
-  const stocked = page
-    .getByTestId("folder-tree")
-    .locator(".nu-folder-node")
-    .filter({ has: page.locator(".ant-typography", { hasText: /^[1-9]\d*$/ }) })
-    .first();
-  await expect(stocked).toBeVisible();
-  await stocked.click();
-}
 
 test("a dropped file goes to storage, not through the API", async ({ page }) => {
   const name = `e2e-${Date.now()}.md`;
