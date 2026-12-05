@@ -1,4 +1,4 @@
-"""None"""
+"""Cleaning one component's props, its query and any data it carries itself."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from typing import Any
 
 from src.services.analytics.insights.spec.vocabulary import (
     FORMATS,
+    RANKINGS,
     MAX_INLINE_ITEMS,
     MAX_LONG,
     MAX_ROWS,
@@ -14,8 +15,17 @@ from src.services.analytics.insights.spec.vocabulary import (
 )
 
 
+_WIDTHS = {"kpi": "third", "progress": "third", "gauge": "third", "bullet": "third", "sparkline": "third",
+           "pie": "half", "donut": "half", "callout": "full", "quote": "full", "divider": "full",
+           "stat_group": "full", "heatmap": "full", "calendar": "full", "sankey": "full", "table": "full",
+           "markdown": "full", "section": "full"}
+
+#: How far a step has got, for `steps`.
+STEP_STATES = ("done", "current", "todo")
+
+
 def _width(kind: str) -> str:
-    return {"kpi": "third", "progress": "third", "pie": "half", "callout": "full"}.get(kind, "full" if kind in ("table", "markdown", "section") else "half")
+    return _WIDTHS.get(kind, "half")
 
 
 def _text(value: Any, limit: int) -> str:
@@ -87,26 +97,34 @@ def _records(raw: Any) -> dict[str, Any] | None:
     return out
 
 
+def _items(raw: Any) -> list[dict[str, Any]]:
+    """Labelled items, as a ranking draws them."""
+    return [{"title": _text(i.get("title") or i.get("label"), MAX_TEXT), "subtitle": _text(i.get("subtitle"), MAX_TEXT),
+             "value": _prop(i.get("value"), "scalar"),
+             **({"status": i["status"]} if i.get("status") in TONES else {})}
+            for i in raw[:MAX_INLINE_ITEMS] if isinstance(i, dict)]
+
+
 def _inline(kind: str, item: dict[str, Any]) -> Any:
     """Data the spec states itself — only for shapes a model may write by hand."""
     data = item.get("data")
-    if kind == "comparison" and isinstance(item.get("items"), list):
-        data = {"items": item["items"]}
-    if kind == "timeline" and isinstance(item.get("events"), list):
-        data = {"events": item["events"]}
-    if kind == "list" and isinstance(item.get("items"), list):
-        data = {"items": item["items"]}
+    for key in ("items", "events"):
+        if isinstance(item.get(key), list):
+            data = {key: item[key]}
     if not isinstance(data, dict):
         return None
-    if kind == "comparison" and isinstance(data.get("items"), list):
+    items = data.get("items") if isinstance(data.get("items"), list) else None
+    if kind == "comparison" and items is not None:
         return {"items": [{"label": _text(i.get("label"), MAX_TEXT), "value": _prop(i.get("value"), "scalar")}
-                          for i in data["items"][:12] if isinstance(i, dict)]}
+                          for i in items[:12] if isinstance(i, dict)]}
     if kind == "timeline" and isinstance(data.get("events"), list):
         return {"events": [{"date": _text(e.get("date"), 40), "title": _text(e.get("title"), MAX_TEXT),
                             "text": _text(e.get("text"), 400), "tone": e.get("tone") if e.get("tone") in TONES else None}
                            for e in data["events"][:MAX_INLINE_ITEMS] if isinstance(e, dict)]}
-    if kind == "list" and isinstance(data.get("items"), list):
-        return {"items": [{"title": _text(i.get("title"), MAX_TEXT), "subtitle": _text(i.get("subtitle"), MAX_TEXT),
-                           "value": _prop(i.get("value"), "scalar")}
-                          for i in data["items"][:MAX_INLINE_ITEMS] if isinstance(i, dict)]}
+    if kind == "steps" and items is not None:
+        return {"items": [{"title": _text(i.get("title"), MAX_TEXT), "text": _text(i.get("text"), 400),
+                           "status": i.get("status") if i.get("status") in STEP_STATES else "todo"}
+                          for i in items[:12] if isinstance(i, dict)]}
+    if kind in RANKINGS and items is not None:
+        return {"items": _items(items)}
     return None

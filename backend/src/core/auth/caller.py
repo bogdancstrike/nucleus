@@ -9,7 +9,7 @@ from flask import g, request
 from src.core.auth import tokens, users
 from src.core.auth.api_keys import principal_for_key
 from src.core.auth.principal import Principal
-from src.core.auth.sessions import client_address
+from src.core.auth.fingerprint import client_address
 from src.core.errors import UnauthorizedError
 
 

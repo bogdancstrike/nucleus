@@ -19,7 +19,7 @@ def _method(request, default: str = "GET") -> str:
 
 
 def _client() -> str:
-    from src.core.auth.sessions import client_address
+    from src.core.auth.fingerprint import client_address
 
     return client_address()
 

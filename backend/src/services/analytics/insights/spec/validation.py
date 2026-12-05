@@ -16,8 +16,10 @@ from src.services.analytics.insights.spec.vocabulary import (
     MAX_DEPTH,
     MAX_NODES,
     MAX_TEXT,
+    INLINE,
     QUERIED,
     REGISTRY,
+    SCALARS,
     SPEC_VERSION,
     WIDTHS,
     SpecError,
@@ -77,21 +79,21 @@ def _node(item: Any, warnings: list[str], counter: dict[str, int], *, depth: int
     if kind == "section":
         node["blocks"] = _nodes(item.get("blocks"), warnings, counter, depth=depth + 1)
         return node if node["blocks"] else None
-    if kind in QUERIED:
-        query = _query(item.get("query"))
+    if kind in QUERIED or kind in INLINE:
+        query = _query(item.get("query")) if kind in QUERIED else None
         records = _records(item.get("records"))
         if query:
             node["query"] = query
         elif records and kind in ("table", "list", "timeline"):
             node["records"] = records
-        inline = _inline(kind, item)
+        inline = _inline(kind, item) if kind in INLINE else None
         if inline is not None:
             node["data"] = inline
-        if not (query or node.get("records") or inline is not None or (kind in ("kpi", "progress") and "value" in node)):
+        if not (query or node.get("records") or inline is not None or (kind in SCALARS and "value" in node)):
             warnings.append(f"{where}: a {kind} with no data or query, skipped.")
             counter["nodes"] -= 1
             return None
-    if kind in ("markdown",) and not node.get("text"):
+    if kind in ("markdown", "quote") and not node.get("text"):
         counter["nodes"] -= 1
         return None
     return node

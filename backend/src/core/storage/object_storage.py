@@ -5,20 +5,16 @@ from __future__ import annotations
 import hashlib
 import time
 from typing import Any, BinaryIO
-from urllib.parse import quote
 
 from src.core.errors import NotFoundError
+from src.core.storage.presigning import PresignedUrls, s3_client
 from src.core.storage.base import (
-    CONNECT_TIMEOUT_SECONDS,
-    READ_TIMEOUT_SECONDS,
-    URL_TTL_SECONDS,
-    SignedUrl,
     StoredObject,
     _unreachable,
 )
 
 
-class ObjectStorage:
+class ObjectStorage(PresignedUrls):
     """S3-compatible object storage. MinIO in the compose stack.
 
     The client is built once and reused: boto3 signs locally, so a presigned
@@ -38,26 +34,10 @@ class ObjectStorage:
         region: str = "us-east-1",
         public_endpoint: str = "",
     ) -> None:
-        import boto3
-        from botocore.config import Config as BotoConfig
-
         self._bucket = bucket
 
         def client_for(address: str):
-            return boto3.client(
-                "s3",
-                endpoint_url=address,
-                aws_access_key_id=access_key,
-                aws_secret_access_key=secret_key,
-                region_name=region,
-                # Path-style addressing: `bucket.minio:9000` is not a hostname
-                # that resolves, and virtual-host style is the boto3 default.
-                config=BotoConfig(
-                    signature_version="s3v4", s3={"addressing_style": "path"},
-                    connect_timeout=CONNECT_TIMEOUT_SECONDS, read_timeout=READ_TIMEOUT_SECONDS,
-                    retries={"max_attempts": 2, "mode": "standard"},
-                ),
-            )
+            return s3_client(address, access_key=access_key, secret_key=secret_key, region=region)
 
         # Two clients, for the same reason Keycloak needs two URLs: the API
         # reaches MinIO over the compose network, and the *browser* has to
@@ -92,39 +72,6 @@ class ObjectStorage:
                 # buckets in this deployment. Either way the caller finds out
                 # on the first real operation, with a real error.
                 pass
-
-    def _signed(self, operation: str, params: dict[str, Any], method: str) -> SignedUrl:
-        url = self._signer.generate_presigned_url(
-            operation, Params=params, ExpiresIn=URL_TTL_SECONDS, HttpMethod=method,
-        )
-        return SignedUrl(
-            url=url,
-            method=method,
-            expires_in=URL_TTL_SECONDS,
-            headers={"Content-Type": str(params.get("ContentType", ""))} if method == "PUT" else {},
-        )
-
-    def upload_url(self, key: str, *, content_type: str) -> SignedUrl:
-        return self._signed(
-            "put_object",
-            {"Bucket": self._bucket, "Key": key, "ContentType": content_type},
-            "PUT",
-        )
-
-    def download_url(self, key: str, *, filename: str = "", inline: bool = False) -> SignedUrl:
-        from src.core.storage.keys import presentation
-
-        params: dict[str, Any] = {"Bucket": self._bucket, "Key": key}
-        # The browser saves (or shows) it under the name the person gave it
-        # rather than the generated key. Whether it may be *shown* at all is
-        # decided by `presentation`, and the content type is overridden with
-        # it, so an object stored as `text/html` is never rendered from here.
-        disposition, kind = presentation(filename or key.rsplit("/", 1)[-1], inline)
-        params["ResponseContentType"] = kind
-        params["ResponseContentDisposition"] = (
-            f'{disposition}; filename="{quote(filename)}"' if filename else disposition
-        )
-        return self._signed("get_object", params, "GET")
 
     def put(self, key: str, stream: BinaryIO | bytes, *, content_type: str) -> StoredObject:
         from botocore.exceptions import BotoCoreError

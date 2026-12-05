@@ -37,7 +37,7 @@ def test_facets_over_the_newest_rows_count_only_that_window():
     """`facets_for(newest=...)` groups a bounded, newest-first subquery."""
     from unittest.mock import MagicMock
 
-    from src.core.query.statements import facets_for
+    from src.core.query.aggregates import facets_for
     from src.models.platform import SystemLog
 
     spec = FieldSet(Field("level", SystemLog.level, kind="enum", facet=True))

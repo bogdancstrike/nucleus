@@ -20,7 +20,8 @@ from src.services.work.sprints.metrics import (
     stats,
     summary,
 )
-from src.services.work.sprints.writing import _audit, _body, snapshot
+from src.services.work.sprints.starting import snapshot
+from src.services.work.sprints.sprint_inputs import _audit, _body
 
 
 def complete(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]:

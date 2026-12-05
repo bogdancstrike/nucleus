@@ -13,10 +13,10 @@ import uuid
 
 import pytest
 from sqlalchemy import select
+from tests.personas import PREFIX, as_each, principal
 
 from src.core.db import session_scope
 from src.core.errors import ForbiddenError
-from tests.personas import PREFIX, as_each, principal
 
 pytestmark = pytest.mark.database
 
@@ -118,6 +118,8 @@ def test_a_manager_cannot_suspend_or_demote_an_administrator(client, monkeypatch
 
 def test_an_api_client_is_changed_only_by_its_owner_or_an_administrator(app, client, monkeypatch):
     from src.services.platform.api_clients import changes, lifecycle
+    from src.services.platform.api_clients import client_updates
+    from src.services.platform.api_clients import rotation
 
     headers = as_each(monkeypatch)
     made = client.post(
@@ -131,9 +133,9 @@ def test_an_api_client_is_changed_only_by_its_owner_or_an_administrator(app, cli
     manager = dataclasses.replace(manager, permissions=manager.permissions | {"api.manage"})
     with session_scope() as session:
         with pytest.raises(ForbiddenError):
-            lifecycle.rotate(session, client_id, {}, principal=manager)
+            rotation.rotate(session, client_id, {}, principal=manager)
         with pytest.raises(ForbiddenError):
-            changes.update(session, client_id, {"name": "Taken over"}, principal=manager)
+            client_updates.update(session, client_id, {"name": "Taken over"}, principal=manager)
         with pytest.raises(ForbiddenError):
             lifecycle.remove(session, client_id, principal=manager)
 
@@ -185,7 +187,7 @@ def test_the_api_key_allow_list_understands_ranges():
 )
 def test_the_client_address_trusts_only_the_proxy_hops(app, monkeypatch, peer, forwarded, hops, expected):
     from src.config import Config
-    from src.core.auth.sessions import client_address
+    from src.core.auth.fingerprint import client_address
 
     monkeypatch.setattr(Config, "TRUSTED_PROXY_HOPS", hops)
     headers = {"X-Forwarded-For": forwarded} if forwarded else {}

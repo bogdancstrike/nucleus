@@ -13,5 +13,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "OPERATOR_ALIASES", "canonical_operator", "_EMPTY_RENDERINGS", "_blank",
     ),
     "predicates": ("build_predicate", "_default_predicate"),
-    "statements": ("_blank_argument", "apply_filters", "apply_sort", "count_of", "facets_for"),
+    "statements": ("_blank_argument", "apply_filters", "apply_sort"),
+    "aggregates": ("count_of", "facets_for"),
 })

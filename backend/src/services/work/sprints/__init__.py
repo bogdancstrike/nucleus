@@ -11,10 +11,9 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "BACKLOG_LIMIT", "_points", "_sprint", "_scope", "stats", "summary", "card",
     ),
     "reading": ("listing", "detail", "backlog", "burndown", "velocity"),
-    "writing": (
-        "_body", "_capacity", "create", "_check_window", "update", "remove", "start", "snapshot",
-        "_audit",
-    ),
+    "writing": ("create", "update", "remove"),
+    "starting": ("start", "snapshot"),
+    "sprint_inputs": ("_body", "_capacity", "_check_window", "_audit"),
     "completion": ("complete", "_next_name", "snapshot_active"),
     "ranking": ("place", "_neighbour", "_rank"),
 })

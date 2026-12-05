@@ -8,12 +8,8 @@ from src.core import audit, vocabulary
 from src.core.clock import iso, now
 from src.core.errors import ConflictError, ValidationError
 from src.services.platform.jobs.listing_view import _job
-from src.services.platform.jobs.policy import (
-    MANAGE_PERMISSION,
-    MAX_ALLOWED_ATTEMPTS,
-    VIEW_PERMISSION,
-    summarise,
-)
+from src.services.platform.jobs.policy import MANAGE_PERMISSION, VIEW_PERMISSION
+from src.services.platform.jobs.job_actions import MAX_ALLOWED_ATTEMPTS, summarise
 
 
 def cancel(session, job_id: str, *, principal) -> dict[str, Any]:

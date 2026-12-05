@@ -7,7 +7,7 @@ from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "vocabulary": (
-        "SPEC_VERSION", "REGISTRY", "CHARTS", "QUERIED", "WIDTHS", "FORMATS", "TONES", "MAX_NODES",
+        "SPEC_VERSION", "REGISTRY", "CHARTS", "SCALARS", "RANKINGS", "INLINE", "QUERIED", "WIDTHS", "FORMATS", "TONES", "MAX_NODES",
         "MAX_DEPTH", "MAX_TEXT", "MAX_LONG", "MAX_ROWS", "MAX_INLINE_ITEMS", "SpecError",
     ),
     "props": ("_width", "_text", "_prop", "_query", "_records", "_inline"),

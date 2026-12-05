@@ -6,9 +6,7 @@ from __future__ import annotations
 from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
-    "hooks": (
-        "_PREFIX", "IGNORED_PREFIXES", "SLOW_MILLISECONDS", "level_for", "install", "_describe",
-        "_trace_id",
-    ),
+    "hooks": ("install",),
+    "describing": ("_PREFIX", "IGNORED_PREFIXES", "SLOW_MILLISECONDS", "level_for", "_describe", "_trace_id"),
     "writing": ("record", "_now", "sweep"),
 })

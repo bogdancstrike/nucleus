@@ -15,5 +15,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "VIEW_PERMISSION", "MANAGE_PERMISSION", "STATUSES", "_fields", "DEFAULT_COLUMNS",
         "_statement", "listing", "access_of", "groups_of", "detail",
     ),
-    "changes": ("update", "impersonation_target"),
+    "changes": ("update",),
+    "impersonation_lookup": ("impersonation_target",),
 })

@@ -15,8 +15,8 @@ from src.services.analytics.analysis.vocabulary import (
     PERIODS,
     Dimension,
     Measure,
-    _period_label,
 )
+from src.services.analytics.analysis.catalogue_view import _period_label
 from src.services.records.explorer import Resource
 
 

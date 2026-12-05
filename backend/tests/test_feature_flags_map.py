@@ -6,15 +6,6 @@ import uuid
 from types import SimpleNamespace
 
 import pytest
-
-from src.core import features
-from src.core.feature_catalogue import (
-    CORE_ENDPOINTS,
-    FEATURES,
-    FEATURES_BY_KEY,
-)
-from src.core.features import FeatureDisabledError
-from src.services.platform import settings as service
 from tests.feature_flags_support import (  # noqa: F401
     ENTRIES,
     FLAGGED,
@@ -27,6 +18,15 @@ from tests.feature_flags_support import (  # noqa: F401
     temp_flag,
 )
 from tests.patching import patch_package
+
+from src.core import features
+from src.core.feature_catalogue import (
+    CORE_ENDPOINTS,
+    FEATURES,
+    FEATURES_BY_KEY,
+)
+from src.core.features import FeatureDisabledError
+from src.services.platform import settings as service
 
 
 @pytest.mark.parametrize("entry", ENTRIES, ids=lambda e: e["operation_name"])
@@ -90,7 +90,7 @@ def test_a_flagged_endpoint_refuses_when_off_and_works_when_on(entry, client, fl
 
 
 def test_a_child_endpoint_refuses_when_only_its_parent_is_off(client, flags, monkeypatch):
-    import src.api.automation.workflows as module
+    import src.api.automation.workflow_graph as module
 
     monkeypatch.setattr(module, "graph", lambda *a, **k: ({"stub": True}, 200))
     _signed_in(monkeypatch)

@@ -17,8 +17,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "timesheets": (
         "submit_week", "_apply_timesheet", "_withdraw_timesheet", "_describe_timesheet", "team",
     ),
-    "reports": (
-        "GROUPS", "_report_clauses", "report", "EXPORT_COLUMNS", "export", "subjects",
-        "on_subject",
-    ),
+    "reports": ("GROUPS", "_report_clauses", "report"),
+    "report_export": ("EXPORT_COLUMNS", "export"),
+    "subject_totals": ("subjects", "on_subject"),
 })

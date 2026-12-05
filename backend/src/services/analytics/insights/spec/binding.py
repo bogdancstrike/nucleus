@@ -8,7 +8,8 @@ from typing import Any
 
 from src.core.errors import ApiError
 from src.services.analytics import analysis
-from src.services.analytics.insights.spec.vocabulary import MAX_INLINE_ITEMS, MAX_ROWS
+from src.services.analytics.insights.spec import shaping
+from src.services.analytics.insights.spec.vocabulary import RANKINGS, SCALARS
 from src.services.records import explorer
 
 
@@ -48,7 +49,7 @@ def _analysis_payload(query: dict[str, Any]) -> dict[str, Any]:
 def _bind_query(session, node: dict[str, Any], principal) -> dict[str, Any]:
     query = node["query"]
     kind = node["type"]
-    if kind in ("kpi", "progress"):
+    if kind in SCALARS:
         query = {**query, "dimensions": []}
     result = analysis.run(session, _analysis_payload(query), principal=principal)
     measures = result["measures"]
@@ -56,71 +57,26 @@ def _bind_query(session, node: dict[str, Any], principal) -> dict[str, Any]:
     common = {"dataset": result["resource_type"], "dataset_label": result["resource_label"],
               "path": result["path"], "description": result["description"], "matched": result["matched"]}
 
-    if kind in ("kpi", "progress"):
+    if kind in SCALARS:
         value = result["totals"].get(first)
         out = {**common, "value": value, "measure": measures[0]["label"]}
         if kind == "kpi" and node.get("compare") and result["period"]["from"] and result["period"]["to"]:
             out["previous"] = _previous(session, query, result, first, principal)
             if isinstance(out["previous"], (int, float)) and out["previous"]:
                 out["delta"] = round((float(value or 0) - out["previous"]) / abs(out["previous"]) * 100, 1)
-        if kind == "progress" and "max" not in node:
+        if kind != "kpi" and "max" not in node:
             out["max"] = None
         return out
 
-    rows = result["rows"]
     if kind == "table":
-        dims = result["dimensions"]
-        columns = [{"key": f"d{i}", "label": d["label"]} for i, d in enumerate(dims)]
-        columns += [{"key": m["key"], "label": m["label"].capitalize(), "numeric": True} for m in measures]
-        table = []
-        for row in rows:
-            entry = {f"d{i}": label for i, label in enumerate(row["keys"])}
-            entry.update(row["values"])
-            table.append(entry)
-        return {**common, "columns": columns, "rows": table[:50], "totals": result["totals"]}
-
+        return shaping.table(result, common)
     if kind == "comparison":
-        return {**common, "items": [{"label": " · ".join(row["keys"]) or "All", "value": row["values"].get(first)}
-                                    for row in rows[:12]]}
-
-    if kind == "list":
-        return {**common, "items": [{"title": " · ".join(row["keys"]), "value": row["values"].get(first)}
-                                    for row in rows[:MAX_ROWS]]}
-
+        return shaping.comparison(result, common)
+    if kind in RANKINGS:
+        return shaping.ranking(result, common)
     if kind == "timeline":
-        return {**common, "events": [{"date": row["keys"][0] if row["keys"] else "",
-                                      "title": f"{row['values'].get(first)} {measures[0]['label']}"}
-                                     for row in rows[:MAX_INLINE_ITEMS]]}
-
-    # Charts: categories from the first dimension; series from the measures,
-    # or from the second dimension when there is one.
-    dims = result["dimensions"]
-    categories: list[str] = []
-    for row in rows:
-        label = row["keys"][0] if row["keys"] else "All"
-        if label not in categories:
-            categories.append(label)
-    if len(dims) > 1:
-        names: list[str] = []
-        for row in rows:
-            if len(row["keys"]) > 1 and row["keys"][1] not in names:
-                names.append(row["keys"][1])
-        series = []
-        for name in names[:8]:
-            values = []
-            for category in categories:
-                hit = next((r for r in rows if r["keys"][:2] == [category, name]), None)
-                values.append(hit["values"].get(first) if hit else 0)
-            series.append({"name": name, "values": values})
-    else:
-        series = [{"name": m["label"].capitalize(), "values": [row["values"].get(m["key"]) for row in rows]}
-                  for m in measures]
-    if result.get("other") and len(dims) == 1:
-        categories.append("Other")
-        for item, measure in zip(series, measures, strict=False):
-            item["values"].append(result["other"]["values"].get(measure["key"]))
-    return {**common, "categories": categories, "series": series, "totals": result["totals"],
-            "granularity": dims[0]["granularity"] if dims else ""}
+        return shaping.timeline(result, common)
+    return shaping.chart(result, common)
 
 
 def _previous(session, query: dict[str, Any], result: dict[str, Any], key: str, principal) -> Any:

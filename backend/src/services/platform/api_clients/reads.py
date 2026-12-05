@@ -9,19 +9,15 @@ from sqlalchemy import select
 from src.core import vocabulary
 from src.core.auth import ALL_PERMISSIONS, PERMISSION_LABELS
 from src.core.clock import iso
-from src.core.errors import ForbiddenError
-from src.core.pagination import envelope, parse_page, parse_uuid
+from src.core.pagination import envelope, parse_page
 from src.core.query import apply_filters, apply_sort, count_of, facets_for
-from src.core.repository import get_or_404
 from src.services.platform.api_clients.credentials import (
     DEFAULT_COLUMNS,
-    MAX_REQUESTS,
     PERMISSION,
     ROTATION_GRACE_DAYS,
     _fields,
     _statement,
     credential_state,
-    summarise_credential,
 )
 
 
@@ -113,80 +109,3 @@ def listing(session, args, *, principal) -> dict[str, Any]:
         facets=facets,
         columns=list(DEFAULT_COLUMNS),
     )
-
-
-def _client(session, client_id: str):
-    from src.models.platform import ApiClient
-
-    row = get_or_404(
-        session,
-        ApiClient,
-        parse_uuid(client_id, field="id"),
-        "That API client does not exist.",
-        live=True,
-    )
-    return row
-
-
-def _managed_client(session, client_id: str, *, principal):
-    """A client the caller may change: their own, or any when an administrator.
-
-    A key acts as the client's *owner*, so rotating somebody else's client
-    mints a working key that acts as them — `api.manage` alone must not reach
-    that far. Reading stays open to every `api.manage` holder (no secret is
-    ever shown twice); minting, editing, revoking and removing do not.
-    """
-    row = _client(session, client_id)
-    _require_owner(row, principal)
-    return row
-
-
-def _require_owner(row, principal) -> None:
-    if row.owner_id != principal.user_id and not principal.is_admin:
-        raise ForbiddenError(
-            "Only the client's owner or an administrator can change it.",
-            details={"client_id": str(row.id)},
-        )
-
-
-def entry(session, client_id: str, *, principal) -> dict[str, Any]:
-    """One client: its credentials, and the requests it has recently made."""
-    principal.require(PERMISSION)
-    from src.models.platform import ApiCredential, ApiRequestLog
-
-    row = _client(session, client_id)
-    credentials = session.scalars(
-        select(ApiCredential)
-        .where(ApiCredential.api_client_id == row.id)
-        .order_by(ApiCredential.created_at.desc())
-    ).all()
-    requests = session.scalars(
-        select(ApiRequestLog)
-        .where(ApiRequestLog.api_client_id == row.id)
-        .order_by(ApiRequestLog.requested_at.desc())
-        .limit(MAX_REQUESTS)
-    ).all()
-
-    counted, live = _counts(session, [row.id])
-    return {
-        **summarise(row, credentials=counted.get(row.id, 0), live=live.get(row.id, 0)),
-        "credentials": [summarise_credential(item) for item in credentials],
-        "recent_requests": [
-            {
-                "id": str(item.id),
-                "requested_at": iso(item.requested_at),
-                "method": item.method,
-                "path": item.path,
-                "status_code": item.status_code,
-                "duration_ms": float(item.duration_ms or 0),
-                "ip_address": item.ip_address,
-                "bytes_out": int(item.bytes_out or 0),
-            }
-            for item in requests
-        ],
-        # Said explicitly, because the number beside it is a *lifetime* total
-        # and these are a window. Two questions, and a screen that put them
-        # together unlabelled would read as one answer.
-        "recent_window": len(requests),
-        "recent_failures": sum(1 for item in requests if item.status_code >= 400),
-    }

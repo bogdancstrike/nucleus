@@ -10,6 +10,7 @@ from src.core.errors import ValidationError
 from src.services.analytics import analysis
 from src.services.analytics.insights import spec as specs
 from src.services.records import explorer
+from src.services.analytics.insights.pages.prompt import REGISTRY_DOC, SYSTEM_PROMPT  # noqa: F401 - re-exported
 
 USE_PERMISSION = "ai.use"
 
@@ -50,40 +51,6 @@ def _catalogue(principal) -> list[dict[str, Any]]:
             "record_columns": [f.name for f in resource.fields.fields if f.kind != "uuid"][:24],
         })
     return out
-
-
-REGISTRY_DOC = """Components (use only these; anything else is dropped):
-- kpi: {label, format?, hint?, compare?: bool (delta vs previous period; needs a period), query}
-- bar | line | area | pie: {title, format?, stacked?, horizontal? (bar), query with 1-2 dimensions}
-- table: {title, query (grouped) OR records}
-- list: {title, records} — rows of records with a link each
-- comparison: {title, format?, query with 1 dimension}
-- progress: {label, value or query, max: number, format?}
-- timeline: {title, records with sort = a date field, date_field}
-- markdown: {text} — short narrative; may use **bold** and bullet lists
-- callout: {tone: info|success|warning|danger, title, text}
-- section: {title, blocks: [...]} (one level)
-Every component may set width: full | half | third. format: number | currency | percent | duration.
-query (aggregation): {dataset, dimensions: [field | {field, granularity: day|week|month|quarter|year}],
-  measures: ["count" | {aggregation: sum|avg|min|max|count, field}], period?: last_7_days|last_30_days|
-  last_90_days|last_180_days|last_365_days, date_field?, filters?: {field: "VALUE1,VALUE2"}, limit?}
-records: {dataset, columns: [...], sort: field, order: asc|desc, filters?, limit (<=20)}"""
-
-
-SYSTEM_PROMPT = f"""You build small analytical pages ("insights") that answer a question about the user's business
-records. You may call run_analysis and list_records (read-only) to look at the data first, at most a few times.
-Then answer with ONLY a JSON object: {{"title": str, "summary": str, "blocks": [components]}}.
-
-{REGISTRY_DOC}
-
-Rules:
-- Data-bearing components must carry a query or records spec — never type numbers into them; the server runs the
-  queries as the viewer and fills the data in.
-- 3 to 8 components: usually 2-3 KPIs (width third) first, then 1-3 charts, then a table or list.
-- Use a line or area chart over a date dimension with a granularity for trends, bar for categories, pie only for
-  <= 6 categories. Use filters with the exact enum values listed in the catalogue.
-- A markdown or callout component may state what you observed with the tools, in one or two sentences.
-- Never invent datasets or fields; use only those in the catalogue."""
 
 
 TOOLS = [

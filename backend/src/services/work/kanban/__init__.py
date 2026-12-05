@@ -17,7 +17,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "serializers": ("_state", "_board", "_lane", "comment_counts", "_card"),
     "reading": ("boards", "card", "_possible_parents"),
     "board_view": ("board",),
-    "board_writes": ("create_board", "update_board", "remove_board", "_board_key"),
+    "board_writes": ("create_board", "update_board", "remove_board"),
+    "board_keys": ("_board_key",),
     "lanes": (
         "create_lane", "update_lane", "remove_lane", "arrange_lanes", "_clear_done", "_wip_limit",
     ),

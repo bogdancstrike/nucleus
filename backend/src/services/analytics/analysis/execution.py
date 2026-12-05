@@ -17,12 +17,8 @@ from src.services.analytics.analysis.clauses import (
     _totals,
 )
 from src.services.analytics.analysis.labelling import Window, _describe, _grouped
-from src.services.analytics.analysis.vocabulary import (
-    AGGREGATIONS,
-    CALENDAR_PERIODS,
-    PERIODS,
-    _default_date_field,
-)
+from src.services.analytics.analysis.vocabulary import AGGREGATIONS, CALENDAR_PERIODS, PERIODS
+from src.services.analytics.analysis.catalogue_view import _default_date_field
 from src.services.records.explorer import (
     Resource,
     _base_statement,

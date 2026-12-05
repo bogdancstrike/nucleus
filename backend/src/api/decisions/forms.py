@@ -68,7 +68,7 @@ def public_form(app=None, operation: str = "", request=None, **kwargs: Any):
 @optional
 def public_submit(app=None, operation: str = "", request=None, **kwargs: Any):
     """Answer a form. Rate-limited per address and guarded by a challenge."""
-    from src.core.auth.sessions import client_address
+    from src.core.auth.fingerprint import client_address
 
     client = client_address()
     with session_scope() as session:

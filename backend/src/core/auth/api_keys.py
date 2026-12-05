@@ -69,7 +69,7 @@ def _address_allowed(address: str | None, allowed: list[str]) -> bool:
 
 
 def _caller_address() -> str:
-    from src.core.auth.sessions import client_address
+    from src.core.auth.fingerprint import client_address
 
     return client_address()
 

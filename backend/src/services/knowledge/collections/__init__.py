@@ -12,10 +12,8 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
         "STALL_MINUTES", "COLORS", "_visible", "visible_ids", "_collection", "_owned", "_counts",
         "_serialize_collection",
     ),
-    "library": (
-        "listing", "detail", "create", "update", "remove", "_name", "_color", "_folder_for",
-        "overview",
-    ),
+    "library": ("listing", "detail", "overview"),
+    "library_writes": ("create", "update", "remove", "_name", "_color", "_folder_for"),
     "document_store": ("documents", "_document", "document_detail", "reprocess", "remove_document"),
     "document_intake": ("add_documents", "storage_extension", "start_pending"),
     "document_views": ("_stalled", "serialize_document"),

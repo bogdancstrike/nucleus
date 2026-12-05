@@ -10,7 +10,6 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     "preference_checks": (
         "merged_preferences", "_validate_patch", "_named", "_choice_text", "_invalid",
     ),
-    "profile_edit": (
-        "get_profile", "update_preferences", "EDITABLE_FIELDS", "update_profile", "_user_model",
-    ),
+    "profile_edit": ("update_preferences", "EDITABLE_FIELDS", "update_profile", "_user_model"),
+    "profile_view": ("get_profile",),
 })

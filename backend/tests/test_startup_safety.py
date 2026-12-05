@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.bootstrap import DEFAULT_SECRET_KEY, refuse_unsafe_configuration
+from src.core.startup_guards import DEFAULT_SECRET_KEY, refuse_unsafe_configuration
 from src.config import Config
 
 

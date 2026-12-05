@@ -11,50 +11,9 @@ from src.core.errors import ConflictError, ForbiddenError, NotFoundError, Valida
 from src.core.pagination import parse_uuid
 from src.core.repository import found_or_404
 from src.services.people.users.directory_view import MANAGE_PERMISSION, STATUSES, detail
-from src.services.people.users.impersonation import (
-    IMPERSONATE_PERMISSION,
-    _may_impersonate,
-    _role_rank,
-)
-
-#: Granting what a role or group carries beyond your own access.
-GRANTS_PERMISSION = "roles.manage"
-
-
-def _outranks(session, principal, user) -> None:
-    """Refuse to change somebody ranked above the caller.
-
-    `users.manage` is a manager's permission, and without this it reached the
-    administrators too: a manager could suspend the only administrator (who is
-    then refused at sign-in) or demote them. Same rule as impersonation.
-    """
-    own = _role_rank(session, principal.role_code)
-    target = user.role.rank if user.role else 0
-    if own is not None and target > own:
-        raise ForbiddenError(
-            "You cannot change somebody with more access than you have.",
-            details={"user_id": str(user.id)},
-        )
-
-
-def require_may_grant(principal, permissions, *, what: str) -> None:
-    """Refuse to hand somebody permissions the caller does not hold.
-
-    Holding `roles.manage` is holding the matrix itself, so it may grant
-    anything; otherwise a role or group may only be given out by somebody who
-    already has everything it carries — the rule `api_clients` applies to
-    scopes. Without it, membership of an administrator-made group was a menu
-    of permissions for anybody with `users.manage`.
-    """
-    if principal.can(GRANTS_PERMISSION):
-        return
-    beyond = sorted({str(code) for code in (permissions or [])} - set(principal.permissions))
-    if beyond:
-        raise ForbiddenError(
-            f"{what} grants permissions you do not hold.",
-            details={"beyond": beyond},
-        )
+from src.services.people.users.impersonation import _role_rank
 from src.services.people.users.serializers import _load, _state
+from src.services.people.users.grant_rules import _outranks, require_may_grant
 
 
 def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict[str, Any]:
@@ -149,40 +108,3 @@ def update(session, user_id: Any, payload: dict[str, Any], *, principal) -> dict
         session.flush()
 
     return detail(session, user.id, principal=principal)
-
-
-def impersonation_target(session, user_id: Any, *, principal) -> dict[str, Any]:
-    """Check that this person may be impersonated, and say who they are.
-
-    The header in `core/auth` is the transport; this is the authorization.
-    Answering it here — before a single impersonated request is made — is what
-    lets the UI refuse in words rather than have every subsequent call fail.
-    """
-    principal.require(IMPERSONATE_PERMISSION)
-    user = _load(session, user_id)
-
-    allowed, reason = _may_impersonate(session, principal, user)
-    if not allowed:
-        raise ConflictError(reason, details={"user_id": str(user.id)})
-
-    # Recorded when it *starts*, not only on each action taken: the fact that
-    # an administrator viewed the platform as somebody else is itself the
-    # event worth having (§12, §21).
-    audit.record(
-        session,
-        action="IMPERSONATE",
-        resource_type="user",
-        resource_id=user.id,
-        resource_label=user.full_name,
-        principal=principal,
-        after={"impersonating": user.username},
-        message=f"started acting as {user.full_name}",
-    )
-    return {
-        "id": str(user.id),
-        "username": user.username,
-        "full_name": user.full_name,
-        "email": user.email,
-        "role": user.role.code if user.role else None,
-        "started_by": principal.full_name,
-    }

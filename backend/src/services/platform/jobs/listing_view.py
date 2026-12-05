@@ -13,12 +13,14 @@ from src.core.repository import get_or_404
 from src.services.platform.jobs.policy import (
     DEFAULT_COLUMNS,
     MANAGE_PERMISSION,
-    MAX_ALLOWED_ATTEMPTS,
     MAX_LOG_LINES,
-    NOT_OURS_TO_RETRY,
     VIEW_PERMISSION,
     _fields,
     _statement,
+)
+from src.services.platform.jobs.job_actions import (
+    MAX_ALLOWED_ATTEMPTS,
+    NOT_OURS_TO_RETRY,
     summarise,
 )
 

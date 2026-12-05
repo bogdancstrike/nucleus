@@ -2,41 +2,17 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
-from decimal import Decimal
+from datetime import timedelta
 from typing import Any
 
 from sqlalchemy import func, select
 
-from src.core import audit
 from src.core.clock import now
 from src.core.errors import ConflictError, NotFoundError, ValidationError
 from src.core.pagination import parse_uuid
-from src.services.work.sprints.metrics import (
-    DEFAULT_LENGTH_DAYS,
-    MANAGE,
-    _scope,
-    _sprint,
-    stats,
-    summary,
-)
+from src.services.work.sprints.metrics import DEFAULT_LENGTH_DAYS, MANAGE, _scope, _sprint, summary
 from src.services.work.timeline import as_day
-
-
-def _body(payload: Any) -> dict[str, Any]:
-    return payload if isinstance(payload, dict) else {}
-
-
-def _capacity(raw: Any) -> Decimal | None:
-    if raw is None or raw == "":
-        return None
-    try:
-        value = Decimal(str(raw))
-    except Exception as exc:  # noqa: BLE001 - any unparsable value is the same answer
-        raise ValidationError("Capacity is a number of points.", details={"capacity_points": raw}) from exc
-    if value < 0 or value > 9999:
-        raise ValidationError("Capacity is between 0 and 9999 points.", details={"capacity_points": raw})
-    return value
+from src.services.work.sprints.sprint_inputs import _audit, _body, _capacity, _check_window
 
 
 def create(session, payload: Any, *, principal) -> dict[str, Any]:
@@ -71,14 +47,6 @@ def create(session, payload: Any, *, principal) -> dict[str, Any]:
     session.flush()
     _audit(session, row, "CREATE", principal, f"planned {row.name}")
     return summary(session, row, [])
-
-
-def _check_window(start: date | None, end: date | None) -> None:
-    if start and end and end < start:
-        raise ValidationError(
-            "A sprint cannot end before it starts.",
-            details={"start_date": start.isoformat(), "end_date": end.isoformat()},
-        )
 
 
 def update(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]:
@@ -122,66 +90,3 @@ def remove(session, sprint_id: Any, *, principal) -> dict[str, Any]:
     session.flush()
     _audit(session, row, "DELETE", principal, f"deleted {row.name}")
     return {"id": str(row.id), "deleted": True, "released": released}
-
-
-def start(session, sprint_id: Any, payload: Any, *, principal) -> dict[str, Any]:
-    from src.models.planning import Sprint
-
-    principal.require(MANAGE)
-    row = _sprint(session, sprint_id)
-    if row.state != "PLANNED":
-        raise ConflictError(f"{row.name} has already started.", details={"state": row.state})
-    running = session.scalars(
-        select(Sprint).where(
-            Sprint.deleted_at.is_(None), Sprint.state == "ACTIVE",
-            Sprint.project_id == row.project_id if row.project_id else Sprint.project_id.is_(None),
-        )
-    ).first()
-    if running is not None:
-        raise ConflictError(
-            f"{running.name} is still running — complete it before starting another.",
-            details={"active_sprint_id": str(running.id)},
-        )
-    body = _body(payload)
-    today = now().date()
-    row.start_date = as_day(body.get("start_date")) or row.start_date or today
-    row.end_date = as_day(body.get("end_date")) or row.end_date or row.start_date + timedelta(days=DEFAULT_LENGTH_DAYS - 1)
-    if body.get("goal"):
-        row.goal = body["goal"]
-    _check_window(row.start_date, row.end_date)
-    tasks = _scope(session, row.id)
-    row.state = "ACTIVE"
-    row.started_at = now()
-    row.committed_points = Decimal(str(stats(tasks)["total_points"]))
-    session.flush()
-    snapshot(session, row, today)
-    _audit(session, row, "UPDATE", principal, f"started {row.name}")
-    return summary(session, row, tasks)
-
-
-def snapshot(session, row, day: date) -> None:
-    """Record (or refresh) one day of a sprint's burndown."""
-    from src.models.planning import SprintSnapshot
-
-    numbers = stats(_scope(session, row.id))
-    existing = session.scalars(
-        select(SprintSnapshot).where(SprintSnapshot.sprint_id == row.id, SprintSnapshot.day == day)
-    ).first()
-    if existing is None:
-        existing = SprintSnapshot(sprint_id=row.id, day=day)
-        session.add(existing)
-    existing.total_points = Decimal(str(numbers["total_points"]))
-    existing.done_points = Decimal(str(numbers["done_points"]))
-    existing.remaining_points = Decimal(str(numbers["remaining_points"]))
-    existing.total_tasks = numbers["total_tasks"]
-    existing.done_tasks = numbers["done_tasks"]
-    session.flush()
-
-
-def _audit(session, row, action: str, principal, message: str) -> None:
-    audit.record(
-        session, action=action, resource_type="sprint", resource_id=row.id,
-        resource_label=row.name, principal=principal,
-        after={"state": row.state, "name": row.name}, message=message,
-        project_id=row.project_id,
-    )
