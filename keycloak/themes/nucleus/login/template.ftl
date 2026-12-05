@@ -110,7 +110,30 @@
 
 <body id="keycloak-bg" class="${properties.kcBodyClass!}">
 <div class="${properties.kcLogin!}">
-  <div class="${properties.kcLoginContainer!}">
+  <div class="${properties.kcLoginContainer!} nx-kc-shell">
+    <#-- Nucleus: on a wide screen, the product beside the form — what the
+         reader is signing in to, in three plain lines. Hidden on narrow
+         screens, where the compact brand above the card says the same. -->
+    <aside class="nx-kc-aside" aria-hidden="true">
+      <div class="nx-kc-aside-brand">
+        <svg class="nx-kc-logo" width="36" height="36" viewBox="-22 -22 44 44">
+          <ellipse rx="19" ry="8" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.6" transform="rotate(-28)"/>
+          <ellipse rx="19" ry="8" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.6" transform="rotate(28)"/>
+          <circle r="6.5" fill="currentColor"/>
+        </svg>
+        <span>Nucleus</span>
+      </div>
+      <div class="nx-kc-aside-copy">
+        <p class="nx-kc-aside-realm">${realm.displayName!'Nucleus'}</p>
+        <h2 class="nx-kc-aside-title">${msg("nxAsideTitle")}</h2>
+        <ul class="nx-kc-aside-points">
+          <li><span class="nx-kc-tick"></span>${msg("nxAsidePoint1")}</li>
+          <li><span class="nx-kc-tick"></span>${msg("nxAsidePoint2")}</li>
+          <li><span class="nx-kc-tick"></span>${msg("nxAsidePoint3")}</li>
+        </ul>
+      </div>
+      <p class="nx-kc-aside-foot">${msg("nxAsideFoot")}</p>
+    </aside>
     <header id="kc-header" class="pf-v5-c-login__header">
       <#-- Nucleus: the app's own mark (the NxLogo atom) and wordmark, so the
            sign-in page is the first screen of the product, not Keycloak's. -->
@@ -122,13 +145,19 @@
         </svg>
         <span class="nx-kc-wordmark">
           <span class="nx-kc-name">Nucleus</span>
-          <span class="nx-kc-realm">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
+          <span class="nx-kc-realm">${realm.displayName!''}</span>
         </span>
       </div>
     </header>
     <main class="${properties.kcLoginMain!}">
       <div class="${properties.kcLoginMainHeader!}">
-        <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title"><#nested "header"></h1>
+        <div class="nx-kc-heading">
+          <h1 class="${properties.kcLoginMainTitle!}" id="kc-page-title"><#nested "header"></h1>
+          <#assign subtitle><#nested "subtitle"></#assign>
+          <#if subtitle?markup_string?trim?has_content>
+            <p class="nx-kc-sub">${subtitle}</p>
+          </#if>
+        </div>
         <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
         <div class="${properties.kcLoginMainHeaderUtilities!}">
           <div class="${properties.kcInputClass!}">

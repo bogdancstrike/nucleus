@@ -170,7 +170,7 @@ body#keycloak-bg {
   border: 1px solid var(--nx-glass-border);
   box-shadow: var(--nx-glass-shadow);
   border-radius: 28px;
-  padding: 34px 34px 28px;
+  padding: 40px 40px 34px;
   margin: 0 !important;
   width: 100%;
   max-width: none !important;
@@ -179,7 +179,7 @@ body#keycloak-bg {
   animation: nxRise 0.55s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .pf-v5-c-login__main-header {
-  padding: 0 0 22px !important;
+  padding: 0 0 26px !important;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -189,8 +189,8 @@ body#keycloak-bg {
 #kc-page-title,
 .pf-v5-c-login__main-header .pf-v5-c-title {
   font-family: var(--nx-font);
-  font-size: 30px;
-  line-height: 1.1;
+  font-size: 26px;
+  line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--nx-text);
@@ -210,11 +210,14 @@ body#keycloak-bg {
 }
 
 /* ── form ───────────────────────────────────────────────────────────── */
-.pf-v5-c-form { gap: 16px; --pf-v5-c-form--GridGap: 16px; }
-.pf-v5-c-form__group { gap: 6px; }
+.pf-v5-c-form { gap: 18px; --pf-v5-c-form--GridGap: 18px; }
+.pf-v5-c-form__group { display: flex; flex-direction: column; gap: 8px; position: relative; }
+.pf-v5-c-form__group > [id^="input-error-container"]:empty { display: none; }
+.pf-v5-c-form__group-label { padding-bottom: 0 !important; }
 .pf-v5-c-form__group:empty { display: none; }
 .pf-v5-c-form__label,
 .pf-v5-c-form__label-text {
+  line-height: 20px;
   font-size: 13px;
   font-weight: 600;
   color: var(--nx-text);
@@ -312,8 +315,16 @@ body#keycloak-bg {
 }
 .pf-v5-c-form__helper-text a:hover,
 .pf-v5-c-login a:not(.pf-v5-c-button):hover { text-decoration: underline; }
-/* "Forgot password?" sits at the trailing edge, as in the app's forms. */
-#kc-form-login .pf-v5-c-input-group + .pf-v5-c-form__helper-text { text-align: end; margin-top: 2px; }
+/* "Forgot password?" sits on the Password label's line, at the trailing edge —
+   where people look for it, and out of the gap between field and checkbox. */
+#kc-form-login .pf-v5-c-input-group + .pf-v5-c-form__helper-text {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  margin: 0;
+  line-height: 20px;
+}
+#kc-form-login .pf-v5-c-input-group + .pf-v5-c-form__helper-text a { font-size: 13px; }
 
 .pf-v5-c-check { align-items: center; gap: 8px; }
 .pf-v5-c-check__input {
@@ -431,17 +442,84 @@ body#keycloak-bg {
   animation: nxRise 0.55s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* ── heading: title and one line of context ─────────────────────────── */
+.nx-kc-heading { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.nx-kc-sub { margin: 0; font-size: 14px; line-height: 1.45; color: var(--nx-muted); }
+
+/* ── wide screens: the product beside the form ──────────────────────── */
+.nx-kc-aside { display: none; }
+@media (min-width: 980px) {
+  .pf-v5-c-login__container.nx-kc-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-areas: "aside main";
+    column-gap: 0;
+    max-width: 1000px;
+    align-items: stretch;
+  }
+  .nx-kc-shell > .pf-v5-c-login__header { display: none; }
+  .nx-kc-shell > .pf-v5-c-login__main {
+    grid-area: main;
+    border-radius: 0 28px 28px 0;
+    border-inline-start: 0;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .nx-kc-aside {
+    grid-area: aside;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 40px 44px;
+    border-radius: 28px 0 0 28px;
+    color: #f4f2fb;
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
+      radial-gradient(ellipse 70% 70% at 100% 100%, rgba(124, 92, 255, 0.55) 0%, rgba(124, 92, 255, 0) 70%),
+      linear-gradient(150deg, #1f3fa8 0%, #2a2f8f 55%, #3b2477 100%);
+    box-shadow: var(--nx-glass-shadow);
+    animation: nxRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .nx-kc-aside-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .nx-kc-aside-brand .nx-kc-logo { color: #ffffff; width: 32px; height: 32px; }
+  .nx-kc-aside-realm { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+  .nx-kc-aside-title { margin: 0 0 22px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: #ffffff; max-width: 400px; }
+  .nx-kc-aside-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .nx-kc-aside-points li { display: flex; align-items: center; gap: 10px; font-size: 14px; opacity: 0.92; }
+  .nx-kc-tick {
+    flex: none; width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+  .nx-kc-aside-foot { margin: 0; font-size: 12px; opacity: 0.65; }
+  /* The footer line repeats the aside's; on a wide screen the aside says it. */
+  .nx-kc-shell > .nx-kc-foot { display: none; }
+}
+@media (min-width: 980px) and (prefers-color-scheme: dark) {
+  .nx-kc-aside {
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, rgba(196, 181, 253, 0.22) 0%, rgba(196, 181, 253, 0) 60%),
+      radial-gradient(ellipse 70% 70% at 100% 100%, rgba(36, 87, 214, 0.45) 0%, rgba(36, 87, 214, 0) 70%),
+      linear-gradient(150deg, #2a1f3d 0%, #221a33 55%, #1a1428 100%);
+    border: 1px solid var(--nx-glass-border);
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
 /* ── phone ──────────────────────────────────────────────────────────── */
 @media (max-width: 520px) {
   .pf-v5-c-login { align-items: flex-start; padding: 40px 16px 24px; }
   .pf-v5-c-login__container { gap: 18px; }
-  .pf-v5-c-login__main { padding: 26px 20px 22px; border-radius: 24px; }
+  .pf-v5-c-login__main { padding: 28px 22px 24px; border-radius: 24px; }
   #kc-page-title,
-  .pf-v5-c-login__main-header .pf-v5-c-title { font-size: 26px; }
+  .pf-v5-c-login__main-header .pf-v5-c-title { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pf-v5-c-login__header,
   .pf-v5-c-login__main,
+  .nx-kc-aside,
   .nx-kc-foot { animation: none; }
 }
