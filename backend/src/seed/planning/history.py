@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from sqlalchemy import func, select
 
-from src.seed.planning.templates import _day
+from src.seed.planning.dates import _day
 
 
 class _Maker:

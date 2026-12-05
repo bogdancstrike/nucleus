@@ -315,7 +315,6 @@ def test_a_rule_holds_a_grid_save_and_a_selection_edit_too(client, as_, app):
     """The bulk paths used to write straight past the rule a form save obeys."""
     import dataclasses
 
-    from src.services.records.bulk import selection
     from src.services.records.bulk import bulk_apply
     from tests.personas import principal
 

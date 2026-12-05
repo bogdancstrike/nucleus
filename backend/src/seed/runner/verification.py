@@ -10,25 +10,27 @@ from sqlalchemy import and_, func, select
 from sqlalchemy.orm import aliased
 
 from src.seed.runner import checks_people as people
+from src.seed.runner import checks_consistency
 from src.seed.runner import checks_records as records
+from src.seed.runner import checks_imports
 
 #: The checks, in the order their findings are reported.
 CHECKS = (
     records.check_orphans,
     records.check_exports,
-    records.check_imports,
+    checks_imports.check_imports,
     people.check_current_sessions,
     people.check_favourite_flags,
     people.check_share_permissions,
     people.check_search_members,
     people.check_self_management,
-    people.check_project_counters,
-    people.check_personas,
-    people.check_scopes,
-    people.check_tags_cache,
-    people.check_reports,
-    people.check_automations,
-    people.check_headcounts,
+    checks_consistency.check_project_counters,
+    checks_consistency.check_personas,
+    checks_consistency.check_scopes,
+    checks_consistency.check_tags_cache,
+    checks_consistency.check_reports,
+    checks_consistency.check_automations,
+    checks_consistency.check_headcounts,
 )
 
 

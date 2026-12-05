@@ -11,6 +11,7 @@ __getattr__, __dir__, __all__ = lazy(__name__, {
     ),
     "snapshots": ("_staff", "_audit", "_snapshots", "_EDITS", "_earlier"),
     "histories": ("_histories", "_watches"),
-    "population": ("populate", "_contracts", "_links"),
+    "population": ("populate", "_contracts"),
+    "record_links": ("_links",),
     "safety": ("seed_safely",),
 })

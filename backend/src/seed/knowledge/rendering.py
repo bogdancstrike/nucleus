@@ -10,18 +10,8 @@ from uuid import uuid4
 from sqlalchemy import select
 
 from src.core.clock import now
-from src.seed.knowledge.doc import (
-    BODY_W,
-    HANDBOOK,
-    MARGIN,
-    ONBOARDING_MD,
-    PAGE_H,
-    PAGE_W,
-    PLAYBOOK,
-    RELEASE,
-    SECURITY,
-    Doc,
-)
+from src.seed.knowledge.doc import BODY_W, MARGIN, PAGE_H, PAGE_W, Doc
+from src.seed.knowledge.documents import HANDBOOK, ONBOARDING_MD, PLAYBOOK, RELEASE, SECURITY
 
 #: (collection name, description, scope, owner username, members, color, documents)
 COLLECTIONS: tuple[tuple[str, str, str, str, tuple[str, ...], str, tuple[Any, ...]], ...] = (

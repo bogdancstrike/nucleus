@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import func, select
 
 from src.seed.planning.plan import _plan
-from src.seed.planning.templates import _fill_ages, _fill_dates
+from src.seed.planning.dates import _fill_ages, _fill_dates
 
 
 def populate(session) -> dict[str, int]:

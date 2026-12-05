@@ -6,7 +6,9 @@ from src.core.facade import lazy
 
 __getattr__, __dir__, __all__ = lazy(__name__, {
     "tickets": ("_customers", "_tickets"),
-    "calendar": ("_projects", "_calendar"),
+    "calendar": ("_calendar",),
+    "projects": ("_projects",),
     "tasks": ("_tasks", "_cover_every_task_status", "_roll_up_task_counts"),
-    "assembly": ("build", "_orders", "_devices"),
+    "assembly": ("build", "_orders"),
+    "devices": ("_devices",),
 })

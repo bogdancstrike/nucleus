@@ -117,9 +117,7 @@ def test_a_manager_cannot_suspend_or_demote_an_administrator(client, monkeypatch
 
 
 def test_an_api_client_is_changed_only_by_its_owner_or_an_administrator(app, client, monkeypatch):
-    from src.services.platform.api_clients import changes, lifecycle
-    from src.services.platform.api_clients import client_updates
-    from src.services.platform.api_clients import rotation
+    from src.services.platform.api_clients import client_updates, lifecycle, rotation
 
     headers = as_each(monkeypatch)
     made = client.post(

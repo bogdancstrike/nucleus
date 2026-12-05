@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import random
 from datetime import timedelta
 from typing import Any
 from uuid import UUID
@@ -10,14 +9,8 @@ from uuid import UUID
 from sqlalchemy import func, select
 
 from src.core.clock import now
-from src.seed.collab.script import (
-    ADMIN_READ_MINUTES_AGO,
-    CHANNELS,
-    DIRECTS,
-    SCRIPTS,
-    _comment,
-    _who,
-)
+from src.seed.collab.script import CHANNELS, DIRECTS, SCRIPTS
+from src.seed.collab.script_people import ADMIN_READ_MINUTES_AGO, _comment, _who
 
 
 def seed_chat(session, personas, others) -> dict[str, int]:
@@ -110,40 +103,6 @@ def seed_chat(session, personas, others) -> dict[str, int]:
                                    resource_id=str(channel.id), last_read_at=read))
     session.flush()
     return added
-
-
-def seed_threads(session, personas) -> int:
-    """Reactions on seeded record conversations, so a thread looks lived in."""
-    from src.models.content import Comment
-
-    rng = random.Random(4711)
-    people = [str(person.id) for person in personas.values()]
-    if not people:
-        return 0
-    already = session.scalar(
-        select(func.count()).select_from(Comment)
-        .where(Comment.resource_type.in_(("ticket", "task", "project", "customer")),
-               func.jsonb_typeof(Comment.reactions) == "object")
-    )
-    if already:
-        return 0
-    rows = session.scalars(
-        select(Comment)
-        .where(Comment.resource_type.in_(("ticket", "task", "project", "customer")),
-               Comment.deleted_at.is_(None),
-               func.coalesce(func.jsonb_typeof(Comment.reactions), "null") == "null")
-        .order_by(Comment.created_at.desc())
-        .limit(120)
-    ).all()
-    touched = 0
-    for row in rows:
-        if rng.random() < 0.45:
-            continue
-        emoji = rng.choice(("👍", "👀", "✅", "🙏", "🎉"))
-        row.reactions = {emoji: rng.sample(people, rng.randint(1, min(3, len(people))))}
-        touched += 1
-    session.flush()
-    return touched
 
 
 def _t(kind: str, **fields: Any) -> dict[str, Any]:

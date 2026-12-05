@@ -8,6 +8,7 @@ from uuid import uuid4
 import pytest
 
 from src.seed import report_documents as seed
+from src.seed import report_document_blocks
 from src.seed.support import slugify
 from src.services.analytics import analysis
 from src.services.analytics import report_documents as service
@@ -25,7 +26,7 @@ def test_every_seeded_document_passes_the_services_validation(entry):
     datasets = {d["key"]: d for d in analysis.catalogue(principal=principal)["datasets"]}
     assert entity in datasets
     report_id = str(uuid4())
-    blocks = [{**b, "id": f"b{i}"} for i, b in enumerate(seed._blocks(entity, cadence, datasets, [report_id]))]
+    blocks = [{**b, "id": f"b{i}"} for i, b in enumerate(report_document_blocks._blocks(entity, cadence, datasets, [report_id]))]
     fields = service._validated({"name": name, "description": description, "scope": scope, "blocks": blocks},
                                 principal=principal, partial=False)
     kinds = [b["kind"] for b in fields["blocks"]]
@@ -38,9 +39,9 @@ def test_every_seeded_document_passes_the_services_validation(entry):
 
 def test_a_dimension_is_chosen_from_what_the_dataset_declares():
     datasets = {"x": {"dimensions": [{"name": "region"}, {"name": "status"}]}}
-    assert seed._dimension(datasets, "x", "status") == "status"
-    assert seed._dimension(datasets, "x", "nothing") == "region"
-    assert seed._dimension(datasets, "missing", "status") is None
+    assert report_document_blocks._dimension(datasets, "x", "status") == "status"
+    assert report_document_blocks._dimension(datasets, "x", "nothing") == "region"
+    assert report_document_blocks._dimension(datasets, "missing", "status") is None
 
 
 def test_the_folder_repair_gives_each_sibling_its_own_name():

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from src.core.auth import ALL_PERMISSIONS
 from src.seed import catalog
-from src.seed.operations.audit_and_activity import _health_series
+from src.seed.operations.health_series import _health_series
 from src.seed.support import mask_hash
 from src.seed.world import World
 

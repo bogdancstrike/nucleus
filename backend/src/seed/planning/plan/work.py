@@ -9,7 +9,8 @@ from sqlalchemy import select
 
 from src.models.business import Task
 from src.models.identity import User
-from src.seed.planning.templates import BUGS, POINTS, STORIES, _at
+from src.seed.planning.templates import BUGS, POINTS, STORIES
+from src.seed.planning.dates import _at
 
 
 def _team_and_epics(s) -> None:

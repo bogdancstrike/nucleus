@@ -5,12 +5,8 @@ from __future__ import annotations
 from src.seed import catalog
 from src.seed.personal.dashboards import _dashboards
 from src.seed.personal.kanban import _kanban
-from src.seed.personal.reports import (
-    _bookmarkable,
-    _favorites,
-    _notification_preferences,
-    _reports,
-)
+from src.seed.personal.reports import _notification_preferences, _reports
+from src.seed.personal.favorites import _bookmarkable, _favorites
 from src.seed.personal.saved_searches import COLUMN_SETS, _audience, _saved_searches
 from src.seed.personal.shares import _shares
 from src.seed.world import World
