@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 
 import { lastFailedCorrelationId } from "@/api/client";
 import { ProblemPage } from "@/components/ProblemPage";
+import { isStaleChunkError, reloadForNewBuild } from "@/lib/staleBuild";
 
 /**
  * What stands between one component throwing and a white page (§34).
@@ -41,15 +42,22 @@ interface State {
   failed: boolean;
   /** The reference shown to the reader, captured when the fault happened. */
   reference: string | null;
+  /** The page's code was replaced by a newer deploy and the tab is reloading into it. */
+  updating?: boolean;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { failed: false, reference: null };
 
-  static getDerivedStateFromError(): Partial<State> {
+  static getDerivedStateFromError(error: unknown): Partial<State> {
     // The reference is read here rather than in `componentDidCatch` because
     // this runs first, and a request that fails *while the fault is being
     // handled* would otherwise overwrite the id belonging to the fault.
+    //
+    // A page chunk that no longer exists means a newer build was deployed
+    // under this tab (`lib/staleBuild`): reload into it, once, instead of
+    // calling it a fault.
+    if (isStaleChunkError(error) && reloadForNewBuild()) return { failed: false, reference: null, updating: true };
     return { failed: true, reference: lastFailedCorrelationId() };
   }
 
@@ -81,6 +89,13 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   render(): ReactNode {
+    if (this.state.updating) {
+      return (
+        <div className="nu-boot" role="status" aria-live="polite" data-testid="updating-build">
+          <span>Loading the latest version of Nucleus…</span>
+        </div>
+      );
+    }
     if (this.state.failed) {
       return (
         <ProblemPage

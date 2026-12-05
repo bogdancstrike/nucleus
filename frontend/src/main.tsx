@@ -20,6 +20,7 @@ import { PreferencesProvider } from "@/settings/PreferencesProvider";
 import App from "@/App";
 import { AppearanceProvider } from "@/theme/AppearanceProvider";
 import { STALE } from "@/lib/queryKeys";
+import { installStaleBuildRecovery } from "@/lib/staleBuild";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -42,6 +43,7 @@ const queryClient = new QueryClient({
 const container = document.getElementById("root");
 if (!container) throw new Error("#root is missing from index.html");
 
+installStaleBuildRecovery();
 const root = createRoot(container);
 
 function Boot({ error }: { error?: unknown }) {
