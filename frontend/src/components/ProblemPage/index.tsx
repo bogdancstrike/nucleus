@@ -23,6 +23,7 @@ import type { ReactNode } from "react";
  */
 
 import { ProblemActions } from "./ProblemActions";
+import { ReconnectPanel } from "./ReconnectPanel";
 import { ProblemMark, Reference, emphasiseLast } from "./parts";
 import { ERROR_SLUGS, PROBLEMS, type ProblemKind } from "./problems";
 
@@ -79,9 +80,17 @@ export function ProblemPage({
               Your role does not include {missing.join(" and ")}.
             </p>
           )}
-          {detail && <div className="nu-problem-detail">{detail}</div>}
         </div>
+        {/* Waiting for the API is the boot screen's job, not the gallery's:
+            in the shell the API is plainly up, and a ping would reload. */}
+        {standalone && kind === "maintenance" && onRetry && <ReconnectPanel onBack={onRetry} />}
         <ProblemActions kind={kind} missing={missing} standalone={standalone} onRetry={onRetry} onSignIn={onSignIn} />
+        {detail && (
+          <details className="nx-fd-problem-details" data-testid="problem-detail">
+            <summary>Technical details</summary>
+            <div className="nu-problem-detail">{detail}</div>
+          </details>
+        )}
         {correlationId ? (
           <Reference correlationId={correlationId} />
         ) : (

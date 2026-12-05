@@ -9,8 +9,8 @@ import { BrowserRouter } from "react-router-dom";
 
 import { ApiError } from "@/api/client";
 import { ProblemPage, problemFor } from "@/components/ProblemPage";
+import { failureDetail } from "@/components/ProblemPage/failureDetail";
 import { metaApi } from "@/api/meta";
-import { asText } from "@/lib/text";
 import { AuthProvider } from "@/auth/AuthProvider";
 import { ImpersonationProvider } from "@/auth/ImpersonationProvider";
 import { initializeAuth } from "@/auth/keycloak";
@@ -51,11 +51,7 @@ function Boot({ error }: { error?: unknown }) {
         standalone
         kind={problemFor(error)}
         correlationId={error instanceof ApiError ? error.correlationId : undefined}
-        detail={
-          error instanceof ApiError || error instanceof Error ? (
-            <span>{error instanceof Error ? error.message : asText(error)}</span>
-          ) : undefined
-        }
+        detail={failureDetail(error) ?? undefined}
         onRetry={() => window.location.reload()}
       />
     );
