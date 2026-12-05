@@ -16,7 +16,7 @@ import { SRC } from "@/test/sources";
  */
 
 /** Owned by another workstream, which documents it itself. */
-const EXEMPT = ["components/genui"];
+const EXEMPT: string[] = [];
 
 const FRONTEND = join(SRC, "..");
 
