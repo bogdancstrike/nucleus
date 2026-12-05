@@ -10,7 +10,11 @@ import { useReconnect, type Probe } from "./useReconnect";
 export function ReconnectPanel({ onBack, probe }: { onBack: () => void; probe?: Probe }) {
   const { phase, attempts, nextIn, checkNow } = useReconnect(onBack, true, probe);
   const label =
-    phase === "back" ? "Back online — reloading…" : phase === "checking" ? "Checking…" : `Next check in ${nextIn}s`;
+    phase === "back"
+      ? "Back online — reloading…"
+      : phase === "checking"
+        ? "Checking…"
+        : `Next check in ${Math.floor(nextIn / 60)}:${String(nextIn % 60).padStart(2, "0")} — sooner if it answers`;
   const seconds = phase === "waiting" ? nextIn : 0;
   return (
     <div className={`nx-reconnect is-${phase}`} role="status" aria-live="polite" data-testid="problem-reconnect">

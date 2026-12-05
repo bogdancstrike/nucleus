@@ -33,7 +33,7 @@ describe("the reconnect panel", () => {
   beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }));
   afterEach(() => vi.useRealTimers());
 
-  it("pings on a backoff and runs onBack the moment the API answers", async () => {
+  it("counts down a minute between visible checks, pings quietly underneath, and runs onBack once", async () => {
     let up = false;
     let pings = 0;
     server.use(
@@ -46,19 +46,27 @@ describe("the reconnect panel", () => {
     render(<ProblemPage standalone kind="maintenance" onRetry={onBack} detail="502 Bad Gateway" />);
     const panel = screen.getByTestId("problem-reconnect");
     expect(panel).toHaveTextContent("Reconnecting automatically");
-    expect(panel).toHaveTextContent("Next check in 2s");
+    expect(panel).toHaveTextContent("Next check in 1:00");
+    expect(panel).toHaveTextContent("01min");
 
-    await act(() => vi.advanceTimersByTimeAsync(2_600));
-    expect(pings).toBe(1);
+    // Quiet pings every five seconds: no attempt counted, the minute keeps running.
+    await act(() => vi.advanceTimersByTimeAsync(11_000));
+    expect(pings).toBe(2);
+    expect(panel).toHaveTextContent("0attempts");
+    expect(panel).toHaveTextContent(/Next check in 0:4[89]/);
+
+    // The minute runs out: a visible check, counted, and the countdown restarts.
+    await act(() => vi.advanceTimersByTimeAsync(50_000));
     expect(panel).toHaveTextContent("1 attempt");
-    expect(panel).toHaveTextContent(/Next check in [34]s/);
+    expect(panel).toHaveTextContent(/Next check in (1:00|0:59)/);
     expect(onBack).not.toHaveBeenCalled();
 
+    // Back: the next quiet ping reloads, without waiting out the minute.
     up = true;
-    await act(() => vi.advanceTimersByTimeAsync(4_600));
+    await act(() => vi.advanceTimersByTimeAsync(5_600));
     expect(onBack).toHaveBeenCalledTimes(1);
     expect(panel).toHaveTextContent("Back online");
-    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    await act(() => vi.advanceTimersByTimeAsync(70_000));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 

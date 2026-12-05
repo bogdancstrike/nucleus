@@ -28,7 +28,7 @@ const KINDS: { value: ProblemKind; label: string }[] = [
 ];
 
 const HOW: [string, string][] = [
-  ["Pings by itself", "Every 2 s at first, then 4, 8 and at most every 15 s — the reader never has to press anything."],
+  ["Counts down a minute", "A visible check every 60 s, with a quiet ping every 5 s underneath — the reader never has to press anything."],
   ["Checks at once", "When the tab is looked at again, or the browser says the network is back."],
   ["Reloads on recovery", "The first answer from the API reloads the page, once; the work in progress is on the server."],
   ["No raw errors", "A proxy's HTML error is reduced to its title, behind “Technical details”."],

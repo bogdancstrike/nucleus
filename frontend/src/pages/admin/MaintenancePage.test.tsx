@@ -18,9 +18,9 @@ describe("the maintenance page preview", () => {
     expect(within(preview).getByTestId("problem-reconnect")).toHaveTextContent("Reconnecting automatically");
     expect(within(preview).getByTestId("problem-detail")).toHaveTextContent("502 Bad Gateway");
 
-    // Down: a ping fails and the backoff grows.
-    await act(() => vi.advanceTimersByTimeAsync(3_000));
-    expect(within(preview).getByTestId("problem-reconnect")).toHaveTextContent("1 attempt");
+    // Down: the minute counts down while quiet pings fail.
+    await act(() => vi.advanceTimersByTimeAsync(6_000));
+    expect(within(preview).getByTestId("problem-reconnect")).toHaveTextContent(/Next check in 0:5/);
 
     // Back: the next ping succeeds and the page "reloads".
     await user.click(screen.getByTestId("maintenance-api-up"));
