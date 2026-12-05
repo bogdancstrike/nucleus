@@ -28,6 +28,8 @@
  */
 
 import { Alert, Button, Drawer, Input, Skeleton, Space, Table, Tag, Tooltip } from "antd";
+
+import { ListPanel } from "@/components/listing/ListBar";
 import { ReloadOutlined } from "@ant-design/icons";
 
 import type { Integration } from "@/api/integrations";
@@ -111,7 +113,8 @@ export default function IntegrationsPage() {
         onCategory={(next) => search.set({ category: next })}
       />
 
-      <div className="nu-pane nu-pane--table">
+      {/* The glass panel every admin list sits in. */}
+      <ListPanel>
         <Table<Integration>
           size="small"
           rowKey="id"
@@ -128,7 +131,7 @@ export default function IntegrationsPage() {
           }}
           pagination={false}
         />
-      </div>
+      </ListPanel>
 
       <IntegrationDrawer page={page} redacted={redacted} />
     </div>
