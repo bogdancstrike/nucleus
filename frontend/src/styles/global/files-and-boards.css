@@ -177,3 +177,5 @@
 .nu-lane-col-new:focus-visible,
 .nu-lane-add:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 2px; }
 .nu-lane-add { flex: 0 0 200px; align-self: stretch; min-height: 88px; }
+/* A phone's lane runs a screen and a half: an add tile that tall is a wall, not a button. */
+@media (max-width: 767px) { .nu-lane-add { align-self: flex-start; } }

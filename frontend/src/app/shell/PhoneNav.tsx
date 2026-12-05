@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import type { NavGroup } from "@/app/navigation";
+import { requestTour } from "@/app/PageTour";
+import { tourFor } from "@/app/tours";
 import { NxIcon } from "@/components/NxIcon";
 
 import type { NavCounters } from "./useNavGroups";
@@ -52,6 +54,7 @@ export function PhoneSheet({ groups, selected, onClose }: {
   selected: string;
   onClose: () => void;
 }) {
+  const location = useLocation();
   return (
     <div className="nx-sheet-scrim" onClick={onClose}>
       <div
@@ -66,6 +69,22 @@ export function PhoneSheet({ groups, selected, onClose }: {
             <NxIcon name="close" />
           </button>
         </div>
+        {/* The phone has no sidebar to hold Help: the sheet closes first, so
+            the tour points at the page rather than at the sheet over it. */}
+        {tourFor(location.pathname) && (
+          <button
+            type="button"
+            className="nx-sheet-item nx-sheet-help"
+            data-testid="page-tour"
+            onClick={() => {
+              onClose();
+              requestTour();
+            }}
+          >
+            <NxIcon name="help" />
+            <span>Help &amp; page tour</span>
+          </button>
+        )}
         {groups.map((group) => (
           <section key={group.key} className="nx-sheet-group">
             <h2>{group.label}</h2>

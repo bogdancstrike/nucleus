@@ -595,12 +595,15 @@
    it lives inside `html`, which the density and text-size preferences zoom.
    Undone here, so the spotlight cut from those numbers lands on the control
    instead of a zoom-factor away from it (§77). */
-.nx-ov-tour.ant-tour-mask, .nx-ov-tour.ant-tour { zoom: calc(1 / var(--nu-zoom, 1)); }
+.nx-ov-tour.ant-tour-mask, .nx-ov-tour.ant-tour, .nx-ov-tour.ant-tour-target-placeholder { zoom: calc(1 / var(--nu-zoom, 1)); }
 /* Never wider than the window (a phone is narrower than the panel). */
 .nx-ov-tour.ant-tour { max-width: calc(100vw - 24px); }
+/* A stop scrolled to the top lands below the sticky header, not under it. */
+html:has(.nx-ov-tour.ant-tour) [data-testid] { scroll-margin-top: 72px; scroll-margin-bottom: 16px; }
 /* A target that fills the screen leaves no room beside it: the panel sits in
    the window's corner, over the target, rather than hanging off the edge. */
 .nx-ov-tour.ant-tour.nu-tour-pinned { position: fixed !important; inset: auto 12px 12px auto !important; transform: none !important; }
+html[data-nu-tour-pin="top"] .nx-ov-tour.ant-tour.nu-tour-pinned { inset: 12px 12px auto auto !important; }
 .nx-ov-tour .ant-tour-inner {
   border-radius: 28px !important; padding: 8px 6px 4px;
   background: var(--nu-glass-strong) !important;

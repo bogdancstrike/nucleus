@@ -9,6 +9,7 @@ import { landingPath } from "@/pages/PreferencesPage";
 import { FEATURES, useFeatureSync, useFeatures } from "@/settings/features";
 
 import { NAV_ITEMS, selectedKeyFor, trailFor } from "./navigation";
+import { PageTour } from "./PageTour";
 import { ImpersonationBar } from "./shell/ImpersonationBar";
 import { PhoneNavigation } from "./shell/PhoneNav";
 import { ShellContent } from "./shell/ShellContent";
@@ -111,6 +112,8 @@ export function AppShell() {
       </div>
 
       {device === "phone" && <PhoneNavigation groups={groups} selected={selected} counters={counters} />}
+      {/* The phone's tour, started from the "More" sheet (it has no sidebar). */}
+      {device === "phone" && <PageTour variant="none" />}
 
       {paletteOn && <CommandPalette />}
       <OverlayHistory />
