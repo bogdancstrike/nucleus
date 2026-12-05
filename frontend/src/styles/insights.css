@@ -541,14 +541,14 @@
 .nx-in-empty { font-size: 13px; color: var(--nu-text-tertiary); }
 
 /* The map node: the map, and the ranked places beside it. */
-.nx-in-map { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; }
+.nx-in-mapview { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; }
 .nx-in-map-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .nx-in-map-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
 .nx-in-map-name { display: flex; flex-direction: column; min-width: 0; }
 .nx-in-map-name small { color: var(--nu-text-tertiary); font-size: 11.5px; }
 .nx-in-map-list strong { font-variant-numeric: tabular-nums; }
 .nx-in-map-list .nx-in-map-unplaced { display: block; color: var(--nu-text-tertiary); font-size: 12px; }
-@media (max-width: 760px) { .nx-in-map { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .nx-in-mapview { grid-template-columns: 1fr; } }
 
 /* Pins and rank badges, shared by the insight map and the assistant's Places / Map. */
 .nx-genui-place-n, .nx-genui-pin span, .nx-in-map-rank {

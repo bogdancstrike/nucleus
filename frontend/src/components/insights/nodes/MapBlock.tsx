@@ -11,7 +11,7 @@ export function MapBlock({ node }: { node: MapNode }) {
   const label = (value: number | null) => `${formatValue(value, node.format, true)}${node.measure ? ` · ${node.measure.toLowerCase()}` : ""}`;
   if (!node.points.length) return <p className="nx-in-empty">Nothing to place on the map.</p>;
   return (
-    <div className="nx-in-map" data-testid="insight-map">
+    <div className="nx-in-mapview" data-testid="insight-map">
       <PlaceMap pins={node.points.map((p) => ({ name: p.name, lat: p.lat, lon: p.lon,
         description: [p.subtitle, p.value !== null ? label(p.value) : ""].filter(Boolean).join(" · ") }))} height={300} />
       <ol className="nx-in-map-list">
