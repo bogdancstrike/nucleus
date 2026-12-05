@@ -176,29 +176,37 @@ test.describe("marking everything read", () => {
   test("clears the unread count for good", async ({ page }) => {
     await signIn(page, "operator", "/notifications");
 
+    const token = await bearerOf(page);
+    const unreadIds = async () =>
+      ((await (
+        await page.request.get("/platform/notifications?read=unread&page_size=200", {
+          headers: { Authorization: token },
+        })
+      ).json()) as { items: { id: string }[] }).items.map((item) => item.id);
+
+    // "For good" means the notifications that were unread when it was pressed
+    // stay read after a reload — held to those ids. Not "0 unread", and not a
+    // timestamp: the rest of the suite notifies the operator alongside, and a
+    // row's `created_at` is when its transaction *began*, so one committed a
+    // moment after the press can carry an earlier time.
+    const before = await unreadIds();
     const markAll = page.getByRole("button", { name: /Mark all read/ });
-    let markedAt = new Date().toISOString();
-    if (await markAll.isEnabled()) {
+    // Waited for, not sampled: the button is disabled until the list has
+    // loaded, and checking it at once skipped the press with one unread
+    // waiting — so the "unread again" was never marked in the first place.
+    if (before.length > 0) {
+      await expect(markAll).toBeEnabled();
       const marked = page.waitForResponse((response) => response.url().includes("/notifications/read-all"));
       await markAll.click();
-      markedAt = ((await (await marked).json()) as { read_at: string }).read_at;
+      expect((await marked).status()).toBe(200);
     }
 
-    // "For good" means everything that existed when it was pressed stays read
-    // after a reload. Not "0 unread": the rest of the suite runs alongside and
-    // notifies the operator too, and one that lands a second later is new.
     await page.reload();
     await expect(page.getByTestId("unread-count")).toBeVisible();
-    const token = await bearerOf(page);
-    const unread = (await (
-      await page.request.get("/platform/notifications?read=unread&page_size=100", {
-        headers: { Authorization: token },
-      })
-    ).json()) as { items: { id: string; created_at: string }[] };
-    const older = unread.items.filter((item) => new Date(item.created_at) <= new Date(markedAt));
-    expect(older, "a notification from before 'Mark all read' is unread again").toEqual([]);
+    const after = await unreadIds();
+    expect(after.filter((id) => before.includes(id)), "a notification marked read is unread again").toEqual([]);
     const shown = Number(((await page.getByTestId("unread-count").textContent()) ?? "").replace(/\D/g, ""));
-    expect(shown).toBeLessThanOrEqual(unread.items.length);
+    expect(shown).toBeLessThanOrEqual(after.length);
   });
 });
 
