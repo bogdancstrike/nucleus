@@ -612,7 +612,8 @@ button.nx-fd-qchip { padding: 0 12px 0 10px; }
 .nx-fd-problem-actions .ant-btn { height: 40px; padding-inline: 20px; border-radius: 20px; font-size: 14px; }
 .nx-fd-problem-actions .ant-btn-default { background: rgba(var(--nu-ink-rgb), 0.06) !important; border-color: transparent !important; }
 .nx-fd-problem-where { font: 12px var(--nu-font-mono); color: var(--nu-text-tertiary); }
-.nx-fd-problem .nu-problem-ref { justify-content: center; }
+.nx-fd-problem .nu-problem-ref { justify-content: center; flex-wrap: wrap; max-width: 100%; }
+.nx-fd-problem .nu-problem-ref code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
 /* The live reconnect line on the "not answering" page. */
 .nx-reconnect {
   display: flex; align-items: center; gap: 12px; width: 100%; max-width: 400px; box-sizing: border-box;
