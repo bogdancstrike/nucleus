@@ -29,7 +29,8 @@ An enterprise application template: fork it, rename it, fill it with your entiti
 
 Nucleus is a **template**, not a product. Everything in it is chosen to be the version you would have had to write anyway — a filter bar that filters in PostgreSQL, an audit trail that commits in the same transaction as the change it records, a permission catalogue that the admin screen is generated from.
 
-- 🧭 **Eighty-odd screens** grouped the way people work: overview, find, analyse, work, records, administration, data and a template showcase.
+- 🧭 **Eighty-odd screens** grouped the way people work: overview, AI, find, analyse, work, records, administration, data and a template showcase.
+- ✨ **AI that answers with your data** — an assistant whose replies are live components (KPIs, charts, dashboards, calculators, maps), questions over your own documents with cited passages, generated insights, and dashboard widgets written by a model. Every answer is drawn from records the reader may see.
 - 🔐 **Keycloak sign-in** with roles, groups, impersonation and a permission matrix that changes real behaviour.
 - 🔎 **Search that scales** — every list is filtered, sorted, faceted and paginated in SQL, with an advanced AND / OR condition builder.
 - 📊 **Dashboards, reports and charts** from PostgreSQL aggregates, with a chart builder, a report builder and maps.
@@ -82,11 +83,18 @@ Grouped like the navigation.
 ### Overview
 - 🏠 **Home** — a greeting, what is waiting on you, today's calendar, your work, recent activity and where to jump back in.
 - 📈 **Organisation dashboard** — 17 panels on live aggregates with period comparison, a *needs attention* strip and drill-down from every number.
-- 🧱 **My dashboards** — build your own from widgets; drag to move and resize, share, auto-refresh.
+- 🧱 **My dashboards** — build your own from widgets; drag to move and resize, share, auto-refresh. AI widgets sit beside the others: a **brief** that reads the widgets around it, a **chart from a sentence**, and an **ask** box.
+- 🧭 **Getting started** — a 25-stop tour of the platform, each stop with when to use it, an example, and a live sample of what it draws.
 - 📰 **Activity, notifications and announcements** — filterable feeds, an unread bell, banners for what everyone must see.
 
+### AI
+- 💬 **Assistant** — *General* mode for questions about anything, *Data* mode for questions about your records (it runs lookups and says how many). Answers render as live blocks: KPI rows, charts, whole dashboards, forms, calculators whose numbers update as you drag the inputs, and place cards with photos and a map. A meter shows how much of the model's context a conversation uses.
+- 📚 **Ask your documents** — collections of files with an audience; upload, rename, move and remove documents and watch each one being read (with its error when it fails). Questions are answered only from those files, can take in several collections, and every claim links to the passage and page it came from.
+- 📈 **Insights** — ask a question about your records and get a page of numbers, charts and maps built from them, saved, shared, pinned and refreshed on demand.
+- 🔌 **Offline media switch** — an administrator can turn off `ai.external_media`; maps then draw their pins without OpenStreetMap tiles and place cards fetch no Wikipedia photos, so a browser never calls a third party.
+
 ### Find
-- 🔍 **Data Explorer** — ask any dataset anything: quick search, facets, and an **advanced search** builder with nested AND / OR groups, NOT, and the compiled query shown.
+- 🔍 **Data Explorer** — ask any dataset anything: quick search, facets, and an **advanced search** builder with nested AND / OR groups, NOT, and the compiled query shown. **Describe what you want** in a sentence and the rules are written for you, with how many records they match.
 - 🌐 **Global search**, **relationships** graph, **data catalog** and **favourites** across every record type.
 
 ### Analyse
@@ -103,12 +111,14 @@ Grouped like the navigation.
 - 🛡️ **Users**, **groups**, **roles & permissions** (the matrix the code enforces), **organizations** and their structure.
 - 🧾 **Audit log** with field-level diffs, **system logs** that stream, **background jobs** with retry, **system health** with history.
 - 🔑 **API clients** with rotating keys, **integrations**, **feature flags** with gradual rollouts, and **settings**.
+- 🚧 **Problem pages** — maintenance (counts down, re-checks quietly, reloads on recovery), server error, not found, no access and session expired, each previewable from administration.
 
 ### Data
 - 🧪 **Data quality** findings that open the rows behind them, a curated **tag** vocabulary, a step-by-step **CSV import** with column mapping and row checks, and **exports** kept as files.
 
 ### Template
 - 🧰 **Components** — the shared toolkit rendered live — and a **page gallery** that classifies every route by its page shape, so a new page starts from the right one.
+- 📄 **Page templates** — 37 starter pages (AI chat, insight report, advanced search, imports, accounts and more), each a real page built from the shared components, with its TSX to copy.
 
 ## 🪟 The new design
 
@@ -124,6 +134,42 @@ The whole frontend follows the **Nucleus glass design**: a soft two-glow ground 
 The tokens live in [`frontend/src/theme/tokens.ts`](frontend/src/theme/tokens.ts) and [`antd.ts`](frontend/src/theme/antd.ts); the shell in [`frontend/src/app/shell/`](frontend/src/app/shell) and the global skin in [`frontend/src/styles/glass/`](frontend/src/styles/glass); each area's composition in [`frontend/src/styles/`](frontend/src/styles). How the frontend is laid out is in [`docs/architecture/frontend.md`](docs/architecture/frontend.md).
 
 ## 📸 Screenshots
+
+### AI
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/assistant-calculator.png" alt="Assistant answering with a calculator" /><br/><b>Assistant · calculator</b> — inputs you can change, results worked out in the browser</td>
+<td width="50%"><img src="docs/screenshots/assistant-places.png" alt="Assistant answering with places, in dark" /><br/><b>Assistant · places</b> — photo cards and a map (dark)</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/assistant-data-dashboard.png" alt="Assistant in Data mode building a dashboard" /><br/><b>Assistant · Data mode</b> — a dashboard drawn from live ticket counts</td>
+<td><img src="docs/screenshots/ai-dashboard.png" alt="A dashboard with AI widgets" /><br/><b>AI widgets</b> — a brief of the widgets beside it, and a chart from a sentence</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/insights.png" alt="Data insights" /><br/><b>Insights</b> — a saved question, its numbers and charts</td>
+<td><img src="docs/screenshots/insights-dark.png" alt="Data insights in dark" /><br/><b>Insights</b> — the same page in dark</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/explorer-rules.png" alt="Data Explorer rules written from a sentence" /><br/><b>Data Explorer · rules</b> — a sentence turned into conditions, 27 matches</td>
+<td><img src="docs/screenshots/documents.png" alt="Ask your documents" /><br/><b>Ask your documents</b> — the library, what it is for, and each collection's status</td>
+</tr>
+</table>
+
+### Getting started, templates and problem pages
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/onboarding.png" alt="Getting started tour" /><br/><b>Getting started</b> — 25 stops, each with a live example</td>
+<td width="50%"><img src="docs/screenshots/templates.png" alt="Page templates" /><br/><b>Page templates</b> — 37 starter pages to copy</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/maintenance.png" alt="Maintenance page preview" /><br/><b>Maintenance</b> — what readers see while the API is down, previewed with a pretend outage</td>
+<td></td>
+</tr>
+</table>
+
+### The platform
 
 <table>
 <tr>

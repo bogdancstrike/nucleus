@@ -230,7 +230,7 @@ helper agents). Updated as work lands.
 | Status | Task | Owner | Notes |
 | --- | --- | --- | --- |
 | [~] | Commit and push often; redeploy | all | |
-| [ ] | Root `README.md`: current features, more screenshots | lead | |
+| [x] | Root `README.md`: current features, more screenshots | lead | AI section (assistant, Ask your documents, insights, offline media switch), AI widgets, Explorer rules from a sentence, getting started, page templates, problem pages; 11 new 1440 shots in `docs/screenshots/` (assistant calculator / places (dark) / Data-mode dashboard, AI widgets, insights light + dark, Explorer rules, documents, onboarding, templates, maintenance), taken from the deployed app |
 | [ ] | Clean leftover e2e data in the shared database (approved operator timesheets in old weeks) | lead | |
 
 ## Requested this session (2026-09-06)
