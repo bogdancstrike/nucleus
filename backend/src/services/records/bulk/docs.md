@@ -28,5 +28,5 @@ Imported as `src.services.records.bulk` (a lazy facade); its public names, by mo
 
 ## Neighbours
 
-- Depends on: `src.services.records.explorer`, `src.services.records`, `src.core.http`, `src.services.records.writes`, `src.core.utils`
+- Depends on: `src.core.http`, `src.services.records`, `src.services.records.explorer`, `src.services.records.writes`, `src.core.utils`
 - Used by: `src.api.records`

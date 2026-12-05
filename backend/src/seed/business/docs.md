@@ -23,5 +23,5 @@ Imported as `src.seed.business` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.seed.catalog`, `src.seed.world`, `src.seed`, `src.models.business`, `src.seed.support`, `src.core.vocabulary`, `src.core`, `src.core.utils`
+- Depends on: `src.seed.world`, `src.seed`, `src.models.business`, `src.seed.catalog`, `src.seed.support`, `src.core.vocabulary`, `src.core`, `src.core.utils`
 - Used by: `src.seed.runner`

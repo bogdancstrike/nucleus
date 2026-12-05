@@ -19,7 +19,7 @@ from src.config import Config
 from src.core import llm
 from src.services.knowledge import ingest as ingest
 from tests.conftest import persona_claims
-from tests.test_knowledge import _file, stub_converter
+from tests.knowledge_support import _file, stub_converter
 
 BASE = f"{Config.API_PREFIX}/api/assistant"
 KN = f"{Config.API_PREFIX}/api/knowledge"

@@ -42,5 +42,5 @@ Imported as `src.services.automation.workflows` (a lazy facade); its public name
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.platform`, `src.services.automation.graph`, `src.services.records.explorer`, `src.core.http`, `src.core.data.rules`, `src.models.identity`, `src.models.business`, `src.core.audit`, `src.core`, `src.core.auth`, `src.services.records`, `src.services.records.writes`, `src.services.collaboration.notifications`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.services.automation.graph`, `src.services.records.explorer`, `src.core.http`, `src.core.data.rules`, `src.models.identity`, `src.models.business`, `src.core.audit`, `src.core`, `src.core.auth`, `src.services.records.writes`, `src.services.records`, `src.services.collaboration`
 - Used by: `src.services.automation.graph`, `src.seed`, `src.seed.runner.checks`, `src.seed.runner.repairs`, `src.api.automation`

@@ -11,7 +11,8 @@ from src.core.http.errors import ValidationError
 from src.services.ai import tools as assistant_tools
 from src.services.ai import usage as ai
 from src.services.ai.assistant import compaction, harness
-from src.services.ai.assistant.conversations import _mode, _own, _sources
+from src.services.ai.assistant.conversations import _own
+from src.services.ai.assistant.conversation_fields import _mode, _sources
 from src.services.ai.assistant.serializers import (
     DEFAULT_TITLE,
     FEATURE,

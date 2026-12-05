@@ -26,5 +26,5 @@ Imported as `src.seed.decisions` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.services.decisions`, `src.core.utils`, `src.models.decisions`, `src.models.business`, `src.models.identity`, `src.core.auth`, `src.models.personal`, `src.seed.identity`
+- Depends on: `src.services.decisions`, `src.core.utils`, `src.models.business`, `src.models.decisions`, `src.models.identity`, `src.core.auth`, `src.models.personal`, `src.seed.identity`
 - Used by: `src.seed.cli`, `src.seed.runner`

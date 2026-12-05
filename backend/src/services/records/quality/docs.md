@@ -27,5 +27,5 @@ Imported as `src.services.records.quality` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.services.records.explorer`, `src.core.utils`, `src.core.data.query`, `src.core.data.cache`, `src.core.data`, `src.core.http`
+- Depends on: `src.services.records.explorer`, `src.core.utils`, `src.core.data.query`, `src.core.http`, `src.core.data`, `src.core.data.cache`
 - Used by: `src.api.records`

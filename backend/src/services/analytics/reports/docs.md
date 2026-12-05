@@ -28,5 +28,5 @@ Imported as `src.services.analytics.reports` (a lazy facade); its public names, 
 
 ## Neighbours
 
-- Depends on: `src.models.personal`, `src.core.utils`, `src.core.sharing`, `src.core`, `src.services.records.explorer`, `src.services.records.favorites`, `src.services.records`, `src.core.audit`, `src.services.analytics.analysis`, `src.services.analytics`, `src.core.http`, `src.core.runtime`, `src.core.runtime.features`
+- Depends on: `src.models.personal`, `src.core.utils`, `src.core.sharing`, `src.core`, `src.services.records.favorites`, `src.core.audit`, `src.services.records`, `src.services.records.explorer`, `src.services.analytics`, `src.services.analytics.analysis`, `src.core.http`, `src.core.runtime.features`, `src.core.runtime`
 - Used by: `src.services.analytics.report_documents`, `src.services.analytics.dashboard_links`, `src.api.analytics`

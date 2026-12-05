@@ -33,5 +33,5 @@ Imported as `src.seed.operations` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.seed.catalog`, `src.seed.world`, `src.seed`, `src.models.platform`, `src.seed.support`, `src.services.records`, `src.core.files`, `src.core.vocabulary`, `src.core`, `src.core.utils`, `src.core.audit`, `src.core.data`, `src.core.runtime`, `src.core.auth`
+- Depends on: `src.seed.world`, `src.seed`, `src.seed.catalog`, `src.models.platform`, `src.seed.support`, `src.services.records`, `src.core.files`, `src.core.vocabulary`, `src.core`, `src.core.utils`, `src.core.audit`, `src.core.data`, `src.core.runtime`, `src.core.auth`
 - Used by: `src.seed.runner`, `src.seed.imports`

@@ -26,5 +26,5 @@ AI features: usage guard, natural-language filters, the assistant and page help.
 
 ## Neighbours
 
-- Depends on: `src.core`, `src.core.utils`, `src.services.records`, `src.core.llm`, `src.core.data`, `src.core.http`, `src.models`, `src.services.knowledge`, `src.config`, `src.models.identity`, `src.services.work`, `src.services.collaboration`, `src.core.audit`, `src.services.people`
+- Depends on: `src.core.utils`, `src.core.http`, `src.services.records`, `src.core`, `src.core.llm`, `src.core.data`, `src.models`, `src.services.knowledge`, `src.config`, `src.models.identity`, `src.models.content`, `src.services.collaboration`, `src.services.work`, `src.core.audit`
 - Used by: `src.api.ai`, `src.services.analytics`, `src.services.collaboration`, `src.services.knowledge`

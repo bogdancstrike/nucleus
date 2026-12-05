@@ -27,4 +27,4 @@ Every submodule is imported here: importing the package registers all its tables
 ## Neighbours
 
 - Depends on: `src.models`
-- Used by: `src.services.collaboration`, `src.services.knowledge`, `src.services.records`, `src.seed.content`, `src.seed.runner`, `src.services.automation`, `src.services.work`, `src.seed.collab`, `src.seed.knowledge`, `src.models`, `src.services.analytics`, `src.services.ai`, `src.seed.blobs`
+- Used by: `src.services.collaboration`, `src.services.knowledge`, `src.services.records`, `src.seed.content`, `src.seed.runner`, `src.services.automation`, `src.services.work`, `src.services.ai`, `src.seed.collab`, `src.seed.knowledge`, `src.models`, `src.services.analytics`, `src.seed.blobs`

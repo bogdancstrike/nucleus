@@ -36,5 +36,5 @@ Imported as `src.services.records.contracts` (a lazy facade); its public names, 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.records_analytics`, `src.core.http`, `src.core.audit`, `src.core`, `src.models.business`, `src.services.records`, `src.services.analytics`, `src.services.records.customer_health`, `src.models.content`, `src.models.identity`
+- Depends on: `src.core.utils`, `src.models.records_analytics`, `src.core.http`, `src.core.audit`, `src.core`, `src.models.business`, `src.services.analytics`, `src.services.records.customer_health`, `src.models.content`, `src.services.records`, `src.models.identity`
 - Used by: `src.services.records.versions`, `src.seed.records_analytics`, `src.api.records`

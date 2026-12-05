@@ -27,5 +27,5 @@ Imported as `src.services.platform.audit` (a lazy facade); its public names, by 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.core.data.query`, `src.models.platform`, `src.core.audit`, `src.services.records.relationships`, `src.core.data`, `src.services.records`, `src.core.files`, `src.core.files.export`, `src.services.records.explorer`, `src.services.work.kanban`, `src.services.work.calendar`
+- Depends on: `src.core.utils`, `src.core.http`, `src.core.data.query`, `src.models.platform`, `src.core.audit`, `src.core.data`, `src.services.records`, `src.services.records.relationships`, `src.core.files.export`, `src.core.files`, `src.services.work.calendar`, `src.services.work.kanban`, `src.services.records.explorer`
 - Used by: `src.api.platform`

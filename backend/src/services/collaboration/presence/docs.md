@@ -22,5 +22,5 @@ Imported as `src.services.collaboration.presence` (a lazy facade); its public na
 
 ## Neighbours
 
-- Depends on: `src.core.data`, `src.core.data.cache`, `src.services.collaboration`, `src.core.utils`, `src.core.http`
+- Depends on: `src.core.data.cache`, `src.services.collaboration`, `src.core.data`, `src.core.utils`, `src.core.http`
 - Used by: `src.services.collaboration.chat`, `src.api.collaboration`

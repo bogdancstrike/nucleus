@@ -29,5 +29,5 @@ Imported as `src.services.ai.filters` (a lazy facade); its public names, by modu
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.data.query`, `src.core.http`, `src.services.records.explorer`, `src.services.records`, `src.core.data.rules`, `src.models.identity`, `src.core.llm`, `src.core`, `src.services.ai`
+- Depends on: `src.core.utils`, `src.core.data.query`, `src.core.http`, `src.services.records`, `src.services.records.explorer`, `src.core.data.rules`, `src.models.identity`, `src.services.ai`, `src.core.llm`, `src.core`
 - Used by: `src.services.ai.tools`, `src.services.ai.assistant`, `src.api.ai`

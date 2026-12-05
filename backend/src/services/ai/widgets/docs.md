@@ -22,5 +22,5 @@ Imported as `src.services.ai.widgets` (a lazy facade); its public names, by modu
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.core.llm`, `src.core.http`, `src.services.ai`, `src.services.ai.assistant`, `src.services.ai.tools`
+- Depends on: `src.core.utils`, `src.core.http`, `src.services.ai`, `src.core`, `src.core.llm`, `src.services.ai.tools`, `src.services.ai.assistant`
 - Used by: `src.api.ai`

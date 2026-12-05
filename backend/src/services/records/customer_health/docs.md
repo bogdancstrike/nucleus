@@ -37,5 +37,5 @@ Imported as `src.services.records.customer_health` (a lazy facade); its public n
 
 ## Neighbours
 
-- Depends on: `src.models.records_analytics`, `src.models.business`, `src.core.utils`, `src.core.http`, `src.services.collaboration.notifications`, `src.models.identity`, `src.services.collaboration`, `src.core.data`, `src.core.audit`, `src.core`, `src.services.analytics`
+- Depends on: `src.models.records_analytics`, `src.models.business`, `src.core.utils`, `src.core.http`, `src.services.collaboration`, `src.models.identity`, `src.services.collaboration.notifications`, `src.core.data`, `src.core.audit`, `src.core`, `src.services.analytics`
 - Used by: `src.seed.records_analytics`, `src.services`, `src.services.records.contracts`, `src.api.records`

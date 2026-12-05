@@ -31,5 +31,5 @@ Imported as `src.services.platform.settings` (a lazy facade); its public names, 
 
 ## Neighbours
 
-- Depends on: `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core.runtime`, `src.core.runtime.features`, `src.core.data`, `src.core.audit`, `src.core`, `src.core.runtime.feature_catalogue`, `src.models.identity`
+- Depends on: `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core.runtime.features`, `src.core.runtime`, `src.core.data`, `src.core.audit`, `src.core`, `src.core.runtime.feature_catalogue`, `src.models.identity`
 - Used by: `src.services.people.account`, `src.api.platform`

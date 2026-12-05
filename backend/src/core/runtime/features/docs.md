@@ -30,5 +30,5 @@ Imported as `src.core.runtime.features` (a lazy facade); its public names, by mo
 
 ## Neighbours
 
-- Depends on: `src.core.runtime.feature_catalogue`, `src.core.data`, `src.core.auth`, `src.core.utils`, `src.core.data.cache`, `src.models.platform`, `src.core.http`
+- Depends on: `src.core.runtime.feature_catalogue`, `src.core.data`, `src.core.auth`, `src.core.utils`, `src.models.platform`, `src.core.data.cache`, `src.core.http`
 - Used by: `src.services.platform.settings`, `src.services.automation.graph`, `src`, `src.services.analytics`, `src.services.automation.workflows`, `src.services.analytics.reports`, `src.services.work.task_templates`, `src.services.knowledge.ingest`, `src.seed.runner.repairs`, `src.api.collaboration`, `src.api.platform`

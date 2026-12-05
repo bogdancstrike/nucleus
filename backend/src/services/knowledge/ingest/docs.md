@@ -30,5 +30,5 @@ Imported as `src.services.knowledge.ingest` (a lazy facade); its public names, b
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.content`, `src.core.files`, `src.core.files.storage`, `src.models.platform`, `src.core`, `src.core.llm`, `src.core.data`, `src.core.runtime`, `src.core.runtime.features`, `src.config`
+- Depends on: `src.core.utils`, `src.models.content`, `src.models.platform`, `src.core.files.storage`, `src.core.files`, `src.core.llm`, `src.core`, `src.core.data`, `src.core.runtime.features`, `src.core.runtime`, `src.config`
 - Used by: `src.services.knowledge.collections`, `src.seed.knowledge`

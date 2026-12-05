@@ -28,5 +28,5 @@ Imported as `src.services.platform.jobs` (a lazy facade); its public names, by m
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.core.vocabulary`, `src.models.platform`, `src.core.data.query`, `src.core.http`, `src.core.audit`, `src.core.data`
+- Depends on: `src.core.utils`, `src.core.vocabulary`, `src.core`, `src.models.platform`, `src.core.data.query`, `src.core.http`, `src.core.audit`, `src.core.data`
 - Used by: `src.seed.operations`, `src.seed.runner.repairs`, `src.api.platform`

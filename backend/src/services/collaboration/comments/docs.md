@@ -34,5 +34,5 @@ Imported as `src.services.collaboration.comments` (a lazy facade); its public na
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.content`, `src.core.http`, `src.core.audit`, `src.core`, `src.services.collaboration.chat`, `src.services.collaboration`, `src.models.collaboration`, `src.models.identity`, `src.services.work`, `src.services.work.kanban`, `src.services.work.calendar`, `src.models.work`, `src.models.business`
+- Depends on: `src.core.utils`, `src.models.content`, `src.core.http`, `src.core.audit`, `src.core`, `src.services.collaboration`, `src.services.collaboration.chat`, `src.models.collaboration`, `src.models.identity`, `src.models.work`, `src.services.work.calendar`, `src.models.business`, `src.services.work.kanban`, `src.services.work`
 - Used by: `src.seed.collab`, `src.api.collaboration`

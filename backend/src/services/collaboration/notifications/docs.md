@@ -25,5 +25,5 @@ Imported as `src.services.collaboration.notifications` (a lazy facade); its publ
 
 ## Neighbours
 
-- Depends on: `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core.data`, `src.core.runtime`, `src.core.vocabulary`, `src.core`, `src.services.collaboration`
+- Depends on: `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core.data`, `src.core.vocabulary`, `src.core.runtime`, `src.core`, `src.services.collaboration`
 - Used by: `src.services.decisions.approvals`, `src.services.automation.workflows`, `src.services.analytics.metric_watches`, `src.services.decisions.sla`, `src.services.decisions.forms`, `src.services.collaboration.comments`, `src.services.collaboration.chat`, `src.services.records.customer_health`, `src.api.collaboration`

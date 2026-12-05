@@ -27,5 +27,5 @@ Imported as `src.services.platform.health` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.config`, `src.models.platform`, `src.core.data`, `src.core.data.cache`, `src.core.auth`, `src.core.files`, `src.core.files.storage`
+- Depends on: `src.core.utils`, `src.config`, `src.models.platform`, `src.core.data.cache`, `src.core.data`, `src.core.files.storage`, `src.core.files`, `src.core.auth`
 - Used by: `src.api.platform`

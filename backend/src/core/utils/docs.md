@@ -31,4 +31,4 @@ Small, pure helpers every layer uses: field cleaners and declarative validation,
 ## Neighbours
 
 - Depends on: `src.core.http`
-- Used by: `src.services.records`, `src.services.collaboration`, `src.services.platform`, `src.services.work`, `src.services.analytics`, `src.services.decisions`, `src.services.people`, `src.services.automation`, `src.services.knowledge`, `src.services.transfer`, `src.services.ai`, `src.seed.runner`, `src.seed.planning`, `src.core.files`
+- Used by: `src.services.records`, `src.services.collaboration`, `src.services.analytics`, `src.services.platform`, `src.services.work`, `src.services.decisions`, `src.services.people`, `src.services.automation`, `src.services.ai`, `src.services.knowledge`, `src.services.transfer`, `src.seed.runner`, `src.seed.planning`, `src.seed`

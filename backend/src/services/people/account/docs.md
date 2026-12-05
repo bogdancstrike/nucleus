@@ -26,5 +26,5 @@ Imported as `src.services.people.account` (a lazy facade); its public names, by 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.models.identity`, `src.core.data`, `src.core`, `src.core.vocabulary`, `src.services.platform`, `src.services.platform.settings`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.identity`, `src.core.data`, `src.core.vocabulary`, `src.core`, `src.services.platform`, `src.services.platform.settings`
 - Used by: `src.services.ai.assistant`, `src.seed.runner.repairs`, `src.api.people`

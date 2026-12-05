@@ -35,5 +35,5 @@ Imported as `src.services.platform.api_clients` (a lazy facade); its public name
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core`, `src.core.audit`, `src.core.vocabulary`, `src.core.data`, `src.core.auth`, `src.core.data.query`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core`, `src.core.audit`, `src.core.vocabulary`, `src.core.data`, `src.core.data.query`, `src.core.auth`
 - Used by: `src.seed`, `src.api.platform`

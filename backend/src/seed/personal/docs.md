@@ -26,5 +26,5 @@ Imported as `src.seed.personal` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.seed.world`, `src.seed.catalog`, `src.models.personal`, `src.seed`, `src.seed.support`, `src.models.work`, `src.core.data`, `src.core.utils`, `src.services.records`, `src.services.analytics`, `src.models.business`
+- Depends on: `src.seed.world`, `src.models.personal`, `src.seed`, `src.seed.catalog`, `src.seed.support`, `src.models.work`, `src.core.data`, `src.core.utils`, `src.services.analytics`, `src.services.records`, `src.models.business`
 - Used by: `src.seed.runner`

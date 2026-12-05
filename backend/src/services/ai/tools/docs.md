@@ -22,5 +22,5 @@ Imported as `src.services.ai.tools` (a lazy facade); its public names, by module
 
 ## Neighbours
 
-- Depends on: `src.services.records.explorer`, `src.services.records`, `src.services.knowledge`, `src.core.http`, `src.core.data.query`, `src.core.data.rules`, `src.services.knowledge.collections`, `src.core.utils`, `src.services.ai.filters`, `src.services.ai`
+- Depends on: `src.services.records`, `src.services.records.explorer`, `src.core.http`, `src.core.data.rules`, `src.core.data.query`, `src.services.knowledge.collections`, `src.services.knowledge`, `src.core.utils`, `src.services.ai.filters`, `src.services.ai`
 - Used by: `src.services.ai.assistant`, `src.services.ai.widgets`

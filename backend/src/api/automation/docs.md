@@ -34,5 +34,5 @@ Endpoints (from `maps/endpoint.json`):
 
 ## Neighbours
 
-- Depends on: `src.services.automation`, `src.core.auth`, `src.core.data`, `src.api`, `src.core.utils`
+- Depends on: `src.services.automation`, `src.core.data`, `src.api`, `src.core.auth`, `src.core.utils`
 - Used by: nothing else in `src` (an entry point).

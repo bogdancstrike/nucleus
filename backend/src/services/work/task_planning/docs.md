@@ -22,5 +22,5 @@ Imported as `src.services.work.task_planning` (a lazy facade); its public names,
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.services.work.sprints`, `src.core`, `src.core.http`, `src.core.vocabulary`, `src.models.work`, `src.models.business`, `src.services.work.timeline`, `src.services.work.task_templates`, `src.services.records`, `src.services.records.writes`, `src.models.identity`, `src.core.audit`
+- Depends on: `src.core.utils`, `src.models.work`, `src.core.vocabulary`, `src.core.http`, `src.models.business`, `src.core`, `src.services.work.sprints`, `src.services.work.task_templates`, `src.models.identity`, `src.services.records.writes`, `src.services.work.timeline`, `src.services.records`, `src.core.audit`
 - Used by: `src.api.work`

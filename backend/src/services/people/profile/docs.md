@@ -24,5 +24,5 @@ Imported as `src.services.people.profile` (a lazy facade); its public names, by 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.services.people.users`, `src.services.people`, `src.models.identity`, `src.core.data.cache`, `src.core.data`, `src.models.business`, `src.models.platform`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.identity`, `src.services.people`, `src.services.people.users`, `src.core.data`, `src.core.data.cache`, `src.models.business`, `src.models.platform`
 - Used by: `src.api.people`

@@ -46,5 +46,5 @@ Imported as `src.services.records.explorer` (a lazy facade); its public names, b
 
 ## Neighbours
 
-- Depends on: `src.core.data.query`, `src.core.vocabulary`, `src.core`, `src.models.business`, `src.core.http`, `src.core.utils`, `src.core.data.rules`, `src.core.files`, `src.core.files.export`, `src.core.data`, `src.core.data.cache`, `src.models.records_analytics`
+- Depends on: `src.core.data.query`, `src.core.vocabulary`, `src.models.business`, `src.core`, `src.core.http`, `src.core.utils`, `src.core.data.rules`, `src.core.files.export`, `src.core.files`, `src.core.data.cache`, `src.core.data`, `src.models.records_analytics`
 - Used by: `src.services.automation.workflows`, `src.services.records.writes`, `src.services.records`, `src.services.records.bulk`, `src.services.analytics.report_documents`, `src.services.analytics.analysis`, `src.services.analytics.insights`, `src.services.transfer.exports`, `src.services.records.tags`, `src.services.records.relationships`, `src.seed.runner.repairs`, `src.services.collaboration`, `src.services.transfer.imports`, `src.services.decisions.approval_kinds`

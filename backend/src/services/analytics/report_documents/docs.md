@@ -36,5 +36,5 @@ Imported as `src.services.analytics.report_documents` (a lazy facade); its publi
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.models.personal`, `src.core.http`, `src.core.files`, `src.core.files.documents`, `src.core.audit`, `src.services.records.explorer`, `src.services.records`, `src.core.sharing`, `src.services.analytics.analysis`, `src.services.analytics`, `src.services.analytics.reports`
+- Depends on: `src.core.utils`, `src.models.personal`, `src.core`, `src.core.http`, `src.core.files.documents`, `src.core.audit`, `src.core.files`, `src.services.records`, `src.services.records.explorer`, `src.core.sharing`, `src.services.analytics`, `src.services.analytics.analysis`, `src.services.analytics.reports`
 - Used by: `src.seed`, `src.api.analytics`

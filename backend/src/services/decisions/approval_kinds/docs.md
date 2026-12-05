@@ -27,5 +27,5 @@ Imported as `src.services.decisions.approval_kinds` (a lazy facade); its public 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.decisions`, `src.core.audit`, `src.core.data`, `src.services.decisions.approvals`, `src.core.http`, `src.services.decisions`, `src.core`, `src.services.records.explorer`, `src.services.records`, `src.services.records.writes`, `src.models.personal`, `src.core.auth`, `src.models.identity`
+- Depends on: `src.core.utils`, `src.models.decisions`, `src.core.audit`, `src.core.http`, `src.core.data`, `src.services.decisions.approvals`, `src.services.decisions`, `src.core`, `src.services.records.explorer`, `src.services.records.writes`, `src.services.records`, `src.models.personal`, `src.models.identity`, `src.core.auth`
 - Used by: `src.services`, `src.api.decisions`

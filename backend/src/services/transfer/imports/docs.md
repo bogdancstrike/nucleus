@@ -34,5 +34,5 @@ Imported as `src.services.transfer.imports` (a lazy facade); its public names, b
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core`, `src.models.platform`, `src.core.utils`, `src.core.vocabulary`, `src.core.files`, `src.core.files.importer`, `src.services.records`, `src.services.records.explorer`, `src.core.audit`, `src.core.data.query`, `src.services.records.writes`, `src.core.runtime`, `src.core.files.export`
+- Depends on: `src.core.http`, `src.core`, `src.core.vocabulary`, `src.models.platform`, `src.core.utils`, `src.core.files`, `src.core.files.importer`, `src.services.records`, `src.services.records.explorer`, `src.core.audit`, `src.core.data.query`, `src.services.records.writes`, `src.core.runtime`, `src.core.files.export`
 - Used by: `src.api.transfer`

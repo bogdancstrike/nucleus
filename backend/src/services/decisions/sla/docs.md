@@ -34,5 +34,5 @@ Imported as `src.services.decisions.sla` (a lazy facade); its public names, by m
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.decisions`, `src.core`, `src.models.business`, `src.core.http`, `src.core.vocabulary`, `src.core.audit`, `src.core.data`, `src.services.records`, `src.services.records.writes`, `src.services.collaboration.notifications`, `src.models.identity`, `src.services.collaboration`
+- Depends on: `src.core.utils`, `src.models.decisions`, `src.core`, `src.models.business`, `src.core.http`, `src.core.vocabulary`, `src.core.audit`, `src.core.data`, `src.services.records.writes`, `src.services.records`, `src.services.collaboration`, `src.models.identity`, `src.services.collaboration.notifications`
 - Used by: `src.services`, `src.seed.decisions`, `src.api.decisions`

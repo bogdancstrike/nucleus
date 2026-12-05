@@ -30,5 +30,5 @@ Imported as `src.services.ai.brief` (a lazy facade); its public names, by module
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.services.work`, `src.core.http`, `src.services.work.calendar`, `src.services.collaboration.announcements`, `src.services.collaboration`, `src.models.business`, `src.core.llm`, `src.models`, `src.services.ai`, `src.core`, `src.models.platform`, `src.models.content`, `src.models.personal`
+- Depends on: `src.core.utils`, `src.services.collaboration`, `src.core.http`, `src.services.work.calendar`, `src.models.business`, `src.services.collaboration.announcements`, `src.services.work`, `src.models`, `src.services.ai`, `src.core`, `src.core.llm`, `src.models.content`, `src.models.platform`, `src.models.personal`
 - Used by: `src.api.ai`

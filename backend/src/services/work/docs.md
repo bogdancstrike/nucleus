@@ -25,5 +25,5 @@ Work planning: boards, tasks, sprints, the timeline and the calendar.
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.models.work`, `src.services.records`, `src.models.business`, `src.core`, `src.core.audit`, `src.core.vocabulary`, `src.core.data`, `src.core.runtime`, `src.models.content`, `src.core.sharing`, `src.models.identity`, `src.config`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.work`, `src.services.records`, `src.models.business`, `src.core`, `src.core.audit`, `src.core.vocabulary`, `src.core.data`, `src.core.runtime`, `src.models.content`, `src.core.sharing`, `src.models.identity`, `src.models.platform`
 - Used by: `src.api.work`, `src.services.collaboration`, `src.seed.planning`, `src.services.ai`, `src.services.platform`

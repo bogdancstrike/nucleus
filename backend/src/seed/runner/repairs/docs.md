@@ -44,5 +44,5 @@ The idempotent repairs `--sync-*` runs: each brings one area of an already-seede
 
 ## Neighbours
 
-- Depends on: `src.models.identity`, `src.models.platform`, `src.core.utils`, `src.services.records.explorer`, `src.seed.support`, `src.models.personal`, `src.seed`, `src.seed.catalog`, `src.seed.operations`, `src.models.content`, `src.seed.identity`, `src.seed.personal`, `src.core.files`, `src.core.files.storage`
+- Depends on: `src.models.identity`, `src.models.platform`, `src.core.utils`, `src.services.records.explorer`, `src.seed.support`, `src.models.personal`, `src.seed`, `src.seed.catalog`, `src.seed.operations`, `src.models.content`, `src.seed.personal`, `src.seed.identity`, `src.core.files.storage`, `src.seed.imports`
 - Used by: `src.seed.runner`

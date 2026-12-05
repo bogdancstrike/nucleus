@@ -17,5 +17,5 @@ Nothing public at this level; see the subpackages.
 
 ## Neighbours
 
-- Depends on: `src.core.files`, `src.services.records`, `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core`, `src.core.data`, `src.core.vocabulary`, `src.core.audit`, `src.core.runtime`
+- Depends on: `src.core.files`, `src.services.records`, `src.models.platform`, `src.core.utils`, `src.core.http`, `src.core`, `src.core.vocabulary`, `src.core.data`, `src.core.audit`, `src.core.runtime`
 - Used by: `src.seed.exports`, `src.api.transfer`

@@ -28,5 +28,5 @@ Running a graph: triggers, the walk through flow steps and actions, parked waits
 
 ## Neighbours
 
-- Depends on: `src.services.automation.graph.definition`, `src.models.platform`, `src.core.utils`, `src.services.automation.workflows`, `src.core.http`, `src.core.data`, `src.services.automation.graph.lifecycle`, `src.core.runtime`, `src.core.runtime.features`, `src.services.decisions.approvals`, `src.services.decisions`, `src.services.records`, `src.services.records.writes`, `src.config`
+- Depends on: `src.services.automation.graph.definition`, `src.models.platform`, `src.core.utils`, `src.services.automation.workflows`, `src.core.http`, `src.core.data`, `src.services.automation.graph.lifecycle`, `src.core.runtime.features`, `src.core.runtime`, `src.services.decisions.approvals`, `src.services.decisions`, `src.services.records.writes`, `src.services.records`, `src.config`
 - Used by: `src.services.automation.workflows`, `src.services`, `src.services.automation.graph.lifecycle`

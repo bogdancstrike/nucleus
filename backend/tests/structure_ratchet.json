@@ -1,11 +1,4 @@
 {
- "src": {
-  "src/services/ai/assistant/conversations.py": 164
- },
- "tests": {
-  "tests/test_assistant_conversations.py": 225,
-  "tests/test_assistant_daily_brief.py": 157,
-  "tests/test_assistant_data_mode.py": 219,
-  "tests/test_insights.py": 285
- }
+ "src": {},
+ "tests": {}
 }

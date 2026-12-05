@@ -26,4 +26,4 @@ Reaching the data: the engine and session scope, 404-answering lookups, the decl
 ## Neighbours
 
 - Depends on: `src.core.http`, `src.core.utils`, `src.config`
-- Used by: `src.services.records`, `src.services.platform`, `src.services.collaboration`, `src.services.people`, `src.services.automation`, `src.services.decisions`, `src.api.records`, `src.services.analytics`, `src.api.platform`, `src.services.ai`, `src.api.people`, `src.services.transfer`, `src.core.auth`, `src.api.analytics`
+- Used by: `src.services.records`, `src.services.platform`, `src.services.collaboration`, `src.services.people`, `src.services.analytics`, `src.services.automation`, `src.services.decisions`, `src.api.records`, `src.services.ai`, `src.api.platform`, `src.api.analytics`, `src.api.people`, `src.services.transfer`, `src.core.auth`

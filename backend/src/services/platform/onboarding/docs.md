@@ -26,5 +26,5 @@ Imported as `src.services.platform.onboarding` (a lazy facade); its public names
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.personal`, `src.core.http`, `src.services.records.explorer`, `src.models.identity`, `src.models.platform`, `src.models`, `src.core.data`, `src.services.records`, `src.services.records.writes`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.personal`, `src.services.records.explorer`, `src.models.platform`, `src.models.identity`, `src.models`, `src.services.records.writes`, `src.core.data`, `src.services.records`
 - Used by: `src.api.platform`

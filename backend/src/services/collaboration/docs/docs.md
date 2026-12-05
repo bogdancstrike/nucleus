@@ -42,5 +42,5 @@ Imported as `src.services.collaboration.docs` (a lazy facade); its public names,
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.models.collaboration`, `src.core.data`, `src.models.business`, `src.core.llm`, `src.core`, `src.services.records`, `src.services.records.writes`, `src.services.ai`, `src.services.records.explorer`, `src.models.identity`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.collaboration`, `src.core.data`, `src.models.business`, `src.services.records.writes`, `src.services.ai`, `src.core.llm`, `src.services.records`, `src.core`, `src.services.records.explorer`, `src.models.identity`
 - Used by: `src.seed.collab`, `src.api.collaboration`

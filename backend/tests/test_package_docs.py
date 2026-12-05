@@ -11,12 +11,6 @@ from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
 
-#: Packages being rebuilt elsewhere; documented once their owner hands them over.
-PENDING = {
-    "src/services/ai/assistant",
-    "src/services/analytics/insights",
-}
-
 #: Directories that are not Python packages but are documented all the same.
 DOCUMENTED = ("", "tests", "migrations", "maps")
 
@@ -25,7 +19,7 @@ def _packages() -> list[str]:
     found = []
     for init in (BACKEND / "src").rglob("__init__.py"):
         rel = init.parent.relative_to(BACKEND).as_posix()
-        if "__pycache__" in rel or any(rel == p or rel.startswith(p + "/") for p in PENDING):
+        if "__pycache__" in rel:
             continue
         found.append(rel)
     return sorted(found)
@@ -46,9 +40,3 @@ def test_a_docs_md_opens_with_a_title_and_says_something():
         text = (BACKEND / rel / "docs.md").read_text()
         assert text.startswith("# "), f"{rel}/docs.md should open with a '# ' title"
         assert len(text.split()) >= 25, f"{rel}/docs.md is too thin to tell a reader anything"
-
-
-def test_a_pending_package_is_still_a_package():
-    # When one is renamed or removed, the exception goes with it.
-    for rel in PENDING:
-        assert (BACKEND / rel / "__init__.py").is_file(), f"{rel} is no longer a package; drop it from PENDING"

@@ -27,5 +27,5 @@ Imported as `src.services.records.saved_searches` (a lazy facade); its public na
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.personal`, `src.core.sharing`, `src.core`, `src.services.records.explorer`, `src.services.records.favorites`, `src.services.records`, `src.core.audit`, `src.core.http`, `src.core.data`, `src.core.data.rules`, `src.models.identity`
+- Depends on: `src.core.utils`, `src.models.personal`, `src.core.sharing`, `src.core`, `src.services.records.favorites`, `src.core.audit`, `src.services.records`, `src.services.records.explorer`, `src.core.http`, `src.core.data`, `src.core.data.rules`, `src.models.identity`
 - Used by: `src.api.records`

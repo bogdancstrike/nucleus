@@ -28,5 +28,5 @@ Imported as `src.services.people.security` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.identity`, `src.core`, `src.core.audit`, `src.core.data.query`, `src.core.http`, `src.core.vocabulary`
+- Depends on: `src.core.utils`, `src.models.identity`, `src.core.audit`, `src.core`, `src.core.data.query`, `src.core.http`, `src.core.vocabulary`
 - Used by: `src.api.people`

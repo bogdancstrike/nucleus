@@ -26,5 +26,5 @@ One module per explorable dataset; `explorer.registry` assembles them.
 
 ## Neighbours
 
-- Depends on: `src.services.records.explorer`, `src.core.data.query`, `src.core.vocabulary`, `src.core`, `src.models.business`
+- Depends on: `src.core.vocabulary`, `src.core.data.query`, `src.models.business`, `src.core`, `src.services.records.explorer`
 - Used by: `src.services.records.explorer`

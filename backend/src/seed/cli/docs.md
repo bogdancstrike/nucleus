@@ -28,5 +28,5 @@ The seed command line: argument parser, the repair command table, and the defaul
 
 ## Neighbours
 
-- Depends on: `src.seed.runner`, `src.core.data`, `src.seed`, `src.seed.records_analytics`, `src.config`, `src.seed.collab`, `src.seed.knowledge`, `src.seed.content`, `src.seed.planning`, `src.seed.decisions`, `src.seed.workflows`
+- Depends on: `src.seed`, `src.seed.runner`, `src.core.data`, `src.seed.records_analytics`, `src.config`, `src.seed.content`, `src.seed.collab`, `src.seed.knowledge`, `src.seed.decisions`, `src.seed.planning`, `src.seed.workflows`
 - Used by: `src.seed`

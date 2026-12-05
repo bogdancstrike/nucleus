@@ -29,5 +29,5 @@ What a workflow graph is: node kinds and ports, normalisation, action configurat
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core.data.rules`, `src.models.decisions`, `src.services.automation.workflows`, `src.services.records.explorer`, `src.services.records`, `src.services.records.writes`, `src.core.utils`, `src.models.content`, `src.models.platform`
+- Depends on: `src.core.http`, `src.core.data.rules`, `src.models.decisions`, `src.services.automation.workflows`, `src.services.records.explorer`, `src.services.records.writes`, `src.models.content`, `src.services.records`, `src.core.utils`, `src.models.platform`
 - Used by: `src.services.automation.graph.execution`, `src.services.automation.workflows`, `src.services.automation.graph.lifecycle`, `src.seed.workflows`, `src.seed.runner.checks`

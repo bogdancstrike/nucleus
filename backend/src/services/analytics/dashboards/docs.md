@@ -33,5 +33,5 @@ Imported as `src.services.analytics.dashboards` (a lazy facade); its public name
 
 ## Neighbours
 
-- Depends on: `src.core`, `src.models.personal`, `src.core.http`, `src.core.audit`, `src.core.sharing`, `src.core.utils`, `src.services.records.explorer`
+- Depends on: `src.core.http`, `src.models.personal`, `src.core.utils`, `src.core`, `src.core.audit`, `src.core.sharing`, `src.services.records.explorer`
 - Used by: `src.services.analytics.dashboard_links`, `src.api.analytics`

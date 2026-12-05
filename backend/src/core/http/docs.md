@@ -25,4 +25,4 @@ The HTTP edge shared by every endpoint: the error taxonomy and its handlers, cor
 ## Neighbours
 
 - Depends on: `src.config`
-- Used by: `src.services.records`, `src.services.collaboration`, `src.services.work`, `src.services.analytics`, `src.services.platform`, `src.services.decisions`, `src.services.people`, `src.services.automation`, `src.services.transfer`, `src.services.knowledge`, `src.core.files`, `src.core.data`, `src.core.auth`, `src.services.ai`
+- Used by: `src.services.records`, `src.services.analytics`, `src.services.collaboration`, `src.services.work`, `src.services.platform`, `src.services.decisions`, `src.services.people`, `src.services.automation`, `src.services.ai`, `src.services.transfer`, `src.services.knowledge`, `src.core.files`, `src.core.data`, `src.core.auth`

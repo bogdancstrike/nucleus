@@ -37,5 +37,5 @@ Imported as `src.services.automation.graph` (a lazy facade); its public names, b
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core.utils`, `src.models.platform`, `src.services.automation.workflows`, `src.core.data`, `src.core.data.rules`, `src.services.records`, `src.services.records.writes`, `src.core.runtime`, `src.core.runtime.features`, `src.services.decisions.approvals`, `src.services.decisions`, `src.models.decisions`, `src.config`
+- Depends on: `src.core.http`, `src.core.utils`, `src.models.platform`, `src.services.automation.workflows`, `src.core.data`, `src.core.data.rules`, `src.services.records.writes`, `src.core.runtime.features`, `src.services.records`, `src.core.runtime`, `src.services.decisions.approvals`, `src.services.decisions`, `src.models.decisions`, `src.config`
 - Used by: `src.services.automation.workflows`, `src.seed.workflows`, `src.api.automation`, `src.services`, `src.seed.runner.checks`

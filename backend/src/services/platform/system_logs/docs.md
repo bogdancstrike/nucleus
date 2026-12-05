@@ -26,5 +26,5 @@ Imported as `src.services.platform.system_logs` (a lazy facade); its public name
 
 ## Neighbours
 
-- Depends on: `src.models.platform`, `src.core.utils`, `src.core.data.query`, `src.core.vocabulary`, `src.core`, `src.core.http`, `src.core.data`, `src.core.runtime.logsink`, `src.core.runtime`
+- Depends on: `src.models.platform`, `src.core.utils`, `src.core.data.query`, `src.core.vocabulary`, `src.core`, `src.core.http`, `src.core.runtime.logsink`, `src.core.data`, `src.core.runtime`
 - Used by: `src.api.platform`

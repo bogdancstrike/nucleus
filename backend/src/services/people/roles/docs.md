@@ -25,5 +25,5 @@ Imported as `src.services.people.roles` (a lazy facade); its public names, by mo
 
 ## Neighbours
 
-- Depends on: `src.core.auth`, `src.models.identity`, `src.core.utils`, `src.core.data`, `src.core`, `src.core.http`, `src.core.audit`
+- Depends on: `src.core.auth`, `src.models.identity`, `src.core.utils`, `src.core.http`, `src.core.data`, `src.core.audit`, `src.core`
 - Used by: `src.api.people`

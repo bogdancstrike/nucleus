@@ -40,5 +40,5 @@ Imported as `src.services.knowledge.collections` (a lazy facade); its public nam
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.content`, `src.core`, `src.core.http`, `src.services.knowledge`, `src.services.knowledge.ingest`, `src.core.sharing`, `src.core.audit`, `src.core.files`, `src.core.files.storage`, `src.core.llm`, `src.services.ai`
+- Depends on: `src.core.utils`, `src.models.content`, `src.core`, `src.core.http`, `src.services.knowledge.ingest`, `src.services.knowledge`, `src.core.sharing`, `src.core.audit`, `src.core.files.storage`, `src.core.files`, `src.services.ai`, `src.core.llm`
 - Used by: `src.services.ai.tools`, `src.services.ai.assistant`, `src.seed.knowledge`, `src.api.knowledge`

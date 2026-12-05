@@ -30,5 +30,5 @@ Imported as `src.services.records.favorites` (a lazy facade); its public names, 
 
 ## Neighbours
 
-- Depends on: `src.models.personal`, `src.core.utils`, `src.core.http`, `src.core.audit`, `src.core`, `src.services.records.explorer`, `src.services.records`
+- Depends on: `src.models.personal`, `src.core.utils`, `src.core.http`, `src.core.audit`, `src.core`, `src.services.records`, `src.services.records.explorer`
 - Used by: `src.services.analytics.reports`, `src.services.records.saved_searches`, `src.api.records`

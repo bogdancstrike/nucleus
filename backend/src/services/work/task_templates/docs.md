@@ -31,5 +31,5 @@ Imported as `src.services.work.task_templates` (a lazy facade); its public names
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.services.work.sprints`, `src.models.work`, `src.services.work.timeline`, `src.core`, `src.core.http`, `src.core.audit`, `src.services.records`, `src.services.records.writes`, `src.services.work`, `src.core.data`, `src.config`, `src.models.platform`, `src.core.runtime`
+- Depends on: `src.core.utils`, `src.services.work.sprints`, `src.services.work.timeline`, `src.models.work`, `src.core`, `src.core.http`, `src.core.audit`, `src.services.records.writes`, `src.services.records`, `src.models.platform`, `src.core.data`, `src.core.runtime.features`, `src.config`, `src.core.runtime`
 - Used by: `src.api.work`, `src.services.work.task_planning`, `src.seed.planning`, `src.seed.planning.plan`

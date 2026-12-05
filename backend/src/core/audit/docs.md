@@ -22,5 +22,5 @@ Imported as `src.core.audit` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.auth`, `src.core.data`, `src.models.platform`, `src.core.http`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core.data`, `src.core.auth`
 - Used by: `src.services.records`, `src.services.analytics`, `src.services.people`, `src.services.work`, `src.services.platform`, `src.services.decisions`, `src.services.collaboration`, `src.services.transfer`, `src.services.knowledge`, `src.services.automation`, `src.services.ai`, `src.seed.operations`, `src.seed.records_analytics`, `src.seed.runner`

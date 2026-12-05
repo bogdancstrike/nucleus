@@ -44,5 +44,5 @@ Imported as `src.seed.catalog` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.core`, `src.core.vocabulary`, `src.core.utils`, `src.core.runtime`, `src.core.auth`
+- Depends on: `src.core.vocabulary`, `src.core`, `src.core.utils`, `src.core.runtime`, `src.core.auth`
 - Used by: `src.seed.operations`, `src.seed.business`, `src.seed.personal`, `src.seed.content`, `src.seed.identity`, `src.seed.runner`

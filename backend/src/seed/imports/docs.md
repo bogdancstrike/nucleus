@@ -19,5 +19,5 @@ Imported as `src.seed.imports` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.services.records`, `src.seed.support`, `src.seed.operations`, `src.core.files`, `src.models.platform`
+- Depends on: `src.core.utils`, `src.services.records`, `src.seed.operations`, `src.seed.support`, `src.core.files`, `src.models.platform`
 - Used by: `src.seed.runner`

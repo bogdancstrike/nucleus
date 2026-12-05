@@ -32,5 +32,5 @@ Imported as `src.services.collaboration.chat` (a lazy facade); its public names,
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.collaboration`, `src.core.http`, `src.models.identity`, `src.models.content`, `src.services.collaboration`, `src.core.data`, `src.services.collaboration.presence`, `src.services.collaboration.notifications`
+- Depends on: `src.core.utils`, `src.models.collaboration`, `src.core.http`, `src.services.collaboration`, `src.models.identity`, `src.models.content`, `src.core.data`, `src.services.collaboration.presence`, `src.services.collaboration.notifications`
 - Used by: `src.services.collaboration.comments`, `src.services`, `src.api.collaboration`

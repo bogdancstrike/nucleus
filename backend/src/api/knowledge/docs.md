@@ -42,5 +42,5 @@ Endpoints (from `maps/endpoint.json`):
 
 ## Neighbours
 
-- Depends on: `src.services.knowledge`, `src.core.auth`, `src.core.data`, `src.api`, `src.core.files`, `src.config`, `src.core.http`
+- Depends on: `src.services.knowledge`, `src.core.data`, `src.api`, `src.core.auth`, `src.core.files`, `src.config`, `src.core.http`
 - Used by: nothing else in `src` (an entry point).

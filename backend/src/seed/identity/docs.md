@@ -26,5 +26,5 @@ Imported as `src.seed.identity` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.seed.world`, `src.seed.support`, `src.seed.catalog`, `src.seed`, `src.models.identity`, `src.core.auth`, `src.core.utils`, `src.core`, `src.core.vocabulary`
+- Depends on: `src.seed.world`, `src.seed.support`, `src.models.identity`, `src.seed`, `src.seed.catalog`, `src.core.auth`, `src.core.utils`, `src.core.vocabulary`, `src.core`
 - Used by: `src.seed.runner`, `src.seed.decisions`, `src.seed.exports`

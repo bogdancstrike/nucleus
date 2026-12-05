@@ -20,5 +20,5 @@ Imported as `src.seed.workflows` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.services.automation`, `src.core.utils`, `src.core.auth`, `src.models.platform`, `src.models.identity`
+- Depends on: `src.services.automation`, `src.core.utils`, `src.models.platform`, `src.models.identity`, `src.core.auth`
 - Used by: `src.seed.cli`, `src.seed.runner`

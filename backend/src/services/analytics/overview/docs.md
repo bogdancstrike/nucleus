@@ -37,5 +37,5 @@ Imported as `src.services.analytics.overview` (a lazy facade); its public names,
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.business`, `src.models.platform`, `src.models.identity`, `src.core`, `src.core.vocabulary`, `src.services.collaboration`, `src.core.data`, `src.core.data.cache`
+- Depends on: `src.models.business`, `src.core.utils`, `src.models.platform`, `src.models.identity`, `src.core.vocabulary`, `src.core`, `src.services.collaboration`, `src.core.data.cache`, `src.core.data`
 - Used by: `src.api.analytics`

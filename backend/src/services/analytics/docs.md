@@ -27,5 +27,5 @@ Analytics: aggregation, reports, dashboards, insights and metric watches.
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.services.records`, `src.core.http`, `src.models.personal`, `src.core.audit`, `src.core.sharing`, `src.core.data`, `src.core.files`, `src.models.records_analytics`, `src.models.business`, `src.models.identity`, `src.models.platform`, `src.core.runtime`
+- Depends on: `src.core.utils`, `src.core.http`, `src.services.records`, `src.core`, `src.models.personal`, `src.core.audit`, `src.core.data`, `src.core.sharing`, `src.core.files`, `src.models.records_analytics`, `src.models.business`, `src.models.identity`, `src.models.platform`, `src.core.runtime`
 - Used by: `src.api.analytics`, `src.seed`, `src.services.records`, `src.seed.records_analytics`, `src.seed.runner`, `src.services`, `src.services.collaboration`, `src.seed.personal`, `src.api.records`

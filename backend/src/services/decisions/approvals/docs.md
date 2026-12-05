@@ -30,5 +30,5 @@ Imported as `src.services.decisions.approvals` (a lazy facade); its public names
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.decisions`, `src.core.http`, `src.services.collaboration.notifications`, `src.services.collaboration`, `src.models.identity`, `src.core.auth`, `src.core.data`, `src.core.audit`, `src.core`
+- Depends on: `src.core.utils`, `src.models.decisions`, `src.core.http`, `src.services.collaboration`, `src.services.collaboration.notifications`, `src.models.identity`, `src.core.auth`, `src.core.data`, `src.core.audit`, `src.core`
 - Used by: `src.services.decisions.approval_kinds`, `src.seed.decisions`, `src.services.automation.graph`, `src.services`, `src.services.decisions.timekeeping`, `src.api.decisions`

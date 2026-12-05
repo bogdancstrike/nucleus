@@ -30,5 +30,5 @@ Imported as `src.services.people.groups` (a lazy facade); its public names, by m
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.models.identity`, `src.core.http`, `src.core.audit`, `src.core.data.query`, `src.core.auth`, `src.core.vocabulary`, `src.core.data`, `src.services.people.users`
+- Depends on: `src.core.utils`, `src.models.identity`, `src.core`, `src.core.http`, `src.core.audit`, `src.core.data.query`, `src.core.vocabulary`, `src.core.auth`, `src.core.data`, `src.services.people.users`
 - Used by: `src.api.people`

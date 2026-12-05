@@ -21,5 +21,5 @@ Imported as `src.seed.exports` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.services.records`, `src.services.transfer`, `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core.data`, `src.seed.identity`, `src.seed.support`, `src.core`, `src.core.vocabulary`, `src.models.identity`
+- Depends on: `src.services.transfer`, `src.services.records`, `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core.data`, `src.core.vocabulary`, `src.models.identity`, `src.seed.support`, `src.core`, `src.seed.identity`
 - Used by: `src.seed.runner`

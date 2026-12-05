@@ -26,5 +26,5 @@ Imported as `src.services.records.versions` (a lazy facade); its public names, b
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core.utils`, `src.services.records.explorer`, `src.models.identity`, `src.models.platform`, `src.services.records`, `src.services.records.writes`, `src.core.audit`, `src.services.records.contracts`, `src.core`
+- Depends on: `src.core.http`, `src.core.utils`, `src.services.records.explorer`, `src.models.identity`, `src.models.platform`, `src.core.audit`, `src.services.records.writes`, `src.services.records`, `src.core`, `src.services.records.contracts`
 - Used by: `src.api.records`

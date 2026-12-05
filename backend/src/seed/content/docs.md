@@ -23,5 +23,5 @@ Imported as `src.seed.content` (a lazy facade); its public names, by module:
 
 ## Neighbours
 
-- Depends on: `src.seed.world`, `src.seed.catalog`, `src.models.content`, `src.seed`, `src.seed.support`, `src.core.utils`
+- Depends on: `src.seed`, `src.models.content`, `src.seed.catalog`, `src.seed.world`, `src.seed.support`, `src.core.utils`
 - Used by: `src.seed.runner`, `src.seed.cli`

@@ -30,5 +30,5 @@ Imported as `src.services.knowledge.files` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.core.files`, `src.core.files.storage`, `src.models.content`, `src.core.audit`, `src.core`, `src.config`
+- Depends on: `src.core.utils`, `src.core.http`, `src.core.files.storage`, `src.core.files`, `src.models.content`, `src.core.audit`, `src.core`, `src.config`
 - Used by: `src.api.knowledge`

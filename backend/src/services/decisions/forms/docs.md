@@ -33,5 +33,5 @@ Imported as `src.services.decisions.forms` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.models.decisions`, `src.core.utils`, `src.services.records.explorer`, `src.core.audit`, `src.core`, `src.core.data`, `src.config`, `src.services.records`, `src.services.records.writes`, `src.core.auth`, `src.services.collaboration.notifications`, `src.models.identity`, `src.services.collaboration`
+- Depends on: `src.core.http`, `src.models.decisions`, `src.core.utils`, `src.services.records.explorer`, `src.core.audit`, `src.core`, `src.core.data`, `src.config`, `src.services.records.writes`, `src.services.records`, `src.services.collaboration`, `src.models.identity`, `src.services.collaboration.notifications`, `src.core.auth`
 - Used by: `src.seed.decisions`, `src.api.decisions`

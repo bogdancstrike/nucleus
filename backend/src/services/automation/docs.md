@@ -17,5 +17,5 @@ Nothing public at this level; see the subpackages.
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.services.records`, `src.core.data`, `src.core.runtime`, `src.services.decisions`, `src.models.identity`, `src.core.audit`, `src.core`, `src.models.business`, `src.services.collaboration`, `src.models.content`, `src.models.decisions`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core.data`, `src.services.records`, `src.core.runtime`, `src.services.decisions`, `src.models.identity`, `src.core.audit`, `src.core`, `src.models.business`, `src.services.collaboration`, `src.models.content`, `src.models.decisions`
 - Used by: `src.api.automation`, `src.seed.workflows`, `src.seed.runner`, `src.services`, `src.seed`

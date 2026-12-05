@@ -26,5 +26,5 @@ Imported as `src.services.platform.integrations` (a lazy facade); its public nam
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core`, `src.models.platform`, `src.core.data.query`, `src.core.vocabulary`, `src.core.audit`, `src.core.data`, `src.core.http`
+- Depends on: `src.core.utils`, `src.core`, `src.core.vocabulary`, `src.models.platform`, `src.core.data.query`, `src.core.audit`, `src.core.data`, `src.core.http`
 - Used by: `src.api.platform`

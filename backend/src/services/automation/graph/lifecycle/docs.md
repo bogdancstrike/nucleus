@@ -20,5 +20,5 @@ A graph's life as stored data: drafts, versions, restore, publishing a draft as 
 
 ## Neighbours
 
-- Depends on: `src.services.automation.graph.definition`, `src.models.platform`, `src.core.http`, `src.core.utils`, `src.services.automation.workflows`, `src.core.data`, `src.core.audit`, `src.services.automation.graph.execution`, `src.core`
+- Depends on: `src.models.platform`, `src.core.http`, `src.services.automation.graph.definition`, `src.core.utils`, `src.services.automation.workflows`, `src.core.data`, `src.core.audit`, `src.services.automation.graph.execution`, `src.core`
 - Used by: `src.services.automation.graph.execution`, `src.services.automation.workflows`, `src.seed.workflows`

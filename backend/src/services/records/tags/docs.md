@@ -30,5 +30,5 @@ Imported as `src.services.records.tags` (a lazy facade); its public names, by mo
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.models.content`, `src.core.utils`, `src.services.records.explorer`, `src.core.audit`, `src.core`, `src.core.data`, `src.services.records`
+- Depends on: `src.core.http`, `src.models.content`, `src.core.utils`, `src.core.audit`, `src.core`, `src.services.records.explorer`, `src.core.data`, `src.services.records`
 - Used by: `src.services.work.task_templates`, `src.seed.runner.repairs`, `src.api.records`

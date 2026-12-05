@@ -25,5 +25,5 @@ Imported as `src.core.runtime.logsink` (a lazy facade); its public names, by mod
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.data`, `src.models.platform`, `src.core.auth`, `src.config`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.core.data`, `src.core.auth`, `src.config`
 - Used by: `src`, `src.services.platform.system_logs`

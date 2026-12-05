@@ -30,5 +30,5 @@ Imported as `src.services.analytics.dashboard_links` (a lazy facade); its public
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core.utils`, `src.models.records_analytics`, `src.services.records.explorer`, `src.services.records`, `src.services.analytics.reports`, `src.services.analytics.analysis`, `src.services.analytics`, `src.core.auth`, `src.models.identity`, `src.services.analytics.dashboards`, `src.core.audit`, `src.core`, `src.core.data.cache`
+- Depends on: `src.core.http`, `src.core.utils`, `src.models.records_analytics`, `src.services.analytics`, `src.services.analytics.analysis`, `src.services.analytics.reports`, `src.services.records`, `src.services.records.explorer`, `src.models.identity`, `src.core.auth`, `src.services.analytics.dashboards`, `src.core.audit`, `src.core`, `src.core.data`
 - Used by: `src.api.analytics`

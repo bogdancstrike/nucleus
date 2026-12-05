@@ -9,7 +9,7 @@ comes back in the shape the client draws, and that hand-written content
 from __future__ import annotations
 
 import pytest
-from tests.test_insights import API, _as, fake_ai  # noqa: F401 - fixture
+from tests.insights_support import API, _as, fake_ai  # noqa: F401 - fixture
 
 from src.services.analytics.insights import spec as specs
 from src.services.analytics.insights.suggestions.everything import EVERYTHING

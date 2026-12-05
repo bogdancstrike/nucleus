@@ -36,5 +36,5 @@ Imported as `src.services.analytics.metric_watches` (a lazy facade); its public 
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.models.records_analytics`, `src.core.audit`, `src.core`, `src.services.records.explorer`, `src.services.analytics`, `src.core.data.query`, `src.services.collaboration.notifications`, `src.models.identity`, `src.models.content`, `src.services.collaboration`, `src.core.data`
+- Depends on: `src.core.utils`, `src.core.http`, `src.models.records_analytics`, `src.core.audit`, `src.core`, `src.services.records.explorer`, `src.services.analytics`, `src.core.data.query`, `src.services.collaboration`, `src.models.identity`, `src.models.content`, `src.services.collaboration.notifications`, `src.core.data`
 - Used by: `src.services`, `src.seed.records_analytics`, `src.api.analytics`

@@ -26,5 +26,5 @@ Imported as `src.services.platform.developer_portal` (a lazy facade); its public
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.core.http`, `src.models.platform`, `src.core.data`, `src.config`
+- Depends on: `src.core.utils`, `src.models.platform`, `src.core.http`, `src.core.data`, `src.config`
 - Used by: `src.seed`, `src.api.platform`

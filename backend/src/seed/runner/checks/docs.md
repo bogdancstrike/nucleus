@@ -26,5 +26,5 @@ Verifying a seeded database: referential checks, derived-data consistency, and d
 
 ## Neighbours
 
-- Depends on: `src.models.identity`, `src.models.personal`, `src.services.records.explorer`, `src.models.platform`, `src.models.content`, `src.models.business`, `src.services.automation.graph`, `src.core.http`, `src.services.analytics.analysis`, `src.services.automation.workflows`, `src.core.data.rules`, `src.core.files`, `src.core.files.importer`, `src.core.vocabulary`
+- Depends on: `src.models.identity`, `src.models.personal`, `src.models.platform`, `src.services.records.explorer`, `src.models.content`, `src.models.business`, `src.services.automation.workflows`, `src.core.http`, `src.services.analytics.analysis`, `src.core.data.rules`, `src.services.automation.graph`, `src.core.vocabulary`, `src.core.files`, `src.core.files.importer`
 - Used by: nothing else in `src` (an entry point).

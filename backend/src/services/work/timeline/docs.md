@@ -31,5 +31,5 @@ Imported as `src.services.work.timeline` (a lazy facade); its public names, by m
 
 ## Neighbours
 
-- Depends on: `src.core.http`, `src.core.utils`, `src.services.records`, `src.services.records.writes`, `src.models.work`, `src.models.business`, `src.core.data`, `src.core.audit`, `src.core`, `src.services.records.explorer`
+- Depends on: `src.core.http`, `src.core.utils`, `src.models.work`, `src.services.records.writes`, `src.services.records`, `src.models.business`, `src.core.data`, `src.core.audit`, `src.core`, `src.services.records.explorer`
 - Used by: `src.services.work.task_templates`, `src.services.work.sprints`, `src.services.work.task_planning`, `src.api.work`

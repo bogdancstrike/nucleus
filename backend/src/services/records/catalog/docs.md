@@ -24,5 +24,5 @@ Imported as `src.services.records.catalog` (a lazy facade); its public names, by
 
 ## Neighbours
 
-- Depends on: `src.core.utils`, `src.services.records.explorer`, `src.core.http`, `src.core.data.cache`, `src.core.data`, `src.core.data.query`
+- Depends on: `src.core.utils`, `src.services.records.explorer`, `src.core.http`, `src.core.data`, `src.core.data.cache`, `src.core.data.query`
 - Used by: `src.api.records`
