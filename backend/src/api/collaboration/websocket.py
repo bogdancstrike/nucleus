@@ -21,7 +21,6 @@ being subscribed to everything.
 from __future__ import annotations
 
 import json
-from typing import Any
 
 from src.core.clock import iso, now
 from src.core.auth.socket_validity import still_valid
@@ -114,9 +113,3 @@ def register(app, sock) -> None:
             presence.disconnected(principal.user_id)
 
     log.info(f"live: websocket mounted at {route}", "cyan")
-
-
-def health() -> dict[str, Any]:
-    from src.services.collaboration import live
-
-    return redis_relay.health()

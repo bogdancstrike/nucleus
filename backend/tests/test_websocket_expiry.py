@@ -36,3 +36,17 @@ def test_a_signed_out_session_ends_the_socket(app):
         row.revoked_at = now()
     assert not still_valid(claims)
     assert still_valid({"exp": time.time() + 600, "sid": "never-seen"})
+
+
+def test_the_socket_token_comes_from_the_subprotocol_then_the_query_string():
+    from types import SimpleNamespace
+
+    from src.api.collaboration.websocket import _token_from
+
+    def request(protocols="", **args):
+        return SimpleNamespace(headers={"Sec-WebSocket-Protocol": protocols}, args=args)
+
+    assert _token_from(request("bearer, abc.def")) == "abc.def"
+    assert _token_from(request("Authorization,  t0k")) == "t0k"
+    assert _token_from(request("bearer", token="from-query")) == "from-query"
+    assert _token_from(request()) is None
