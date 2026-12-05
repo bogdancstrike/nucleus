@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { meWithAi } from "@/test/handlers/assistant";
@@ -91,6 +92,25 @@ describe("PageTour", () => {
   });
 });
 
+describe("a link that starts the tour", () => {
+  it("opens the page's tour from ?tour=1 and takes the parameter out of the address", async () => {
+    function Where() {
+      const location = useLocation();
+      return <span data-testid="where">{location.search || "(none)"}</span>;
+    }
+    renderWithProviders(
+      <>
+        <Where />
+        <Page />
+        <PageTour variant="side" />
+      </>,
+      { route: "/home?tour=1&keep=1" },
+    );
+    expect(await screen.findByText("What is waiting for you")).toBeInTheDocument();
+    expect(screen.getByTestId("where")).toHaveTextContent("?keep=1");
+  });
+});
+
 describe("resolving a tour's stops", () => {
   const stops = [
     { title: "Opening", description: "Why." },
@@ -111,7 +131,7 @@ describe("resolving a tour's stops", () => {
   });
 
   it("waits for a target the page draws late", async () => {
-    vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockImplementation(function (this: HTMLElement) {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
       const sized = ["waiting", "late"].includes(this.dataset["testid"] ?? "");
       return new DOMRect(0, 0, sized ? 10 : 0, sized ? 10 : 0);
     });

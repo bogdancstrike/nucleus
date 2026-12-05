@@ -7,7 +7,7 @@ import { signIn } from "./auth";
 test.describe.configure({ mode: "serial" });
 
 test("a checklist step is marked done and back", async ({ page }) => {
-  await signIn(page, "admin", "/onboarding");
+  await signIn(page, "admin", "/onboarding?tab=checklist");
   const step = page.getByTestId("step-tour");
   await expect(step).toBeVisible();
   if (await page.getByTestId("undo-tour").count()) await page.getByTestId("undo-tour").click();
@@ -18,7 +18,7 @@ test("a checklist step is marked done and back", async ({ page }) => {
 });
 
 test("sample data loads tagged and is removed again", async ({ page }) => {
-  await signIn(page, "admin", "/onboarding");
+  await signIn(page, "admin", "/onboarding?tab=checklist");
   const devices = page.getByTestId("sample-devices");
   if (await page.getByTestId("remove-sample-devices").count()) {
     await page.getByTestId("remove-sample-devices").click();

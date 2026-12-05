@@ -48,21 +48,21 @@ export interface TourStop {
 export const TOURS: Record<string, TourStop[]> = {
   "/onboarding": [
     {
-      title: "What to do first, for your role",
+      title: "A tour of Nucleus, then your checklist",
       description:
-        "The steps differ by role — an administrator invites people and connects systems, a manager builds a dashboard and a board — and most tick themselves off when you actually do the thing.",
+        "The first tab walks through the parts worth knowing, one stop at a time; the second is the checklist for your role, most of which ticks itself off when you do the thing.",
     },
     {
-      target: "onboarding-steps",
-      title: "Each step goes straight there",
+      target: "onboarding-tabs",
+      title: "Two halves, one address each",
       description:
-        "Open takes you to the page where the step is done. Mark done or Skip when it does not apply; progress is kept per person.",
+        "The tab is in the address, so a link to the checklist opens the checklist — and Back returns to the tour.",
     },
     {
-      target: "sample-data",
-      title: "Sample data you can take back",
+      target: "guide-current",
+      title: "Each stop goes straight there",
       description:
-        "Administrators can load a tagged sample dataset per area to explore an empty module, and remove exactly what was loaded — nothing else is touched.",
+        "Open the page, or take its own page tour; Back and Next walk the stops, and what you have seen is remembered for next time. Stops your role cannot open are left out.",
     },
   ],
   "/developers": [

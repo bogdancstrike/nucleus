@@ -30,7 +30,7 @@ import { App, Button, Popover, Tooltip, Tour, type TourProps } from "antd";
 import { QuestionCircleOutlined } from "@ant-design/icons";
 import { useCallback, useEffect, useState } from "react";
 import { NxIcon } from "@/components/NxIcon";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthProvider";
 import { FEATURES, useFeature } from "@/settings/features";
@@ -122,12 +122,29 @@ export function PageTour({ variant = "circle" }: { variant?: "circle" | "side" |
   // A page change ends a tour pointing at the page that has gone.
   useEffect(() => setOpen(false), [location.pathname]);
 
+  // Every variant answers a request: the shell draws exactly one per device
+  // (the sidebar's, the tablet rail's, the phone's button-less one).
   useEffect(() => {
-    if (variant !== "none") return;
     const listener = () => void start();
     window.addEventListener(TAKE_TOUR_EVENT, listener);
     return () => window.removeEventListener(TAKE_TOUR_EVENT, listener);
-  }, [variant, start]);
+  }, [start]);
+
+  // `?tour=1` — a link that opens a page *and* its tour (the getting-started
+  // guide's "Take the tour"). The parameter is taken out first, so a reload
+  // or Back does not start it again.
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("tour") === "1";
+  useEffect(() => {
+    if (!asked) return;
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("tour");
+      return next;
+    }, { replace: true });
+    void start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asked]);
 
   const tour = (
     <Tour

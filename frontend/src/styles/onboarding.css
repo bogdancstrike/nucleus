@@ -47,3 +47,46 @@
   .nx-ob-step { flex-wrap: wrap; }
   .nx-ob-step-actions { width: 100%; padding-left: 44px; justify-content: flex-start; }
 }
+
+/* ── the tour of Nucleus ──────────────────────────────────────────────── */
+.nx-ob-page { display: flex; flex-direction: column; align-items: stretch; text-align: left; min-width: 0; }
+.nx-ob-tabs { margin: 0 0 12px; align-self: flex-start; max-width: 100%; }
+.nx-ob-tourcard { width: 100%; }
+.nx-ob-tourcard .nx-ob-progress-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nx-ob-guide-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.nx-ob-rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-ob-rail button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--nu-text-secondary); font: 500 13px var(--nu-font); text-align: left; cursor: pointer;
+}
+.nx-ob-rail button:hover { color: var(--nu-text); background: rgba(var(--nu-ink-rgb), 0.04); }
+.nx-ob-rail button[aria-current="step"] { color: var(--nu-text); background: rgba(var(--nu-glow-rgb), 0.12); border-color: rgba(var(--nu-glow-rgb), 0.3); }
+.nx-ob-rail button:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 1px; }
+.nx-ob-rail-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(var(--nu-ink-rgb), 0.06); font-size: 11px; font-weight: 700; color: var(--nu-text-secondary);
+}
+.nx-ob-rail button[aria-current="step"] .nx-ob-rail-mark { background: var(--nu-accent); color: var(--nu-on-accent); }
+.nx-ob-rail-pick { display: none; }
+.nx-ob-stop { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nx-ob-stop h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.nx-ob-stop p { margin: 0; color: var(--nu-text-secondary); max-width: 68ch; }
+.nx-ob-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.nx-ob-try { margin: 0; padding-left: 18px; color: var(--nu-text-secondary); display: grid; gap: 2px; }
+.nx-ob-stop-actions { margin-top: 4px; }
+.nx-ob-stop-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(var(--nu-ink-rgb), 0.07); }
+.nx-ob-hidden { font-size: 12px; }
+.nx-ob-preview { margin: 4px 0; border: 1px solid rgba(var(--nu-ink-rgb), 0.08); border-radius: 16px; padding: 12px; background: rgba(var(--nu-ink-rgb), 0.02); }
+.nx-ob-preview figcaption { font-size: 11.5px; color: var(--nu-text-tertiary); margin-bottom: 8px; }
+.nx-ob-preview-body { min-width: 0; }
+@media (max-width: 900px) {
+  .nx-ob-guide-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .nx-ob-rail { display: none; }
+  .nx-ob-rail-pick { display: block; width: 100%; }
+}
+@media (max-width: 767px) {
+  .nx-ob-tabs { display: flex; align-self: stretch; }
+  .nx-ob-tabs .ant-segmented-item { flex: 1; min-width: 0; }
+  .nx-ob-tabs .ant-segmented-item-label { white-space: normal; line-height: 1.25; padding-block: 4px; }
+  .nx-ob-stop-nav .ant-btn { white-space: normal; height: auto; min-height: 32px; text-align: left; }
+}

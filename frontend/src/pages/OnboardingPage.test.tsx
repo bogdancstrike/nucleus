@@ -11,10 +11,11 @@ import { onboardingState, resetOnboarding } from "@/test/handlers/onboarding";
 
 afterEach(() => resetOnboarding());
 
-function renderPage() {
+/** The checklist is the page's second tab; the tour is the first. */
+function renderPage(search = "?tab=checklist") {
   return renderWithProviders(
     <Routes><Route path="/onboarding" element={<OnboardingPage />} /></Routes>,
-    { route: "/onboarding" },
+    { route: `/onboarding${search}` },
   );
 }
 

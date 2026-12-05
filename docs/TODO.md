@@ -203,7 +203,7 @@ helper agents). Updated as work lands.
 | [x] | Insights templates and saved insights use the new components (maps, gauges, funnels, sankey, steps, callouts…) | lead | 8 templates over 6 datasets, each ≥6 kinds, all bind cleanly (test); the seed rebuilds a saved suggestion when its template changes |
 | [x] | OpenUI (`@openuidev/react-lang`) in the assistant: replies can carry live components | lead | 36 components: 33 wrapping the insight renderers, plus Places / Map / Gallery (Leaflet + Wikipedia photos); prompt generated from the library and kept in sync by a test |
 | [~] | Assistant as a mini harness: autocompact, response style (user system prompt), settings | lead | backend done (style presets, own instructions, rich-UI toggle, autocompact + POST …/compact, context meter data); settings UI next |
-| [~] | /onboarding: reliable, a guided tour of AI (OpenUI examples), explorer rules, analytics, insights, dashboards | frontend | assigned |
+| [x] | /onboarding: reliable, a guided tour of AI (OpenUI examples), explorer rules, analytics, insights, dashboards | frontend | 9-stop tour tab (stops filtered by the nav's permission and flag), example RichAnswer with KPIs, bar chart and Places map, progress per person, stop in the address so Back walks back, `?tour=1` opens a page with its tour; checklist tab on QueryBoundary with pending states; unit + e2e on desk, tablet, phone |
 | [~] | Audit agent: reviews other agents' code, docs, facts and architecture; log in `docs/AUDIT.md` | audit | running |
 | [ ] | Ask your documents (`/ai/documents`): clearer UI, managing documents and collections, same harness features | lead | |
 | [ ] | Document OpenUI and the generative components (`docs/`, package `docs.md`) | lead | |
@@ -213,7 +213,7 @@ helper agents). Updated as work lands.
 | Status | Task | Owner | Notes |
 | --- | --- | --- | --- |
 | [x] | `src/framework`: access gates (`RoleRequired`, `PermissionRequired`, `FeatureRequired`), QueryBoundary, ConfirmAction, useUrlState, page scaffold, DataTable, FormDrawer, formatters | frontend | one import; showcase section with live demos |
-| [~] | Migrate pages onto the framework, removing ad-hoc copies | frontend | |
+| [~] | Migrate pages onto the framework, removing ad-hoc copies | frontend | so far: home cards, contracts forecast/pipeline/detail, customer health, admin home, security and favourites confirms, /compare RouteGuard, onboarding, money helpers |
 
 ### Housekeeping
 
