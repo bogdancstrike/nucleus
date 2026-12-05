@@ -24,6 +24,7 @@ import type { ReactNode } from "react";
 
 import { ProblemActions } from "./ProblemActions";
 import { ReconnectPanel } from "./ReconnectPanel";
+import type { Probe } from "./useReconnect";
 import { ProblemMark, Reference, emphasiseLast } from "./parts";
 import { ERROR_SLUGS, PROBLEMS, type ProblemKind } from "./problems";
 
@@ -37,6 +38,7 @@ export function ProblemPage({
   onRetry,
   onSignIn,
   standalone = false,
+  probe,
 }: {
   kind: ProblemKind;
   /** From the failed request, when there was one. */
@@ -58,6 +60,8 @@ export function ProblemPage({
   onSignIn?: () => void;
   /** Outside the shell — at boot, before there is a sidebar to sit next to. */
   standalone?: boolean;
+  /** How the reconnect panel asks whether the API is back; the admin preview simulates one. */
+  probe?: Probe;
 }) {
   const problem = PROBLEMS[kind];
   // The marker is on a wrapper rather than on `Result`: AntD does not forward
@@ -83,7 +87,7 @@ export function ProblemPage({
         </div>
         {/* Waiting for the API is the boot screen's job, not the gallery's:
             in the shell the API is plainly up, and a ping would reload. */}
-        {standalone && kind === "maintenance" && onRetry && <ReconnectPanel onBack={onRetry} />}
+        {standalone && kind === "maintenance" && onRetry && <ReconnectPanel onBack={onRetry} probe={probe} />}
         <ProblemActions kind={kind} missing={missing} standalone={standalone} onRetry={onRetry} onSignIn={onSignIn} />
         {detail && (
           <details className="nx-fd-problem-details" data-testid="problem-detail">

@@ -22,6 +22,7 @@ export const ROUTES = (ids) => [
   "/admin/logs",
   "/admin/jobs",
   "/admin/health",
+  "/admin/maintenance",
   "/admin/api",
   "/admin/integrations",
   "/admin/flags",

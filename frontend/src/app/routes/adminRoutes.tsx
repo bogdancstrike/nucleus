@@ -12,6 +12,7 @@ const AuditExplorerPage = lazyPage(() => import("@/pages/AuditExplorerPage"));
 const LogsPage = lazyPage(() => import("@/pages/admin/LogsPage"));
 const JobsPage = lazyPage(() => import("@/pages/admin/JobsPage"));
 const SystemPage = lazyPage(() => import("@/pages/SystemPage"));
+const MaintenancePage = lazyPage(() => import("@/pages/admin/MaintenancePage"));
 const ApiClientsPage = lazyPage(() => import("@/pages/admin/ApiClientsPage"));
 const IntegrationsPage = lazyPage(() => import("@/pages/admin/IntegrationsPage"));
 const TagsPage = lazyPage(() => import("@/pages/admin/TagsPage"));
@@ -37,6 +38,7 @@ export const adminRoutes = (
     <Route path="admin/logs" element={<LogsPage />} />
     <Route path="admin/jobs" element={<JobsPage />} />
     <Route path="admin/health" element={<SystemPage />} />
+    <Route path="admin/maintenance" element={<MaintenancePage />} />
     <Route path="admin/api" element={<ApiClientsPage />} />
     <Route path="admin/integrations" element={<IntegrationsPage />} />
     <Route path="admin/tags" element={<TagsPage />} />

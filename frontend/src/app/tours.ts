@@ -762,6 +762,11 @@ export const TOURS: Record<string, TourStop[]> = {
     { target: "sla-policy", title: "Targets in business hours", description: "Per priority: when it must be answered and when resolved, counted in the policy's calendar — with pauses while waiting on the customer." },
     { target: "sla-new", title: "Add a policy", description: "Put the narrow ones first: a policy for one strategic customer above the catch-all." },
   ],
+  "/admin/maintenance": [
+    { title: "The page nobody sees on purpose", description: "What people get while the API is down or being deployed — previewed here with the outage simulated, so it can be checked without taking anything down." },
+    { target: "maintenance-preview", title: "The real page, framed", description: "The same component the boot screen draws. It pings on a backoff and reloads by itself when the API answers." },
+    { target: "maintenance-api-up", title: "Bring the API back", description: "Flip it to watch the recovery: the next ping succeeds, and the page reloads once — exactly as a reader would see it." },
+  ],
   "/admin/forms": [
     { title: "Forms that become records", description: "Public or internal intake forms. Each answer is kept, and becomes a ticket, task or customer through the same rules a person's edit does." },
     { target: "form-row", title: "How each one is doing", description: "Answers this week, and the ones that did not become records — kept with the reason, ready to retry." },

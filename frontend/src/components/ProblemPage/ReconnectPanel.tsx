@@ -1,14 +1,14 @@
 import { Button } from "antd";
 
-import { useReconnect } from "./useReconnect";
+import { useReconnect, type Probe } from "./useReconnect";
 
 /**
  * The live half of "the platform is not answering": what is happening right
  * now, and that nothing is asked of the reader. It pings on its own and
  * reloads the moment the API answers; "Check now" is there for the impatient.
  */
-export function ReconnectPanel({ onBack }: { onBack: () => void }) {
-  const { phase, attempts, nextIn, checkNow } = useReconnect(onBack);
+export function ReconnectPanel({ onBack, probe }: { onBack: () => void; probe?: Probe }) {
+  const { phase, attempts, nextIn, checkNow } = useReconnect(onBack, true, probe);
   const label =
     phase === "back" ? "Back online — reloading…" : phase === "checking" ? "Checking…" : `Next check in ${nextIn}s`;
   return (

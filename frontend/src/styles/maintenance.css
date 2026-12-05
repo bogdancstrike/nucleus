@@ -1,0 +1,32 @@
+/* The maintenance-page preview (/admin/maintenance). */
+.nx-mt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.nx-mt-frame {
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--nu-border);
+  box-shadow: 0 8px 30px rgba(var(--nu-ink-rgb), 0.08); background: var(--nu-bg);
+}
+.nx-mt-chrome {
+  display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  background: rgba(var(--nu-ink-rgb), 0.04); border-bottom: 1px solid var(--nu-border);
+}
+.nx-mt-chrome i { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--nu-ink-rgb), 0.16); }
+.nx-mt-chrome span {
+  margin-left: 10px; flex: 1; max-width: 360px; height: 22px; line-height: 22px; padding: 0 10px; border-radius: 6px;
+  font-size: 12px; color: var(--nu-text-tertiary); background: rgba(var(--nu-ink-rgb), 0.05);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.nx-mt-screen .nu-boot { min-height: 600px; }
+.nx-mt-screen .nx-fd-problem-wrap { min-height: 0; }
+.nx-mt-reloaded {
+  min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  text-align: center; padding: 24px; color: var(--nu-text-secondary);
+}
+.nx-mt-reloaded strong { font-size: 18px; color: var(--nu-text); }
+.nx-mt-switch { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.nx-mt-note.ant-typography { margin: 10px 0; font-size: 12px; }
+.nx-mt-how { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.nx-mt-how dt { font-size: 13px; font-weight: 600; color: var(--nu-text); }
+.nx-mt-how dd { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--nu-text-secondary); }
+.nx-mt-side { width: 100%; }
+@media (max-width: 1100px) { .nx-mt-layout { grid-template-columns: 1fr; } }
+.nx-app--phone .nx-mt-screen .nu-boot { min-height: 520px; padding: 12px; }
+.nx-app--phone .nx-mt-frame .nx-fd-problem { padding: 28px 18px 22px; }

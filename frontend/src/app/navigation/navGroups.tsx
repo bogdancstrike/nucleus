@@ -129,6 +129,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { key: "/admin/logs", label: "System logs", icon: <NxIcon name="logs" />, permission: "logs.view" },
       { key: "/admin/jobs", label: "Background jobs", icon: <NxIcon name="grid" />, permission: "jobs.view", badge: "failed_jobs" },
       { key: "/admin/health", label: "System health", icon: <NxIcon name="monitor" />, permission: "health.view" },
+      { key: "/admin/maintenance", label: "Maintenance page", icon: <NxIcon name="layout" />, permission: "health.view" },
       { key: "/admin/api", label: "API clients", icon: <NxIcon name="code" />, permission: "api.manage" },
       { key: "/admin/integrations", label: "Integrations", icon: <NxIcon name="plug" />, permission: "integrations.manage" },
       { key: "/admin/flags", label: "Feature flags", icon: <NxIcon name="flask" />, permission: "flags.manage" },

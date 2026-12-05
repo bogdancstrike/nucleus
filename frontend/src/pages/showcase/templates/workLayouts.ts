@@ -34,7 +34,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
     ],
     pieces: ["QuestionBar", "ChartCard", "The draft in the URL", "One compiler, server-side"],
     url: "The whole draft — which is what lets a half-built report be pasted to a colleague.",
-    routes: ["reports/builder", "charts/builder", "workflows", "reports", "ai/insights"],
+    routes: ["reports/builder", "charts/builder", "workflows", "reports", "ai/insights", "admin/maintenance"],
   },
   {
     key: "canvas",

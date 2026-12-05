@@ -27,7 +27,14 @@ async function ping(signal: AbortSignal): Promise<boolean> {
   }
 }
 
-export function useReconnect(onBack: () => void, enabled = true): ReconnectState & { checkNow: () => void } {
+/** Whether the API answers. Injectable, so the admin preview can simulate an outage. */
+export type Probe = (signal: AbortSignal) => Promise<boolean>;
+
+export function useReconnect(
+  onBack: () => void,
+  enabled = true,
+  probe: Probe = ping,
+): ReconnectState & { checkNow: () => void } {
   const [state, setState] = useState<ReconnectState>({ phase: "waiting", attempts: 0, nextIn: FIRST / 1000 });
   const delay = useRef(FIRST);
   const due = useRef(Date.now() + FIRST);
@@ -36,12 +43,14 @@ export function useReconnect(onBack: () => void, enabled = true): ReconnectState
   const done = useRef(false);
   const back = useRef(onBack);
   back.current = onBack;
+  const probeRef = useRef(probe);
+  probeRef.current = probe;
 
   const check = useCallback(async (signal: AbortSignal) => {
     if (busy.current || done.current) return;
     busy.current = true;
     setState((s) => ({ ...s, phase: "checking" }));
-    const ok = await ping(signal);
+    const ok = await probeRef.current(signal);
     busy.current = false;
     if (signal.aborted) return;
     if (ok) {
