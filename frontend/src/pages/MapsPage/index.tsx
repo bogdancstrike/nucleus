@@ -28,7 +28,6 @@ import { Alert, Skeleton } from "antd";
 
 import { ApiError } from "@/api/client";
 import { PageHeader } from "@/components/PageHeader";
-import { formatNumber } from "@/lib/formats";
 import { apiErrorDetails } from "@/components/feedback/apiErrorDetails";
 
 import { Breakdowns } from "./parts/Breakdowns";
@@ -39,7 +38,7 @@ import { useMapsPage } from "./useMapsPage";
 
 export default function MapsPage() {
   const page = useMapsPage();
-  const { catalogue, chosen, places, answer, unplaced } = page;
+  const { catalogue, chosen, places, answer } = page;
   if (catalogue.isLoading) return <Skeleton active paragraph={{ rows: 10 }} />;
 
   if (catalogue.isError || places.isError) {
@@ -76,16 +75,6 @@ export default function MapsPage() {
 
         <PlacesCard page={page} />
       </div>
-
-      {unplaced > 0 && (
-        <Alert
-          className="nu-block"
-          type="info"
-          showIcon
-          message={`${formatNumber(unplaced)} of ${formatNumber(answer?.total ?? 0)} could not be placed`}
-          description="They name somewhere the gazetteer does not know, or no place at all. They are counted in the total above and drawn nowhere — so the map and the list agree about how many records there are."
-        />
-      )}
 
       <Breakdowns page={page} />
     </>

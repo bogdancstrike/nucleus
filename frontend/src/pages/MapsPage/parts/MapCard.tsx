@@ -3,15 +3,33 @@ import { Card, Skeleton } from "antd";
 import { WorldMap } from "@/components/maps/WorldMap";
 import { EmptyState } from "@/components/EmptyState";
 
+import { formatNumber } from "@/lib/formats";
+
 import type { MapsPageData } from "../useMapsPage";
+
+const MAP_HEIGHT = 460;
 
 /** The map itself, and what it leaves out. */
 export function MapCard({ page }: { page: MapsPageData }) {
-  const { chosen, places, openCity, askCountry, focus, answer, reads } = page;
+  const { chosen, places, openCity, askCountry, focus, answer, reads, unplaced } = page;
+  const caption = (
+    <figcaption>
+      Drag to pan, scroll to zoom. Click a country or a city to open the records there — or read
+      the same figures in the tables below.
+    </figcaption>
+  );
   return (
     <Card size="small" className="nu-block" data-testid="world-map">
       {places.isLoading && !answer ? (
-        <Skeleton active paragraph={{ rows: 10 }} />
+        // The map's own height and caption, held while the places load: a
+        // shorter placeholder grew into the map and pushed the tables and the
+        // place list down beneath it.
+        <figure className="nu-map" style={{ margin: 0 }} aria-busy>
+          <div style={{ height: MAP_HEIGHT, overflow: "hidden" }}>
+            <Skeleton active paragraph={{ rows: 10 }} />
+          </div>
+          {caption}
+        </figure>
       ) : !answer || answer.points.length === 0 ? (
         <EmptyState
           compact
@@ -31,6 +49,7 @@ export function MapCard({ page }: { page: MapsPageData }) {
               .join(", ")}${answer.points.length > 5 ? ", and more" : ""}`}
           >
             <WorldMap
+              height={MAP_HEIGHT}
               points={answer.points}
               countries={answer.countries}
               unit={answer.metric.label}
@@ -39,10 +58,18 @@ export function MapCard({ page }: { page: MapsPageData }) {
               focus={focus}
             />
           </div>
-          <figcaption>
-            Drag to pan, scroll to zoom. Click a country or a city to open the records there — or
-            read the same figures in the tables below.
-          </figcaption>
+          {caption}
+          {/* What the picture leaves out, said on the picture and arriving
+              with it — as a banner between the map and the tables it landed
+              after them and pushed the tables down. */}
+          {unplaced > 0 && (
+            <p className="nu-map-note" data-testid="map-unplaced">
+              {formatNumber(unplaced)} of {formatNumber(answer.total)} could not be placed: they
+              name somewhere the gazetteer does not know, or no place at all. They are counted in
+              the total and drawn nowhere — so the map and the tables agree about how many records
+              there are.
+            </p>
+          )}
         </figure>
       )}
     </Card>

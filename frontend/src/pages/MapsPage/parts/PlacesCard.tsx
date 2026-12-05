@@ -19,7 +19,11 @@ export function PlacesCard({ page }: { page: MapsPageData }) {
         data-testid="map-places"
       >
         {!answer ? (
-          <Skeleton active paragraph={{ rows: 6 }} title={false} />
+          // About as tall as a list of places, so the cards and tables under
+          // it (stacked, on a tablet or phone) stay where they are.
+          <div style={{ minHeight: 420 }}>
+            <Skeleton active paragraph={{ rows: 12 }} title={false} />
+          </div>
         ) : (
           <ul className="nx-ov-placelist">
             {[...answer.points]
