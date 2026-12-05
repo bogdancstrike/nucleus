@@ -14,7 +14,7 @@ import { Spin } from "antd";
 
 import { meApi, type CurrentUser } from "@/api/me";
 import { markSignedIn } from "@/auth/keycloak";
-import { useAppearance } from "@/theme/AppearanceProvider";
+import { sharedAppearance, useAppearance } from "@/theme/AppearanceProvider";
 import { signOut } from "./keycloak";
 import { queryKeys } from "@/lib/queryKeys";
 import { STORAGE_KEYS } from "@/config";
@@ -83,14 +83,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // localStorage painted the first frame without a flash. Once identity
   // resolves, the user's durable server-side preference wins — applied before
   // the browser paints, so no frame shows the stale one.
+  //
+  // One exception: the light/dark the sign-in page showed. The reader just
+  // signed in looking at it — and may have flipped it there — so the platform
+  // opens the same way, and that choice is saved as the account's.
+  // `mutate` is reference-stable, so this does not re-run the hydration.
+  const saveAppearance = preferenceMutation.mutate;
   useLayoutEffect(() => {
     if (!query.data || remoteApplied.current) return;
     const remote = query.data.preferences.appearance;
-    lastSaved.current = { theme: remote.theme, density: remote.density };
-    setAppearance(remote.theme);
+    const chosen = sharedAppearance() ?? remote.theme;
+    lastSaved.current = { theme: chosen, density: remote.density };
+    setAppearance(chosen);
+    if (chosen !== remote.theme) {
+      saveAppearance({ appearance: { theme: chosen, density: remote.density } });
+    }
     setDensity(remote.density);
     remoteApplied.current = true;
-  }, [query.data, setAppearance, setDensity]);
+  }, [query.data, setAppearance, setDensity, saveAppearance]);
 
   // Persist later UI changes, but never write the hydration values back.
   //

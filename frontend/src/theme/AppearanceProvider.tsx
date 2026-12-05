@@ -19,6 +19,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -76,6 +77,20 @@ export function shareAppearance(value: Appearance): void {
   }
 }
 
+/**
+ * The appearance the sign-in page last showed, if it showed one — the shared
+ * cookie, whichever side wrote it. `null` when there is none (a browser that
+ * has never signed in here, or a sign-in page on an unrelated domain).
+ */
+export function sharedAppearance(): Appearance | null {
+  try {
+    const match = /(?:^|;\s*)nu_theme=(light|dark|system)(?:;|$)/.exec(document.cookie);
+    return match ? (match[1] as Appearance) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Below this the app is being held, not pointed at (§56). */
 const HANDHELD = `(max-width: ${LAYOUT.breakpoints.mobile - 1}px)`;
 
@@ -86,8 +101,11 @@ function isHandheld(): boolean {
 }
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
-  const [appearance, setAppearanceState] = useState<Appearance>(() =>
-    read(STORAGE_KEYS.appearance, "system", ["light", "dark", "system"] as const),
+  // The sign-in page's choice first: it is the newest word on the matter
+  // (the reader may have flipped it there a moment ago), and the cookie effect
+  // below would otherwise overwrite it with this tab's older value.
+  const [appearance, setAppearanceState] = useState<Appearance>(
+    () => sharedAppearance() ?? read(STORAGE_KEYS.appearance, "system", ["light", "dark", "system"] as const),
   );
   const [density, setDensityState] = useState<Density>(() =>
     read(STORAGE_KEYS.density, "middle", ["compact", "middle", "comfortable"] as const),
@@ -125,7 +143,17 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
   // Whatever set it — the header button, the preferences page, or the profile
   // arriving from the server — the sign-in page should open the same way.
-  useEffect(() => shareAppearance(appearance), [appearance]);
+  // Not on mount: this tab's first value is only a guess until the profile
+  // answers, and writing it would overwrite the sign-in page's choice — or
+  // pin "system" over an account that saved "dark".
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    shareAppearance(appearance);
+  }, [appearance]);
 
   /**
    * The density actually rendered, which on a phone is not always the one the

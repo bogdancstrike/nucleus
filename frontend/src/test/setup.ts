@@ -82,4 +82,9 @@ afterEach(() => {
 // holding for the profile the way a first visit does (`AuthProvider`). The
 // first-visit hold has tests of its own, which clear this.
 beforeEach(() => window.localStorage.setItem("nucleus.density", "middle"));
+// The light/dark the sign-in page shares is a cookie, and jsdom keeps cookies
+// across tests in a file: one test's choice must not decide the next one's.
+beforeEach(() => {
+  document.cookie = "nu_theme=; path=/; max-age=0";
+});
 afterAll(() => server.close());
