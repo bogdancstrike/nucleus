@@ -1,5 +1,5 @@
 import { Button, Popconfirm, Tooltip, Typography } from "antd";
-import { DeleteOutlined, EditOutlined, EyeOutlined, ReloadOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, EyeOutlined, ReloadOutlined, SwapOutlined } from "@ant-design/icons";
 
 import { readableSize } from "@/api/files";
 import {
@@ -42,6 +42,7 @@ export function DocumentRow({
   onReprocess,
   onRename,
   onRemove,
+  onMove,
 }: {
   document: KnowledgeDocument;
   canEdit: boolean;
@@ -50,6 +51,8 @@ export function DocumentRow({
   onReprocess: () => void;
   onRename: () => void;
   onRemove: () => void;
+  /** Absent when there is no other collection to move it to. */
+  onMove?: () => void;
 }) {
   const reading = isReading(document);
   const stage = STAGE_INDEX[document.status] ?? 0;
@@ -127,6 +130,18 @@ export function DocumentRow({
               aria-label={`Rename ${document.file.name}`}
               disabled={!document.file.id}
               onClick={onRename}
+            />
+          </Tooltip>
+        )}
+        {canEdit && onMove && (
+          <Tooltip title="Move to another collection">
+            <Button
+              type="text"
+              shape="circle"
+              icon={<SwapOutlined />}
+              aria-label={`Move ${document.file.name}`}
+              disabled={!document.file.id}
+              onClick={onMove}
             />
           </Tooltip>
         )}

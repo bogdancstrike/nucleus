@@ -8,16 +8,21 @@
  * a cited record opens in place rather than reloading the product.
  */
 
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useContext, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { isAppPath } from "../../lib/appPath";
 
+import { CiteContext } from "./citeContext";
+
 import "@/styles/assistant.css";
 
-const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
+const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)|(\[\d{1,2}\])/g;
 
-export function inline(text: string, onNavigate?: () => void): ReactNode[] {
+/** Draws citation `n`, when the answer is grounded in sources (`CiteContext`). */
+type Cite = ((n: number) => ReactNode) | null | undefined;
+
+export function inline(text: string, onNavigate?: () => void, cite?: Cite): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   let key = 0;
@@ -26,7 +31,8 @@ export function inline(text: string, onNavigate?: () => void): ReactNode[] {
     if (index > last) out.push(text.slice(last, index));
     const token = match[0];
     if (match[1]) out.push(<code key={key++}>{token.slice(1, -1)}</code>);
-    else if (match[2]) out.push(<strong key={key++}>{inline(token.slice(2, -2), onNavigate)}</strong>);
+    else if (match[2]) out.push(<strong key={key++}>{inline(token.slice(2, -2), onNavigate, cite)}</strong>);
+    else if (match[5]) out.push(<Fragment key={key++}>{cite ? cite(Number(token.slice(1, -1))) : token}</Fragment>);
     else if (match[3]) {
       const [, label = "", href = ""] = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token) ?? [];
       if (isAppPath(href)) {
@@ -55,13 +61,13 @@ const cells = (row: string) =>
   row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
 
 export function Markdown({ text, onNavigate }: { text: string; onNavigate?: () => void }) {
+  const cite = useContext(CiteContext);
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
-  let i = 0;
-  let key = 0;
+  let i = 0, key = 0;
   const para: string[] = [];
   const flush = () => {
-    if (para.length) blocks.push(<p key={key++}>{inline(para.join(" "), onNavigate)}</p>);
+    if (para.length) blocks.push(<p key={key++}>{inline(para.join(" "), onNavigate, cite)}</p>);
     para.length = 0;
   };
 
@@ -85,7 +91,7 @@ export function Markdown({ text, onNavigate }: { text: string; onNavigate?: () =
       flush();
       const level = Math.min(4, (heading[1] ?? "#").length + 2);
       const Tag = `h${level}` as "h3" | "h4" | "h5" | "h6";
-      blocks.push(<Tag key={key++}>{inline(heading[2] ?? "", onNavigate)}</Tag>);
+      blocks.push(<Tag key={key++}>{inline(heading[2] ?? "", onNavigate, cite)}</Tag>);
       i += 1;
       continue;
     }
@@ -99,11 +105,11 @@ export function Markdown({ text, onNavigate }: { text: string; onNavigate?: () =
         <div key={key++} className="nx-ai-tablewrap">
           <table className="nx-ai-table">
             <thead>
-              <tr>{head.map((cell, c) => <th key={c}>{inline(cell, onNavigate)}</th>)}</tr>
+              <tr>{head.map((cell, c) => <th key={c}>{inline(cell, onNavigate, cite)}</th>)}</tr>
             </thead>
             <tbody>
               {body.map((row, r) => (
-                <tr key={r}>{row.map((cell, c) => <td key={c}>{inline(cell, onNavigate)}</td>)}</tr>
+                <tr key={r}>{row.map((cell, c) => <td key={c}>{inline(cell, onNavigate, cite)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -122,7 +128,7 @@ export function Markdown({ text, onNavigate }: { text: string; onNavigate?: () =
       blocks.push(
         <List key={key++}>
           {items.map((item, n) => (
-            <li key={n}>{inline(item, onNavigate)}</li>
+            <li key={n}>{inline(item, onNavigate, cite)}</li>
           ))}
         </List>,
       );

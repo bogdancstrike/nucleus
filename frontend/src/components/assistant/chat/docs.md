@@ -6,7 +6,7 @@ The parts of a conversation: its data hook (`useAssistantChat`), the empty threa
 
 | File | What it is |
 | --- | --- |
-| `ContextMeter.tsx` | How full the conversation's context is, against the reader's budget, with Compact now |
+| `ContextMeter.tsx` | How full this conversation's context is — what is sent to the model each turn, against the reader's budget — and a way to compact it now |
 | `EmptyThread.tsx` | A conversation with nothing in it yet: what to ask, by mode |
 | `LiveAnswer.tsx` | The answer being written: the question, the tools it is using, the text so far |
 | `MessageBubble.tsx` | Exports `MessageBubble`. |
@@ -18,8 +18,8 @@ The parts of a conversation: its data hook (`useAssistantChat`), the empty threa
 
 ## Entry points and exports
 
-- `EmptyThread.tsx` — `EmptyThread`
 - `ContextMeter.tsx` — `ContextMeter`
+- `EmptyThread.tsx` — `EmptyThread`
 - `LiveAnswer.tsx` — `LiveAnswer`
 - `MessageBubble.tsx` — `MessageBubble`
 - `useAssistantChat.ts` — `useAssistantChat`

@@ -68,6 +68,8 @@ test("create a collection, upload a PDF, a DOCX and Markdown, and watch them be 
 test("ask a question and open a citation at its page", async ({ page }) => {
   test.setTimeout(120_000);
   await openCollection(page);
+  // A collection opens on its documents; asking is the other tab.
+  await page.getByTestId("collection-tabs").getByText("Ask").click();
   await page.getByTestId("ask-input").fill("How often is every vehicle inspected?");
   await page.getByTestId("ask-send").click();
   const answer = page.getByTestId("answer").last();

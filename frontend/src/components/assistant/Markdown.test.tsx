@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "@/test/render";
 
+import { CiteContext } from "./citeContext";
 import { inline, Markdown } from "./Markdown";
 
 const TEXT = [
@@ -57,5 +58,19 @@ describe("Markdown links that leave the origin", () => {
     renderWithProviders(<Markdown text={"[a](//evil.example/x) and [b](/\\evil.example)"} />);
     expect(screen.queryAllByRole("link")).toHaveLength(0);
     expect(screen.getByText(/a and b/)).toBeInTheDocument();
+  });
+
+  it("draws [n] citations through CiteContext, and leaves them as text without one", () => {
+    const { unmount } = renderWithProviders(
+      <CiteContext.Provider value={(n) => <button type="button">source {n}</button>}>
+        <Markdown text={"Hotels cost **180 EUR [1]** a night [2]. See [the policy](/docs)."} />
+      </CiteContext.Provider>,
+    );
+    expect(screen.getByRole("button", { name: "source 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "source 2" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "the policy" })).toBeInTheDocument();
+    unmount();
+    renderWithProviders(<Markdown text="A claim [3]." />);
+    expect(screen.getByText("A claim [3].")).toBeInTheDocument();
   });
 });

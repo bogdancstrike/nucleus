@@ -87,6 +87,12 @@ export const startTours: Record<string, TourStop[]> = {
         "Every answer is written only from the documents in the collection, and every claim carries a numbered citation. A question the documents do not answer gets that answer, not a guess.",
     },
     {
+      target: "library-overview",
+      title: "Every collection, and what needs a look",
+      description:
+        "Each card says how many of its files are ready to ask, still being read, or failed. Press the failures to open the collection on just those, with the reason each one failed.",
+    },
+    {
       target: "collection-list",
       title: "A collection is an audience",
       description:
@@ -94,9 +100,9 @@ export const startTours: Record<string, TourStop[]> = {
     },
     {
       target: "collection-tabs",
-      title: "Ask, or look after the files",
+      title: "Look after the files, or ask",
       description:
-        "Documents are read in the background: converted with their page numbers kept, split into passages and indexed. Each file shows where its reading stands, and why if it failed.",
+        "Documents are read in the background: converted with their page numbers kept, split into passages and indexed. Each file shows where its reading stands, and why if it failed; rename it, move it to another collection or read it again.",
     },
     {
       target: "ask-input",

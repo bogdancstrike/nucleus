@@ -99,6 +99,11 @@ export interface Citation {
 export interface Answer {
   id: string;
   collection_id: string;
+  /**
+   * Every collection the answer drew on, when it was asked of several. A server
+   * that answers from one collection only leaves it out.
+   */
+  collection_ids?: string[];
   thread_id: string;
   question: string;
   answer: string;
@@ -155,7 +160,11 @@ export const knowledgeApi = {
   removeDocument: (id: string, documentId: string) =>
     api.delete<{ id: string; removed: boolean }>(`${base}/collections/${id}/documents/${documentId}`),
 
-  ask: (input: { collection_id: string; question: string; thread_id?: string | null }) =>
+  /**
+   * `collection_id` owns the conversation; `collection_ids`, when given, is the
+   * full scope to answer from (it includes `collection_id`).
+   */
+  ask: (input: { collection_id: string; collection_ids?: string[]; question: string; thread_id?: string | null }) =>
     api.post<Answer>(`${base}/ask`, input),
   history: (id: string, threadId?: string | null, signal?: AbortSignal) =>
     api.get<{ items: Answer[]; threads: ThreadSummary[] }>(`${base}/collections/${id}/history`, {

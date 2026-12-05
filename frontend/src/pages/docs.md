@@ -10,10 +10,10 @@ One folder (or file) per route. A page folder holds `index.tsx`, a `use…Page` 
 
 ## Folders
 
-- [`src/pages/AssistantPage`](AssistantPage/docs.md) — The assistant page
 - [`src/pages/ActivityPage`](ActivityPage/docs.md) — ActivityPage
 - [`src/pages/AnalyticsPage`](AnalyticsPage/docs.md) — AnalyticsPage
 - [`src/pages/AnnouncementsPage`](AnnouncementsPage/docs.md) — AnnouncementsPage
+- [`src/pages/AssistantPage`](AssistantPage/docs.md) — AssistantPage
 - [`src/pages/AuditExplorerPage`](AuditExplorerPage/docs.md) — AuditExplorerPage
 - [`src/pages/CalendarPage`](CalendarPage/docs.md) — CalendarPage
 - [`src/pages/ChartBuilderPage`](ChartBuilderPage/docs.md) — ChartBuilderPage
@@ -59,7 +59,7 @@ One folder (or file) per route. A page folder holds `index.tsx`, a `use…Page` 
 
 ## Tests
 
-`ActivityPage.test.tsx`, `AnalyticsPage.test.tsx`, `AnnouncementsPage.test.tsx`, `AuditExplorerPage.test.tsx`, `CalendarPage.agenda.test.tsx`, `CalendarPage.more.test.tsx`, `CalendarPage.test.tsx`, `ChartBuilderPage.test.tsx`, `ChatPage.test.tsx`, `ComparePage.test.tsx`, `DashboardPage.test.tsx`, `DashboardsPage.more.test.tsx`, `DashboardsPage.test.tsx`, `DataExplorerPage.more.test.tsx`, `DataExplorerPage.test.tsx`, `DetailStates.test.tsx`, `DevelopersPage.test.tsx`, `DocsPage.test.tsx`, `DocumentsPage.collectionUploadsFiles.test.tsx`, `DocumentsPage.test.tsx`, `EntityPages.test.tsx`, `ExportsPage.askingOne.test.tsx`, `ExportsPage.file.test.tsx`, `ExportsPage.test.tsx`, `FavoritesPage.forgettingTrail.test.tsx`, `FavoritesPage.test.tsx`, `FilesPage.actingSeveralFiles.test.tsx`, `FilesPage.more.test.tsx`, `FilesPage.test.tsx`, `FindPages.cov.dataCatalogue.test.tsx`, `FindPages.cov.relationshipExplorer.test.tsx`, `FindPages.cov.test.tsx`, `HomePage.test.tsx`, `ImportPage.mappingColumns.test.tsx`, `ImportPage.running.test.tsx`, `ImportPage.test.tsx`, `InsightsPage.test.tsx`, `KanbanPage.kanbanBoard.test.tsx`, `KanbanPage.more.test.tsx`, `KanbanPage.test.tsx`, `MailPage.more.test.tsx`, `MailPage.readingConversation.test.tsx`, `MailPage.test.tsx`, `MapsPage.test.tsx`, `NotificationsPage.guessingReadState.test.tsx`, `NotificationsPage.test.tsx`, `OnboardingPage.test.tsx`, `PreferencesPage.test.tsx`, `ProfilePage.colleaguesPage.test.tsx`, `ProfilePage.test.tsx`, `ReportPages.reportBuilderDocument.test.tsx`, `ReportPages.test.tsx`, `ReportsPage.more.test.tsx`, `RolesPage.test.tsx`, `SecurityPage.signHistory.test.tsx`, `SecurityPage.test.tsx`, `SystemPage.test.tsx`, `UserDetailPage.more.test.tsx`, `UserPages.test.tsx`, `WorkflowCanvasPage.test.tsx`, `WorkflowsPage.test.tsx`.
+`ActivityPage.test.tsx`, `AnalyticsPage.test.tsx`, `AnnouncementsPage.test.tsx`, `AuditExplorerPage.test.tsx`, `CalendarPage.agenda.test.tsx`, `CalendarPage.more.test.tsx`, `CalendarPage.test.tsx`, `ChartBuilderPage.test.tsx`, `ChatPage.test.tsx`, `ComparePage.test.tsx`, `DashboardPage.test.tsx`, `DashboardsPage.more.test.tsx`, `DashboardsPage.test.tsx`, `DataExplorerPage.more.test.tsx`, `DataExplorerPage.test.tsx`, `DetailStates.test.tsx`, `DevelopersPage.test.tsx`, `DocsPage.test.tsx`, `DocumentsPage.collectionUploadsFiles.test.tsx`, `DocumentsPage.library.test.tsx`, `DocumentsPage.test.tsx`, `EntityPages.test.tsx`, `ExportsPage.askingOne.test.tsx`, `ExportsPage.file.test.tsx`, `ExportsPage.test.tsx`, `FavoritesPage.forgettingTrail.test.tsx`, `FavoritesPage.test.tsx`, `FilesPage.actingSeveralFiles.test.tsx`, `FilesPage.more.test.tsx`, `FilesPage.test.tsx`, `FindPages.cov.dataCatalogue.test.tsx`, `FindPages.cov.relationshipExplorer.test.tsx`, `FindPages.cov.test.tsx`, `HomePage.test.tsx`, `ImportPage.mappingColumns.test.tsx`, `ImportPage.running.test.tsx`, `ImportPage.test.tsx`, `InsightsPage.test.tsx`, `KanbanPage.kanbanBoard.test.tsx`, `KanbanPage.more.test.tsx`, `KanbanPage.test.tsx`, `MailPage.more.test.tsx`, `MailPage.readingConversation.test.tsx`, `MailPage.test.tsx`, `MapsPage.test.tsx`, `NotificationsPage.guessingReadState.test.tsx`, `NotificationsPage.test.tsx`, `OnboardingPage.test.tsx`, `PreferencesPage.test.tsx`, `ProfilePage.colleaguesPage.test.tsx`, `ProfilePage.test.tsx`, `ReportPages.reportBuilderDocument.test.tsx`, `ReportPages.test.tsx`, `ReportsPage.more.test.tsx`, `RolesPage.test.tsx`, `SecurityPage.signHistory.test.tsx`, `SecurityPage.test.tsx`, `SystemPage.test.tsx`, `UserDetailPage.more.test.tsx`, `UserPages.test.tsx`, `WorkflowCanvasPage.test.tsx`, `WorkflowsPage.test.tsx`.
 
 ## Entry points and exports
 
@@ -67,7 +67,7 @@ One folder (or file) per route. A page folder holds `index.tsx`, a `use…Page` 
 
 ## Neighbours
 
-Uses: [`src/api`](../api/docs.md), [`src/app`](../app/docs.md), [`src/auth`](../auth/docs.md), [`src/commands`](../commands/docs.md), [`src/components`](../components/docs.md), [`src/components/assistant`](../components/assistant/docs.md), [`src/components/developers`](../components/developers/docs.md), [`src/components/icons`](../components/icons/docs.md), [`src/hooks`](../hooks/docs.md), [`src/lib`](../lib/docs.md), [`src/styles`](../styles/docs.md).
+Uses: [`src/api`](../api/docs.md), [`src/auth`](../auth/docs.md), [`src/commands`](../commands/docs.md), [`src/components`](../components/docs.md), [`src/components/developers`](../components/developers/docs.md), [`src/lib`](../lib/docs.md), [`src/styles`](../styles/docs.md).
 
 Used by: [`src/app/routes`](../app/routes/docs.md).
 

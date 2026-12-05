@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "react-router-dom";
 import { App as AntApp, Grid } from "antd";
 
 import { filesApi } from "@/api/files";
@@ -18,6 +17,8 @@ import { usePageCommands } from "@/commands/CommandContext";
 import { useUrlOverlay } from "@/hooks/useUrlOverlay";
 import { STALE, queryKeys } from "@/lib/queryKeys";
 
+import { useCollectionAddress } from "./useCollectionAddress";
+
 /** The page's state, queries and actions. */
 export function useDocumentsPage() {
   const { message } = AntApp.useApp();
@@ -25,15 +26,13 @@ export function useDocumentsPage() {
   const queryClient = useQueryClient();
   const screens = Grid.useBreakpoint();
   const phone = !screens.md;
-  const [params, setParams] = useSearchParams();
+  const address = useCollectionAddress();
+  const { selectedId, threadId, tab, also, select, setTab } = address;
   const [term, setTerm] = useState("");
   const [modal, setModal] = useState<"create" | "edit" | null>(null);
   const passage = useUrlOverlay("passage");
   const docPreview = useUrlOverlay("doc");
 
-  const selectedId = params.get("collection");
-  const threadId = params.get("thread");
-  const tab = params.get("tab") === "documents" ? "documents" : "ask";
 
   const list = useQuery({
     queryKey: queryKeys.knowledgeCollections(),
@@ -45,7 +44,8 @@ export function useDocumentsPage() {
   });
 
   const collections = useMemo(() => list.data?.items ?? [], [list.data]);
-  const activeId = selectedId ?? collections[0]?.id ?? null;
+  // No collection in the address is the library overview, not the first one.
+  const activeId = selectedId;
 
   const detail = useQuery({
     queryKey: queryKeys.knowledgeCollection(activeId),
@@ -82,7 +82,7 @@ export function useDocumentsPage() {
       setModal(null);
       void queryClient.invalidateQueries({ queryKey: queryKeys.knowledgeCollections() });
       queryClient.setQueryData(queryKeys.knowledgeCollection(saved.id), saved);
-      if (modal === "create") select(saved.id, "documents");
+      if (modal === "create") select(saved.id);
     },
     onError: (error: Error) => message.error(error.message),
   });
@@ -91,35 +91,12 @@ export function useDocumentsPage() {
     onSuccess: () => {
       message.success("Collection removed — its files stay in Files");
       void queryClient.invalidateQueries({ queryKey: queryKeys.knowledgeCollections() });
-      const next = new URLSearchParams(params);
-      next.delete("collection");
-      next.delete("thread");
-      setParams(next, { replace: true });
+      select(null);
     },
     onError: (error: Error) => message.error(error.message),
   });
 
-  function select(id: string, nextTab?: "ask" | "documents") {
-    const next = new URLSearchParams(params);
-    next.set("collection", id);
-    next.delete("thread");
-    if (nextTab) next.set("tab", nextTab);
-    else next.delete("tab");
-    setParams(next);
-  }
-  function setTab(value: "ask" | "documents") {
-    const next = new URLSearchParams(params);
-    if (value === "ask") next.delete("tab");
-    else next.set("tab", value);
-    setParams(next, { replace: true });
-  }
-  function setThread(id: string | null) {
-    const next = new URLSearchParams(params);
-    if (activeId) next.set("collection", activeId);
-    if (id) next.set("thread", id);
-    else next.delete("thread");
-    setParams(next);
-  }
+  const setThread = (id: string | null) => address.setThread(id, activeId);
 
   // The citation being previewed: the one just clicked, or — after a reload
   // or from a pasted link — asked for by the passage id in the address.
@@ -206,6 +183,8 @@ export function useDocumentsPage() {
     select,
     setTab,
     setThread,
+    also,
+    setAlso: address.setAlso,
     cited,
     previewFile,
     openCitation,

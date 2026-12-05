@@ -33,7 +33,7 @@ Document collections (§44): the ask panel with cited answers, the documents pan
 
 ## Neighbours
 
-Uses: [`src/api`](../../api/docs.md), [`src/components`](../docs.md), [`src/components/icons`](../icons/docs.md), [`src/styles`](../../styles/docs.md).
+Uses: [`src/api`](../../api/docs.md), [`src/components`](../docs.md), [`src/components/icons`](../icons/docs.md), [`src/framework`](../../framework/docs.md), [`src/lib`](../../lib/docs.md), [`src/styles`](../../styles/docs.md).
 
 Used by: [`src/components/files`](../files/docs.md), [`src/components/insights`](../insights/docs.md), [`src/pages/DocumentsPage`](../../pages/DocumentsPage/docs.md), [`src/pages/DocumentsPage/parts`](../../pages/DocumentsPage/parts/docs.md).
 

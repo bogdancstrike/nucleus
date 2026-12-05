@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Input, Typography } from "antd";
 
-import type { Citation, CollectionDetail } from "@/api/knowledge";
+import type { Citation, Collection, CollectionDetail } from "@/api/knowledge";
 import { KnIcon } from "@/components/icons/KnIcon";
 
 import { AnswerTurn } from "./ask/AnswerTurn";
+import { ScopePicker } from "./ask/ScopePicker";
 import { ThreadBar } from "./ask/ThreadBar";
 import { useAsk } from "./ask/useAsk";
 import { Welcome } from "./ask/Welcome";
@@ -15,26 +16,35 @@ const { Text } = Typography;
  * The conversation with one collection (§44): a question, an answer whose
  * every claim carries a numbered citation, and the sources listed beneath it.
  * A citation — the superscript in the text or the card below — opens the file
- * at the cited page with the passage marked.
+ * at the cited page with the passage marked. Other collections can be added
+ * to the question's scope; the conversation stays this collection's.
  */
 export function AskPanel({
   collection,
   threadId,
   onThread,
   onCite,
+  others = [],
+  also = [],
+  onAlso,
 }: {
   collection: CollectionDetail;
   threadId: string | null;
   onThread: (threadId: string | null) => void;
   onCite: (citation: Citation) => void;
+  /** Every collection the reader can see, to offer as extra scope. */
+  others?: Collection[];
+  also?: string[];
+  onAlso?: (ids: string[]) => void;
 }) {
   const [draft, setDraft] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
-  const { turns, threads, suggestions, ready, pending, failure, ask, forget, submit } = useAsk(
+  const { turns, threads, suggestions, ready, pending, failure, ask, forget, submit, narrowed } = useAsk(
     collection,
     threadId,
     onThread,
     () => setDraft(""),
+    also,
   );
 
   useEffect(() => {
@@ -56,7 +66,12 @@ export function AskPanel({
         )}
 
         {turns.map((turn) => (
-          <AnswerTurn key={turn.id} turn={turn} onCite={onCite} />
+          <AnswerTurn
+            key={turn.id}
+            turn={turn}
+            onCite={onCite}
+            narrowedTo={narrowed(turn) ? collection.name : undefined}
+          />
         ))}
 
         {pending && (
@@ -87,6 +102,9 @@ export function AskPanel({
         <div ref={bottom} />
       </div>
 
+      {onAlso && ready && (
+        <ScopePicker current={collection} others={others} value={also} onChange={onAlso} />
+      )}
       <form
         className="nx-kn-composer"
         onSubmit={(event) => {

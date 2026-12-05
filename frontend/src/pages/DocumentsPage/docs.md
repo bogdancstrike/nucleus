@@ -8,6 +8,7 @@ Collections of documents to ask (§44): `useDocumentsPage` reads and derives, `m
 | --- | --- |
 | `index.tsx` | Default export `DocumentsPage`. |
 | `model.tsx` | The knowledge page's helpers |
+| `useCollectionAddress.ts` | Where the documents page is, kept in the address so Back and a pasted link both land in the same place: which collection (none means the library overview), which tab (its documents by default, or asking it), which… |
 | `useDocumentsPage.tsx` | What the page reads, what it keeps in the address, and what it derives |
 
 ## Folders
@@ -18,6 +19,7 @@ Collections of documents to ask (§44): `useDocumentsPage` reads and derives, `m
 
 - `index.tsx` — the folder's import: `default (DocumentsPage)`
 - `model.tsx` — `SCOPE_LABEL`
+- `useCollectionAddress.ts` — `useCollectionAddress`
 - `useDocumentsPage.tsx` — `useDocumentsPage`
 
 ## Neighbours

@@ -12,8 +12,8 @@ One module per backend area: the request and response types and a small object o
 | `announcements.ts` | Announcements — the platform talking to the people using it (§17, §34) |
 | `apiClients.ts` | API clients and their credentials (§25) |
 | `approvals.ts` | The approvals inbox (Time & decisions) |
-| `assistantHarness.ts` | The assistant harness (§41): context use, compact now, the `assistant` settings section and its defaults |
 | `assistant.ts` | The AI assistant (§41–46): conversations, a streamed turn, described filters, the daily brief and page help |
+| `assistantHarness.ts` | The assistant as a small harness (§41): how full a conversation's context is, compacting it now, and the reader's assistant settings (kept in the `assistant` preference section, saved through `/api/me`) |
 | `audit.ts` | How a field moved |
 | `automations.ts` | Automations — condition → action, on the same tree the search builds (§49) |
 | `bulk.ts` | One change over many records (§43, §75) |
@@ -42,7 +42,7 @@ One module per backend area: the request and response types and a small object o
 | `logs.ts` | The system log (§22) |
 | `mail.ts` | The mailbox (§14–§16) |
 | `maps.ts` | Records on a map (§44, §61) |
-| `me.ts` | How loudly the platform may interrupt (§17, §40) |
+| `me.ts` | How the assistant answers (§41) — the harness settings |
 | `meta.ts` | The metadata endpoints, typed |
 | `notifications.ts` | The categories the *type system* knows |
 | `onboarding.ts` | Onboarding (§38): the checklist per role and sample data per area |
@@ -79,12 +79,12 @@ One module per backend area: the request and response types and a small object o
 
 - `activity.ts` — `activityApi`
 - `aiWidgets.ts` — `aiWidgetsApi`
-- `assistantHarness.ts` — `harnessApi`, `contextUsed`, `ASSISTANT_DEFAULTS`, `STYLE_LABELS`
 - `analysis.ts` — `analysisApi`, `panelFor`
 - `announcements.ts` — `announcementsApi`
 - `apiClients.ts` — `apiClientsApi`
 - `approvals.ts` — `approvalsApi`, `age`
 - `assistant.ts` — `assistantApi`, `parseEvents`, `streamTurn`
+- `assistantHarness.ts` — `contextUsed`, `ASSISTANT_DEFAULTS`, `STYLE_LABELS`, `harnessApi`
 - `audit.ts` — `auditApi`
 - `automations.ts` — `automationsApi`
 - `bulk.ts` — `bulkApi`
@@ -117,13 +117,12 @@ One module per backend area: the request and response types and a small object o
 - `meta.ts` — `metaApi`, `healthApi`
 - `notifications.ts` — `NOTIFICATION_CATEGORIES`, `NOTIFICATION_SEVERITIES`, `notificationsApi`
 - `onboarding.ts` — `onboardingApi`
-- `organizations.ts` — `organizationsApi`
 - …and the remaining files' default exports, one per file.
 
 ## Neighbours
 
 Uses: [`src`](../docs.md), [`src/components/explorer`](../components/explorer/docs.md).
 
-Used by: [`src`](../docs.md), [`src/app`](../app/docs.md), [`src/app/shell`](../app/shell/docs.md), [`src/auth`](../auth/docs.md), [`src/components`](../components/docs.md), [`src/components/CommandPalette`](../components/CommandPalette/docs.md), [`src/components/ProblemPage`](../components/ProblemPage/docs.md), [`src/components/analysis`](../components/analysis/docs.md), [`src/components/announcements`](../components/announcements/docs.md), [`src/components/assistant`](../components/assistant/docs.md), [`src/components/assistant/chat`](../components/assistant/chat/docs.md), [`src/components/audit`](../components/audit/docs.md), [`src/components/automations`](../components/automations/docs.md), [`src/components/automations/ActionListEditor`](../components/automations/ActionListEditor/docs.md), and 154 more.
+Used by: [`src`](../docs.md), [`src/app`](../app/docs.md), [`src/app/shell`](../app/shell/docs.md), [`src/auth`](../auth/docs.md), [`src/components`](../components/docs.md), [`src/components/CommandPalette`](../components/CommandPalette/docs.md), [`src/components/ProblemPage`](../components/ProblemPage/docs.md), [`src/components/analysis`](../components/analysis/docs.md), [`src/components/announcements`](../components/announcements/docs.md), [`src/components/assistant`](../components/assistant/docs.md), [`src/components/assistant/chat`](../components/assistant/chat/docs.md), [`src/components/audit`](../components/audit/docs.md), [`src/components/automations`](../components/automations/docs.md), [`src/components/automations/ActionListEditor`](../components/automations/ActionListEditor/docs.md), and 155 more.
 
 Part of [`src`](../docs.md).

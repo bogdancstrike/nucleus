@@ -7,11 +7,18 @@ import { knowledgeApi, type CollectionDetail, type KnowledgeDocument } from "@/a
 
 import { useRefreshCollection } from "./uploads";
 
-/** What can be done to a document already in the collection: read it again, remove it, rename its file. */
+/**
+ * What can be done to a document already in the collection: read it again,
+ * remove it, rename its file, or move it to another collection.
+ *
+ * A move is the file added to the other collection and then taken out of this
+ * one — the endpoints there are — so the document is read again over there.
+ */
 export function useDocumentActions(collection: CollectionDetail) {
   const { message } = AntApp.useApp();
   const refresh = useRefreshCollection(collection.id);
   const [renaming, setRenaming] = useState<KnowledgeDocument | null>(null);
+  const [moving, setMoving] = useState<KnowledgeDocument | null>(null);
   const reprocess = useMutation({
     mutationFn: (document: KnowledgeDocument) => knowledgeApi.reprocess(collection.id, document.id),
     onSuccess: () => {
@@ -39,5 +46,18 @@ export function useDocumentActions(collection: CollectionDetail) {
     },
     onError: (error: Error) => message.error(error.message),
   });
-  return { reprocess, remove, rename, renaming, setRenaming };
+  const move = useMutation({
+    mutationFn: async ({ document, to }: { document: KnowledgeDocument; to: { id: string; name: string } }) => {
+      await knowledgeApi.addDocuments(to.id, [document.file.id!]);
+      await knowledgeApi.removeDocument(collection.id, document.id);
+      return to;
+    },
+    onSuccess: (to) => {
+      message.success(`Moved to ${to.name} — it is being read there`);
+      setMoving(null);
+      refresh();
+    },
+    onError: (error: Error) => message.error(error.message),
+  });
+  return { reprocess, remove, rename, renaming, setRenaming, move, moving, setMoving };
 }

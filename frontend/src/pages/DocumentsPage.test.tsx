@@ -36,14 +36,20 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("DocumentsPage", () => {
-  it("lists the collections and opens the first one on its conversation", async () => {
+  it("opens on the library: what the page is for and every collection, then a collection's documents", async () => {
     vi.spyOn(Grid, "useBreakpoint").mockReturnValue({ md: true, lg: true, xl: true });
     render();
-    expect(await screen.findByTestId("collection-title")).toHaveTextContent("Company policies");
-    const rows = await screen.findAllByTestId("collection-row");
-    expect(rows).toHaveLength(2);
+    const library = await screen.findByTestId("library-overview");
+    expect(within(library).getByText("Ask in plain words")).toBeInTheDocument();
+    expect(await within(library).findAllByTestId("library-card")).toHaveLength(2);
+    expect(await screen.findAllByTestId("collection-row")).toHaveLength(2);
     expect(screen.getByText(/2 collections · 3 documents · 3 pages read/)).toBeInTheDocument();
-    expect(screen.getByTestId("ask-panel")).toBeInTheDocument();
+
+    await userEvent.click(within(library).getByText("Company policies"));
+    expect(await screen.findByTestId("collection-title")).toHaveTextContent("Company policies");
+    expect(await screen.findByTestId("documents-panel")).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("collection-back"));
+    expect(await screen.findByTestId("library-overview")).toBeInTheDocument();
   });
 
   it("filters the collection list by name", async () => {
@@ -59,14 +65,14 @@ describe("DocumentsPage", () => {
 
   it("picks a collection from a menu on a phone", async () => {
     render();
-    expect(await screen.findByTestId("collection-title")).toHaveTextContent("Company policies");
+    expect(await screen.findByTestId("library-overview")).toBeInTheDocument();
     fireEvent.mouseDown(within(screen.getByTestId("collection-picker")).getByRole("combobox"));
     await userEvent.click(await screen.findByTitle("Support knowledge base"));
     await waitFor(() => expect(screen.getByTestId("collection-title")).toHaveTextContent("Support knowledge base"));
   });
 
   it("shows a seeded conversation with numbered citations and opens the cited passage", async () => {
-    render("/ai/documents?collection=kc-1&thread=kt-1");
+    render("/ai/documents?collection=kc-1&tab=ask&thread=kt-1");
     const answer = await screen.findByTestId("answer");
     expect(within(answer).getByText("180 EUR")).toBeInTheDocument();
     expect(within(answer).getAllByTestId("answer-cite")).toHaveLength(2);
@@ -97,7 +103,7 @@ describe("DocumentsPage", () => {
   });
 
   it("asks a question and adds the answer to a new conversation", async () => {
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     expect(await screen.findByText("Ask anything about Company policies")).toBeInTheDocument();
     expect(await screen.findByText("What do the documents say about remote work?")).toBeInTheDocument();
     await userEvent.type(screen.getByTestId("ask-input"), "What about hotels?");
@@ -108,14 +114,14 @@ describe("DocumentsPage", () => {
   });
 
   it("asks a suggested question with one press", async () => {
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     await userEvent.click(await screen.findByText("What do the documents say about remote work?"));
     expect((await screen.findAllByTestId("answer")).at(-1)).toHaveTextContent("remote work");
   });
 
   it("says plainly when the model is unavailable, and keeps the question to retry", async () => {
     knowledgeFlags.askStatus = 503;
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     await userEvent.type(await screen.findByTestId("ask-input"), "Is anyone there?");
     await userEvent.click(screen.getByTestId("ask-send"));
     const failure = await screen.findByTestId("ask-failure");
@@ -127,7 +133,7 @@ describe("DocumentsPage", () => {
   });
 
   it("switches conversations, starts a new one and forgets one", async () => {
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     await userEvent.click(await screen.findByTestId("ask-threads"));
     await userEvent.click(await screen.findByText("How much can I spend on a hotel?"));
     expect(await screen.findByTestId("answer")).toBeInTheDocument();
@@ -198,7 +204,7 @@ describe("DocumentsPage", () => {
   });
 
   it("edits a collection's audience to chosen people", async () => {
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     await userEvent.click(await screen.findByTestId("collection-edit"));
     const modal = await screen.findByRole("dialog");
     await userEvent.click(within(modal).getByText("People I choose"));
@@ -208,7 +214,7 @@ describe("DocumentsPage", () => {
   });
 
   it("removes a collection", async () => {
-    render("/ai/documents?collection=kc-1");
+    render("/ai/documents?collection=kc-1&tab=ask");
     await screen.findByTestId("collection-title");
     await userEvent.click(screen.getByRole("button", { name: "Remove collection" }));
     await userEvent.click(await screen.findByRole("button", { name: "Remove" }));
@@ -216,7 +222,7 @@ describe("DocumentsPage", () => {
   });
 
   it("offers nothing to ask a collection with no documents, and no edit to a reader", async () => {
-    render("/ai/documents?collection=kc-2");
+    render("/ai/documents?collection=kc-2&tab=ask");
     expect(await screen.findByText("Nothing to ask yet")).toBeInTheDocument();
     expect(screen.queryByTestId("collection-edit")).not.toBeInTheDocument();
     expect(screen.getByTestId("ask-input")).toBeDisabled();

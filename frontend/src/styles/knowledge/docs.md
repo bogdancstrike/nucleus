@@ -9,3 +9,4 @@ The parts of `src/styles/knowledge.css` (the collection list, documents, asking,
 | `asking.css` | Asking. |
 | `cited-page.css` | The cited page. |
 | `collection-list.css` | The collection list. |
+| `library.css` | The library overview, the collection page's way back, status filter, move dialog, scope picker and source cards. |
