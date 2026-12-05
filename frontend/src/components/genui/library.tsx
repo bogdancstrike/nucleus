@@ -13,7 +13,6 @@
  * *is* the component's signature; the prompt (`prompt.ts`, generated from this file) is
  * what the model is told, and `prompt.test.ts` keeps it in step.
  */
-import type { ReactNode } from "react";
 import { createLibrary, defineComponent, tagSchemaId, useTriggerAction } from "@openuidev/react-lang";
 import { z } from "zod/v4";
 
