@@ -1,7 +1,7 @@
 /** What the page reads, what it keeps in the address, and what it derives. */
 
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Grid } from "antd";
 import {
   AreaChartOutlined,
@@ -32,9 +32,14 @@ export function useDashboardPage() {
   // sent to a colleague and arrive showing the same thing (§69).
   const period = params.get("period") ?? "last_30_days";
 
-  const { data, isLoading, isError, error, refetch, dataUpdatedAt, isFetching } = useQuery({
+  // A new period is a new query; without the previous one held, its first
+  // load swapped every tile and chart for a skeleton and back — which reads as
+  // the page reloading. The last period stays on screen, dimmed, until the
+  // next one arrives.
+  const { data, isLoading, isError, error, refetch, dataUpdatedAt, isFetching, isPlaceholderData } = useQuery({
     queryKey: queryKeys.dashboard(period),
     queryFn: ({ signal }) => dashboardApi.summary({ period }, signal),
+    placeholderData: keepPreviousData,
   });
 
   const panels = useMemo(() => {
@@ -132,6 +137,7 @@ export function useDashboardPage() {
     refetch,
     dataUpdatedAt,
     isFetching,
+    switching: isPlaceholderData,
     kpiRef,
     kpiColumns,
     chartRef,

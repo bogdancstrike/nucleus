@@ -1,11 +1,13 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
 import DashboardPage from "@/pages/DashboardPage";
 import { PageHeader } from "@/components/PageHeader";
 import { dashboardSummary } from "@/test/handlers";
 import { renderWithProviders } from "@/test/render";
+import { server } from "@/test/server";
 import { Route, Routes } from "react-router-dom";
 
 describe("the dashboard", () => {
@@ -56,7 +58,36 @@ describe("the dashboard", () => {
     await user.click(await screen.findByRole("combobox", { name: "Dashboard period" }));
     await user.click(await screen.findByText("Last 7 days"));
     // MemoryRouter keeps the search in its own history; the control reflects it.
-    expect(await screen.findByText("Last 7 days")).toBeInTheDocument();
+    // (The picker now stays mounted across the switch, so its closed list
+    // still holds an option of the same name — read the selection itself.)
+    await waitFor(() =>
+      expect(document.querySelector(".ant-select-selection-item")).toHaveTextContent("Last 7 days"),
+    );
+  });
+
+  it("keeps the last period on screen while a new one loads, rather than flashing skeletons", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<DashboardPage />, { route: "/?period=last_30_days" });
+    const body = await screen.findByTestId("dashboard-body");
+    const firstKpi = dashboardSummary.kpis[0]!.label;
+    expect(await within(body).findByText(firstKpi)).toBeInTheDocument();
+
+    // The next period answers slowly, as a cold query does the first time.
+    server.use(
+      http.get("/platform/dashboard/summary", async () => {
+        await delay(400);
+        return HttpResponse.json(dashboardSummary);
+      }),
+    );
+    await user.click(screen.getByRole("combobox", { name: "Dashboard period" }));
+    await user.click(await screen.findByText("Last 7 days"));
+
+    // Mid-flight: the tiles are still there (dimmed and busy), no skeletons.
+    expect(body).toHaveAttribute("aria-busy", "true");
+    expect(within(body).getByText(firstKpi)).toBeInTheDocument();
+    expect(body.querySelector(".ant-skeleton")).toBeNull();
+    // And it settles on the new period.
+    await waitFor(() => expect(body).not.toHaveAttribute("aria-busy"));
   });
 
   it("lets a chart be read as a table", async () => {

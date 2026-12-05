@@ -9,7 +9,7 @@ import { useDashboardPage } from "./useDashboardPage";
 
 export default function DashboardPage() {
   const page = useDashboardPage();
-  const { isError, error, refetch } = page;
+  const { isError, error, refetch, switching } = page;
 
   return (
     <>
@@ -27,13 +27,15 @@ export default function DashboardPage() {
         />
       )}
 
-      <AlertStrip page={page} />
+      <div className={switching ? "nx-ov-switching" : undefined} aria-busy={switching || undefined} data-testid="dashboard-body">
+        <AlertStrip page={page} />
 
-      <KpiGrid page={page} />
+        <KpiGrid page={page} />
 
-      <ChartGrid page={page} />
+        <ChartGrid page={page} />
 
-      <QuietPanels page={page} />
+        <QuietPanels page={page} />
+      </div>
     </>
   );
 }

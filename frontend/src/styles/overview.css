@@ -591,6 +591,16 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Page tour popover
    ═══════════════════════════════════════════════════════════════════════ */
+/* The tour is positioned from `getBoundingClientRect` — screen pixels — but
+   it lives inside `html`, which the density and text-size preferences zoom.
+   Undone here, so the spotlight cut from those numbers lands on the control
+   instead of a zoom-factor away from it (§77). */
+.nx-ov-tour.ant-tour-mask, .nx-ov-tour.ant-tour { zoom: calc(1 / var(--nu-zoom, 1)); }
+/* Never wider than the window (a phone is narrower than the panel). */
+.nx-ov-tour.ant-tour { max-width: calc(100vw - 24px); }
+/* A target that fills the screen leaves no room beside it: the panel sits in
+   the window's corner, over the target, rather than hanging off the edge. */
+.nx-ov-tour.ant-tour.nu-tour-pinned { position: fixed !important; inset: auto 12px 12px auto !important; transform: none !important; }
 .nx-ov-tour .ant-tour-inner {
   border-radius: 28px !important; padding: 8px 6px 4px;
   background: var(--nu-glass-strong) !important;
@@ -821,3 +831,7 @@
    the tags beside it wrap instead (audit A, report documents). */
 .nu-board-card .nu-board-foot { flex-wrap: wrap; row-gap: 6px; }
 .nu-board-card .nu-board-foot > .ant-typography { white-space: nowrap; }
+
+/* A period switch in flight: the last period's numbers stay, dimmed, until
+   the new ones arrive — never a skeleton flash that reads as a reload. */
+.nx-ov-switching { opacity: 0.55; transition: opacity 0.2s ease; pointer-events: none; }
