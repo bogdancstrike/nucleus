@@ -53,4 +53,16 @@ describe("ConfirmAction", () => {
     await waitFor(() => expect(action).toHaveBeenCalled());
     expect(document.querySelector(".ant-message-notice")).toBeNull();
   });
+
+  it("names the decline button as told, and leaves the failure to a mutation that reports its own", async () => {
+    const action = vi.fn().mockRejectedValue(new Error("nope"));
+    renderWithProviders(<ConfirmAction title="Forget these?" cancelText="Keep them" failure={false} action={action}>Forget</ConfirmAction>);
+    await userEvent.click(screen.getByRole("button", { name: "Forget" }));
+    expect(screen.getByRole("button", { name: "Keep them" })).toBeInTheDocument();
+    const buttons = screen.getAllByRole("button", { name: "Forget" });
+    await userEvent.click(buttons[buttons.length - 1]!);
+    await waitFor(() => expect(action).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByText(/nope/)).not.toBeInTheDocument();
+  });
 });

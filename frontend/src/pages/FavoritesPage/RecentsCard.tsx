@@ -1,11 +1,11 @@
-import { Button, Card, Popconfirm, Skeleton, Table, Tag, Tooltip, Typography } from "antd";
+import { Button, Card, Skeleton, Table, Tag, Tooltip, Typography } from "antd";
 import { DeleteOutlined, StarFilled, StarOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { Link } from "react-router-dom";
 import { type RecentVisit } from "@/api/favorites";
 import { formatNumber } from "@/lib/formats";
 import { absoluteTime, relativeTime } from "@/lib/time";
-import { EmptyState } from "@/components/EmptyState";
+import { ConfirmAction, EmptyState } from "@/framework";
 import { KindPill } from "./KindPill";
 
 import type { FavoritesPageModel } from "./useFavoritesPage";
@@ -88,22 +88,19 @@ export function RecentsCard({ m }: { m: FavoritesPageModel }) {
       className="nu-fav-card"
       data-testid="recents-card"
       extra={
-        <Popconfirm
+        <ConfirmAction
           title="Forget what you have looked at?"
           description="The whole trail goes — one entry removed from a trail leaves a misleading one. Your favourites are untouched."
           okText="Forget it"
           cancelText="Keep it"
-          onConfirm={() => cleared.mutate()}
+          failure={false}
+          action={() => cleared.mutateAsync()}
+          icon={<DeleteOutlined />}
+          data-testid="clear-recents"
+          disabled={!recents.data?.total}
         >
-          <Button
-            icon={<DeleteOutlined />}
-            data-testid="clear-recents"
-            loading={cleared.isPending}
-            disabled={!recents.data?.total}
-          >
-            Forget these
-          </Button>
-        </Popconfirm>
+          Forget these
+        </ConfirmAction>
       }
     >
       {recents.isLoading ? (

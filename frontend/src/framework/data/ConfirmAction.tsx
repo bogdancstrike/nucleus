@@ -14,8 +14,14 @@ export interface ConfirmActionProps extends Omit<ButtonProps, "onClick" | "loadi
   action: () => Promise<unknown>;
   /** The toast on success; none when omitted. */
   success?: ReactNode;
-  /** The toast's opening on failure: "Could not delete the view". The server's reason follows it. */
-  failure?: string;
+  /**
+   * The toast's opening on failure: "Could not delete the view". The server's
+   * reason follows it. `false` when the mutation already says so in its own
+   * `onError` — one failure, one toast.
+   */
+  failure?: string | false;
+  /** The decline button's label: "Keep it" reads better than "Cancel" when the action *is* a cancel. */
+  cancelText?: ReactNode;
   /** The confirm button's label; the button's own label by default. */
   okText?: ReactNode;
   /** Skip the question — for the same button in a place that has already asked. */
@@ -36,7 +42,7 @@ export interface ConfirmActionProps extends Omit<ButtonProps, "onClick" | "loadi
  * send a second request — and a destructive (`danger`) action's confirm
  * button is red too, because the question is the last moment to notice.
  */
-export function ConfirmAction({ children, title, description, action, success, failure = "That did not work", okText, skipConfirm, danger, ...button }: ConfirmActionProps) {
+export function ConfirmAction({ children, title, description, action, success, failure = "That did not work", okText, cancelText = "Cancel", skipConfirm, danger, ...button }: ConfirmActionProps) {
   const { message } = AntApp.useApp();
   const [busy, setBusy] = useState(false);
   const run = async () => {
@@ -45,7 +51,7 @@ export function ConfirmAction({ children, title, description, action, success, f
       await action();
       if (success) void message.success(success);
     } catch (error) {
-      void message.error(`${failure}: ${errorText(error)}`);
+      if (failure !== false) void message.error(`${failure}: ${errorText(error)}`);
     } finally {
       setBusy(false);
     }
@@ -57,7 +63,7 @@ export function ConfirmAction({ children, title, description, action, success, f
   );
   if (skipConfirm) return trigger;
   return (
-    <Popconfirm title={title ?? "Are you sure?"} description={description} okText={okText ?? children} okButtonProps={{ danger }} cancelText="Cancel" onConfirm={run}>
+    <Popconfirm title={title ?? "Are you sure?"} description={description} okText={okText ?? children} okButtonProps={{ danger }} cancelText={cancelText} onConfirm={run}>
       {trigger}
     </Popconfirm>
   );
