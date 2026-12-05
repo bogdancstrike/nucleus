@@ -1,16 +1,13 @@
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Command, defaultFilter } from "cmdk";
-import { FileSearchOutlined, SearchOutlined, ThunderboltOutlined } from "@ant-design/icons";
-import { useLocation, useNavigate } from "react-router-dom";
+import { LoadingOutlined, SearchOutlined, StarOutlined } from "@ant-design/icons";
 
-import { FEATURES, navItemFlag, useFeatures } from "@/settings/features";
-import { NAV_GROUPS, NAV_ITEMS, selectedKeyFor } from "@/app/navigation";
-import { useAuth } from "@/auth/AuthProvider";
 import { useCommands } from "@/commands/CommandContext";
 
-import { orderGroups, recordAddress, type PaletteGroup } from "./palette";
+import { firstValue, rankEntries, type GroupKey, type PaletteEntry } from "./palette";
+import { usePaletteEntries, type Row } from "./paletteEntries";
 
-import { useRecordHits, useSettingsCommands } from "./paletteHooks";
+import { useRecordHits } from "./paletteHooks";
 
 export { CommandTrigger } from "./CommandTrigger";
 export { isMacPlatform, recordAddress } from "./palette";
@@ -35,16 +32,44 @@ export { isMacPlatform, recordAddress } from "./palette";
  * 5. **Settings** — appearance and density, the two preferences people change
  *    often enough to want without hunting for a screen.
  *
- * `cmdk` does the fuzzy matching and the keyboard model; everything here is
- * about what goes in the list.
+ * `cmdk` gives the dialog and the keyboard model; the scoring and the order
+ * are `rankEntries`, so the groups stay put while somebody types and the top
+ * row — what Enter runs — is the best match. The highlight is held here too:
+ * it rests on the best match after each keystroke, survives a late answer
+ * from the server, and stays where the arrow keys put it.
  */
+const HEADINGS: Record<GroupKey, string> = {
+  page: "On this page",
+  general: "Go to",
+  records: "Records",
+  views: "Quick views",
+  settings: "Settings",
+};
+
 export function CommandPalette() {
-  const { open, setOpen, commands } = useCommands();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { can } = useAuth();
-  const features = useFeatures();
+  const { open, setOpen } = useCommands();
   const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState("");
+  // Whether the reader has moved the highlight themselves since they last typed.
+  const moved = useRef(false);
+  // When they last pressed an arrow key or moved the pointer over the list:
+  // cmdk also changes the value on its own when rows mount, and that is not
+  // the reader choosing a row.
+  const intent = useRef(0);
+  // What had focus before the palette opened, to give it back on close.
+  const before = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      before.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      return;
+    }
+    const back = before.current;
+    before.current = null;
+    // After the dialog has unmounted; a row that navigated may have taken the
+    // element away with the page, and then there is nothing to go back to.
+    if (back) requestAnimationFrame(() => back.isConnected && back.focus());
+  }, [open]);
 
   // A palette that reopens showing the last search is a palette that answers
   // the previous question.
@@ -57,134 +82,43 @@ export function CommandPalette() {
     run();
   };
 
-  const { records, hits, term } = useRecordHits(open, query);
+  const { records, hits, term, searching } = useRecordHits(open, query);
 
-  const currentLabel = useMemo(() => {
-    const key = selectedKeyFor(location.pathname);
-    return NAV_ITEMS.find((item) => item.key === key)?.label ?? "this page";
-  }, [location.pathname]);
+  const { entries, currentLabel } = usePaletteEntries(records);
 
-  const settingsCommands = useSettingsCommands();
-
-  const navItems = NAV_GROUPS.flatMap((group) =>
-    group.items
-      .filter((item) => can(item.permission))
-      .filter((item) => {
-        // Switched-off features are not offered (§27).
-        const flag = navItemFlag(item);
-        return !flag || features(flag);
-      })
-      .map((item) => ({ item, group: group.label, value: `nav:${item.key}:${group.label} ${item.label}` })),
+  // cmdk trims the values it reports back; trimmed here too, so the row the
+  // reader highlighted is recognised as still on the list.
+  const ranked = rankEntries(
+    entries.map((entry) => ({ ...entry, value: entry.value.trim() })),
+    query,
+    defaultFilter,
   );
-  const pageItems = commands.map((command) => ({
-    command,
-    value: `page:${command.id}:${command.label} ${command.keywords ?? ""}`,
-  }));
-  const recordItems = records.map((record) => ({
-    ...record,
-    // The matched text is *in* the value, because cmdk filters every item
-    // against the term again — including these, which the server already
-    // matched. Without the snippet, a record found by its description is
-    // mounted and then hidden by a fuzzy match against its reference.
-    value: `record:${record.hit.resource_type}:${record.hit.id}:${record.hit.label} ${record.hit.summary} ${record.hit.snippet}`,
-  }));
-  const viewItems = [
-    features(FEATURES.savedViews) && { value: "view:saved-searches", label: "All saved searches", to: "/explore?panel=saved" },
-    features(FEATURES.favorites) && { value: "view:favorites", label: "Favorites", to: "/favorites" },
-  ].filter((view): view is { value: string; label: string; to: string } => Boolean(view));
-  const settingItems = settingsCommands.map((command) => ({
-    command,
-    value: `setting:${command.id}:${command.label} ${command.keywords ?? ""}`,
-  }));
+  const top = firstValue(ranked);
+  const shown = new Set([...(ranked.best ? [ranked.best.value] : []), ...ranked.groups.flatMap((group) => group.entries.map((entry) => entry.value))]);
 
-  const groups: PaletteGroup<ReactNode>[] = [
-    {
-      key: "page",
-      values: pageItems.map((entry) => entry.value),
-      node: pageItems.length > 0 && (
-        <Command.Group heading={`On ${currentLabel}`}>
-          {pageItems.map(({ command, value }) => (
-            <Command.Item key={command.id} value={value} onSelect={() => close(command.run)}>
-              <span className="nu-cmdk-icon">{command.icon ?? <ThunderboltOutlined />}</span>
-              <span className="nu-cmdk-label">{command.label}</span>
-              {command.shortcut && <kbd>{command.shortcut}</kbd>}
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ),
-    },
-    {
-      // Pages before records: typing a page's name and pressing Enter should
-      // open the page, not the first ticket that mentions the word (equal
-      // scores keep this order; audit A).
-      key: "general",
-      values: navItems.map((entry) => entry.value),
-      node: (
-        <Command.Group heading="General">
-          {navItems.map(({ item, group, value }) => (
-            <Command.Item key={item.key} value={value} onSelect={() => close(() => navigate(item.key))}>
-              <span className="nu-cmdk-icon">{item.icon}</span>
-              <span className="nu-cmdk-label">{item.label}</span>
-              <span className="nu-cmdk-hint">{group}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ),
-    },
-    {
-      key: "records",
-      values: recordItems.map((entry) => entry.value),
-      node: recordItems.length > 0 && (
-        <Command.Group heading={`Records matching “${hits.data?.query ?? term}”`}>
-          {recordItems.map(({ hit, path, dataset, value }) => (
-            <Command.Item
-              key={`${hit.resource_type}:${hit.id}`}
-              value={value}
-              onSelect={() => close(() => navigate(recordAddress(hit, path)))}
-            >
-              <span className="nu-cmdk-icon">
-                <FileSearchOutlined />
-              </span>
-              <span className="nu-cmdk-label">{hit.label}</span>
-              <span className="nu-cmdk-hint">
-                {dataset} · {hit.matched_label}
-              </span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ),
-    },
-    {
-      key: "views",
-      values: viewItems.map((entry) => entry.value),
-      node: (
-        <Command.Group heading="Quick views">
-          {viewItems.map((view) => (
-            <Command.Item key={view.value} value={view.value} onSelect={() => close(() => navigate(view.to))}>
-              <span className="nu-cmdk-icon">
-                <SearchOutlined />
-              </span>
-              <span className="nu-cmdk-label">{view.label}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ),
-    },
-    {
-      key: "settings",
-      values: settingItems.map((entry) => entry.value),
-      node: (
-        <Command.Group heading="Settings">
-          {settingItems.map(({ command, value }) => (
-            <Command.Item key={command.id} value={value} onSelect={() => close(command.run)}>
-              <span className="nu-cmdk-icon">{command.icon}</span>
-              <span className="nu-cmdk-label">{command.label}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-      ),
-    },
-  ];
+  // A keystroke puts the highlight back on the best match; anything else —
+  // records arriving, a group filling in — leaves it where the reader put it,
+  // unless the row it was on has gone.
+  useEffect(() => {
+    moved.current = false;
+    setSelected(top);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, open]);
+  useEffect(() => {
+    if (!moved.current || !shown.has(selected)) setSelected(top);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [top, shown.size]);
+
+  const item = (entry: PaletteEntry<Row>) => (
+    <Command.Item key={entry.value} value={entry.value} onSelect={() => close(entry.extra.run)}>
+      <span className="nu-cmdk-icon">{entry.extra.icon}</span>
+      <span className="nu-cmdk-label">{entry.extra.label}</span>
+      {entry.extra.hint && <span className="nu-cmdk-hint">{entry.extra.hint}</span>}
+      {entry.extra.shortcut && <kbd>{entry.extra.shortcut}</kbd>}
+    </Command.Item>
+  );
+
+  const nothing = query.trim() !== "" && !ranked.best && !searching;
 
   return (
     <Command.Dialog
@@ -192,7 +126,22 @@ export function CommandPalette() {
       onOpenChange={setOpen}
       label="Command palette"
       className="nu-cmdk"
-      shouldFilter
+      shouldFilter={false}
+      loop
+      value={selected}
+      onValueChange={(next) => {
+        if (Date.now() - intent.current > 400) return;
+        moved.current = true;
+        setSelected(next);
+      }}
+      onKeyDown={(event) => {
+        if (["ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key) || (event.ctrlKey && ["j", "k", "n", "p"].includes(event.key))) {
+          intent.current = Date.now();
+        }
+      }}
+      onPointerMove={() => {
+        intent.current = Date.now();
+      }}
     >
       <div className="nu-cmdk-input">
         <SearchOutlined />
@@ -206,18 +155,44 @@ export function CommandPalette() {
       </div>
 
       <Command.List>
-        <Command.Empty>
-          <span className="nu-cmdk-empty">Nothing matches “{query}”.</span>
-        </Command.Empty>
-        {orderGroups(groups, query, defaultFilter).map((group) => (
-          <Fragment key={group.key}>{group.node}</Fragment>
-        ))}
+        {ranked.best && (
+          <Command.Group heading="Best match">{item(ranked.best)}</Command.Group>
+        )}
+        {ranked.groups.map((group) =>
+          group.key === "records" ? (
+            (group.entries.length > 0 || searching) && (
+              <Command.Group key={group.key} heading={`Records matching “${hits.data?.query ?? term}”`}>
+                {group.entries.map(item)}
+                {searching && (
+                  <Command.Loading>
+                    <span className="nu-cmdk-loading">
+                      <LoadingOutlined /> Searching records…
+                    </span>
+                  </Command.Loading>
+                )}
+              </Command.Group>
+            )
+          ) : (
+            group.entries.length > 0 && (
+              <Command.Group key={group.key} heading={group.key === "page" ? `On ${currentLabel}` : HEADINGS[group.key]}>
+                {group.entries.map(item)}
+              </Command.Group>
+            )
+          ),
+        )}
+        {nothing && (
+          <div className="nu-cmdk-empty" role="status">
+            <StarOutlined />
+            <span>Nothing matches “{query.trim()}”.</span>
+            <small>Try a page name, a record reference such as TSK-00042, or an action.</small>
+          </div>
+        )}
       </Command.List>
       <div className="nx-fd-cmdk-foot" aria-hidden="true">
-        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
         <span><kbd>↵</kbd> Open</span>
         <span><kbd>esc</kbd> Close</span>
-        <span className="nx-fd-push">Commands for this page come first</span>
+        <span className="nx-fd-push">{top ? "Enter runs the highlighted row" : "Type to search"}</span>
       </div>
     </Command.Dialog>
   );

@@ -1,53 +1,80 @@
-/* ── the dialog ─────────────────────────────────────────────────────── */
-[cmdk-overlay] { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.45); z-index: 1200; }
-.nu-cmdk {
-  position: fixed; z-index: 1201;
-  top: 14vh; left: 50%; transform: translateX(-50%);
-  width: min(620px, calc(100vw - 32px)); max-height: 62vh;
-  display: flex; flex-direction: column; overflow: hidden;
-  background: var(--nu-surface); color: var(--nu-text);
-  border: 1px solid var(--nu-border); border-radius: 12px;
-  box-shadow: var(--nu-shadow-lg);
+/* ── the command palette (⌘K, §31) ─────────────────────────────────────
+   One definition, light and dark. Compact on purpose: 13px Inter rows 36px
+   tall, so a dozen results fit without scrolling, with the group headings
+   small and spaced enough to read as headings. */
+[cmdk-overlay] {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(20, 18, 30, 0.28);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-
+.nu-cmdk {
+  position: fixed; z-index: 1201; top: 12vh; left: 0; right: 0; margin: 0 auto;
+  width: min(600px, calc(100vw - 24px)); max-height: min(560px, 76vh);
+  display: flex; flex-direction: column; overflow: hidden;
+  font-family: var(--nu-font); font-size: 13px; color: var(--nu-text);
+  background: var(--nu-glass-strong); border: 1px solid var(--nu-glass-border); border-radius: 20px;
+  -webkit-backdrop-filter: blur(32px) saturate(180%); backdrop-filter: blur(32px) saturate(180%);
+  box-shadow: 0 24px 64px rgba(20, 18, 40, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: nxRise 0.25s var(--nx-ease) both;
+}
+:root[data-theme="dark"] .nu-cmdk {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(20, 14, 26, 0.92);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
 .nu-cmdk-input {
-  display: flex; align-items: center; gap: 10px; flex: 0 0 auto;
-  padding: 12px 14px; border-bottom: 1px solid var(--nu-border-subtle);
-  color: var(--nu-text-tertiary);
+  display: flex; align-items: center; gap: 10px; flex: none; height: 48px; padding: 0 16px;
+  border-bottom: 1px solid rgba(var(--nu-ink-rgb), 0.08); color: var(--nu-accent);
 }
 .nu-cmdk-input input {
   flex: 1; min-width: 0; border: none; outline: none; background: transparent;
-  font: inherit; font-size: 15px; color: var(--nu-text);
+  font: 500 14px var(--nu-font); color: var(--nu-text);
 }
-.nu-cmdk-input input::placeholder { color: var(--nu-text-tertiary); }
-.nu-cmdk-input kbd {
-  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--nu-border);
-  font-family: var(--nu-font-mono); font-size: 11px; color: var(--nu-text-tertiary);
+.nu-cmdk-input input::placeholder { color: var(--nu-text-tertiary); font-weight: 400; }
+.nu-cmdk kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px;
+  font: 600 10.5px var(--nu-font); border-radius: 5px; background: var(--nu-raised);
+  border: 1px solid rgba(var(--nu-ink-rgb), 0.12); color: var(--nu-text-secondary); box-shadow: 0 1px 0 rgba(var(--nu-ink-rgb), 0.08);
 }
-
-.nu-cmdk [cmdk-list] { flex: 1; min-height: 0; overflow: auto; padding: 6px; scroll-padding: 6px; }
+.nu-cmdk [cmdk-list] { flex: 1; min-height: 0; overflow: auto; padding: 4px 8px 8px; scroll-padding: 8px; overscroll-behavior: contain; }
 .nu-cmdk [cmdk-group-heading] {
-  padding: 10px 10px 6px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 8px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--nu-text-tertiary);
 }
 .nu-cmdk [cmdk-item] {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; border-radius: 8px; cursor: pointer;
-  font-size: 13.5px; color: var(--nu-text);
+  display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 8px; border-radius: 10px;
+  cursor: pointer; font-size: 13px; font-weight: 500; color: var(--nu-text); border: 1px solid transparent;
 }
-/* cmdk drives selection from the keyboard, so hover is not the state that
-   matters — this is the one the arrow keys move. */
-.nu-cmdk [cmdk-item][data-selected="true"] { background: var(--nu-accent-soft); }
+/* The keyboard moves this, not the pointer's hover: it is what Enter runs. */
+.nu-cmdk [cmdk-item][data-selected="true"] { background: rgba(var(--nu-glow-rgb), 0.12); border-color: rgba(var(--nu-glow-rgb), 0.3); }
 .nu-cmdk [cmdk-item][aria-disabled="true"] { opacity: 0.45; cursor: default; }
-.nu-cmdk-icon { display: inline-flex; width: 18px; justify-content: center; color: var(--nu-text-tertiary); }
-.nu-cmdk-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nu-cmdk-hint { flex: 0 0 auto; font-size: 11.5px; color: var(--nu-text-tertiary); }
-.nu-cmdk [cmdk-item] kbd {
-  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--nu-border);
-  font-family: var(--nu-font-mono); font-size: 11px; color: var(--nu-text-tertiary);
+.nu-cmdk-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px;
+  border-radius: 8px; background: rgba(var(--nu-ink-rgb), 0.06); color: var(--nu-text-secondary); font-size: 13px;
 }
-.nu-cmdk-empty { display: block; padding: 24px 12px; text-align: center; color: var(--nu-text-tertiary); font-size: 13px; }
+.nu-cmdk [cmdk-item][data-selected="true"] .nu-cmdk-icon { background: var(--nu-accent); color: var(--nu-on-accent); }
+.nu-cmdk-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nu-cmdk-hint { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 400; color: var(--nu-text-tertiary); }
+.nu-cmdk-loading { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 12px; color: var(--nu-text-tertiary); }
+.nu-cmdk-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 28px 16px;
+  text-align: center; font-size: 13px; color: var(--nu-text-secondary);
+}
+.nu-cmdk-empty .anticon { font-size: 18px; color: var(--nu-text-tertiary); margin-bottom: 4px; }
+.nu-cmdk-empty small { font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-fd-cmdk-foot {
+  display: flex; align-items: center; gap: 14px; flex: none; padding: 8px 16px;
+  border-top: 1px solid rgba(var(--nu-ink-rgb), 0.08); font-size: 11.5px; color: var(--nu-text-tertiary);
+}
+.nx-fd-cmdk-foot span { display: inline-flex; align-items: center; gap: 4px; }
+.nx-fd-push { margin-left: auto; }
+/* A phone: the whole width, from the top, with rows a thumb can hit. */
+@media (max-width: 767px) {
+  .nu-cmdk { top: 8px; width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 18px; }
+  .nu-cmdk [cmdk-item] { min-height: 44px; }
+  .nu-cmdk-input { height: 52px; }
+  .nu-cmdk-input input { font-size: 16px; } /* no zoom-on-focus in iOS Safari */
+  .nx-fd-cmdk-foot { display: none; }
+}
 
 /* ── Notifications (§17) ──────────────────────────────────────────────────
    The bell's dropdown and the centre's list are deliberately the same row: a
