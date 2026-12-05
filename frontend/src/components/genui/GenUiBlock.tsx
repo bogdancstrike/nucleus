@@ -2,12 +2,36 @@
  * One ```openui-lang block, drawn live (lazy-loaded: OpenUI and the chart
  * renderers only arrive when an answer actually carries a block).
  */
-import { Renderer, type OpenUIError } from "@openuidev/react-lang";
+import { BuiltinActionType, Renderer, type ActionEvent, type OpenUIError } from "@openuidev/react-lang";
 import { useState } from "react";
 
+import { describeForm } from "./forms";
 import { genuiLibrary } from "./library";
 import "@/styles/insights.css";
 import "@/styles/genui.css";
+
+/**
+ * What a generated button may do outside the block: ask the chat a question
+ * (`@ToAssistant`, follow-up chips) or open a link — an app path in this tab,
+ * an https page in a new one, nothing else. `@Set`, `@Reset` and `@Run` never
+ * get here: the renderer runs them on the block's own state.
+ */
+export function routeAction(event: ActionEvent, onAsk?: (question: string) => void, open: (url: string) => void = openUrl): void {
+  if (event.type === BuiltinActionType.OpenUrl) {
+    const url = typeof event.params?.["url"] === "string" ? event.params["url"] : "";
+    if (/^\/(?!\/)/.test(url) || /^https:\/\//i.test(url)) open(url);
+    return;
+  }
+  const context = typeof event.params?.["context"] === "string" ? event.params["context"] : "";
+  const base = (event.humanFriendlyMessage || context).trim();
+  const question = event.formName ? describeForm(base, event.formState) : base;
+  if (question) onAsk?.(question);
+}
+
+function openUrl(url: string): void {
+  if (url.startsWith("/")) window.location.assign(url);
+  else window.open(url, "_blank", "noopener,noreferrer");
+}
 
 export default function GenUiBlock({ code, streaming, onAsk }: { code: string; streaming: boolean; onAsk?: (question: string) => void }) {
   const [errors, setErrors] = useState<OpenUIError[]>([]);
@@ -18,9 +42,7 @@ export default function GenUiBlock({ code, streaming, onAsk }: { code: string; s
         library={genuiLibrary}
         isStreaming={streaming}
         onError={setErrors}
-        onAction={(event) => {
-          if (event.humanFriendlyMessage) onAsk?.(event.humanFriendlyMessage);
-        }}
+        onAction={(event) => routeAction(event, onAsk)}
       />
       {!streaming && errors.some((e) => e.severity !== "warning") && (
         <details className="nx-genui-errors" data-testid="genui-errors">

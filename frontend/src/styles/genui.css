@@ -39,3 +39,50 @@
 .nx-genui-gallery figure { margin: 0; }
 .nx-genui-gallery .nx-genui-photo { border-radius: 10px; aspect-ratio: 4 / 3; }
 .nx-genui-gallery figcaption { font-size: 12px; color: var(--nu-text-secondary); margin-top: 4px; }
+
+/* Inputs, live results, containers, forms and dashboards. */
+.nx-genui-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; }
+.nx-genui-field-head { display: flex; justify-content: space-between; gap: 8px; color: var(--nu-text-secondary); font-size: 12.5px; }
+.nx-genui-field-head strong { color: var(--nu-text); font-variant-numeric: tabular-nums; }
+.nx-genui-field-error { color: var(--nu-danger, #d4380d); font-size: 12px; }
+.nx-genui-field-hint { color: var(--nu-text-tertiary); font-size: 12px; }
+.nx-genui-fill { width: 100%; }
+.nx-genui-switch, .nx-genui-check { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+.nx-genui-card { border: 1px solid var(--nu-border); border-radius: 12px; background: var(--nu-surface); overflow: hidden; }
+.nx-genui-card > header { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 0; }
+.nx-genui-card > header strong { font-size: 13.5px; }
+.nx-genui-card > header span { font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-genui-card-body { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.nx-genui-metric { border: 1px solid var(--nu-border); border-radius: 12px; padding: 12px 14px; background: var(--nu-surface);
+  display: flex; flex-direction: column; gap: 2px; border-left-width: 3px; }
+.nx-genui-metric.is-info { border-left-color: var(--nu-accent); }
+.nx-genui-metric.is-success { border-left-color: var(--nu-success, #389e0d); }
+.nx-genui-metric.is-warning { border-left-color: var(--nu-warning, #d48806); }
+.nx-genui-metric.is-danger { border-left-color: var(--nu-danger, #d4380d); }
+.nx-genui-metric-label { font-size: 12px; color: var(--nu-text-secondary); }
+.nx-genui-metric-value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.nx-genui-metric-value small { font-size: 13px; font-weight: 500; color: var(--nu-text-secondary); }
+.nx-genui-metric.is-danger .nx-genui-metric-value { color: var(--nu-danger, #d4380d); }
+.nx-genui-metric-hint { font-size: 11.5px; color: var(--nu-text-tertiary); }
+.nx-genui-text { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.nx-genui-text.is-muted { color: var(--nu-text-secondary); font-size: 12.5px; }
+.nx-genui-text.is-heading { font-size: 15px; font-weight: 650; }
+.nx-genui-meter { display: flex; flex-direction: column; gap: 6px; }
+.nx-genui-meter-track { height: 10px; border-radius: 999px; background: rgba(var(--nu-ink-rgb), 0.08); overflow: hidden; }
+.nx-genui-meter-track i { display: block; height: 100%; border-radius: inherit; transition: width 0.2s ease; }
+.nx-genui-meter.is-success i { background: var(--nu-success, #389e0d); }
+.nx-genui-meter.is-warning i { background: var(--nu-warning, #d48806); }
+.nx-genui-meter.is-danger i { background: var(--nu-danger, #d4380d); }
+@media (prefers-reduced-motion: reduce) { .nx-genui-meter-track i { transition: none; } }
+.nx-genui-buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nx-genui-form { border: 1px solid var(--nu-border); border-radius: 12px; padding: 14px; background: var(--nu-surface); display: flex; flex-direction: column; gap: 12px; }
+.nx-genui-form-title { font-size: 13.5px; }
+.nx-genui-form-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.nx-genui-form-fields > .nx-genui-field:has(textarea) { grid-column: 1 / -1; }
+.nx-genui-dashboard { display: flex; flex-direction: column; gap: 10px; }
+.nx-genui-dashboard-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.nx-genui-dashboard-head > div:first-child { display: flex; flex-direction: column; }
+.nx-genui-dashboard-head strong { font-size: 15px; }
+.nx-genui-dashboard-head span { font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-genui-dashboard-filters { display: flex; flex-wrap: wrap; gap: 10px; min-width: min(100%, 360px); }
+.nx-genui-dashboard-filters > * { flex: 1 1 160px; }

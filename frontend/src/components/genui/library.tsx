@@ -13,17 +13,21 @@
  * *is* the component's signature; the prompt (`prompt.ts`, generated from this file) is
  * what the model is told, and `prompt.test.ts` keeps it in step.
  */
-import { createLibrary, defineComponent, tagSchemaId, useTriggerAction } from "@openuidev/react-lang";
+import { createLibrary, defineComponent, tagSchemaId } from "@openuidev/react-lang";
 import { z } from "zod/v4";
 
-import { Block } from "@/components/insights/InsightView";
-import { CHART_KINDS, RANKING_KINDS, parseNode } from "@/components/insights/spec";
+import { CHART_KINDS, RANKING_KINDS } from "@/components/insights/spec";
 
+import { genuiFunctions } from "./functions";
+import { containers, live } from "./interactive";
+import { forms } from "./forms";
+import { inputs } from "./inputs";
 import { mediaComponents } from "./media/components";
+import { Node, tone } from "./node";
+import { prose } from "./prose";
 
 const format = z.enum(["number", "currency", "percent", "duration", "text"]).optional()
   .describe("How numbers read: number (default), currency, percent, duration (hours) or text");
-const tone = z.enum(["info", "success", "warning", "danger"]);
 const series = z.array(z.object({ name: z.string(), values: z.array(z.number().nullable()) }));
 const item = z.object({ title: z.string(), value: z.union([z.number(), z.string()]).nullable().optional(),
   subtitle: z.string().optional(), status: tone.optional() });
@@ -35,13 +39,6 @@ tagSchemaId(format.unwrap(), "Format");
 tagSchemaId(tone, "Tone");
 tagSchemaId(item, "Item");
 tagSchemaId(seriesItem, "Series");
-
-/** Draw one registry node from the model's props, through the same cleaning as a saved insight. */
-function Node({ raw }: { raw: Record<string, unknown> }) {
-  const node = parseNode({ width: "full", ...raw });
-  if (!node || node.type === "section") return null;
-  return <div className="nx-genui-node"><Block node={node} compact /></div>;
-}
 
 const CHART_NAMES: Record<(typeof CHART_KINDS)[number], [string, string]> = {
   bar: ["BarChart", "Compare categories; several series group (or stack) bars."],
@@ -153,38 +150,6 @@ const lists = [
   }),
 ];
 
-const prose = [
-  defineComponent({
-    name: "Callout", description: "A highlighted note: info, success, warning or danger.",
-    props: z.object({ tone, title: z.string(), text: z.string() }),
-    component: ({ props }) => <Node raw={{ type: "callout", ...props }} />,
-  }),
-  defineComponent({
-    name: "Steps", description: "A recommended plan; status is done, current or todo.",
-    props: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string().optional(), status: z.enum(["done", "current", "todo"]).optional() })) }),
-    component: ({ props }) => <Node raw={{ type: "steps", title: props.title, data: { items: props.items } }} />,
-  }),
-  defineComponent({
-    name: "Quote", description: "One sentence worth pulling out, with an optional source.",
-    props: z.object({ text: z.string(), source: z.string().optional() }),
-    component: ({ props }) => <Node raw={{ type: "quote", text: props.text, title: props.source }} />,
-  }),
-  defineComponent({
-    name: "FollowUps", description: "2-4 short follow-up questions the user can click to ask next.",
-    props: z.object({ questions: z.array(z.string()) }),
-    component: function FollowUps({ props }) {
-      const ask = useTriggerAction();
-      return (
-        <div className="nx-genui-followups" data-testid="genui-followups">
-          {props.questions.slice(0, 4).map((question) => (
-            <button key={question} type="button" className="nx-genui-chip" onClick={() => void ask(question)}>{question}</button>
-          ))}
-        </div>
-      );
-    },
-  }),
-];
-
 export const genuiLibrary = createLibrary({
   root: "Stack",
   componentGroups: [
@@ -193,9 +158,14 @@ export const genuiLibrary = createLibrary({
     { name: "Charts", components: charts.map((c) => c.name) },
     { name: "Rankings and lists", components: [...rankings, ...lists].map((c) => c.name) },
     { name: "Places and pictures", components: mediaComponents.map((c) => c.name) },
+    { name: "Inputs (bind value to a $variable)", components: inputs.map((c) => c.name) },
+    { name: "Live results", components: live.map((c) => c.name) },
+    { name: "Containers and buttons", components: containers.map((c) => c.name) },
+    { name: "Forms and dashboards", components: forms.map((c) => c.name) },
     { name: "Narrative", components: prose.map((c) => c.name) },
   ],
-  components: [Stack, Grid, ...scalars, ...charts, ...rankings, ...lists, ...mediaComponents, ...prose],
+  components: [Stack, Grid, ...scalars, ...charts, ...rankings, ...lists, ...mediaComponents, ...inputs, ...live, ...containers, ...forms, ...prose],
+  functions: genuiFunctions,
 });
 
 /** Everything the library draws, by name — the documentation and the tests read it. */
