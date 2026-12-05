@@ -27,7 +27,8 @@ export function InsightView({ blocks, compact = false }: { blocks: unknown; comp
   );
 }
 
-function Block({ node, compact }: { node: InsightNode; compact: boolean }) {
+/** One parsed node, framed as on an insight page — also used by the assistant's generated UI. */
+export function Block({ node, compact }: { node: InsightNode; compact: boolean }) {
   const body = node.error ? (
     <Text type="secondary" className="nx-in-error" data-testid="insight-node-error">
       {node.error}

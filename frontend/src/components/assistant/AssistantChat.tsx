@@ -21,6 +21,8 @@ import "@/styles/assistant.css";
 import { EmptyThread } from "./chat/EmptyThread";
 import { LiveAnswer } from "./chat/LiveAnswer";
 import { MessageBubble } from "./chat/MessageBubble";
+import { AskContext } from "@/components/genui/RichAnswer";
+import { plainText } from "@/components/genui/segments";
 import { useAssistantChat } from "./chat/useAssistantChat";
 import { SourcePicker } from "./SourcePicker";
 
@@ -87,6 +89,7 @@ export function AssistantChat({ conversationId, onConversationChange, compact, o
         )}
       </div>
 
+      <AskContext.Provider value={send}>
       <div className="nx-ai-thread" aria-live="polite">
         {conversation.isLoading && <Skeleton active paragraph={{ rows: 4 }} />}
         {!conversation.isLoading && messages.length === 0 && !live && (
@@ -97,7 +100,7 @@ export function AssistantChat({ conversationId, onConversationChange, compact, o
             key={m.id}
             message={m}
             onNavigate={onNavigate}
-            onCopy={() => void copy(m.content)}
+            onCopy={() => void copy(plainText(m.content))}
             onRegenerate={m.id === lastAssistant?.id && !streaming ? () => void run({ regenerate: true }, "") : undefined}
           />
         ))}
@@ -107,6 +110,7 @@ export function AssistantChat({ conversationId, onConversationChange, compact, o
         {failure && <Alert type="error" showIcon message={failure} className="nx-ai-failure" />}
         <div ref={bottom} />
       </div>
+      </AskContext.Provider>
 
       <form
         className="nx-ai-composer"

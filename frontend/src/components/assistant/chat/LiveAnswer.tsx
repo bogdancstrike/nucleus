@@ -1,6 +1,6 @@
 import { AstIcon as AiIcon } from "@/components/icons/AstIcon";
 
-import { Markdown } from "../Markdown";
+import { RichAnswer } from "@/components/genui/RichAnswer";
 import type { Live } from "./useAssistantChat";
 
 /** The answer being written: the question, the tools it is using, the text so far. */
@@ -24,7 +24,7 @@ export function LiveAnswer({ live, onNavigate }: { live: Live; onNavigate?: () =
             </div>
           ))}
           {live.text ? (
-            <Markdown text={live.text} onNavigate={onNavigate} />
+            <RichAnswer text={live.text} onNavigate={onNavigate} streaming />
           ) : (
             <span className="nx-ai-typing">
               <i />

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import type { AssistantMessage, Citation } from "@/api/assistant";
 import { AstIcon as AiIcon } from "@/components/icons/AstIcon";
 
-import { Markdown } from "../Markdown";
+import { RichAnswer } from "@/components/genui/RichAnswer";
 
 function CitationChips({
   citations,
@@ -70,7 +70,7 @@ export function MessageBubble({
           </details>
         )}
         {message.content ? (
-          <Markdown text={message.content} onNavigate={onNavigate} />
+          <RichAnswer text={message.content} onNavigate={onNavigate} />
         ) : (
           <p className="nx-ai-muted">(no answer)</p>
         )}

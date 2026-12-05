@@ -1,0 +1,22 @@
+/* Generated UI inside assistant answers (OpenUI blocks drawn with the insight registry). */
+.nx-genui-block { margin: 10px 0 6px; }
+.nx-genui { display: flex; flex-direction: column; gap: 10px; }
+.nx-genui-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
+.nx-genui-node > .nx-in-node { margin: 0; height: 100%; box-sizing: border-box; }
+.nx-genui-node .nx-in-card { padding: 12px 14px; border-radius: 12px; }
+.nx-ai-chat--compact .nx-genui-grid { grid-template-columns: 1fr; }
+@container (max-width: 520px) { .nx-genui-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .nx-genui-grid { grid-template-columns: 1fr; } }
+.nx-genui-followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.nx-genui-chip {
+  border: 1px solid color-mix(in srgb, var(--nu-accent) 35%, transparent); background: color-mix(in srgb, var(--nu-accent) 7%, transparent);
+  color: var(--nu-accent); border-radius: 999px; padding: 5px 12px; font: 500 12.5px var(--nu-font); cursor: pointer;
+  transition: background 0.15s ease;
+}
+.nx-genui-chip:hover { background: color-mix(in srgb, var(--nu-accent) 14%, transparent); }
+.nx-genui-chip:focus-visible { outline: 2px solid var(--nu-accent); outline-offset: 2px; }
+.nx-genui-errors { margin-top: 6px; font-size: 12px; color: var(--nu-text-tertiary); }
+.nx-genui-errors pre, .nx-genui-raw {
+  margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; max-height: 220px; overflow: auto;
+  font: 11.5px/1.5 var(--nu-font-mono); background: rgba(var(--nu-ink-rgb), 0.04); white-space: pre-wrap;
+}
