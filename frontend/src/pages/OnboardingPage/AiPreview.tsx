@@ -1,32 +1,49 @@
-import { RichAnswer } from "@/components/genui/RichAnswer";
+import { Segmented } from "antd";
+import { useState } from "react";
+
+import type { AssistantMessage } from "@/api/assistant";
+import { MessageBubble } from "@/components/assistant/chat/MessageBubble";
+import "@/styles/assistant.css";
+import "@/styles/onboarding.css";
+
+import { EXAMPLES, type PreviewKey } from "./examples";
+import { PreviewStage } from "./previews/PreviewStage";
+
+export { EXAMPLE_ANSWER } from "./examples";
+
+const message = (id: string, role: "user" | "assistant", content: string) => ({
+  id, conversation_id: "tour", role, content, mode: "data", status: "complete", citations: [], steps: [], model: null,
+  usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 }, latency_ms: 0, error: null, created_at: "2026-12-01T09:00:00Z",
+}) as unknown as AssistantMessage;
 
 /**
- * An answer as the assistant draws it — the same renderer the chat uses, fed
- * a fixed example, so what the guide shows is what the assistant does. No
- * model is asked: the text is written here, so the example costs no tokens.
- * The places, their photos and the map are drawn exactly as in the chat.
+ * Answers as the assistant draws them — the chat's own message bubbles and
+ * rich answers, fed fixed examples (`examples.ts`), so what the guide shows is
+ * what the assistant does. No model is asked. A switch picks the example.
  */
-export const EXAMPLE_ANSWER = `Orders are up **12.5%** on last quarter, and the web channel is carrying the growth.
-
-\`\`\`openui-lang
-root = Stack([kpis, chart, offices])
-kpis = Grid([a, b, c], 3)
-a = Kpi("Orders", 1240, "number", 12.5)
-b = Kpi("Revenue", 98000, "currency", 8.1)
-c = Kpi("Average order", 79, "currency", -3.9)
-chart = BarChart("Orders by channel", ["Web", "Phone", "Partner"], [{name: "This quarter", values: [720, 310, 210]}, {name: "Last quarter", values: [590, 330, 182]}])
-offices = Places("Where the orders ship from", [{name: "Berlin", lat: 52.52, lon: 13.405, description: "Main warehouse"}, {name: "Lyon", lat: 45.764, lon: 4.8357, description: "Southern hub"}, {name: "Rotterdam", lat: 51.9244, lon: 4.4777, description: "Port and returns"}])
-\`\`\`
-
-Ask a follow-up — “why is phone down?” — and the next answer builds on this one.`;
-
-export function AiPreview() {
+export function AiPreview({ keys }: { keys: PreviewKey[] }) {
+  const [chosen, setChosen] = useState<PreviewKey>(keys[0] ?? "charts");
+  const example = EXAMPLES[chosen];
   return (
-    <figure className="nx-ob-preview" data-testid="guide-ai-preview">
-      <figcaption>An example answer, drawn by the same renderer as the chat</figcaption>
-      <div className="nx-ob-preview-body">
-        <RichAnswer text={EXAMPLE_ANSWER} />
-      </div>
+    <figure className="nx-ob-preview" data-testid="guide-ai-preview" data-example={chosen}>
+      <figcaption>
+        <span>Example answers, drawn by the chat’s own components</span>
+        {keys.length > 1 && (
+          <Segmented
+            aria-label="Example answer"
+            value={chosen}
+            onChange={(value) => setChosen(value)}
+            options={keys.map((key) => ({ value: key, label: EXAMPLES[key].label }))}
+            data-testid="guide-preview-pick"
+          />
+        )}
+      </figcaption>
+      <PreviewStage key={chosen} width={860} maxHeight={560}>
+        <div className="nx-ai-thread" data-testid="guide-preview-question" data-question={example.question}>
+          <MessageBubble message={message("q", "user", example.question)} onCopy={() => undefined} />
+          <MessageBubble message={message("a", "assistant", example.text)} onCopy={() => undefined} />
+        </div>
+      </PreviewStage>
     </figure>
   );
 }

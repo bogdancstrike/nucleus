@@ -1,26 +1,7 @@
 /* Onboarding (§38) — prefix nx-ob-. */
 
-.nx-ob-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
 .nx-ob-progress-title { display: flex; align-items: center; gap: 12px; font-weight: 400; }
 .nx-ob-bar { flex: 1; margin: 0 !important; min-width: 120px; }
-.nx-ob-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.nx-ob-step { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 18px; }
-.nx-ob-step:hover { background: rgba(var(--nu-ink-rgb), .035); }
-.nx-ob-step-mark { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  font-weight: 700; font-size: 13px; background: rgba(var(--nu-ink-rgb), .07); color: var(--nu-text-secondary); }
-.nx-ob-step--done .nx-ob-step-mark { background: var(--nu-ok-bg); color: var(--nu-ok); }
-.nx-ob-step--skipped .nx-ob-step-mark { background: rgba(var(--nu-ink-rgb), .04); color: var(--nu-text-tertiary); }
-.nx-ob-step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.nx-ob-step-text strong { font-weight: 650; color: var(--nu-text); }
-.nx-ob-step--done .nx-ob-step-text strong, .nx-ob-step--skipped .nx-ob-step-text strong { color: var(--nu-text-secondary); }
-.nx-ob-step-text span { font-size: 13px; color: var(--nu-text-secondary); }
-.nx-ob-step-text small { font-size: 12px; color: var(--nu-text-tertiary); }
-.nx-ob-step-actions { flex: none; justify-content: flex-end; }
-.nx-ob-hint { display: block; font-size: 13px; margin-bottom: 10px; }
-.nx-ob-areas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.nx-ob-areas li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px;
-  border-bottom: 1px solid rgba(var(--nu-ink-rgb), .06); }
-.nx-ob-area-name { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
 
 /* the Home card */
 .nx-ob-card-title { display: inline-flex; gap: 8px; align-items: center; }
@@ -42,15 +23,9 @@
 .nx-ob-guide-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 .nx-ob-guide-link { font-size: 12.5px; }
 
-@media (max-width: 1100px) { .nx-ob-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) {
-  .nx-ob-step { flex-wrap: wrap; }
-  .nx-ob-step-actions { width: 100%; padding-left: 44px; justify-content: flex-start; }
-}
 
 /* ── the tour of Nucleus ──────────────────────────────────────────────── */
 .nx-ob-page { display: flex; flex-direction: column; align-items: stretch; text-align: left; min-width: 0; }
-.nx-ob-tabs { margin: 0 0 12px; align-self: flex-start; max-width: 100%; }
 .nx-ob-tourcard { width: 100%; }
 .nx-ob-tourcard .nx-ob-progress-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .nx-ob-guide-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -77,7 +52,13 @@
 .nx-ob-stop-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(var(--nu-ink-rgb), 0.07); }
 .nx-ob-hidden { font-size: 12px; }
 .nx-ob-preview { margin: 4px 0; border: 1px solid rgba(var(--nu-ink-rgb), 0.08); border-radius: 16px; padding: 12px; background: rgba(var(--nu-ink-rgb), 0.02); }
-.nx-ob-preview figcaption { font-size: 11.5px; color: var(--nu-text-tertiary); margin-bottom: 8px; }
+.nx-ob-preview figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--nu-text-tertiary); margin-bottom: 10px; }
+.nx-ob-preview figcaption .ant-segmented { max-width: 100%; overflow-x: auto; }
+.nx-ob-facts { margin: 2px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+.nx-ob-facts > div { padding: 10px 12px; border-radius: 14px; background: rgba(var(--nu-ink-rgb), 0.03); border: 1px solid rgba(var(--nu-ink-rgb), 0.06); }
+.nx-ob-facts dt { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nu-text-tertiary); margin-bottom: 3px; }
+.nx-ob-facts dd { margin: 0; font-size: 13.5px; color: var(--nu-text); line-height: 1.45; }
+.nx-ob-try-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nu-text-tertiary); }
 .nx-ob-preview-body { min-width: 0; }
 @media (max-width: 900px) {
   .nx-ob-guide-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -85,8 +66,27 @@
   .nx-ob-rail-pick { display: block; width: 100%; }
 }
 @media (max-width: 767px) {
-  .nx-ob-tabs { display: flex; align-self: stretch; }
-  .nx-ob-tabs .ant-segmented-item { flex: 1; min-width: 0; }
-  .nx-ob-tabs .ant-segmented-item-label { white-space: normal; line-height: 1.25; padding-block: 4px; }
   .nx-ob-stop-nav .ant-btn { white-space: normal; height: auto; min-height: 32px; text-align: left; }
 }
+
+/* ── the live previews on each stop ───────────────────────────────────── */
+.nx-ob-live-body { min-width: 0; }
+.nx-ob-live-failed { margin: 0; font-size: 13px; color: var(--nu-text-tertiary); }
+/* A page region drawn at desk width and scaled to the stop; the fade says there is more below. */
+.nx-ob-stage { position: relative; overflow: hidden; border-radius: 14px; background: var(--nu-bg); box-shadow: inset 0 0 0 1px rgba(var(--nu-ink-rgb), 0.06); }
+.nx-ob-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 28px; background: linear-gradient(transparent, var(--nu-bg)); pointer-events: none; }
+.nx-ob-stage-page { padding: 18px 20px 28px; transform-origin: top left; pointer-events: none; }
+.nx-ob-stage-page * { animation: none !important; }
+.nx-ob-stage-gap { height: 12px; }
+.nx-ob-stage-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.nx-ob-stage-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nx-ob-stage-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.nx-ob-stage-thread { display: flex; flex-direction: column; gap: 6px; }
+.nx-ob-stage-thread h3 { margin: 0 0 6px; font-size: 16px; }
+.nx-ob-stage-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nx-ob-stage-bar .ant-select { min-width: 130px; }
+.nx-ob-cmdk.nu-cmdk { position: static; transform: none; width: 100%; max-width: none; margin: 0; }
+.nx-ob-live-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.nx-ob-live-canvas { height: 320px; position: relative; border-radius: 14px; overflow: hidden; }
+.nx-ob-live-canvas .nx-wf-canvas { height: 100%; }
+.nx-ob-live-widget { height: 100%; overflow: hidden; }

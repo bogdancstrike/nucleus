@@ -7,39 +7,19 @@ import { OnboardingCard } from "@/components/onboarding/OnboardingCard";
 import { EmptyGuide } from "@/components/onboarding/EmptyGuide";
 import { EmptyState } from "@/components/EmptyState";
 import { renderWithProviders } from "@/test/render";
-import { onboardingState, resetOnboarding } from "@/test/handlers/onboarding";
+import { resetOnboarding } from "@/test/handlers/onboarding";
 
 afterEach(() => resetOnboarding());
 
-/** The checklist is the page's second tab; the tour is the first. */
-function renderPage(search = "?tab=checklist") {
+function renderPage() {
   return renderWithProviders(
     <Routes><Route path="/onboarding" element={<OnboardingPage />} /></Routes>,
-    { route: `/onboarding${search}` },
+    { route: "/onboarding" },
   );
 }
 
 describe("OnboardingPage", () => {
-  it("lists the role's steps with their states and progress", async () => {
-    renderPage();
-    const steps = await screen.findByTestId("onboarding-steps");
-    expect(within(steps).getByTestId("step-profile")).toHaveTextContent("Done — we noticed");
-    expect(within(steps).getByTestId("step-integration")).toHaveTextContent("Skipped");
-    expect(within(steps).getByTestId("step-invite")).toHaveTextContent("Ticks itself off");
-    expect(steps).toHaveTextContent("2 of 4");
-  });
-
-  it("marks a step done, skips one and undoes it", async () => {
-    renderPage();
-    fireEvent.click(await screen.findByTestId("done-tour"));
-    await waitFor(() => expect(screen.getByTestId("step-tour")).toHaveTextContent("Marked done"));
-    fireEvent.click(screen.getByTestId("undo-tour"));
-    await waitFor(() => expect(screen.getByTestId("done-tour")).toBeInTheDocument());
-    fireEvent.click(screen.getByTestId("skip-invite"));
-    await waitFor(() => expect(onboardingState.checklist.steps[1]!.state).toBe("skipped"));
-  });
-
-  it("hides the Home card and brings it back", async () => {
+  it("hides the Home checklist and brings it back", async () => {
     renderPage();
     fireEvent.click(await screen.findByTestId("hide-card"));
     expect(await screen.findByTestId("restore-card")).toBeInTheDocument();
@@ -47,22 +27,10 @@ describe("OnboardingPage", () => {
     expect(await screen.findByTestId("hide-card")).toBeInTheDocument();
   });
 
-  it("loads sample data for an area and removes it after confirming", async () => {
+  it("is the tour, without the checklist that now lives on Home", async () => {
     renderPage();
-    fireEvent.click(await screen.findByTestId("load-sample-customers"));
-    expect(await screen.findByText("Loaded 8 sample records")).toBeInTheDocument();
-    expect(within(screen.getByTestId("sample-customers")).getByText("8 sample")).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("remove-sample-tasks"));
-    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Remove" }));
-    await waitFor(() => expect(screen.getByTestId("load-sample-tasks")).toBeInTheDocument());
-  });
-
-  it("offers no sample data to somebody who is not an administrator", async () => {
-    resetOnboarding({ can_load_samples: false, role: "OPERATOR" });
-    renderPage();
-    await screen.findByTestId("onboarding-steps");
-    expect(screen.queryByTestId("sample-data")).not.toBeInTheDocument();
-    expect(screen.getByText(/an operator/)).toBeInTheDocument();
+    expect(await screen.findByTestId("guided-tour")).toBeInTheDocument();
+    expect(screen.queryByTestId("onboarding-steps")).not.toBeInTheDocument();
   });
 });
 

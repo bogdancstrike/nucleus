@@ -35,8 +35,8 @@ for (const device of ["pc", "tablet", "phone"] as Device[]) {
     await settle(page, 400);
 
     const titles: string[] = [];
-    for (let i = 0; i < 20; i += 1) {
-      titles.push((await current.getByRole("heading").textContent())!.trim());
+    for (let i = 0; i < 40; i += 1) {
+      titles.push((await page.getByTestId("guide-stop-title").textContent())!.trim());
       const layout = await measure(page);
       expect.soft(layout.horizontalOverflow, `${device} stop ${i + 1}: horizontal overflow`).toBeNull();
       const next = page.getByTestId("guide-next");
@@ -48,9 +48,9 @@ for (const device of ["pc", "tablet", "phone"] as Device[]) {
     await expect(page.getByTestId("guide-done")).toBeVisible();
 
     await page.getByTestId("guide-back").click();
-    await expect(current.getByRole("heading")).toHaveText(titles.at(-2)!);
+    await expect(page.getByTestId("guide-stop-title")).toHaveText(titles.at(-2)!);
     await page.goBack();
-    await expect(current.getByRole("heading")).toHaveText(titles.at(-1)!);
+    await expect(page.getByTestId("guide-stop-title")).toHaveText(titles.at(-1)!);
 
     // Progress survives a reload.
     await page.reload();
