@@ -30,12 +30,11 @@ def sync_jobs(session) -> dict[str, int]:
     count are a *record of what happened*, and rewriting either would be the
     repair telling a lie about history.
     """
-    from sqlalchemy import func
+    from sqlalchemy import Integer, cast, func
     from sqlalchemy import select as _select
 
     from src.core import vocabulary
     from src.core.clock import now
-    from src.core.naming import sequence_of
     from src.models.identity import User
     from src.models.platform import BackgroundJob, ScheduledTask
     from src.seed.operations import background_job
@@ -115,14 +114,22 @@ def sync_jobs(session) -> dict[str, int]:
     #
     # Both prefixes, because `background_job` draws its kind and an EXPORT one
     # is numbered `EXP-` from the same index.
+    #
+    # Only the purely numeric references count, and they are compared as
+    # numbers. The task scheduler writes `JOB-W<timestamp>` references, and a
+    # string MAX picked one of those ("W" sorts after every digit) — which
+    # `sequence_of` reads as 0, so the top-up restarted at JOB-001000 and hit
+    # the unique index on the first insert.
     highest = max(
-        sequence_of(
+        int(
             session.scalar(
-                _select(func.max(BackgroundJob.reference)).where(
-                    BackgroundJob.reference.like(f"{prefix}-%")
-                )
-            ),
-            prefix=prefix,
+                _select(
+                    func.max(
+                        cast(func.substr(BackgroundJob.reference, len(prefix) + 2), Integer)
+                    )
+                ).where(BackgroundJob.reference.op("~")(f"^{prefix}-[0-9]+$"))
+            )
+            or 0
         )
         for prefix in ("JOB", "EXP")
     )
