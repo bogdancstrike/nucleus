@@ -13,10 +13,12 @@
  * record by different foreign keys are two different answers.
  */
 
-import { useMemo } from "react";
+import { NodeIndexOutlined } from "@ant-design/icons";
+import { useCallback, useMemo } from "react";
 
 import type { RelatedNode, RelationGroup } from "@/api/relationships";
-import { ForceGraph, type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { GraphWorkbench, type GraphAction } from "@/components/graph/GraphWorkbench";
 import { NEUTRAL, SERIES } from "@/theme/tokens";
 
 /** Past this the picture is a hairball and the grouped list is the answer. */
@@ -90,23 +92,33 @@ export function EgoGraph({ root, groups, onOpen }: EgoGraphProps) {
   );
 
   const total = groups.reduce((sum, group) => sum + group.total, 0);
+  const relationName = useMemo(() => new Map(groups.map((group) => [group.relation, group.label])), [groups]);
+  const groupLabel = useCallback((group: string) => relationName.get(group) ?? group, [relationName]);
+  const actions = useCallback(
+    (key: string): GraphAction[] => {
+      const found = byKey.get(key);
+      if (!found || !found.node.explorable) return [];
+      return [{ key: "follow", label: "Follow this record", icon: <NodeIndexOutlined />, onClick: () => onOpen(found.node, found.entity) }];
+    },
+    [byKey, onOpen],
+  );
 
   return (
     <figure className="nu-graph">
-      <ForceGraph
+      <GraphWorkbench
         nodes={nodes}
         links={links}
-        height={460}
+        height={500}
         charge={-260}
-        onOpen={(key) => {
-          const found = byKey.get(key);
-          if (found) onOpen(found.node, found.entity);
-        }}
+        actions={actions}
+        groupLabel={groupLabel}
+        initialView="radial"
+        fileName={`connections-${root.label}`}
         description={`${root.label} and its ${drawn.length} nearest connections, grouped by ${groups.length} relations.`}
       />
       <figcaption>
         {drawn.length} of {total} connections shown
-        {total > drawn.length && " — the list has the rest"}. Double-click one to follow it.
+        {total > drawn.length && " — the list has the rest"}.
       </figcaption>
     </figure>
   );

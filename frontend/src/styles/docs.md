@@ -14,6 +14,7 @@
 | `docs.css` | The wiki and meeting notes (§48–49) |
 | `find.css` | Glass design — find pages. |
 | `flags.css` | Feature flags (/admin/flags) — grouped tables, the blast-radius list, history. |
+| `graph.css` | The graph workbench: toolbar, stage, settings, legend chips, node card, and picked, pinned and hover states on the picture |
 | `genui.css` | Generated UI inside assistant answers (OpenUI blocks drawn with the insight registry) |
 | `glass.css` | The glass design (formerly `src/glass.css`): the ground, the frosted shell and the global antd skin. |
 | `global.css` | The global stylesheet (formerly `src/index.css`): base rules, page furniture and the pages that predate per-feature sheets. |

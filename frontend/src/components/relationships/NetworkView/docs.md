@@ -11,6 +11,7 @@ Community analysis over the record graph (§50).
 | `describe.ts` | One sentence describing the whole picture, for a reader who cannot see it |
 | `index.tsx` | Community analysis over the record graph (§50) |
 | `NetworkError.tsx` | Exports `NetworkError`. |
+| `useNodeActions.tsx` | What a record in the community graph offers on its card and right-click menu: explore it, open it, highlight its cluster |
 
 ## Entry points and exports
 
@@ -19,6 +20,7 @@ Community analysis over the record graph (§50).
 - `Clusters.tsx` — `Clusters`
 - `describe.ts` — `describe`
 - `NetworkError.tsx` — `NetworkError`
+- `useNodeActions.tsx` — `useNodeActions`
 
 ## Neighbours
 

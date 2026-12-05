@@ -31,7 +31,7 @@ export function ContextMeter({ conversationId, context, disabled }: { conversati
         {context.compacted ? "Older messages are already summarised. " : ""}
         Compacting summarises older messages into one, keeping the last few as they are.
       </p>
-      <Button size="small" loading={compact.isPending} disabled={disabled} onClick={() => compact.mutate()} data-testid="assistant-compact">
+      <Button loading={compact.isPending} disabled={disabled} onClick={() => compact.mutate()} data-testid="assistant-compact">
         Compact now
       </Button>
     </div>

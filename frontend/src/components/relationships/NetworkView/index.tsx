@@ -23,7 +23,8 @@ import { Button, Card, Col, Row, Segmented, Skeleton, Space, Tag, Tooltip, Typog
 import { ApartmentOutlined, ClusterOutlined, NodeIndexOutlined, ShareAltOutlined } from "@ant-design/icons";
 
 import { relationshipsApi } from "@/api/relationships";
-import { ForceGraph, type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { GraphWorkbench } from "@/components/graph/GraphWorkbench";
 import { StatCard } from "@/components/StatCard";
 import { NEUTRAL, SERIES } from "@/theme/tokens";
 import { EmptyState } from "@/components/EmptyState";
@@ -31,6 +32,7 @@ import { queryKeys } from "@/lib/queryKeys";
 
 import { NetworkError } from "./NetworkError";
 import { describe } from "./describe";
+import { useNodeActions } from "./useNodeActions";
 
 import { Clusters } from "./Clusters";
 
@@ -106,6 +108,7 @@ export function NetworkView({
     [data],
   );
   const chosen = selected ? byKey.get(selected) : undefined;
+  const { actions, groupLabel } = useNodeActions(data, byKey, onExplore, setHighlighted);
 
   if (network.isLoading) return <Skeleton active paragraph={{ rows: 12 }} />;
   if (network.isError) return <NetworkError error={network.error} onRetry={() => void network.refetch()} />;
@@ -201,23 +204,18 @@ export function NetworkView({
               <EmptyState title="There is nothing linked to cluster yet." />
             ) : (
               <>
-                <ForceGraph
+                <GraphWorkbench
                   nodes={nodes}
                   links={links}
+                  height={600}
                   highlighted={highlighted}
                   onSelect={setSelected}
-                  onOpen={(key) => {
-                    const node = byKey.get(key);
-                    if (node) onExplore(node.entity, node.id);
-                  }}
+                  actions={actions}
+                  groupLabel={groupLabel}
+                  initialView="clusters"
+                  fileName={`communities-${focus}`}
                   description={describe(data)}
                 />
-                <div className="nu-force-legend">
-                  <Text type="secondary">
-                    Drag to rearrange · scroll to zoom · click a record to inspect it · double-click
-                    to follow it
-                  </Text>
-                </div>
               </>
             )}
           </Card>

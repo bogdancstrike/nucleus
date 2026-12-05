@@ -1,6 +1,6 @@
 # `src/components/graph` — Force graphs
 
-Records and entity types as force-directed graphs (§50); the drawing itself is in `ForceGraph/`.
+Records and entity types as graphs (§50); the drawing is in `ForceGraph/`, the tools around it in `GraphWorkbench/`.
 
 ## Files
 
@@ -12,6 +12,7 @@ Records and entity types as force-directed graphs (§50); the drawing itself is 
 ## Folders
 
 - [`src/components/graph/ForceGraph`](ForceGraph/docs.md) — ForceGraph
+- [`src/components/graph/GraphWorkbench`](GraphWorkbench/docs.md) — the toolbar, menus, settings and card around a graph
 
 ## Entry points and exports
 

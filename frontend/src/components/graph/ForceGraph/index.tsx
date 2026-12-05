@@ -1,108 +1,141 @@
 /**
- * A force-directed graph, drawn with D3 (§50).
+ * A graph of records, drawn with D3 (§50).
  *
  * D3 rather than ECharts here for one reason: this picture has to be
  * *interrogated*, not looked at. Zooming into a cluster, dragging a node out
- * of a knot to see what it holds, and dimming everything that is not a
- * neighbour are the actions that turn a hairball into an answer, and they need
- * direct control of the simulation and of the SVG. `d3-force` is the layout,
- * `d3-zoom` the camera and `d3-drag` the hands; React owns the container and
- * nothing inside it, which is the only division of labour between the two that
- * does not fight.
+ * of a knot, right-clicking it for what can be done with it and dimming
+ * everything that is not a neighbour are the actions that turn a hairball into
+ * an answer, and they need direct control of the simulation and of the SVG.
+ * React owns the container and nothing inside it.
  *
- * What the picture encodes, and nothing else:
+ * What the picture encodes is the caller's choice (colour, size, ring, dashed
+ * links); how it is arranged is the reader's — the `view` (organic, clusters,
+ * radial, hierarchy, circle), the `order` along rings and rows, and the
+ * display `settings`. A redraw starts from where every node already was, so a
+ * change of view is a movement the reader can follow, and pins survive it.
+ * With `prefers-reduced-motion` nothing animates.
  *
- * * **colour** — the community the server detected. Not the entity type: the
- *   clustering is the finding, and a picture that colours by table shows only
- *   what the reader already knew.
- * * **size** — how many distinct neighbours a record has.
- * * **ring** — the records the network was built around.
- * * **dashed edge** — a link that crosses between communities. Usually the
- *   interesting one: the shared account manager, the project two departments
- *   both work on.
- *
- * The layout is seeded deterministically and the simulation is stopped once it
- * settles, so reopening the page gives the same arrangement rather than a new
- * one to re-learn. With `prefers-reduced-motion` it is solved to convergence
- * before the first paint and never animates at all.
+ * The page drives it through a `GraphController` ref: zoom, fit, focus a node,
+ * lay it out again, pin and unpin, and take a picture.
  */
 
-import { type Simulation } from "d3-force";
 import { select } from "d3-selection";
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import type { ForceGraphProps, Link, Placed } from "./types";
+import { drawGraph, type Scene, type Seed } from "./draw";
+import { svgToPng } from "./exportImage";
+import { degrees } from "./layouts";
+import { DEFAULT_SETTINGS, type ForceGraphProps, type GraphController, type Placed } from "./types";
 
-import { drawGraph } from "./draw";
+export type { ForceGraphProps, GraphController, GraphLink, GraphNode, GraphOrder, GraphSettings, GraphView, MenuPoint } from "./types";
+export { DEFAULT_SETTINGS } from "./types";
 
-export type { ForceGraphProps, GraphLink, GraphNode } from "./types";
-
-export function ForceGraph({
-  nodes,
-  links: given,
-  highlighted = null,
-  spotlight = null,
-  height = 520,
-  charge = -180,
-  onSelect,
-  onOpen,
-  description,
-}: ForceGraphProps) {
+export const ForceGraph = forwardRef<GraphController, ForceGraphProps>(function ForceGraph(
+  {
+    nodes,
+    links,
+    highlighted = null,
+    spotlight = null,
+    height = 520,
+    charge = -180,
+    onSelect,
+    onOpen,
+    onMenu,
+    description,
+    view = "organic",
+    order = "group",
+    settings = DEFAULT_SETTINGS,
+    selected = null,
+    fill = false,
+  },
+  ref,
+) {
   const host = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const simulation = useRef<Simulation<Placed, Link> | null>(null);
+  const scene = useRef<Scene | null>(null);
+  const seed = useRef<Seed>(new Map());
+  const [size, setSize] = useState({ width: 0, height });
+  const degree = useMemo(() => degrees(nodes, links), [nodes, links]);
+  const [generation, setGeneration] = useState(0);
 
-  // The picture is rebuilt when the data changes, and only then. Highlighting
-  // is applied separately below, because re-running a simulation to dim half
-  // of it would throw away the arrangement the reader is looking at.
-  useEffect(() => {
+  // The box it is drawn in: the container's width, and its height too when
+  // filling. Measured, and drawn, before the browser paints.
+  useLayoutEffect(() => {
+    const element = host.current;
+    if (!element) return undefined;
+    const measure = () =>
+      setSize((was) => {
+        const next = { width: Math.max(element.clientWidth, 320), height: fill ? Math.max(element.clientHeight, 280) : height };
+        return Math.abs(next.width - was.width) < 4 && Math.abs(next.height - was.height) < 4 ? was : next;
+      });
+    measure();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(element);
+    return () => watcher.disconnect();
+  }, [fill, height]);
+
+  useLayoutEffect(() => {
     const svg = svgRef.current;
-    const container = host.current;
-    if (!svg || !container) return;
-
-    const width = Math.max(container.clientWidth, 320);
-    const engine = drawGraph(svg, { width, height, nodes, links: given, charge, onSelect, onOpen });
-    simulation.current = engine;
-
+    if (!svg || size.width === 0) return undefined;
+    const built = drawGraph(svg, { width: size.width, height: size.height, nodes, links, charge, view, order, spacing: settings.spacing, settings, degree, seed: seed.current, onSelect, onOpen, onMenu });
+    scene.current = built;
     return () => {
-      engine.stop();
-      simulation.current = null;
+      built.engine.stop();
+      seed.current = new Map(built.nodes.map((node: Placed) => [node.key, { x: node.x ?? 0, y: node.y ?? 0, pinned: node.fx != null }]));
+      scene.current = null;
     };
-  }, [nodes, given, height, charge, onSelect, onOpen]);
+  }, [nodes, links, charge, view, order, settings, degree, size, onSelect, onOpen, onMenu, generation]);
 
-  // Dimming is a class on existing elements, not a redraw: the arrangement
-  // the reader is reading has to survive them clicking a cluster.
+  // Dimming and the picked ring are classes on what is drawn, not a redraw.
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
     const lit = spotlight && spotlight.length > 0 ? new Set(spotlight) : null;
-    const dimNode = (node: Placed) =>
-      lit ? !lit.has(node.key) : Boolean(highlighted) && node.group !== highlighted;
+    const dim = (node: Placed) => (lit ? !lit.has(node.key) : Boolean(highlighted) && node.group !== highlighted);
     const root = select(svg);
-    root.selectAll<SVGGElement, Placed>("g.nu-force-node").classed("nu-dimmed", dimNode);
+    root.selectAll<SVGGElement, Placed>("g.nu-force-node").classed("nu-dimmed", dim).classed("is-picked", (node) => node.key === selected);
     root
-      .selectAll<SVGLineElement, Link>("line")
-      .classed(
-        "nu-dimmed",
-        (link) => dimNode(link.source as Placed) && dimNode(link.target as Placed),
-      );
-  }, [highlighted, spotlight, nodes, given]);
+      .selectAll<SVGLineElement, { source: Placed; target: Placed }>("line")
+      .classed("nu-dimmed", (link) => dim(link.source) && dim(link.target));
+  }, [highlighted, spotlight, selected, nodes, links, view, order, settings, size, generation]);
+
+  useImperativeHandle(
+    ref,
+    (): GraphController => ({
+      zoomBy: (factor) => scene.current?.camera.zoomBy(factor),
+      fit: () => scene.current && scene.current.camera.fit(scene.current.nodes),
+      focus: (key) => {
+        const node = scene.current?.nodes.find((each) => each.key === key);
+        if (node) scene.current?.camera.focus(node);
+      },
+      relayout: () => {
+        seed.current = new Map();
+        setGeneration((value) => value + 1);
+      },
+      togglePin: (key) => {
+        const node = scene.current?.nodes.find((each) => each.key === key);
+        if (node) scene.current?.setPin(key, node.fx == null);
+      },
+      unpinAll: () => scene.current?.nodes.forEach((node) => node.fx != null && scene.current?.setPin(node.key, false)),
+      pinned: () => scene.current?.nodes.filter((node) => node.fx != null).map((node) => node.key) ?? [],
+      toImage: () => (svgRef.current ? svgToPng(svgRef.current) : Promise.reject(new Error("Nothing is drawn"))),
+    }),
+    [],
+  );
 
   return (
-    <div ref={host} className="nu-force" data-testid="force-graph">
+    <div ref={host} className={`nu-force${fill ? " is-fill" : ""}`} data-testid="force-graph" data-near="false">
       <svg
         ref={svgRef}
         // A group rather than an image: every node inside is a `role="button"`
-        // a keyboard can reach, and `role="img"` promises a picture with
-        // nothing in it — `nested-interactive`, and a screen reader that
-        // announces the summary and then hides the graph it summarises. The
-        // name still reads the whole summary aloud (§55).
+        // a keyboard can reach. The name still reads the whole summary aloud (§55).
         role="group"
         aria-label={description}
-        height={height}
+        height={size.height}
         width="100%"
         preserveAspectRatio="xMidYMid meet"
       />
     </div>
   );
-}
+});

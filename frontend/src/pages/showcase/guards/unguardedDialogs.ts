@@ -3,6 +3,12 @@ import type { GuardedLayer } from "./types";
 /** Dialogs that close without asking, each with the reason nothing is lost. */
 export const UNGUARDED_DIALOGS: readonly GuardedLayer[] = [
   {
+    module: "pages/AssistantPage/SettingsDrawer.tsx",
+    what: "assistant settings",
+    guarded: false,
+    because: "Every control saves itself the moment it changes (the instructions box on blur), so closing the drawer never discards anything — there is no pending state for a question to protect.",
+  },
+  {
     module: "pages/showcase/docs/templates/calendar.tsx",
     what: "event (starter template)",
     guarded: false,

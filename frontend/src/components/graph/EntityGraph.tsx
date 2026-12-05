@@ -14,10 +14,13 @@
  * canvas. Edge width is how many rows actually carry the foreign key.
  */
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import type { MapEdge, MapNode } from "@/api/relationships";
-import { ForceGraph, type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { ExportOutlined } from "@ant-design/icons";
+
+import { type GraphLink, type GraphNode } from "@/components/graph/ForceGraph";
+import { GraphWorkbench, type GraphAction } from "@/components/graph/GraphWorkbench";
 import { SERIES } from "@/theme/tokens";
 
 export interface EntityGraphProps {
@@ -63,21 +66,26 @@ export function EntityGraph({ nodes, edges, selected, onSelectNode }: EntityGrap
 
   const byKey = useMemo(() => new Map(nodes.map((node) => [node.key, node])), [nodes]);
 
+  const actions = useCallback(
+    (key: string): GraphAction[] => {
+      const node = byKey.get(key);
+      return node?.explorable
+        ? [{ key: "open", label: `Browse ${node.label.toLowerCase()}`, icon: <ExportOutlined />, onClick: () => onSelectNode?.(node) }]
+        : [];
+    },
+    [byKey, onSelectNode],
+  );
+
   return (
-    <ForceGraph
+    <GraphWorkbench
       nodes={drawn}
       links={links}
-      height={440}
+      height={480}
       charge={-900}
+      prefix="m"
       spotlight={selected ? [selected.source, selected.target] : null}
-      onSelect={(key) => {
-        const node = key ? byKey.get(key) : undefined;
-        if (node) onSelectNode?.(node);
-      }}
-      onOpen={(key) => {
-        const node = byKey.get(key);
-        if (node) onSelectNode?.(node);
-      }}
+      actions={actions}
+      fileName="connection-map"
       description={`${nodes.length} entities connected by ${edges.length} relations`}
     />
   );
