@@ -43,7 +43,7 @@ export default function ChatPage() {
   const { channelId, navigate, queryClient, phone, wide, thread, query, creating, setCreating, directing, setDirecting, settings, setSettings, presence, channels, open, setQuery, detail, refreshChannel } = m;
   const shell = useRef<HTMLDivElement>(null);
   // The panel is the rest of the screen; on a phone, clear of the tab bar.
-  useFillHeight(shell, { gap: phone ? 104 : 18, min: phone ? 360 : 420 });
+  useFillHeight(shell, { gap: phone ? 104 : 36, min: phone ? 360 : 420 });
 
   const rail = (
     <ChannelRail

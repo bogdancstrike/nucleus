@@ -14,6 +14,10 @@
 .nx-app--tablet .nx-co-shell > .ant-card-body { grid-template-columns: 260px minmax(0, 1fr); }
 .nx-co-shell.is-single > .ant-card-body { grid-template-columns: minmax(0, 1fr); }
 .nx-co-page.is-phone .nx-co-pane { height: 100%; }
+/* A full-height page: the content area's room for the assistant button goes,
+   and the composer keeps clear of the button instead. */
+.nx-app .nx-scroll.nu-content:has(> .nx-co-page) { padding-bottom: 18px; }
+.nx-co-pane .nx-co-composer { padding-right: 72px; }
 /* The message list and the composer under it: the list takes what is left and scrolls. */
 .nx-co-conv { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 
@@ -220,7 +224,7 @@
 /* A phone's header keeps the name readable: mute and leave live on a desk. */
 .nx-app--phone .nx-co-hide-phone { display: none; }
 /* Clear of the assistant's floating button in the corner. */
-.nx-app--phone .nx-co-composer { padding-right: 62px; }
+.nx-app--phone .nx-co-pane .nx-co-composer { padding-right: 62px; }
 
 /* The spaces arrive a beat after the page; their row is held while it is
    empty so "Recently updated" does not jump under the reader (CLS, audit A). */
