@@ -57,17 +57,24 @@ export class ErrorBoundary extends Component<Props, State> {
     // A page chunk that no longer exists means a newer build was deployed
     // under this tab (`lib/staleBuild`): reload into it, once, instead of
     // calling it a fault.
-    if (isStaleChunkError(error) && reloadForNewBuild()) return { failed: false, reference: null, updating: true };
+    // Pure here; the reload itself happens in `componentDidCatch`.
+    if (isStaleChunkError(error)) return { failed: false, reference: lastFailedCorrelationId(), updating: true };
     return { failed: true, reference: lastFailedCorrelationId() };
   }
 
   componentDidUpdate(previous: Props): void {
-    if (this.state.failed && previous.resetKey !== this.props.resetKey) {
-      this.setState({ failed: false, reference: null });
+    if ((this.state.failed || this.state.updating) && previous.resetKey !== this.props.resetKey) {
+      this.setState({ failed: false, reference: null, updating: false });
     }
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
+    if (isStaleChunkError(error)) {
+      // Reload into the new build — unless this tab already did within the
+      // minute, in which case the chunk is really missing: show the fault.
+      if (!reloadForNewBuild()) this.setState({ failed: true, updating: false });
+      return;
+    }
     // Kept out of the reader's way but not swallowed: a boundary that hides
     // the stack from the console has made every one of these harder to fix
     // than the white page it replaced.

@@ -180,3 +180,10 @@
 .nx-ai-sources-hint {
   font-size: 12px;
 }
+
+/* Autocompact's summary: a divider across the thread, the summary inside. */
+.nx-ai-summary { margin: 4px 0 10px; font-size: 12.5px; color: var(--nu-text-tertiary); }
+.nx-ai-summary > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.nx-ai-summary > summary::before, .nx-ai-summary > summary::after { content: ""; flex: 1; border-top: 1px dashed var(--nu-border); }
+.nx-ai-summary[open] > summary { margin-bottom: 8px; }
+.nx-ai-summary > :not(summary) { padding: 10px 12px; border-radius: 10px; background: rgba(var(--nu-ink-rgb), 0.03); color: var(--nu-text-secondary); }

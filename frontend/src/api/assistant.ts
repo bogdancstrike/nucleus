@@ -32,7 +32,7 @@ export interface ToolStep {
 export interface AssistantMessage {
   id: string;
   conversation_id: string;
-  role: "user" | "assistant";
+  role: "user" | "assistant" | "summary";
   content: string;
   mode: AssistantMode;
   status: "complete" | "stopped" | "error";

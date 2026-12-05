@@ -43,6 +43,18 @@ export function MessageBubble({
   onCopy: () => void;
   onRegenerate?: () => void;
 }) {
+  if (message.role === "summary") {
+    // Autocompact folded the messages above into this summary; the model sees
+    // it in their place, the reader still sees them, under this divider.
+    return (
+      <details className="nx-ai-summary" data-testid="assistant-summary">
+        <summary>
+          <AiIcon name="tool" size={13} /> {message.steps[0]?.summary ?? "Earlier messages summarised"} — the assistant now remembers them as a summary
+        </summary>
+        <RichAnswer text={message.content} onNavigate={onNavigate} />
+      </details>
+    );
+  }
   if (message.role === "user") {
     return (
       <div className="nx-ai-msg nx-ai-msg--user" data-testid="assistant-message-user">

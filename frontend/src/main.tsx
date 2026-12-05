@@ -21,6 +21,7 @@ import App from "@/App";
 import { AppearanceProvider } from "@/theme/AppearanceProvider";
 import { STALE } from "@/lib/queryKeys";
 import { installStaleBuildRecovery } from "@/lib/staleBuild";
+import { SignInUnavailable, signInProbe } from "@/app/bootProbe";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -48,12 +49,15 @@ const root = createRoot(container);
 
 function Boot({ error }: { error?: unknown }) {
   if (error) {
+    // A sign-in failure waits for the sign-in service, not the API (`app/bootProbe`).
+    const signIn = error instanceof SignInUnavailable;
     return (
       <ProblemPage
         standalone
-        kind={problemFor(error)}
+        kind={signIn ? "maintenance" : problemFor(error)}
         correlationId={error instanceof ApiError ? error.correlationId : undefined}
-        detail={failureDetail(error) ?? undefined}
+        detail={signIn ? `Sign-in service not answering${failureDetail(error.cause) ? ` — ${failureDetail(error.cause)}` : ""}` : failureDetail(error) ?? undefined}
+        probe={signIn ? signInProbe(error.meta) : undefined}
         onRetry={() => window.location.reload()}
       />
     );
@@ -78,7 +82,11 @@ async function start() {
     if (token) return mountPublicDashboard(root, token);
   }
   const meta = await metaApi.app();
-  await initializeAuth(meta);
+  try {
+    await initializeAuth(meta);
+  } catch (error) {
+    throw new SignInUnavailable(meta, error);
+  }
   root.render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
