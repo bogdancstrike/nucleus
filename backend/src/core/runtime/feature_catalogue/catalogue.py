@@ -58,7 +58,8 @@ FEATURES: tuple[Feature, ...] = (
     Feature(
         "ai-insights", "AI insights", "Generated insight cards and the insight dashboard widget.", "ai",
         requires=("ai",), routes=("/ai/insights",), nav=("/ai/insights",),
-        components=("Insight dashboard widget kind",), endpoints=("/api/insights*",),
+        components=("Insight dashboard widget kind", "AI briefing and described-widget dashboard kinds"),
+        endpoints=("/api/insights*", "/api/assistant/widgets/*"),
     ),
     Feature(
         "ai-documents", "Ask your documents", "Document collections with parsing, retrieval and cited answers.", "ai",

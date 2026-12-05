@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 
 #: What each AI kind may be told, and how long each text may be.
 AI_OPTIONS: dict[str, dict[str, int]] = {

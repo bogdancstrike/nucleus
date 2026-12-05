@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from src.core import llm
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.services.ai import widgets
 from src.services.analytics import dashboards
 from src.services.analytics.dashboards.widget_ai import clean_ai_config

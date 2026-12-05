@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.core.errors import ValidationError
+from src.core.http.errors import ValidationError
 from src.models.personal import DashboardWidget
 from src.services.analytics.dashboards.widget_sizes import DEFAULT_SIZES, MAX_HEIGHT, MIN_HEIGHT
 

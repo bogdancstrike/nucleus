@@ -14,7 +14,6 @@ BACKEND = Path(__file__).resolve().parents[1]
 #: Packages being rebuilt elsewhere; documented once their owner hands them over.
 PENDING = {
     "src/services/ai/assistant",
-    "src/services/ai/widgets",
     "src/services/analytics/insights",
 }
 

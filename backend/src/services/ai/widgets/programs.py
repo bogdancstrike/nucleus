@@ -13,7 +13,7 @@ import re
 from typing import Any
 
 from src.core import llm
-from src.core.errors import ServiceUnavailableError, ValidationError
+from src.core.http.errors import ServiceUnavailableError, ValidationError
 from src.services.ai import usage as ai
 from src.services.ai.assistant.harness import OPENUI_DATA_PROMPT
 from src.services.ai.tools import catalogue_text
