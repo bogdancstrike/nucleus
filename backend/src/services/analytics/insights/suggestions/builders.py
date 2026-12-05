@@ -39,3 +39,26 @@ def _records(kind: str, title: str, dataset: str, columns: list[str], *, sort: s
     if filters:
         records["filters"] = filters
     return {"type": kind, "title": title, "records": records, "width": width}
+
+
+def _map(title: str, dataset: str, metric: str = "count", *, period: str | None = None,
+         fmt: str = "number") -> dict[str, Any]:
+    places: dict[str, Any] = {"dataset": dataset, "metric": metric}
+    if period:
+        places["period"] = period
+    return {"type": "map", "title": title, "places": places, "width": "full", "format": fmt}
+
+
+def _scalar(kind: str, label: str, dataset: str, measure: Any = "count", *, fmt: str = "number",
+            filters: dict[str, Any] | None = None, period: str | None = None, **props: Any) -> dict[str, Any]:
+    node = _kpi(label, dataset, measure, fmt=fmt, period=period, filters=filters)
+    return {**node, "type": kind, **props}
+
+
+def _note(tone: str, title: str, text: str) -> dict[str, Any]:
+    return {"type": "callout", "tone": tone, "title": title, "text": text, "width": "full"}
+
+
+def _steps(title: str, *items: tuple[str, str, str]) -> dict[str, Any]:
+    return {"type": "steps", "title": title, "width": "full",
+            "items": [{"title": t, "text": x, "status": s} for t, x, s in items]}

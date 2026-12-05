@@ -1,4 +1,4 @@
-"""The thirty components of the insight registry: each validates, and each binds over real data.
+"""The thirty-four components of the insight registry: each validates, and each binds over real data.
 
 `test_insights` covers the page flow; this is about the vocabulary itself —
 that "Show me everything" really uses every kind, that each family's data
@@ -17,9 +17,9 @@ from src.services.analytics.insights.suggestions.everything import EVERYTHING
 DATA_KINDS = specs.QUERIED | specs.INLINE
 
 
-def test_the_registry_has_thirty_components_in_four_families():
-    assert len(specs.REGISTRY) >= 30
-    narrative = set(specs.REGISTRY) - specs.QUERIED
+def test_the_registry_has_thirty_four_components_in_five_families():
+    assert len(specs.REGISTRY) >= 34
+    narrative = set(specs.REGISTRY) - specs.QUERIED - specs.PLACED
     assert narrative == {"markdown", "callout", "steps", "quote", "divider", "section"}
     assert specs.CHARTS.isdisjoint(specs.SCALARS) and specs.SCALARS.isdisjoint(specs.RANKINGS)
 
@@ -73,6 +73,52 @@ def test_every_component_of_show_me_everything_binds_for_an_admin(client, monkey
         items = by_kind[kind]["data"]["items"]
         assert items and items[0]["title"] and items[0]["value"] is not None, kind
     assert by_kind["steps"]["data"]["items"][1]["status"] == "current"
+    pins = by_kind["map"]["data"]["points"]
+    assert pins and {"name", "lat", "lon", "value"} <= set(pins[0]) and by_kind["map"]["data"]["measure"] == "Revenue"
+    assert pins == sorted(pins, key=lambda p: -p["value"])
+
+
+def test_a_map_takes_a_places_query_or_hand_written_points():
+    spec, warnings = specs.validate({"blocks": [
+        {"type": "map", "title": "Mine", "places": {"dataset": " customer ", "metric": "value", "period": "nope"}},
+        {"type": "map", "points": [{"name": "Bran", "lat": 45.5, "lon": 25.3, "value": 3, "description": "castle"},
+                                   {"name": "Off the globe", "lat": 99, "lon": 0}, {"name": "", "lat": 1, "lon": 1},
+                                   {"name": "Bool", "lat": True, "lon": 1}, {"name": "NaN", "lat": float("nan"), "lon": 1},
+                                   "junk"]},
+        {"type": "map", "points": "nope"},
+        {"type": "map", "places": {"dataset": ""}},
+    ]})
+    query, inline = spec["blocks"]
+    assert query["places"] == {"dataset": "customer", "metric": "value"} and query["width"] == "full"
+    assert inline["data"]["points"] == [{"name": "Bran", "lat": 45.5, "lon": 25.3, "value": 3, "subtitle": "castle"}]
+    assert sum("a map with no places" in w for w in warnings) == 2
+    assert specs.queries_of(spec) == ["customer"]
+
+
+@pytest.mark.database
+def test_every_template_binds_cleanly_and_saved_suggestions_follow_their_template(client, monkeypatch, fake_ai):  # noqa: F811
+    from src.core.db import session_scope
+    from src.models.insights import Insight
+    from src.seed import insights as seeded
+    from src.services.analytics.insights.suggestions.catalogue import SUGGESTIONS
+
+    headers = _as(monkeypatch)
+    for dataset, items in SUGGESTIONS.items():
+        for n in range(1, len(items) + 1):
+            body = client.post(f"{API}/suggestions/{dataset}-{n}", headers=headers).get_json()
+            broken = [(b["type"], b["error"]) for b in body["rendered"]["blocks"] if "error" in b]
+            assert not broken, (dataset, n, broken)
+            assert len({b["type"] for b in body["rendered"]["blocks"]}) >= 6, (dataset, n)
+    with session_scope() as session:
+        seeded.seed(session)
+        row = session.query(Insight).filter(Insight.source == "suggested", Insight.question ==
+                                            SUGGESTIONS["order"][0]["question"], Insight.deleted_at.is_(None)).first()
+        assert row is not None
+        row.spec = {**row.spec, "blocks": row.spec["blocks"][:1]}
+        session.flush()
+        assert seeded.seed(session)["insights"] >= 1
+        assert len(row.spec["blocks"]) == len(SUGGESTIONS["order"][0]["spec"]["blocks"])
+        assert any(b["type"] == "map" for b in row.rendered["blocks"])
 
 
 @pytest.mark.database

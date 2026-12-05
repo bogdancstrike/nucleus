@@ -134,6 +134,18 @@ function parseLater(type: unknown, raw: Raw, base: Base, data: Raw): InsightNode
       return raw["text"] ? { ...base, type, text: text(raw["text"]) } : null;
     case "divider":
       return { ...base, type, width: "full" };
+    case "map":
+      return {
+        ...base, type, width: "full", format: format(raw["format"]), measure: text(data["measure"], 80) || undefined,
+        unplaced: num(data["unplaced"]) ?? 0,
+        points: list(data["points"]).filter(isObject).flatMap((p) => {
+          const lat = num(p["lat"]);
+          const lon = num(p["lon"]);
+          return lat === null || lon === null ? [] : [{
+            name: text(p["name"], 200), subtitle: text(p["subtitle"], 200) || undefined, lat, lon, value: num(p["value"]),
+          }];
+        }),
+      };
     default:
       if (isChart(type)) return chartOf(type, raw, base, data);
       if (isRanking(type)) {

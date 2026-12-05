@@ -18,7 +18,7 @@ from src.services.analytics.insights.spec.vocabulary import (
 _WIDTHS = {"kpi": "third", "progress": "third", "gauge": "third", "bullet": "third", "sparkline": "third",
            "pie": "half", "donut": "half", "callout": "full", "quote": "full", "divider": "full",
            "stat_group": "full", "heatmap": "full", "calendar": "full", "sankey": "full", "table": "full",
-           "markdown": "full", "section": "full"}
+           "markdown": "full", "section": "full", "map": "full"}
 
 #: How far a step has got, for `steps`.
 STEP_STATES = ("done", "current", "todo")

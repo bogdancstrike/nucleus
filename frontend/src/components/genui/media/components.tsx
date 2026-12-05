@@ -7,7 +7,7 @@
 import { defineComponent } from "@openuidev/react-lang";
 import { z } from "zod/v4";
 
-import { PlaceMap } from "./PlaceMap";
+import { PlaceMap } from "@/components/insights/nodes/PlaceMap";
 import { useWiki } from "./wiki";
 
 const place = z.object({

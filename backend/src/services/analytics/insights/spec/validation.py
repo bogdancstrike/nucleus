@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.services.analytics.insights.spec import mapping
 from src.services.analytics.insights.spec.props import (
     _inline,
     _prop,
@@ -79,6 +80,13 @@ def _node(item: Any, warnings: list[str], counter: dict[str, int], *, depth: int
     if kind == "section":
         node["blocks"] = _nodes(item.get("blocks"), warnings, counter, depth=depth + 1)
         return node if node["blocks"] else None
+    if kind == "map":
+        located = mapping.clean(item)
+        if located is None:
+            warnings.append(f"{where}: a map with no places, skipped.")
+            counter["nodes"] -= 1
+            return None
+        return {**node, **located}
     if kind in QUERIED or kind in INLINE:
         query = _query(item.get("query")) if kind in QUERIED else None
         records = _records(item.get("records"))

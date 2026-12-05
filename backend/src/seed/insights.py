@@ -2,7 +2,8 @@
 
 Built from the hand-written suggestions and bound against the seeded records,
 exactly as pressing a suggestion and saving it would — no model involved.
-`--sync-insights` adds what is missing to a running database.
+`--sync-insights` adds what is missing to a running database, and rebuilds a
+saved suggestion whose template has changed since.
 """
 
 from __future__ import annotations
@@ -51,10 +52,18 @@ def seed(session) -> dict[str, int]:
             continue
         existing = session.scalars(select(Insight).where(
             Insight.owner_id == user.id, Insight.question == item["question"], Insight.deleted_at.is_(None))).first()
+        spec, _dropped = specs.validate(item["spec"])
         if existing is not None:
             first_admin = first_admin or (existing if username == "admin" else None)
+            # A saved suggestion follows its template: when the template gains
+            # components, the saved page is rebuilt (never one the owner edited).
+            if existing.source == "suggested" and existing.spec != spec:
+                existing.spec, existing.title, existing.summary = spec, spec["title"], spec["summary"] or None
+                existing.rendered, errors = specs.bind(session, spec, principal=_principal(user))
+                existing.warnings, existing.datasets = errors or None, specs.queries_of(spec)
+                existing.refreshed_at = now()
+                made += 1
             continue
-        spec, _dropped = specs.validate(item["spec"])
         rendered, errors = specs.bind(session, spec, principal=_principal(user))
         when = now() - timedelta(days=days, hours=3)
         row = Insight(title=spec["title"], question=item["question"], summary=spec["summary"] or None,

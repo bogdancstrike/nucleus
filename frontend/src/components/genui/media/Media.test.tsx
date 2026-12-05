@@ -7,7 +7,7 @@ import { server } from "@/test/server";
 import { AppearanceProvider } from "@/theme/AppearanceProvider";
 
 import { RichAnswer } from "../RichAnswer";
-import { validPins } from "./PlaceMap";
+import { validPins } from "@/components/insights/nodes/PlaceMap";
 import { clearWikiCache, safeImage, summaryUrl } from "./wiki";
 
 const leaflet = vi.hoisted(() => {

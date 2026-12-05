@@ -5,8 +5,8 @@ from __future__ import annotations
 SPEC_VERSION = 1
 
 
-#: Every component an insight may use, with the props each one reads. Thirty
-#: of them, in four families that share how their data is bound (see
+#: Every component an insight may use, with the props each one reads. Thirty-four
+#: of them, in five families that share how their data is bound (see
 #: `binding.py`): charts take categories × series, scalars take one total,
 #: rankings take labelled items, and the rest carry their own text.
 REGISTRY: dict[str, dict[str, str]] = {
@@ -42,6 +42,8 @@ REGISTRY: dict[str, dict[str, str]] = {
     "badges": {"title": "text"},
     "key_value": {"title": "text", "format": "format"},
     "timeline": {"title": "text"},
+    # Places: records folded by city (or places the spec names), as pins.
+    "map": {"title": "text", "format": "format"},
     # Narrative: the spec carries its own content.
     "markdown": {"text": "long"},
     "callout": {"tone": "tone", "title": "text", "text": "long"},
@@ -67,6 +69,10 @@ RANKINGS = frozenset({"list", "leaderboard", "stat_group", "status_grid", "badge
 
 #: Nodes whose data comes from a query rather than from the spec itself.
 QUERIED = frozenset({"table", "comparison", "timeline"} | CHARTS | SCALARS | RANKINGS)
+
+
+#: Drawn from places — records folded by city, or points the spec names.
+PLACED = frozenset({"map"})
 
 
 #: Nodes a model may fill in by hand, because they are prose or a short list.

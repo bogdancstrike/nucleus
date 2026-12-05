@@ -13,6 +13,7 @@ import { Comparison } from "./nodes/Comparison";
 import { DataList } from "./nodes/DataList";
 import { DataTable } from "./nodes/DataTable";
 import { Kpi } from "./nodes/Kpi";
+import { MapBlock } from "./nodes/MapBlock";
 import { ProgressBlock } from "./nodes/ProgressBlock";
 import { TimelineBlock } from "./nodes/TimelineBlock";
 import { Ranking, StepsBlock } from "./nodes/Rankings";
@@ -84,6 +85,7 @@ export const NODE_BODIES: Registry = {
   progress: ({ node }) => <ProgressBlock node={node} />,
   comparison: ({ node }) => <Comparison node={node} />,
   timeline: ({ node }) => <TimelineBlock node={node} />,
+  map: ({ node }) => <MapBlock node={node} />,
 };
 
 /** The body of one drawn node, from the registry. */

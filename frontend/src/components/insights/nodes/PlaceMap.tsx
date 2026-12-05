@@ -4,7 +4,8 @@
  * Pins are numbered `divIcon`s in the accent colour — no marker images to
  * bundle — and the view fits every pin. Leaflet is imported when the map
  * mounts, so it only loads for an answer that draws one. Coordinates outside
- * the globe are dropped rather than drawn in the sea.
+ * the globe are dropped rather than drawn in the sea. Shared by the insight
+ * `map` node and the assistant's generated `Places` / `Map`.
  */
 import { useEffect, useRef } from "react";
 

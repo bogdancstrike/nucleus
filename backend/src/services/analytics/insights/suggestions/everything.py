@@ -57,6 +57,8 @@ EVERYTHING: dict[str, Any] = {
             _chart("badges", "Payment states", "order", ["payment_status"], period=_YEAR),
             _chart("key_value", "Average order by channel", "order", ["channel"],
                    [{"aggregation": "avg", "field": "total"}], period=_YEAR, fmt="currency"),
+            {"type": "map", "title": "Revenue by city", "places": {"dataset": "order", "metric": "revenue"},
+             "width": "full", "format": "currency"},
             {"type": "divider", "title": "The records behind it"},
             _chart("table", "Revenue by channel", "order", ["channel"], ["count", _REVENUE], period=_YEAR,
                    width="full"),

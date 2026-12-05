@@ -11,7 +11,7 @@ def queries_of(spec: dict[str, Any]) -> list[str]:
     """The datasets an insight reads — what a viewer needs permission for."""
     out = []
     for node in _walk(spec.get("blocks") or []):
-        for key in ("query", "records"):
+        for key in ("query", "records", "places"):
             if key in node and node[key]["dataset"] not in out:
                 out.append(node[key]["dataset"])
     return out

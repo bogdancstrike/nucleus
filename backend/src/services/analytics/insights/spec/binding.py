@@ -8,7 +8,7 @@ from typing import Any
 
 from src.core.errors import ApiError
 from src.services.analytics import analysis
-from src.services.analytics.insights.spec import shaping
+from src.services.analytics.insights.spec import mapping, shaping
 from src.services.analytics.insights.spec.vocabulary import RANKINGS, SCALARS
 from src.services.records import explorer
 
@@ -23,6 +23,8 @@ def bind(session, spec: dict[str, Any], *, principal) -> tuple[dict[str, Any], l
                 node["data"] = _bind_query(session, node, principal)
             elif "records" in node:
                 node["data"] = _bind_records(session, node, principal)
+            elif "places" in node:
+                node["data"] = mapping.bind(session, node, principal)
         except (ApiError, ValueError, TypeError, KeyError) as exc:
             message = getattr(exc, "message", None) or str(exc) or type(exc).__name__
             node["error"] = str(message)[:300]

@@ -117,6 +117,15 @@ interface SectionNode extends Base {
   blocks: InsightNode[];
 }
 
+/** Places as pins — records folded by city, or points written by hand. */
+export interface MapNode extends Base {
+  type: "map";
+  format: Format;
+  measure?: string;
+  points: { name: string; subtitle?: string; lat: number; lon: number; value: number | null }[];
+  unplaced: number;
+}
+
 export type InsightNode =
   | KpiNode
   | ChartNode
@@ -131,6 +140,7 @@ export type InsightNode =
   | SparklineNode
   | RankingNode
   | StepsNode
+  | MapNode
   | QuoteNode
   | DividerNode
   | SectionNode;
