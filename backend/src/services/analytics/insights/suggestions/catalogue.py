@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.services.analytics.insights.suggestions.builders import _chart, _kpi, _records
+from src.services.analytics.insights.suggestions.everything import EVERYTHING
 
 SUGGESTIONS: dict[str, list[dict[str, Any]]] = {
     "order": [
@@ -145,3 +146,5 @@ SUGGESTIONS: dict[str, list[dict[str, Any]]] = {
         },
     ],
 }
+
+SUGGESTIONS["order"].append(EVERYTHING)

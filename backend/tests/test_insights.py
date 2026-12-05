@@ -10,12 +10,12 @@ from __future__ import annotations
 import json
 
 import pytest
+from tests.conftest import persona_claims
 
 from src.config import Config
 from src.core import llm
 from src.services.analytics.insights import spec as specs
 from src.services.analytics.insights import suggestions as suggestions
-from tests.conftest import persona_claims
 
 PREFIX = Config.API_PREFIX
 API = f"{PREFIX}/api/insights"
@@ -240,7 +240,7 @@ def test_a_spec_with_nothing_usable_is_refused():
 
 
 def test_too_many_components_are_cut():
-    spec, warnings = specs.validate({"blocks": [{"type": "markdown", "text": str(i)} for i in range(40)]})
+    spec, warnings = specs.validate({"blocks": [{"type": "markdown", "text": str(i)} for i in range(specs.MAX_NODES + 5)]})
     assert len(spec["blocks"]) == specs.MAX_NODES and warnings
 
 
