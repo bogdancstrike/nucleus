@@ -189,9 +189,9 @@ helper agents). Updated as work lands.
 
 | Status | Task | Owner | Notes |
 | --- | --- | --- | --- |
-| [~] | Python files ≤ 150 lines, good package/class/method names | backend | **src done**: 181 → 0 files over 150 outside the held insights/assistant packages (2 there, waiting for them to be free); seed output byte-identical. tests: 123 over, in progress |
-| [~] | Audit and refactor: layering, duplication, an import-layer test | backend | socket validity moved out of the API layer; brief sources and report-block cleaners made pluggable; a non-numeric block level/limit 500 fixed; a test-pollution flake in `patch_package` fixed |
-| [~] | More flow tests; ≥ 97 % total, no module under 90 % | backend | 3139 tests, 96.6 % at the last full run (audit, 2026-12-05); 74 modules still under 90 % (lowest: `api/collaboration/websocket.py` 61 %) |
+| [~] | Python files ≤ 150 lines, good package/class/method names | backend | **src done**: 181 → 0 files over 150 outside the held insights/assistant packages (2 there, waiting for them to be free); seed output pinned by `test_seed_determinism` (it found SKUs salted by `hash()`; fixed). **tests done**: 123 → 0 over outside insights/assistant (4 there); 118 modules split into 270 named by scenario, conftest/undo_log split; 3139 tests collected before and after |
+| [~] | Audit and refactor: layering, duplication, an import-layer test | backend | socket validity moved out of the API layer; brief sources and report-block cleaners made pluggable; a non-numeric block level/limit 500 fixed; a test-pollution flake in `patch_package` fixed; strict request bodies (168 `str()`/`bool()` sites in 66 files → `string_of`/`flag_of`, schema `text`/`flag` strict) |
+| [~] | More flow tests; ≥ 97 % total, no module under 90 % | backend | 3149 passed, 96.6 % at the last full run (2026-12-05); 74 modules still under 90 % (lowest: `api/collaboration/websocket.py` 61 %) |
 | [ ] | `docs.md` in every backend package (and `backend/`), enforced by a test | backend | after the splits settle |
 | [ ] | `docs.md` in every frontend folder (and `frontend/`), enforced by a test | frontend | |
 
