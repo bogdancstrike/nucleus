@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import zlib
+
 from src.seed import catalog
 from src.seed.business.calendar import _calendar
 from src.seed.business.projects import _projects
@@ -54,7 +56,7 @@ def _orders(world: World) -> None:
             subtotal += line_total
             lines.append(
                 {
-                    "sku": f"SKU-{abs(hash(name)) % 90000 + 10000}",
+                    "sku": _sku(name),
                     "name": name,
                     "unit": unit,
                     "quantity": quantity,
@@ -100,3 +102,12 @@ def _orders(world: World) -> None:
                 created_at=placed,
             )
         )
+
+
+def _sku(name: str) -> str:
+    """A product's SKU, the same in every process.
+
+    `hash()` of a string is salted per interpreter (PYTHONHASHSEED), so it gave
+    every seed run different SKUs for the same product.
+    """
+    return f"SKU-{zlib.crc32(name.encode()) % 90000 + 10000}"
