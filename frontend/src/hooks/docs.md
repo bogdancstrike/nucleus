@@ -10,6 +10,7 @@ Small hooks used across pages: URL-backed state and overlays, list search, debou
 | `useDebouncedValue.ts` | Delay rapidly changing values while preserving cancellation in query clients |
 | `useDiscardGuard.ts` | Leaving with unsaved changes is a decision, not an accident (§74) |
 | `useEscapeToClose.ts` | Esc closes an open popup wherever focus happens to be |
+| `useFillHeight.ts` | Size an element to reach the bottom of the window, whatever sits above it |
 | `useListSearch.ts` | A list page's address-backed filters with a debounced free-text box |
 | `useRecentSearches.ts` | The last few things this person searched for, per dataset (§4) |
 | `useSticky.ts` | `useState`, but the initial value is what this reader last chose (§72) |
@@ -18,7 +19,7 @@ Small hooks used across pages: URL-backed state and overlays, list search, debou
 
 ## Tests
 
-`useEscapeToClose.test.tsx`, `useUrlOverlay.test.tsx`, `useUrlState.test.tsx`.
+`useEscapeToClose.test.tsx`, `useFillHeight.test.tsx`, `useUrlOverlay.test.tsx`, `useUrlState.test.tsx`.
 
 ## Entry points and exports
 
@@ -26,6 +27,7 @@ Small hooks used across pages: URL-backed state and overlays, list search, debou
 - `useDebouncedValue.ts` — `useDebouncedValue`
 - `useDiscardGuard.ts` — `useDiscardGuard`
 - `useEscapeToClose.ts` — `useEscapeToClose`
+- `useFillHeight.ts` — `useFillHeight`
 - `useListSearch.ts` — `useListSearch`
 - `useRecentSearches.ts` — `useRecentSearches`
 - `useSticky.ts` — `useSticky`

@@ -3,15 +3,19 @@
 
 /* ── Chat page ────────────────────────────────────────────────────────── */
 .nx-co-page { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
-.nx-co-shell.ant-card { border-radius: 28px; overflow: hidden; }
+/* The shell's height is the rest of the screen, measured (`useFillHeight`);
+   the body fills it, and each column scrolls inside itself. */
+.nx-co-shell.ant-card { border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 .nx-co-shell > .ant-card-body {
-  display: grid; grid-template-columns: 300px minmax(0, 1fr);
-  height: calc(100dvh - 250px); min-height: 480px;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  flex: 1; min-height: 0;
 }
 .nx-co-shell.has-thread > .ant-card-body { grid-template-columns: 300px minmax(0, 1fr) 360px; }
-.nx-app--tablet .nx-co-shell > .ant-card-body { grid-template-columns: 260px minmax(0, 1fr); height: calc(100dvh - 250px); }
-.nx-co-shell.is-single > .ant-card-body { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 190px); min-height: 0; }
+.nx-app--tablet .nx-co-shell > .ant-card-body { grid-template-columns: 260px minmax(0, 1fr); }
+.nx-co-shell.is-single > .ant-card-body { grid-template-columns: minmax(0, 1fr); }
 .nx-co-page.is-phone .nx-co-pane { height: 100%; }
+/* The message list and the composer under it: the list takes what is left and scrolls. */
+.nx-co-conv { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 
 /* ── Rail ─────────────────────────────────────────────────────────────── */
 .nx-co-rail { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--nu-glass-border); }
@@ -216,7 +220,7 @@
 /* A phone's header keeps the name readable: mute and leave live on a desk. */
 .nx-app--phone .nx-co-hide-phone { display: none; }
 /* Clear of the assistant's floating button in the corner. */
-.nx-app--phone .nx-co-composer { padding-right: 58px; }
+.nx-app--phone .nx-co-composer { padding-right: 62px; }
 
 /* The spaces arrive a beat after the page; their row is held while it is
    empty so "Recently updated" does not jump under the reader (CLS, audit A). */
