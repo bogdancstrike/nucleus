@@ -63,7 +63,13 @@ export function HomeHero({ page }: { page: HomePageData }) {
             {/* Held back until the counts have settled, for the same reason
                 the strip is: a reassuring sentence that turns out to be wrong
                 is worse than a moment with no sentence at all. */}
-            {!settling && (
+            {settling ? (
+              // Its line, held empty: the sentence arriving later pushed
+              // the strip and the cards beneath it down by a line.
+              <Text className="nu-hero-summary" aria-hidden>
+                {"\u00a0"}
+              </Text>
+            ) : (
               <Text className="nu-hero-summary" data-testid="home-summary">
                 {dayInAWord(waiting, mine.length)}
               </Text>
