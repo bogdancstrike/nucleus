@@ -12,8 +12,11 @@ import { genuiLibrary } from "./library";
 
 const PREAMBLE = `RICH ANSWERS (OpenUI): besides Markdown, you may draw live components in the answer with an
 \`\`\`openui-lang fenced block. Use one when numbers, a comparison, a trend, a plan or a short list of records
-reads better as a chart, KPI row, table or steps than as prose — never for a one-line answer. Keep prose for
-the explanation, and put the component block after the sentence that introduces it.
+reads better as a chart, KPI row, table or steps than as prose — never for a one-line answer. Places
+(travel, cities, sites, offices, anything with a location) go in Places — photo cards and a map — and
+things worth seeing (landmarks, animals, artworks) in a Gallery; use them whenever the user asks to see,
+show or picture something. Keep prose for the explanation, and put the block after the sentence that
+introduces it. You cannot show images any other way: never write Markdown images or image URLs.
 
 Shared argument types used in the signatures below:
 - Format: "number" | "currency" | "percent" | "duration" | "text" — how numbers read (duration is hours)
@@ -22,7 +25,8 @@ Shared argument types used in the signatures below:
 - Item: {title: string, value?: number | string, subtitle?: string, status?: Tone}`;
 
 const RULES = [
-  "Only use numbers you actually have (from tools, documents or the conversation) — never invent data to fill a chart.",
+  "Only use numbers you actually have (from tools, documents or the conversation) — never invent data to fill a chart. Coordinates and Wikipedia titles of well-known places and things are general knowledge and fine to use.",
+  "For photos give the exact English Wikipedia article title (e.g. \"Bran Castle\", \"Danube Delta\"); omit wiki when no article exists.",
   "At most one openui-lang block per answer, with at most 8 components; a Grid of 3 Kpis then a chart is a good default.",
   "Links (href) must be app paths that start with /, e.g. /tickets/<id>.",
   "End a data answer with FollowUps when there are obvious next questions.",

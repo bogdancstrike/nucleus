@@ -19,6 +19,8 @@ import { z } from "zod/v4";
 import { Block } from "@/components/insights/InsightView";
 import { CHART_KINDS, RANKING_KINDS, parseNode } from "@/components/insights/spec";
 
+import { mediaComponents } from "./media/components";
+
 const format = z.enum(["number", "currency", "percent", "duration", "text"]).optional()
   .describe("How numbers read: number (default), currency, percent, duration (hours) or text");
 const tone = z.enum(["info", "success", "warning", "danger"]);
@@ -190,9 +192,10 @@ export const genuiLibrary = createLibrary({
     { name: "Numbers", components: scalars.map((c) => c.name) },
     { name: "Charts", components: charts.map((c) => c.name) },
     { name: "Rankings and lists", components: [...rankings, ...lists].map((c) => c.name) },
+    { name: "Places and pictures", components: mediaComponents.map((c) => c.name) },
     { name: "Narrative", components: prose.map((c) => c.name) },
   ],
-  components: [Stack, Grid, ...scalars, ...charts, ...rankings, ...lists, ...prose],
+  components: [Stack, Grid, ...scalars, ...charts, ...rankings, ...lists, ...mediaComponents, ...prose],
 });
 
 /** Everything the library draws, by name — the documentation and the tests read it. */
