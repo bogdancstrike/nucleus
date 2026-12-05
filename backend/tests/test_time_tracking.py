@@ -23,8 +23,9 @@ pytestmark = pytest.mark.database
 
 PREFIX = Config.API_PREFIX
 TIME = f"{PREFIX}/api/time"
-#: A week nobody's seeded time is in, so a submitted sheet never collides.
-WEEK = date(2021, 3, 1)
+#: A week nobody's seeded time is in, and before the range the e2e timesheet
+#: spec draws from (2000 onwards), so a submitted sheet never collides.
+WEEK = date(1999, 3, 1)
 
 
 @pytest.fixture()

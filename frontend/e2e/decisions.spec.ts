@@ -53,9 +53,19 @@ test("a timer started on a task runs in the header and stops into an entry", asy
 
 test("a submitted week is locked, approved by the manager, and closed", async ({ browser }) => {
   const api = await apiAs("operator");
-  // A week in the past nobody has submitted: one per run.
-  const monday = new Date(Date.UTC(2019, 0, 7 + 7 * Math.floor(Math.random() * 150)));
-  const week = monday.toISOString().slice(0, 10);
+  // A week in the past nobody has submitted: one per run. Drawn from 2000
+  // onwards — the backend suite owns 1999-03-01 — and redrawn when an earlier
+  // run already submitted it, since an approved week stays locked for good.
+  let week = "";
+  for (let attempt = 0; attempt < 20 && !week; attempt += 1) {
+    const monday = new Date(Date.UTC(2000, 0, 3 + 7 * Math.floor(Math.random() * 1000)));
+    const candidate = monday.toISOString().slice(0, 10);
+    const existing = await (await api.get(endpoint(`/time/week?week=${candidate}`))).json() as {
+      timesheet: { status: string };
+    };
+    if (existing.timesheet.status === "DRAFT") week = candidate;
+  }
+  expect(week, "a week nobody has submitted").not.toBe("");
   const subjects = await (await api.get(endpoint("/time/subjects?q=a"))).json() as {
     items: { subject_type: string; subject_id: string }[];
   };
