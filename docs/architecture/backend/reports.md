@@ -4,7 +4,7 @@ Saved reports (§28).
 
 A report is a *saved analysis*: which dataset, grouped by what, measured how,
 filtered how, over which period, drawn as what. Running one is not a second
-query engine — it hands the stored definition to `services/analysis.py`, the
+query engine — it hands the stored definition to `services/analytics/analysis`, the
 same compiler the analytics workspace and both builders use. A report that
 computed its numbers differently from the screen it was built on would be a
 report nobody could reconcile with the screen it was built on.

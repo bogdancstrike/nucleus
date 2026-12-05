@@ -11,8 +11,8 @@ never the thing.
 | bug | before | after | where |
 |---|---|---|---|
 | NUL byte in a search term (`a\u0000b`) | 500 (psycopg2 refuses NUL) | 400 `validation_error`, without echoing the statement | `backend/src/core/errors.py` (`database_rejected_input`), which covers every text input, not just search |
-| comment on a record that does not exist (`00000000-…`, a deleted ticket) | **201**: an orphan comment stored | 404 | `backend/src/services/comments.py` (`_require_record`) |
-| two saves of the same version (`expected_updated_at`) | both succeeded when within 1 s of each other, or when simultaneous: the second silently overwrote the first | the row is locked (`SELECT … FOR UPDATE OF`) and versions must match to 1 ms; exactly one of four simultaneous saves wins, the rest get 409 `conflict` | `backend/src/services/record_writes.py` |
+| comment on a record that does not exist (`00000000-…`, a deleted ticket) | **201**: an orphan comment stored | 404 | `backend/src/services/collaboration/comments/access.py` (`_require_record`) |
+| two saves of the same version (`expected_updated_at`) | both succeeded when within 1 s of each other, or when simultaneous: the second silently overwrote the first | the row is locked (`SELECT … FOR UPDATE OF`) and versions must match to 1 ms; exactly one of four simultaneous saves wins, the rest get 409 `conflict` | `backend/src/services/records/writes/` |
 | database out of range values (`DataError`) | 500 | 400 | `backend/src/core/errors.py` |
 
 ## Checked and fine

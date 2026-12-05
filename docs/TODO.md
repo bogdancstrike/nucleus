@@ -201,7 +201,7 @@ helper agents). Updated as work lands.
 | --- | --- | --- | --- |
 | [x] | Insights: 30+ components generated from a question | lead | 34 kinds in five families (incl. `map`, bound through the records map service), validated and bound server-side; "Show me everything" uses all of them |
 | [x] | Insights templates and saved insights use the new components (maps, gauges, funnels, sankey, steps, callouts…) | lead | 8 templates over 6 datasets, each ≥6 kinds, all bind cleanly (test); the seed rebuilds a saved suggestion when its template changes |
-| [x] | OpenUI (`@openuidev/react-lang`) in the assistant: replies can carry live components | lead | 36 components wrapping the insight renderers, plus Places / Map / Gallery (Leaflet + Wikipedia photos); prompt generated from the library and kept in sync by a test |
+| [x] | OpenUI (`@openuidev/react-lang`) in the assistant: replies can carry live components | lead | 36 components: 33 wrapping the insight renderers, plus Places / Map / Gallery (Leaflet + Wikipedia photos); prompt generated from the library and kept in sync by a test |
 | [~] | Assistant as a mini harness: autocompact, response style (user system prompt), settings | lead | backend done (style presets, own instructions, rich-UI toggle, autocompact + POST …/compact, context meter data); settings UI next |
 | [~] | /onboarding: reliable, a guided tour of AI (OpenUI examples), explorer rules, analytics, insights, dashboards | frontend | assigned |
 | [~] | Audit agent: reviews other agents' code, docs, facts and architecture; log in `docs/AUDIT.md` | audit | running |

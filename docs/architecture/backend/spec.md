@@ -15,8 +15,8 @@ Three steps, each its own function, because each has its own failure:
   every string, keep only the props a component reads. A bad node is removed
   and named in `warnings`; it never fails the insight.
 * **bind** — a node that shows data carries a *query*, not data: an analysis
-  (`services/analysis.run`: group, measure, period, filters) or a records
-  query (`services/explorer.run`: columns, sort, filters). Each is executed as
+  (`services/analytics/analysis.run`: group, measure, period, filters) or a records
+  query (`services/records/explorer.run`: columns, sort, filters). Each is executed as
   the *viewer*, with the viewer's permissions, read-only, and the result is
   inlined as `data`. A query that fails becomes that node's `error`, not the
   page's.

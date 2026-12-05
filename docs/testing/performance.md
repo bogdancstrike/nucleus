@@ -92,7 +92,7 @@ test writes is left behind"** for every run.
 
 ## What was in the way, and what changed
 
-**1. Every request wrote the caller's `users` row.** `core/auth._sync_user` set
+**1. Every request wrote the caller's `users` row.** `core/auth/provisioning.sync_user` set
 `last_login_at = now()` on each authenticated request, so each request was an
 `UPDATE users … WHERE id = :me`. With 200 simulated users per persona, all of
 one person's in-flight requests queued on that row's lock; Postgres showed
@@ -170,7 +170,7 @@ seeded database:
 | `GET /api/announcements` | every reader's receipt loaded per notice | not loaded | `Announcement.receipts` no longer `selectin` |
 | newest-first lists (`apply_sort`) | `DESC NULLS LAST` on NOT NULL columns → seq scan + sort (5.4 ms on 62k logs) | index scan backward (0.08 ms) | nulls clause only on nullable columns |
 
-| `GET /api/customer-health`, `GET /api/contracts` | whole book/table loaded, filtered, sorted and paged in Python | counted, summed, sorted and paged in SQL (identical answers; budgets 15 and 9) | `customer_health/reads.portfolio`, `contracts/pipeline.listing` |
+| `GET /api/customer-health`, `GET /api/contracts` | whole book/table loaded, filtered, sorted and paged in Python | counted, summed, sorted and paged in SQL (identical answers; budgets 15 and 9) | `customer_health/portfolio_view.portfolio`, `contracts/pipeline.listing` |
 | `GET /admin/logs` facets | five GROUP BYs over every line kept (164k) | over the newest 20 000 matching lines (`facet_window` in the envelope) | `core/query.facets_for(newest=…)` |
 | `GET /api/relationships/overview` | ~66 statements (a count per entity and per foreign key) | 28 (one count per entity, links counted in the same scan) | `relationships/relation_map` |
 

@@ -4,7 +4,7 @@ Turning a composed document into a file somebody can send (§28, §30).
 
 This module knows about *paper*: page sizes, margins, running headers, page
 numbers, where a heading sits and how a table is ruled. It knows nothing about
-where the numbers came from — `services/report_documents` resolves every block
+where the numbers came from — `services/analytics/report_documents` resolves every block
 into plain content first, and hands this a list of pieces to lay out. The
 split is what lets the PDF and the DOCX be two renderings of one document
 rather than two documents that happen to agree today.

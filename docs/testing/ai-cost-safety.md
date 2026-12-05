@@ -14,7 +14,7 @@ All in `backend/src/core/llm.py`, the only path to the LiteLLM gateway, and
 | `LLM_MAX_SECONDS` | **3 s** when `ENVIRONMENT` is `test` or `load`, else 30 s | one model call, total, streaming included: socket timeouts plus a gevent timer under gunicorn, and a per-line deadline on streams. Expired → `LLM_TIMEOUT` → 503 |
 | `LLM_TURN_MAX_SECONDS` | = `LLM_MAX_SECONDS` in test/load, else 45 s | a whole assistant turn: up to six calls in Data mode. A round only starts if a whole call still fits; out of time → the turn returns what it has with a note |
 | `LLM_MAX_CONCURRENCY` | 4 per API worker | calls in flight; no slot within the cap → `LLM_BUSY` → 503 |
-| `LLM_RATE_PER_MINUTE` | 20 per person | AI requests per person per minute (`services/ai.guard`) → 429 |
+| `LLM_RATE_PER_MINUTE` | 20 per person | AI requests per person per minute (`services/ai/usage.guard`) → 429 |
 | `LLM_MODE` | `auto` (real if a key is set) | `fake` → the deterministic `FakeClient` for the whole process: no request can reach a paid model |
 | `LLM_ALLOW_FAKE_HEADER` | **false** | when true, a request carrying `X-Nucleus-LLM: fake` is answered by the fake model (load tests) |
 

@@ -211,7 +211,7 @@ Never fetch broad data and filter it in the browser.
 ### Where being signed in is the whole qualification
 
 `/settings/security` (§41) carries `@requires()` with no arguments —
-authenticated-only — and every query in `services/security` is scoped to
+authenticated-only — and every query in `services/people/security` is scoped to
 `principal.user_id`. That is deliberate rather than lax: a security page that
 had to be granted is one most people never see, and its whole value is that the
 person whose account it is can look at their own sessions and failed sign-ins
@@ -228,7 +228,7 @@ else's is a 404 — signing another person out is an administrative act that
 belongs on that person's record, not here.
 
 **Session revocation is enforced, not merely recorded.**
-`core/auth._touch_session` records each sign-in against the token's `sid` and
+`core/auth/sessions.touch_session` records each sign-in against the token's `sid` and
 refuses a revoked one with 401 *before any permission is consulted*. Before
 this, nothing read `user_sessions` at all, so the model's claim that "a revoked
 session is refused on its next request" was false and a sign-out button would
@@ -377,10 +377,10 @@ Relevant automated coverage:
   HTTP boundary.
 - `frontend/src/app/AppShell.test.tsx` — hidden forbidden navigation and direct
   deep-link denial.
-- `backend/tests/test_exports.py` and `test_imports.py` — the ownership rules
+- `backend/tests/test_exports_*.py` and `test_imports_*.py` — the ownership rules
   above, each asserted as a 404 for an administrator against another persona's
   row, plus a 403 for a role holding neither privilege.
-- `backend/tests/test_security.py` — that a revoked session's next request is
+- `backend/tests/test_security_*.py` — that a revoked session's next request is
   401 everywhere, that only one session is ever "current", and that a viewer
   holding almost nothing still reaches their own security page.
 - `frontend/e2e/` — real Keycloak sign-in and persona-level journeys.

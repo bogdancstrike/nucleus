@@ -4,7 +4,7 @@ Reading a spreadsheet somebody exported from something else (§29).
 
 The half of an import that knows nothing about what is being imported: how to
 find the delimiter, how to read the rows, and how to guess which column means
-which field. `services/imports` supplies the meaning; this supplies the
+which field. `services/transfer/imports` supplies the meaning; this supplies the
 mechanics, and keeping them apart is what lets the validation be the *same*
 validation a form uses rather than a second implementation of it.
 

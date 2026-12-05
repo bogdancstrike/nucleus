@@ -114,5 +114,5 @@ branches) when the gate was introduced.
 | `src/services` | 97.3 % | 90.6 % | 95.6 % |
 
 The largest remaining gaps are single defensive branches spread across the
-big modules (`services/automation_graph`, `workflows`, `relationships`,
+big modules (`services/automation/graph`, `workflows`, `relationships`,
 `seed/runner`) rather than untested features.

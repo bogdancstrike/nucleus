@@ -11,7 +11,7 @@ file nobody had written, and the row count was a progress counter rather than a
 count of anything.
 
 So this module makes every seeded export true, and it does it by running the
-same `services/exports.produce` that a real request runs. Nothing here writes a
+same `services/transfer/exports.produce` that a real request runs. Nothing here writes a
 plausible number:
 
 **The query is resolvable.** The old payload named an `entity` no code could

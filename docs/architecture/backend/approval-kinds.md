@@ -2,8 +2,8 @@
 
 The built-in kinds of approval: access, held-back changes, report publishing.
 
-Each is a `Provider` (see `services/approvals`) plus the entry point that
-raises it. Timesheets register themselves from `services/timekeeping`.
+Each is a `Provider` (see `services/decisions/approvals`) plus the entry point that
+raises it. Timesheets register themselves from `services/decisions/timekeeping`.
 
 **Access requests** come from a forbidden page: the reader asks for the
 permission that page needed. Approving one adds the requester to a governance

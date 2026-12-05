@@ -10,7 +10,7 @@ filter menu that simply never offers `IN_REVIEW` looks like a dataset with no
 tasks in review, not like a bug.
 
 So the names live here, the seed attaches weights to them (`seed/catalog.py`)
-and the explorer attaches them to columns (`services/explorer.py`). Neither
+and the explorer attaches them to columns (`services/records/explorer`). Neither
 spells a value out.
 
 Order is significant: it is the order the seed's weights line up with, and the

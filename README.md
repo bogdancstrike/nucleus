@@ -228,7 +228,7 @@ The notes below are the reasoning behind the platform's less obvious choices —
 ### Extending dashboards and record previews
 
 `/dashboard` displays 17 panels backed by PostgreSQL aggregates. Add a panel
-in `backend/src/services/dashboard.py`, declare its key in
+in `backend/src/services/analytics/overview/`, declare its key in
 `frontend/src/api/dashboard.ts`, and use a builder from
 `frontend/src/components/charts/options.ts`. The shared chart card supplies
 the theme, table view and CSV export; additional dimensions belong in
@@ -240,7 +240,7 @@ grid, shared the way saved searches are. **A widget names a question and
 computes nothing** — a KPI is `/api/explorer/insights`, a chart is
 `/api/analysis/run`, and a *module* widget is that module's own endpoint under
 that module's own permission. Adding a kind is four edits: `WIDGET_KINDS` and
-`DEFAULT_SIZES` in `backend/src/services/dashboards.py`, the union in
+`DEFAULT_SIZES` in `backend/src/services/analytics/dashboards/` (`widget_catalogue.py`, `widget_sizes.py`), the union in
 `frontend/src/api/dashboards.ts`, a spec in `components/dashboards/kinds.tsx`
 (the record is keyed on the whole union, so a missing one fails to compile),
 and a body in `WidgetBody.tsx` or `WidgetModules.tsx`. A module kind also
@@ -256,7 +256,7 @@ harmless when a browser refuses storage.
 `/explore?resource=ticket&record=<uuid>` opens a complete record beside the
 results. Preview data comes from `/platform/api/records/<type>/<uuid>` and is
 independent of visible columns. Declare prose fields through `Resource.content_fields`
-in `backend/src/services/explorer.py`; keep those fields in the resource's field
+in `backend/src/services/records/explorer/datasets/`; keep those fields in the resource's field
 catalogue. The detail contract also includes structured `metadata`, with known
 secret keys masked recursively. Text is rendered as escaped prose, preserving
 paragraphs. Related records use the existing schema-derived relationship API.
@@ -293,9 +293,9 @@ questions arranged between them, on paper of a stated size with a running
 header, a footer and a page number. The two used to be one screen with two
 names, because nothing in the analysis stack had anywhere to put a footer.
 
-A document is blocks plus paper (`backend/src/models/personal.py:ReportDocument`).
+A document is blocks plus paper (`backend/src/models/personal/saved.py:ReportDocument`).
 Adding a block kind is three edits: `BLOCK_KINDS` and a resolver in
-`services/report_documents.py`, a renderer arm in `core/documents.py`, and a
+`services/analytics/report_documents/`, a renderer arm in `core/documents/`, and a
 spec in `frontend/src/components/documents/blocks.tsx` — the record is keyed on
 the whole union, so a missing one fails to compile.
 
@@ -434,7 +434,7 @@ rather than fifty rows, trimmed, and cleared all-or-nothing.
 
 Every authenticated request records its session against the token's `sid` and
 **refuses a revoked one with a 401 before any permission is consulted**
-(`core/auth._touch_session`). That is what makes the "sign out this device"
+(`core/auth/sessions.touch_session`). That is what makes the "sign out this device"
 button on `/settings/security` worth having: before it, nothing read
 `user_sessions` at all, so the model's claim that a revoked session is refused
 on its next request was simply false — and a page offering a control that does
@@ -524,7 +524,7 @@ A chart kind is three declarations: a builder in
 how many groupings, how many measures, whether the first must be a date. The
 chart builder reads that last one to offer every kind and refuse the ones the
 current question cannot feed, by name. Add the string to `VISUALIZATIONS` in
-`backend/src/services/reports.py` so a saved analysis may name it; a test
+`backend/src/services/analytics/reports/access.py` so a saved analysis may name it; a test
 asserts the two lists stay one list.
 
 `/maps` joins records to places through a gazetteer in
@@ -532,7 +532,7 @@ asserts the two lists stay one list.
 coordinates — rather than through a latitude column. The seed draws its cities
 from the same list, so a city that can be generated is a city the map can
 place. Which datasets can be mapped, and how each reaches a place, is the
-`MAPPABLE` table in `backend/src/services/maps.py`; a dataset whose own row has
+`_mappable()` table in `backend/src/services/records/maps/mappables.py`; a dataset whose own row has
 no city is placed one hop away, at its customer's. Country outlines are
 vendored (`frontend/src/assets/README.md`) because the stack runs offline.
 
@@ -557,7 +557,7 @@ links, with the seed writing each from its own draw. The links win because they
 carry who assigned a tag and when, they cascade when a tag is deleted, and a
 tag *renamed* does not leave stale strings on a thousand records. The array
 stays because it is what lets a list filter and draw tags without a join;
-`services/tags._resync` is its only writer, `python -m src.seed --sync-tags`
+`services/records/tags/derived._resync` is its only writer, `python -m src.seed --sync-tags`
 repairs it, and `--check` fails when the two disagree.
 
 Applying a tag needs `records.update` and is audited on the record. Curating
@@ -588,7 +588,7 @@ what is wrong, why it matters downstream, what to do about it, and where the
 rows are.
 
 The design decision worth knowing before adding a check: **a check is declared
-as the list's own filter**, in `backend/src/services/quality.py`. The count and
+as the list's own filter**, in `backend/src/services/records/quality/`. The count and
 the link both come from those filters, through `apply_filters` and
 `core/query`'s operator vocabulary — so "12 unassigned open tickets" opens
 exactly the twelve rows it counted, and a check counted one way and linked
@@ -861,7 +861,7 @@ want to see the guard fire.
 is safe precisely because what it edits is derived. `departments.headcount` was
 drawn at random before the users existed, so Support stored 116 people with
 nobody at all assigned to it — two numbers for one fact, and the stored one was
-the fiction. `users.department_id` is the truth, `services/organizations` counts
+the fiction. `users.department_id` is the truth, `services/people/organizations` counts
 it rather than reading the column, and this stops the cached copy contradicting
 it. `--check` reports the drift, so a database that has it says so.
 
@@ -872,7 +872,7 @@ nobody had written; `rows` was a progress counter over a `total_units` drawn at
 random up to 250,000; the extension was `.csv` whatever the payload's format
 said; and the payload named an `entity` no code could resolve, so not one
 seeded export could describe its own query. This runs the *real* export for
-each one — the same `services/exports.produce` a request runs — so the
+each one — the same `services/transfer/exports.produce` a request runs — so the
 artefact, its size, its checksum and the unit counts all describe a file that
 exists. It also gives every persona holding `records.export` one finished
 export, because a page whose every download fails demonstrates nothing. If a

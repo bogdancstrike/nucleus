@@ -2,7 +2,7 @@
 
 Team chat: channels, direct messages, unread counts and search (§47).
 
-A channel's *messages* are comments (`services/comments.py`, resource type
+A channel's *messages* are comments (`services/collaboration/comments`, resource type
 `chat_channel`) — mentions, replies, reactions, attachments, edit and delete
 are the record thread's rules, written once. What lives here is the room:
 

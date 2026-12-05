@@ -4,7 +4,7 @@ The activity feed (§35, §48).
 
 Every notable thing that happened, in one place, in the order it happened.
 
-**Why this is not the audit trail.** `services/audit.py` answers "what was done
+**Why this is not the audit trail.** `services/platform/audit` answers "what was done
 to *this record*, exactly, by whom, from where, and what changed" — it is
 evidence, it is scoped to one resource on purpose, and it sits behind
 `audit.view`. This answers "what has been going on", it spans everything the

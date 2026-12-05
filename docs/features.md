@@ -76,7 +76,7 @@ either way, because a catalogue has to be able to say "every entity list".
 | 50 | Data relationships | detail tabs + `/find/relationships` | `/api/relationships/*` | [x] |
 | 51 | Query inspector | `/explore` | — (`core/rules.py`) | [x] |
 | 52 | Pagination patterns | various | — (`core/pagination.py`) | [x] |
-| 53 | Data refresh, auto-refresh | data-heavy pages | — (`src/api/websocket.py`) | [x] |
+| 53 | Data refresh, auto-refresh | data-heavy pages | — (`src/api/collaboration/websocket.py`) | [x] |
 | 54 | Keyboard navigation | global | — | [x] |
 | 55 | Accessibility | global | — | [x] |
 | 56 | Responsive behaviour | global | — | [x] |
