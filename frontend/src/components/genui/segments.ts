@@ -22,7 +22,7 @@ export function segments(answer: string): Segment[] {
   return out.filter((s) => s.kind === "ui" || s.text.trim());
 }
 
-/** The answer with its UI blocks replaced by a short note — for copying and for the history sent back. */
+/** The answer with its UI blocks replaced by a short note, for copying (the history the model is sent keeps the blocks). */
 export function plainText(answer: string): string {
   return segments(answer).map((s) => (s.kind === "text" ? s.text : "[chart]\n")).join("").trim();
 }
