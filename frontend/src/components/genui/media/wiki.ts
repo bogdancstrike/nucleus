@@ -3,8 +3,13 @@
  * invent an image URL (it cannot know one that exists). It names an article;
  * the page's summary gives its lead image and a one-line extract. Answers are
  * cached for the session, and a miss is simply no picture.
+ *
+ * With external media turned off (`ai.external_media`) nothing is fetched:
+ * every title answers "no picture", and the card keeps its words.
  */
 import { useEffect, useState } from "react";
+
+import { externalMediaAllowed, useExternalMedia } from "@/settings/externalMedia";
 
 export interface WikiSummary {
   title: string;
@@ -22,6 +27,7 @@ export function summaryUrl(title: string, lang = "en"): string {
 }
 
 export function fetchSummary(title: string, lang = "en"): Promise<WikiSummary | null> {
+  if (!externalMediaAllowed()) return Promise.resolve(null);
   const key = `${lang}:${title}`;
   let hit = cache.get(key);
   if (!hit) {
@@ -57,15 +63,16 @@ export function safeImage(src: unknown): string | undefined {
 
 export function useWiki(title: string | undefined, lang?: string): WikiSummary | null | undefined {
   const [state, setState] = useState<WikiSummary | null | undefined>(undefined);
+  const allowed = useExternalMedia();
   useEffect(() => {
-    if (!title) return setState(null);
+    if (!title || !allowed) return setState(null);
     let live = true;
     setState(undefined);
     void fetchSummary(title, lang).then((s) => live && setState(s));
     return () => {
       live = false;
     };
-  }, [title, lang]);
+  }, [title, lang, allowed]);
   return state;
 }
 

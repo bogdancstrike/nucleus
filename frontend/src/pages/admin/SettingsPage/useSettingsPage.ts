@@ -9,6 +9,7 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { applyParamChanges } from "@/hooks/useUrlState";
 import { apiMessageToast } from "@/lib/errors";
 import { queryKeys } from "@/lib/queryKeys";
+import { noteSettingSaved } from "@/settings/externalMedia";
 
 /** The settings, the category and search in the address, and writing or resetting one. */
 export function useSettingsPage() {
@@ -38,6 +39,7 @@ export function useSettingsPage() {
       settingsApi.set(key, value),
     onSuccess: async (saved) => {
       message.success(`${saved.label} saved`);
+      noteSettingSaved(saved);
       await queryClient.invalidateQueries({ queryKey: queryKeys.adminSettings() });
     },
     onError: apiMessageToast(message, "That change was refused."),
@@ -47,6 +49,7 @@ export function useSettingsPage() {
     mutationFn: (key: string) => settingsApi.reset(key),
     onSuccess: async (saved) => {
       message.success(`${saved.label} is back at its default`);
+      noteSettingSaved(saved);
       await queryClient.invalidateQueries({ queryKey: queryKeys.adminSettings() });
     },
     onError: apiMessageToast(message, "That reset was refused."),

@@ -11,6 +11,7 @@ import { ApiError } from "@/api/client";
 import { ProblemPage, problemFor } from "@/components/ProblemPage";
 import { failureDetail } from "@/components/ProblemPage/failureDetail";
 import { metaApi } from "@/api/meta";
+import { setExternalMedia } from "@/settings/externalMedia";
 import { AuthProvider } from "@/auth/AuthProvider";
 import { ImpersonationProvider } from "@/auth/ImpersonationProvider";
 import { initializeAuth } from "@/auth/keycloak";
@@ -96,6 +97,7 @@ async function start() {
     if (token) return mountPublicDashboard(root, token);
   }
   const meta = await metaApi.app();
+  setExternalMedia(meta.features.external_media);
   try {
     await initializeAuth(meta);
   } catch (error) {

@@ -14,6 +14,7 @@ A force-directed graph, drawn with D3 (§50).
 
 - `index.tsx` — the folder's import: `ForceGraph`
 - `draw.ts` — `drawGraph`
+- `types.ts` — `DEFAULT_SETTINGS`
 
 ## Neighbours
 

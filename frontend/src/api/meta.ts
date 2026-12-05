@@ -27,6 +27,8 @@ export interface AppMeta {
     cache: boolean;
     tracing: boolean;
     auto_provision_users: boolean;
+    /** `ai.external_media`: false means no map tiles or Wikipedia photos. Absent on older servers. */
+    external_media?: boolean;
   };
   limits: { max_upload_mb: number };
 }

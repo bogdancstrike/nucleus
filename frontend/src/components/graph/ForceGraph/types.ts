@@ -55,6 +55,70 @@ export interface ForceGraphProps {
   charge?: number;
   onSelect?: (key: string | null) => void;
   onOpen?: (key: string) => void;
+  /** Right-click, or the menu key, on a node (`key`) or on the background (`null`). */
+  onMenu?: (key: string | null, point: MenuPoint) => void;
   /** Describes the whole picture for a reader who cannot see it (§55). */
   description: string;
+  view?: GraphView;
+  order?: GraphOrder;
+  settings?: GraphSettings;
+  /** The node the reader picked: drawn with a ring of its own. */
+  selected?: string | null;
+  /** Fill the container's height instead of `height`. */
+  fill?: boolean;
+}
+
+/** How the nodes are arranged. `organic` and `clusters` run the simulation; the rest are placed. */
+export type GraphView = "organic" | "clusters" | "radial" | "hierarchy" | "circle";
+
+/** The order nodes take along a ring, a row or a cluster's circle. */
+export type GraphOrder = "group" | "degree" | "name";
+
+/** What the reader can change about how the picture is drawn. */
+export interface GraphSettings {
+  /** `auto`: the caller's choice, plus every name once zoomed in. */
+  labels: "auto" | "all" | "none";
+  /** The relation's name on each link. */
+  edgeLabels: boolean;
+  /** An arrowhead at the end a link points to. */
+  arrows: boolean;
+  /** `given`: the caller's sizes; `degree`: by connections; `uniform`: all alike. */
+  sizeBy: "given" | "degree" | "uniform";
+  /** Space between nodes, as a multiple of the default (0.5–2). */
+  spacing: number;
+  /** A dropped node stays where it was put until unpinned. */
+  pinOnDrag: boolean;
+  /** Hovering a node lights its neighbours and dims the rest. */
+  hoverFocus: boolean;
+}
+
+export const DEFAULT_SETTINGS: GraphSettings = {
+  labels: "auto",
+  edgeLabels: false,
+  arrows: false,
+  sizeBy: "given",
+  spacing: 1,
+  pinOnDrag: true,
+  hoverFocus: true,
+};
+
+/** Where on screen a right-click (or the menu key) happened, relative to the graph. */
+export interface MenuPoint {
+  x: number;
+  y: number;
+}
+
+/** What the page can do to the picture without redrawing it. */
+export interface GraphController {
+  zoomBy: (factor: number) => void;
+  fit: () => void;
+  /** Centre on one node and zoom to it. */
+  focus: (key: string) => void;
+  /** Lay it out again from scratch: pins dropped, camera fitted. */
+  relayout: () => void;
+  togglePin: (key: string) => void;
+  unpinAll: () => void;
+  pinned: () => string[];
+  /** The picture as a PNG data URL, colours resolved. */
+  toImage: () => Promise<string>;
 }

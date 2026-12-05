@@ -6,8 +6,14 @@
  * mounts, so it only loads for an answer that draws one. Coordinates outside
  * the globe are dropped rather than drawn in the sea. Shared by the insight
  * `map` node and the assistant's generated `Places` / `Map`.
+ *
+ * With external media turned off (`ai.external_media`), no tile is fetched
+ * from OpenStreetMap: the pins keep their places on a plain ground, and a note
+ * says why there is no map under them.
  */
 import { useEffect, useRef } from "react";
+
+import { useExternalMedia } from "@/settings/externalMedia";
 
 import "leaflet/dist/leaflet.css";
 import "@/styles/genui.css";
@@ -32,6 +38,7 @@ function escape(text: string): string {
 
 export function PlaceMap({ pins, height = 280 }: { pins: Pin[]; height?: number }) {
   const box = useRef<HTMLDivElement>(null);
+  const tiles = useExternalMedia();
   const points = validPins(pins);
   const key = JSON.stringify(points);
 
@@ -44,8 +51,8 @@ export function PlaceMap({ pins, height = 280 }: { pins: Pin[]; height?: number 
     let cancelled = false;
     void import("leaflet").then((L) => {
       if (cancelled) return;
-      map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
-      L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
+      map = L.map(el, { scrollWheelZoom: false, attributionControl: tiles });
+      if (tiles) L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
       const markers = shown.map((p, i) =>
         L.marker([p.lat, p.lon], {
           title: p.name,
@@ -82,8 +89,26 @@ export function PlaceMap({ pins, height = 280 }: { pins: Pin[]; height?: number 
       observer?.disconnect();
       map?.remove();
     };
-  }, [key]);
+  }, [key, tiles]);
 
   if (!points.length) return null;
-  return <div ref={box} className="nx-genui-map" style={{ height }} data-testid="genui-map" data-pins={points.length} />;
+  const map = (
+    <div
+      ref={box}
+      className={`nx-genui-map${tiles ? "" : " is-offline"}`}
+      style={{ height }}
+      data-testid="genui-map"
+      data-pins={points.length}
+      data-tiles={tiles ? "osm" : "none"}
+    />
+  );
+  if (tiles) return map;
+  return (
+    <figure className="nx-genui-map-offline">
+      {map}
+      <figcaption data-testid="genui-map-offline">
+        Map tiles are turned off on this installation; the pins are placed by their coordinates.
+      </figcaption>
+    </figure>
+  );
 }

@@ -38,7 +38,7 @@ One component per insight node type — KPI, chart, comparison, table, list, ran
 
 ## Neighbours
 
-Uses: [`src/components`](../../docs.md), [`src/components/insights`](../docs.md), [`src/styles`](../../../styles/docs.md), [`src/theme`](../../../theme/docs.md).
+Uses: [`src/components`](../../docs.md), [`src/components/insights`](../docs.md), [`src/settings`](../../../settings/docs.md), [`src/styles`](../../../styles/docs.md), [`src/theme`](../../../theme/docs.md).
 
 Used by: [`src/components/genui/media`](../../genui/media/docs.md), [`src/components/insights`](../docs.md).
 
