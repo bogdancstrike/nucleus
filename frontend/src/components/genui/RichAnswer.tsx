@@ -28,7 +28,11 @@ class Fallback extends Component<{ code: string; children: ReactNode }, { failed
   }
 }
 
-export function RichAnswer({ text, streaming = false, onNavigate }: { text: string; streaming?: boolean; onNavigate?: () => void }) {
+export function RichAnswer({ text, streaming = false, onNavigate, stateKey }: {
+  text: string; streaming?: boolean; onNavigate?: () => void;
+  /** The message id: each block's state is remembered under it (`blockState.ts`). */
+  stateKey?: string;
+}) {
   const onAsk = useContext(AskContext);
   return (
     <>
@@ -38,7 +42,8 @@ export function RichAnswer({ text, streaming = false, onNavigate }: { text: stri
         ) : (
           <Fallback key={index} code={part.code}>
             <Suspense fallback={<Skeleton active paragraph={{ rows: 3 }} />}>
-              <GenUiBlock code={part.code} streaming={streaming && part.open} onAsk={onAsk} />
+              <GenUiBlock code={part.code} streaming={streaming && part.open} onAsk={onAsk}
+                stateKey={stateKey && !streaming ? `${stateKey}:${index}` : undefined} />
             </Suspense>
           </Fallback>
         ),

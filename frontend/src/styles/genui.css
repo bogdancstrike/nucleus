@@ -86,3 +86,4 @@
 .nx-genui-dashboard-head span { font-size: 12px; color: var(--nu-text-tertiary); }
 .nx-genui-dashboard-filters { display: flex; flex-wrap: wrap; gap: 10px; min-width: min(100%, 360px); }
 .nx-genui-dashboard-filters > * { flex: 1 1 160px; }
+.nx-genui-errors > summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; }

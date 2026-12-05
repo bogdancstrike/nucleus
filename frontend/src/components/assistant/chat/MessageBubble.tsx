@@ -82,7 +82,7 @@ export function MessageBubble({
           </details>
         )}
         {message.content ? (
-          <RichAnswer text={message.content} onNavigate={onNavigate} />
+          <RichAnswer text={message.content} onNavigate={onNavigate} stateKey={message.id} />
         ) : (
           <p className="nx-ai-muted">(no answer)</p>
         )}
