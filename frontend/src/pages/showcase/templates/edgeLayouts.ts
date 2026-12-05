@@ -4,6 +4,7 @@ import type { PageLayout } from "./types";
 export const EDGE_LAYOUTS: readonly PageLayout[] = [
   {
     key: "problem",
+    starters: ["empty-page", "error-page"],
     name: "Problem page",
     shape:
       "One centred explanation: what happened, what to do about it, and the reference that makes it findable.",

@@ -1,3 +1,5 @@
+import { Button, Card, List } from "antd";
+
 import { ApiError } from "@/api/client";
 import { FailureAlert } from "@/components/FailureAlert";
 import { PageHeader } from "@/components/PageHeader";
@@ -11,6 +13,14 @@ export default function ErrorPageTemplate() {
         titles={{ failed: "The orders could not be loaded" }}
         onRetry={() => undefined}
       />
+      <Card title="While it is down">
+        <List size="small" dataSource={[
+          "Your other pages still work — dashboards and reports keep their last results.",
+          "Quote the reference above to support; it finds the exact request in the logs.",
+          "System health shows whether this is one page or the whole database.",
+        ]} renderItem={(line) => <List.Item>{line}</List.Item>} />
+        <Button href="/admin/health">Open system health</Button>
+      </Card>
     </div>
   );
 }

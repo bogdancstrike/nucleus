@@ -47,4 +47,6 @@ export interface PageLayout {
   url: string;
   /** The routes built this way. Asserted complete against the router. */
   routes: string[];
+  /** The starter templates (`docs/templateRegistry.ts`) of this shape. Asserted complete in `templates.test.ts`. */
+  starters?: string[];
 }

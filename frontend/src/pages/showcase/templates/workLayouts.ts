@@ -4,6 +4,7 @@ import type { PageLayout } from "./types";
 export const WORK_LAYOUTS: readonly PageLayout[] = [
   {
     key: "wizard",
+    starters: ["wizard", "multi-step-form"],
     name: "Wizard",
     shape: "Numbered steps, each answering one question, with the work saved between them.",
     when:
@@ -21,6 +22,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "builder",
+    starters: ["form-page"],
     name: "Builder",
     shape: "A canvas of choices on one side and a live preview of the result on the other.",
     when:
@@ -59,6 +61,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "search",
+    starters: ["search-results", "advanced-search", "help-center"],
     name: "Search results",
     shape: "One box, results grouped by what they are, and the keyboard doing the walking.",
     when: "The reader knows a word and not where it lives.",
@@ -74,6 +77,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "settings",
+    starters: ["settings"],
     name: "Settings form",
     shape:
       "Grouped controls rendered from declarations, each saved on its own and each saying what it affects.",
@@ -91,6 +95,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "record",
+    starters: ["detail-page", "record-timeline"],
     name: "One subject, in tabs",
     shape:
       "An identity block that stays put, and tabs over the parts of one subject that are read separately.",
@@ -112,6 +117,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "console",
+    starters: ["ai-chat"],
     name: "Operations console",
     shape:
       "Status at the top, a live list beneath it, and controls that name their refusals.",
@@ -129,6 +135,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "findings",
+    starters: ["insights", "analytics"],
     name: "Findings report",
     shape:
       "Totals at the top, then one card per thing that is wrong — what it is, why it matters, what to do, and a link to the rows.",
@@ -151,6 +158,7 @@ export const WORK_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "index",
+    starters: ["area-index", "onboarding"],
     name: "Section index",
     shape: "Cards leading into a section, each saying what is behind it.",
     when:

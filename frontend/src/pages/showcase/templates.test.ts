@@ -154,3 +154,13 @@ describe("every layout is drawn, not only named", () => {
     }
   });
 });
+
+describe("every starter template is classified", () => {
+  it("puts each starter under exactly one layout, and names no starter that does not exist", async () => {
+    const { STARTERS } = await import("@/pages/showcase/docs/templateRegistry");
+    const ids = STARTERS.map((starter) => starter.id);
+    const placed = LAYOUTS.flatMap((layout) => layout.starters ?? []);
+    expect([...placed].sort()).toEqual([...ids].sort());
+    expect(new Set(placed).size).toBe(placed.length);
+  });
+});

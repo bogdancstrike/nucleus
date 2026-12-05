@@ -8,6 +8,10 @@ const AREAS: { to: string; title: string; what: string; icon: NxIconName }[] = [
   { to: "/admin/roles", title: "Roles & permissions", what: "Every permission the code checks for.", icon: "shield" },
   { to: "/admin/audit", title: "Audit log", what: "Who did what, and what changed.", icon: "audit" },
   { to: "/admin/health", title: "System health", what: "Whether each dependency is answering.", icon: "heart" },
+  { to: "/admin/groups", title: "Groups", what: "Teams, for sharing and for approvals.", icon: "team" },
+  { to: "/admin/settings", title: "System settings", what: "Retention, limits and security defaults.", icon: "gear" },
+  { to: "/admin/integrations", title: "Integrations", what: "Slack, Microsoft 365, webhooks and storage.", icon: "plug" },
+  { to: "/admin/jobs", title: "Background jobs", what: "What is queued, what failed and what to retry.", icon: "monitor" },
 ];
 
 export default function AreaIndexTemplate() {

@@ -3,6 +3,18 @@ import type { GuardedLayer } from "./types";
 /** Dialogs that close without asking, each with the reason nothing is lost. */
 export const UNGUARDED_DIALOGS: readonly GuardedLayer[] = [
   {
+    module: "pages/showcase/docs/templates/calendar.tsx",
+    what: "event (starter template)",
+    guarded: false,
+    because: "A starter template drawn with sample data; its two-field dialog saves nothing. A page copied from it that keeps a longer event form should add the guard (FormDrawer does).",
+  },
+  {
+    module: "pages/showcase/docs/templates/integrations.tsx",
+    what: "connection (starter template)",
+    guarded: false,
+    because: "A starter template drawn with sample data; the drawer's two fields save nothing. A real connection drawer holds a secret and should guard it — FormDrawer does.",
+  },
+  {
     module: "pages/ReportBuilderPage/parts/SettingsDialog.tsx",
     what: "document",
     guarded: false,

@@ -4,6 +4,7 @@ import type { PageLayout } from "./types";
 export const COLLECTION_LAYOUTS: readonly PageLayout[] = [
   {
     key: "list",
+    starters: ["list-page", "audit-log", "notifications", "export-center", "feed"],
     name: "Filtered list",
     shape:
       "A header with a live count, facets that narrow in SQL, and one table that owns its URL.",
@@ -64,6 +65,7 @@ export const COLLECTION_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "split",
+    starters: ["split-view", "approval-inbox", "messaging", "file-manager"],
     name: "Split view",
     shape: "A list on the left that stays put, and the selected thing on the right.",
     when:
@@ -97,6 +99,7 @@ export const COLLECTION_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "matrix",
+    starters: ["roles-matrix", "compare"],
     name: "Comparison matrix",
     shape: "One row per attribute, one column per subject, and the disagreements marked.",
     when:
@@ -118,6 +121,7 @@ export const COLLECTION_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "board",
+    starters: ["kanban", "board"],
     name: "Board",
     shape: "Columns of cards, dragged between them, with a limit per column.",
     when: "The *state* is the thing being managed and the counts per state are the point.",
@@ -138,6 +142,7 @@ export const COLLECTION_LAYOUTS: readonly PageLayout[] = [
   },
   {
     key: "grid",
+    starters: ["dashboard", "dashboards-gallery", "my-dashboard", "team-directory", "integrations", "status-page", "pricing-usage", "calendar"],
     name: "Dashboard grid",
     shape: "Resizable widgets on a saved grid, arranged by whoever owns the dashboard.",
     when: "The reader is watching numbers rather than looking for a record.",

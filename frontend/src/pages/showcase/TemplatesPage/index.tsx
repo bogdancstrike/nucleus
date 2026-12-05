@@ -39,15 +39,12 @@ import { usePageCommands } from "@/commands/CommandContext";
 
 import { PageHeader } from "@/components/PageHeader";
 
-import { STARTERS } from "../docs/templateRegistry";
-import { useUrlOverlay } from "@/hooks/useUrlOverlay";
 import { CREATE_FLOWS, CREATE_SHAPES } from "@/pages/showcase/creates";
 import { LAYOUTS } from "@/pages/showcase/templates";
 
 import { CreateCard } from "./CreateCard";
 import { LayoutCard } from "./LayoutCard";
-import { StarterCard } from "./StarterCard";
-import { StarterModal } from "./StarterModal";
+import { StarterGallery } from "./StarterGallery";
 import { summary } from "./templateCopy";
 
 export { routeLabel, summary } from "./templateCopy";
@@ -95,10 +92,6 @@ export default function TemplatesPage() {
     },
   ]);
 
-  // In the address (`?template=wizard`), pushed: back closes it, a link opens it.
-  const template = useUrlOverlay("template");
-  const opened = STARTERS.find((starter) => starter.id === template.value) ?? null;
-
   return (
     <div className="nu-tmpl nx-ad nx-ad--templates">
       <PageHeader
@@ -107,19 +100,7 @@ export default function TemplatesPage() {
         tag={<Tag bordered={false}>{shapes.length} shapes</Tag>}
       />
 
-      <section className="nx-tpl-section" aria-labelledby="starters-title" data-testid="starters">
-        <h2 id="starters-title" className="nx-doc-grouptitle">Start a page from a template</h2>
-        <p className="nx-doc-muted">
-          {STARTERS.length} starter pages, each a real page built from the shared components. Open one to see it full
-          size and copy its TSX.
-        </p>
-        <div className="nx-tpl-grid">
-          {STARTERS.map((starter) => (
-            <StarterCard key={starter.id} starter={starter} onOpen={() => template.open(starter.id)} />
-          ))}
-        </div>
-        <StarterModal starter={opened} onClose={template.close} />
-      </section>
+      <StarterGallery />
 
       <h2 className="nx-doc-grouptitle">Every page shape in the product</h2>
       <Alert

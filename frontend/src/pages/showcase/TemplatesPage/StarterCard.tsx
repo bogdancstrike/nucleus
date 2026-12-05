@@ -1,18 +1,40 @@
 
 import { Button, Tag } from "antd";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { TEMPLATES } from "../docs/sources";
 import { type StarterTemplate } from "../docs/templateRegistry";
 
-/** A starter template's live thumbnail: the real page, drawn small and inert. */
+/** Whether the element has come near the viewport — once true, it stays true. */
+function useNear<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [near, setNear] = useState(typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    const node = ref.current;
+    if (near || !node) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+    }, { rootMargin: "400px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [near]);
+  return [ref, near] as const;
+}
+
+/**
+ * A starter template's live thumbnail: the real page, drawn small and inert —
+ * and only once it scrolls near, since the gallery holds dozens of live pages.
+ */
 export function Thumb({ id }: { id: string }) {
   const Page = TEMPLATES[id]?.default;
+  const [ref, near] = useNear<HTMLDivElement>();
+  useEffect(() => ref.current?.setAttribute("inert", ""), [ref]);
   return (
     // `inert` by attribute: React 18 has no prop for it, and a thumbnail must
     // not put a whole page of controls into the tab order.
-    <div className="nx-tpl-thumb" aria-hidden="true" ref={(node) => node?.setAttribute("inert", "")}>
-      <div className="nx-tpl-thumb-page">{Page ? <Page /> : null}</div>
+    <div className="nx-tpl-thumb" aria-hidden="true" ref={ref}>
+      <div className="nx-tpl-thumb-page">{Page && near ? <Page /> : null}</div>
     </div>
   );
 }
